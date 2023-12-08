@@ -51,11 +51,12 @@ function createWindow() {
 
   let counter = 0;
   homeWindow.webContents.on('did-create-window', (childWindow) => {
-    const [ homeWindowX, homeWindowY ] = homeWindow.getPosition();
-    x = homeWindowX + 10 + (counter%5)*10;
-    y = homeWindowY + 10 + (counter%5)*10;
+    console.log("did create window");
+    const [homeWindowX, homeWindowY] = homeWindow.getPosition();
+    x = homeWindowX + 10 + (counter % 5) * 10;
+    y = homeWindowY + 10 + (counter % 5) * 10;
     counter++;
-    childWindow.setPosition(x,y);
+    childWindow.setPosition(x, y);
     // Para que se puedan cerrar las ventanas hijas con el aspa
     childWindow.webContents.on('will-prevent-unload', (e) => {
       e.preventDefault()
@@ -68,7 +69,7 @@ function createWindow() {
   }, 0)
 
   ipcMain.on('open-scratch-window', () => {
-    console.log("HOLALALALA");
+    console.log("open-scratch-window");
     const scratchWindow = new BrowserWindow({
       width: 1250,
       height: 900,
@@ -90,9 +91,17 @@ function createWindow() {
           // and load the index.html of the app.
           webServerRunning = true
         })
-    } 
+    }
     scratchWindow.loadURL(`http://localhost:${PORT}/scratch`, { extraHeaders: 'pragma: no-cache\n' })
+    const [homeWindowX, homeWindowY] = homeWindow.getPosition();
+    x = homeWindowX + 30;
+    y = homeWindowY + 30;
+    // Para que se puedan cerrar la ventana con el aspa
+    scratchWindow.webContents.on('will-prevent-unload', (e) => {
+      e.preventDefault()
+    })
     scratchWindow.show();
+    scratchWindow.setPosition(x, y);
   });
 
   // Open the DevTools.
