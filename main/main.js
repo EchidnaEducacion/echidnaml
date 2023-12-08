@@ -104,6 +104,42 @@ function createWindow() {
     scratchWindow.setPosition(x, y);
   });
 
+  ipcMain.on('open-lml-window', () => {
+    console.log("open-lml-window");
+    const lmlWindow = new BrowserWindow({
+      width: 1250,
+      height: 900,
+      minWidth: 800,
+      minHeight: 600,
+      show: false,
+      webPreferences: {
+        preload: path.join(__dirname, 'preload.js')
+      }
+    })
+
+    if (!webServerRunning) {
+      startWebServer.startWebServer(PORT)
+        .on('error', err => {
+          lmlWindow.loadFile("../renderer/error_init.html")
+          setTimeout(() => { app.quit() }, 5000)
+        })
+        .on('listening', () => {
+          // and load the index.html of the app.
+          webServerRunning = true
+        })
+    }
+    lmlWindow.loadURL(`http://localhost:${PORT}/editor`, { extraHeaders: 'pragma: no-cache\n' })
+    const [homeWindowX, homeWindowY] = homeWindow.getPosition();
+    x = homeWindowX + 30;
+    y = homeWindowY + 30;
+    // Para que se puedan cerrar la ventana con el aspa
+    lmlWindow.webContents.on('will-prevent-unload', (e) => {
+      e.preventDefault()
+    })
+    lmlWindow.show();
+    lmlWindow.setPosition(x, y);
+  });
+
   // Open the DevTools.
   homeWindow.webContents.openDevTools();
 }
