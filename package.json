@@ -1,0 +1,67 @@
+{
+  "name": "learningml-desktop",
+  "version": "1.4.3",
+  "description": "LearningML in the desktop and internet independent",
+  "main": "main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "build": {
+    "appId": "org.learningml",
+    "productName": "LearningMLDesktop",
+    "icon": "images/cabeza_genio.png",
+    "mac": {
+      "category": "org.learningml",
+      "icon": "images/cabeza_genio.icns"
+    },
+    "snap": {
+      "grade": "stable",
+      "plugs": [
+        "default",
+        "camera"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm",
+        "snap"
+      ],
+      "icon": "images/cabeza_genio.png",
+      "category": "Education",
+      "maintainer": "juanda@juandarodriguez.es"
+    },
+    "win": {
+      "target": [
+        "portable",
+        "msi"
+      ],
+      "icon": "images/cabeza_genio.ico"
+    }
+  },
+  "repository": "https://gitlab.com/learningml/learningml-desktop",
+  "keywords": [
+    "Electron",
+    "LearningML",
+    "Machine Learning",
+    "Computational Thinking"
+  ],
+  "author": "Juan David Rodríguez García",
+  "email": "juanda@juandarodriguez.es",
+  "license": "CC0-1.0",
+  "devDependencies": {
+    "electron": "^16.0.2",
+    "electron-builder": "^22.14.5"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "johnny-five": "^2.1.0",
+    "node-abi": "^3.22.0",
+    "node-static": "^0.7.11",
+    "socket.io": "^2.3.0"
+  }
+}
