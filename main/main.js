@@ -6,6 +6,8 @@ const { startWebServer } = require('./startWebServer');
 
 const PORT = 3000
 let webServerRunning = false;
+let scratchWindowOpen = false;
+let lmlWindowOpen = false;
 
 const isMac = process.platform === 'darwin';
 
@@ -49,7 +51,6 @@ function createWindow() {
   splash.loadFile(path.join(__dirname, '../renderer/splash.html'));
   splash.center();
 
-  let counter = 0;
   homeWindow.webContents.on('did-create-window', (childWindow) => {
     console.log("did create window");
     const [homeWindowX, homeWindowY] = homeWindow.getPosition();
@@ -69,6 +70,7 @@ function createWindow() {
   }, 0)
 
   ipcMain.on('open-scratch-window', () => {
+    if(scratchWindowOpen) return;
     console.log("open-scratch-window");
     const scratchWindow = new BrowserWindow({
       width: 1250,
@@ -100,11 +102,14 @@ function createWindow() {
     scratchWindow.webContents.on('will-prevent-unload', (e) => {
       e.preventDefault()
     })
+    scratchWindow.on('close', () => {scratchWindowOpen = false;})
     scratchWindow.show();
     scratchWindow.setPosition(x, y);
+    scratchWindowOpen = true;
   });
 
   ipcMain.on('open-lml-window', () => {
+    if(lmlWindowOpen) return;
     console.log("open-lml-window");
     const lmlWindow = new BrowserWindow({
       width: 1250,
@@ -136,8 +141,12 @@ function createWindow() {
     lmlWindow.webContents.on('will-prevent-unload', (e) => {
       e.preventDefault()
     })
+    lmlWindow.on('close', () => {lmlWindowOpen = false;});
     lmlWindow.show();
     lmlWindow.setPosition(x, y);
+    lmlWindowOpen = true;
+    lmlWindow.webContents.openDevTools();
+
   });
 
   // Open the DevTools.

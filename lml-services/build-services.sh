@@ -1,7 +1,7 @@
-EDITOR=0
-SCRATCH=1
+EDITOR=1
+SCRATCH=0
 #VERSION_DESKTOP=v1.5.0
-#VERSION_EDITOR=v1.5.0-desktop
+VERSION_EDITOR=dev
 VERSION_SCRATCH_GUI=dev
 VERSION_SCRATCH_VM=dev
 
@@ -34,8 +34,8 @@ cd build
 
 if [[ $EDITOR == 1 ]]
 then    
-    git clone https://gitlab.com/learningml/learningml-editor.git
-    cd learningml-editor
+    git clone git@gitlab.com:lml-corp/lml-editor.git
+    cd lml-editor
     git checkout $VERSION_EDITOR
     npm install
     ng build --base-href /editor/ --configuration production
