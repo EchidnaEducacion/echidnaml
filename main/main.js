@@ -54,9 +54,8 @@ function createWindow() {
   homeWindow.webContents.on('did-create-window', (childWindow) => {
     console.log("did create window");
     const [homeWindowX, homeWindowY] = homeWindow.getPosition();
-    x = homeWindowX + 10 + (counter % 5) * 10;
-    y = homeWindowY + 10 + (counter % 5) * 10;
-    counter++;
+    let x = homeWindowX + 10
+    let y = homeWindowY + 10;
     childWindow.setPosition(x, y);
     // Para que se puedan cerrar las ventanas hijas con el aspa
     childWindow.webContents.on('will-prevent-unload', (e) => {
@@ -78,6 +77,7 @@ function createWindow() {
       minWidth: 800,
       minHeight: 600,
       show: false,
+      title: "LML Scratch",
       webPreferences: {
         preload: path.join(__dirname, 'preload.js')
       }
@@ -94,10 +94,10 @@ function createWindow() {
           webServerRunning = true
         })
     }
-    scratchWindow.loadURL(`http://localhost:${PORT}/scratch`, { extraHeaders: 'pragma: no-cache\n' })
+    scratchWindow.loadURL(`http://localhost:${PORT}/scratch`, { name: "LML Scratch", extraHeaders: 'pragma: no-cache\n' })
     const [homeWindowX, homeWindowY] = homeWindow.getPosition();
-    x = homeWindowX + 30;
-    y = homeWindowY + 30;
+    let x = homeWindowX + 30;
+    let y = homeWindowY + 30;
     // Para que se puedan cerrar la ventana con el aspa
     scratchWindow.webContents.on('will-prevent-unload', (e) => {
       e.preventDefault()
@@ -106,6 +106,8 @@ function createWindow() {
     scratchWindow.show();
     scratchWindow.setPosition(x, y);
     scratchWindowOpen = true;
+    scratchWindow.webContents.openDevTools();
+
   });
 
   ipcMain.on('open-lml-window', () => {
@@ -135,8 +137,8 @@ function createWindow() {
     }
     lmlWindow.loadURL(`http://localhost:${PORT}/editor`, { extraHeaders: 'pragma: no-cache\n' })
     const [homeWindowX, homeWindowY] = homeWindow.getPosition();
-    x = homeWindowX + 30;
-    y = homeWindowY + 30;
+    let x = homeWindowX + 30;
+    let y = homeWindowY + 30;
     // Para que se puedan cerrar la ventana con el aspa
     lmlWindow.webContents.on('will-prevent-unload', (e) => {
       e.preventDefault()

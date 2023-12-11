@@ -37,10 +37,20 @@ O solo `lml-scratch` con
 # yarn install
 ```
 
+Si al ejecutar el comando anterior se produce un problema con la librería serialport, hay que hacer lo siguiente:
+
+
+```
+# yarn remove serialport
+# yarn install 
+```
+
+
 -  Ejecutar electron
 ```
 # yarn start
 ```
+
 
 Nota: Si se vuelve a hacer una construcción de los servicios, es importante eliminar
 la cache de la aplicación borrando el directorio Cache de la aplicación electron.

@@ -54,14 +54,13 @@
   "email": "juanda@juandarodriguez.es",
   "license": "CC0-1.0",
   "devDependencies": {
-    "electron": "^16.0.2",
-    "electron-builder": "^22.14.5"
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
   },
   "dependencies": {
-    "express": "^4.17.1",
-    "johnny-five": "^2.1.0",
-    "node-abi": "^3.22.0",
-    "node-static": "^0.7.11",
-    "socket.io": "^2.3.0"
-  }
+    "echidnalink-lib": "1.0.4",
+    "express": "^4.18.1",
+    "node-abi": "^3.52.0",
+    "node-static": "^0.7.11"
+    }
 }

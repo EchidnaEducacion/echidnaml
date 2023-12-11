@@ -16,5 +16,6 @@
     "easyml": {
         "url": "http://localhost:3000/editor",
         "domain": "http://localhost:3000"
-    }
+    },
+    "isDesktop": true
 }

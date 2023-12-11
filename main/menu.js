@@ -1,12 +1,13 @@
 const { app, BrowserWindow, Menu, Tray } = require('electron');
-const { echidnalink } = require('./echidnalink.js');
+const { echidnalink } = require('echidnalink-lib');
 const nativeImage = require('electron').nativeImage;
 const path = require('path');
 
 const isMac = process.platform === 'darwin';
 
-
 let manualWindow = null;
+
+let tray = null;
 
 function openManualWindow(pdf) {
 
@@ -40,20 +41,14 @@ function startEchidnaLink() {
   const iconPath = path.join(__dirname, '../images/echidna_40_24.png');
   const trayIcon = nativeImage.createFromPath(iconPath);
 
-  var tray = new Tray(trayIcon);
-  var server = echidnalink.startLink(tray);
+  tray = new Tray(trayIcon);
 
   const contextMenu = Menu.buildFromTemplate([
-    { label: 'Echidna conectado' },
-    // { type: 'separator' },
-    // {
-    //   label: 'Salir', click() {
-    //     tray.destroy();
-    //     server.close();
-    //   }
-    // },
+    { label: 'EchidnaLink v1.3.0' },
+    { type: 'separator' },
+    { label: 'Salir', click() { app.quit() } },
   ])
-
+  echidnalink.startLink();
   tray.setToolTip('EchidnaLink activo');
   tray.setContextMenu(contextMenu);
 }
