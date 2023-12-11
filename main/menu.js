@@ -1,6 +1,7 @@
 const { app, BrowserWindow, Menu, Tray } = require('electron');
 const { echidnalink } = require('echidnalink-lib');
 const nativeImage = require('electron').nativeImage;
+const { Notification } = require('electron');
 const path = require('path');
 
 const isMac = process.platform === 'darwin';
@@ -8,6 +9,8 @@ const isMac = process.platform === 'darwin';
 let manualWindow = null;
 
 let tray = null;
+
+let echidnalinkOn = false;
 
 function openManualWindow(pdf) {
 
@@ -38,6 +41,14 @@ function openManualWindow(pdf) {
 }
 
 function startEchidnaLink() {
+  if (echidnalinkOn) {
+    let n = new Notification({
+      title: "Atención",
+      body: "La placa echidna ya está conectada"
+    });
+    n.show();
+    return;
+  }
   const iconPath = path.join(__dirname, '../images/echidna_40_24.png');
   const trayIcon = nativeImage.createFromPath(iconPath);
 
@@ -51,6 +62,7 @@ function startEchidnaLink() {
   echidnalink.startLink();
   tray.setToolTip('EchidnaLink activo');
   tray.setContextMenu(contextMenu);
+  echidnalinkOn = true;
 }
 
 
