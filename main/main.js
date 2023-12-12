@@ -1,10 +1,15 @@
 // Modules to control application life and create native browser window
-const { app, BrowserWindow, protocol, systemPreferences, Menu, ipcMain } = require('electron');
+const { app,
+  BrowserWindow,
+  protocol,
+  systemPreferences,
+  Menu,
+  ipcMain } = require('electron');
 const path = require('path');
 const { startWebServer } = require('./startWebServer');
 
 
-const PORT = 3000
+const PORT = 12653;
 let webServerRunning = false;
 let scratchWindowOpen = false;
 let lmlWindowOpen = false;
@@ -69,7 +74,7 @@ function createWindow() {
   }, 0)
 
   ipcMain.on('open-scratch-window', () => {
-    if(scratchWindowOpen) return;
+    if (scratchWindowOpen) return;
     console.log("open-scratch-window");
     const scratchWindow = new BrowserWindow({
       width: 1250,
@@ -102,7 +107,7 @@ function createWindow() {
     scratchWindow.webContents.on('will-prevent-unload', (e) => {
       e.preventDefault()
     })
-    scratchWindow.on('close', () => {scratchWindowOpen = false;})
+    scratchWindow.on('close', () => { scratchWindowOpen = false; })
     scratchWindow.show();
     scratchWindow.setPosition(x, y);
     scratchWindowOpen = true;
@@ -111,7 +116,7 @@ function createWindow() {
   });
 
   ipcMain.on('open-lml-window', () => {
-    if(lmlWindowOpen) return;
+    if (lmlWindowOpen) return;
     console.log("open-lml-window");
     const lmlWindow = new BrowserWindow({
       width: 1250,
@@ -143,7 +148,7 @@ function createWindow() {
     lmlWindow.webContents.on('will-prevent-unload', (e) => {
       e.preventDefault()
     })
-    lmlWindow.on('close', () => {lmlWindowOpen = false;});
+    lmlWindow.on('close', () => { lmlWindowOpen = false; });
     lmlWindow.show();
     lmlWindow.setPosition(x, y);
     lmlWindowOpen = true;
