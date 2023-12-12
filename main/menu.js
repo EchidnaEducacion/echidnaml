@@ -50,6 +50,7 @@ function startEchidnaLink() {
     n.show();
     return;
   }
+
   const iconPath = path.join(__dirname, '../images/echidna_40_24.png');
   const trayIcon = nativeImage.createFromPath(iconPath);
 
@@ -60,11 +61,20 @@ function startEchidnaLink() {
     { type: 'separator' },
     { label: 'Salir', click() { app.quit() } },
   ])
-  let board = echidnalink.startLink(tray);
-  echidnalinkOn = board.connected;
+
+  let elink = echidnalink.startLink(tray);
+
+  elink.board.on('fail', () => {
+    echidnalinkOn = false;
+  });
+
+  elink.board.on('ready', () => {
+    echidnalinkOn = true;
+    tray.setToolTip('EchidnaLink activo');
+    tray.setContextMenu(contextMenu);
+  });
+
   console.log(`dos: ${echidnalinkOn}`);
-  tray.setToolTip('EchidnaLink activo');
-  tray.setContextMenu(contextMenu);
 }
 
 
