@@ -20,6 +20,55 @@ protocol.registerSchemesAsPrivileged([
   { scheme: 'http', privileges: { standard: true, secure: true } }
 ]);
 
+function createChildWindow(hw, app, title) {
+  const childWindow = new BrowserWindow({
+    width: 1250,
+    height: 900,
+    minWidth: 800,
+    minHeight: 600,
+    show: false,
+    title: title,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js')
+    }
+  })
+
+  if (!webServerRunning) {
+    startWebServer.startWebServer(PORT)
+      .on('error', err => {
+        childWindow.loadFile("../renderer/error_init.html")
+        setTimeout(() => { app.quit() }, 5000)
+      })
+      .on('listening', () => {
+        // and load the index.html of the app.
+        webServerRunning = true
+      })
+  }
+  childWindow.loadURL(`http://localhost:${PORT}/${app}`, { name: title, extraHeaders: 'pragma: no-cache\n' })
+  const [homeWindowX, homeWindowY] = hw.getPosition();
+  let x = homeWindowX + 30;
+  let y = homeWindowY + 30;
+  // Para que se puedan cerrar la ventana con el aspa
+  childWindow.webContents.on('will-prevent-unload', (e) => {
+    e.preventDefault()
+  })
+  childWindow.on('close', () => {
+    if (app == 'scratch') {
+      scratchWindowOpen = false;
+    } else if (app == 'editor') {
+      lmlWindowOpen = false;
+    }
+  })
+  childWindow.show();
+  childWindow.setPosition(x, y);
+  childWindow.webContents.openDevTools();
+  if (app == 'scratch') {
+    scratchWindowOpen = true;
+  } else if (app == 'editor') {
+    lmlWindowOpen = true;
+  }
+}
+
 
 function createWindow() {
   const { menu } = require('./menu.js')
@@ -44,18 +93,7 @@ function createWindow() {
     }
   })
 
-  const splash = new BrowserWindow({
-    width: 600,
-    height: 700,
-    transparent: true,
-    frame: false,
-    alwaysOnTop: true
-  });
-
   homeWindow.loadFile(path.join(__dirname, '../renderer/home.html'));
-  splash.loadFile(path.join(__dirname, '../renderer/splash.html'));
-  splash.center();
-
   homeWindow.webContents.on('did-create-window', (childWindow) => {
     console.log("did create window");
     const [homeWindowX, homeWindowY] = homeWindow.getPosition();
@@ -68,92 +106,32 @@ function createWindow() {
     })
   })
 
+  const splash = new BrowserWindow({
+    width: 600,
+    height: 700,
+    transparent: true,
+    frame: false,
+    alwaysOnTop: true
+  });
+
+  splash.loadFile(path.join(__dirname, '../renderer/splash.html'));
+  splash.center();
+
   setTimeout(() => {
     splash.close()
     homeWindow.show()
-  }, 0)
+  }, 1000)
 
   ipcMain.on('open-scratch-window', () => {
     if (scratchWindowOpen) return;
     console.log("open-scratch-window");
-    const scratchWindow = new BrowserWindow({
-      width: 1250,
-      height: 900,
-      minWidth: 800,
-      minHeight: 600,
-      show: false,
-      title: "LML Scratch",
-      webPreferences: {
-        preload: path.join(__dirname, 'preload.js')
-      }
-    })
-
-    if (!webServerRunning) {
-      startWebServer.startWebServer(PORT)
-        .on('error', err => {
-          scratchWindow.loadFile("../renderer/error_init.html")
-          setTimeout(() => { app.quit() }, 5000)
-        })
-        .on('listening', () => {
-          // and load the index.html of the app.
-          webServerRunning = true
-        })
-    }
-    scratchWindow.loadURL(`http://localhost:${PORT}/scratch`, { name: "LML Scratch", extraHeaders: 'pragma: no-cache\n' })
-    const [homeWindowX, homeWindowY] = homeWindow.getPosition();
-    let x = homeWindowX + 30;
-    let y = homeWindowY + 30;
-    // Para que se puedan cerrar la ventana con el aspa
-    scratchWindow.webContents.on('will-prevent-unload', (e) => {
-      e.preventDefault()
-    })
-    scratchWindow.on('close', () => { scratchWindowOpen = false; })
-    scratchWindow.show();
-    scratchWindow.setPosition(x, y);
-    scratchWindowOpen = true;
-    scratchWindow.webContents.openDevTools();
-
+    createChildWindow(homeWindow, 'scratch', 'LML Scratch');
   });
 
   ipcMain.on('open-lml-window', () => {
     if (lmlWindowOpen) return;
     console.log("open-lml-window");
-    const lmlWindow = new BrowserWindow({
-      width: 1250,
-      height: 900,
-      minWidth: 800,
-      minHeight: 600,
-      show: false,
-      webPreferences: {
-        preload: path.join(__dirname, 'preload.js')
-      }
-    })
-
-    if (!webServerRunning) {
-      startWebServer.startWebServer(PORT)
-        .on('error', err => {
-          lmlWindow.loadFile("../renderer/error_init.html")
-          setTimeout(() => { app.quit() }, 5000)
-        })
-        .on('listening', () => {
-          // and load the index.html of the app.
-          webServerRunning = true
-        })
-    }
-    lmlWindow.loadURL(`http://localhost:${PORT}/editor`, { extraHeaders: 'pragma: no-cache\n' })
-    const [homeWindowX, homeWindowY] = homeWindow.getPosition();
-    let x = homeWindowX + 30;
-    let y = homeWindowY + 30;
-    // Para que se puedan cerrar la ventana con el aspa
-    lmlWindow.webContents.on('will-prevent-unload', (e) => {
-      e.preventDefault()
-    })
-    lmlWindow.on('close', () => { lmlWindowOpen = false; });
-    lmlWindow.show();
-    lmlWindow.setPosition(x, y);
-    lmlWindowOpen = true;
-    lmlWindow.webContents.openDevTools();
-
+    createChildWindow(homeWindow, 'editor', 'LML Scratch');
   });
 
   // Open the DevTools.
