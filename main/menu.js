@@ -41,6 +41,7 @@ function openManualWindow(pdf) {
 }
 
 function startEchidnaLink() {
+  console.log(`uno: ${echidnalinkOn}`);
   if (echidnalinkOn) {
     let n = new Notification({
       title: "Atención",
@@ -59,10 +60,11 @@ function startEchidnaLink() {
     { type: 'separator' },
     { label: 'Salir', click() { app.quit() } },
   ])
-  echidnalink.startLink();
+  let board = echidnalink.startLink(tray);
+  echidnalinkOn = board.connected;
+  console.log(`dos: ${echidnalinkOn}`);
   tray.setToolTip('EchidnaLink activo');
   tray.setContextMenu(contextMenu);
-  echidnalinkOn = true;
 }
 
 
