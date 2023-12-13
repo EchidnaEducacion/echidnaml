@@ -4,57 +4,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dos Cards</title>
-    <style>
-        body {
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
+    <link rel="stylesheet" href="./bulma.min.css">
+    <title>EchidnaML</title>
 
-        .card {
-            width: 300px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            padding: 16px;
-            text-align: center;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .card img {
-            width: 100%;
-            border-radius: 8px;
-            margin-bottom: 10px;
-        }
-
-        .btn-comenzar {
-            background-color: #4CAF50;
-            color: white;
-            padding: 10px 20px;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
-            font-size: 16px;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-    </style>
 </head>
 
 <body>
-    <div class="card">
-        <img src="../images/Aprogramar_scratch-600x379.png" alt="Imagen 1">
-        <button id="buttonScratch" class="btn-comenzar">Comenzar</button>
-    </div>
+    <div class="container">
 
-    <div class="card">
-        <img src="../images/cabeza_genio.png" alt="Imagen 2">
-        <button id="buttonLML" class="btn-comenzar">Comenzar</button>
-    </div>
+        <div class="columns">
+            <div class="column">
+                <div class="card">
+                    <header class="card-header">
+                        <p class="card-header-title">
+                          Programar con EchidnaScracth
+                        </p>
+                    </header>
+                    <div class="card-image">
+                        <figure class="image is-4by3">
+                            <img src="../images/echidna_512_512.png" alt="Placeholder image">
+                        </figure>
+                    </div>
+                    <footer class="card-footer">
+                        <button id="buttonScratch" class="button card-footer-item"">Comenzar</button>
+                    </footer>
+                </div>
+            </div>
 
-    <script src="./renderer.js"></script>
+            <div class="column">
+                <div class="card">
+                    <header class="card-header">
+                        <p class="card-header-title">
+                          Crear Modelos de Machine Learning
+                        </p>
+                    </header>
+                    <div class="card-image">
+                        <figure class="image is-4by3">
+                            <img src="../images/cabeza_genio.png" alt="Placeholder image">
+                        </figure>
+                    </div>
+                    <footer class="card-footer">
+                        <button id="buttonLML" class="button card-footer-item"">Comenzar</button>
+                    </footer>
+                </div>
+            </div>
+            
+        </div>
+
+    </div>
+        <script src=" ./renderer.js"></script>
 </body>
 
 </html>

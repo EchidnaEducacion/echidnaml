@@ -121,7 +121,7 @@ function createWindow() {
   setTimeout(() => {
     splash.close()
     homeWindow.show()
-  }, 1000)
+  }, 0)
 
   ipcMain.on('open-scratch-window', () => {
     if (scratchWindowOpen) return;
