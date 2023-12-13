@@ -10,6 +10,7 @@ const { startWebServer } = require('./startWebServer');
 
 
 const PORT = 12653;
+const OPEN_DEV_TOOLS = true;
 let webServerRunning = false;
 let scratchWindowOpen = false;
 let lmlWindowOpen = false;
@@ -61,7 +62,7 @@ function createChildWindow(hw, app, title) {
   })
   childWindow.show();
   childWindow.setPosition(x, y);
-  childWindow.webContents.openDevTools();
+  if (OPEN_DEV_TOOLS) childWindow.webContents.openDevTools();
   if (app == 'scratch') {
     scratchWindowOpen = true;
   } else if (app == 'editor') {
@@ -135,7 +136,7 @@ function createWindow() {
   });
 
   // Open the DevTools.
-  homeWindow.webContents.openDevTools();
+  if (OPEN_DEV_TOOLS) homeWindow.webContents.openDevTools();
 }
 
 // This method will be called when Electron has finished

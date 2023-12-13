@@ -1,0 +1,23 @@
+{
+    "env": {
+        "name": "dev"
+    },
+    "api": {
+        "url_base": "http://localhost:8000",
+        "path": "/projects/"
+    },
+    "web": {
+        "manual": "https://web.learningml.org/manual-de-learningml/",
+        "tutorials": "https://web.learningml.org/videotutoriales/"
+    },
+    "scratch": {
+        "url": "http://localhost:8080/scratch/",
+        "domain": "http://localhost:8080/scratch/"
+    },
+    "easyml": {
+        "url": "http://localhost:4200/",
+        "domain": "http://localhost:4200/"
+    },
+    "isDesktop": false,
+    "urlMobilenetModels": "http://localhost:4200"
+}

@@ -10,12 +10,13 @@
         "url_base": "https://web.learningml.org"
     },
     "scratch": {
-        "url": "http://localhost:3000/scratch",
-        "domain": "http://localhost:3000"
+        "url": "http://localhost:12653/scratch",
+        "domain": "http://localhost:12653"
     },
     "easyml": {
-        "url": "http://localhost:3000/editor",
-        "domain": "http://localhost:3000"
+        "url": "http://localhost:12653/editor",
+        "domain": "http://localhost:12653"
     },
-    "isDesktop": true
+    "isDesktop": true,
+    "urlMobilenetModels": "http://localhost:12653/editor"
 }
