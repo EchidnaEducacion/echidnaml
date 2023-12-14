@@ -1,5 +1,7 @@
 const { ipcRenderer } = require('electron');
 
+let echidnalinkOn = false;
+
 document.getElementById('buttonScratch').addEventListener('click', () => {
     ipcRenderer.send('open-scratch-window');
 });
@@ -9,7 +11,7 @@ document.getElementById('buttonLML').addEventListener('click', () => {
 });
 
 document.getElementById('buttonCloseNotification').addEventListener('click', () => {
-    document.getElementById('notificationEchidnaNoConnected').hidden = true;
+    document.getElementById('notificationEchidnaNoConnected').classList.remove('is-active');
 });
 
 const buttonEchidna = document.getElementById('buttonEchidna');
@@ -20,7 +22,9 @@ notificationEchidnaNoConnected.hidden = true;
 notificationEchidnaConnecting.hidden = false;
 
 buttonEchidna.addEventListener('click', () => {
-    console.log("clic en conexión")
+    if(echidnalinkOn) return;
+    console.log("clic en conexión");
+    notificationEchidnaConnecting.hidden = false;
     ipcRenderer.send('connect-echidna');
 });
 
@@ -28,11 +32,13 @@ buttonEchidna.addEventListener('click', () => {
 ipcRenderer.on('echidnalink-status', (_event, value) => {
     notificationEchidnaConnecting.hidden = true;
     if (value == "1") {
+        echidnalinkOn = true;
         buttonEchidna.classList.remove("is-danger");
         buttonEchidna.classList.add("is-success");
         buttonEchidna.innerHTML = "Echidna conectado!";
         notificationEchidnaNoConnected.hidden = true;
     } else {
-        notificationEchidnaNoConnected.hidden = false;
+        echidnalinkOn = false;
+        document.getElementById('notificationEchidnaNoConnected').classList.add('is-active');
     }
 })
