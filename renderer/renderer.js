@@ -9,6 +9,7 @@ document.getElementById('buttonLML').addEventListener('click', () => {
 });
 
 document.getElementById('buttonEchidna').addEventListener('click', () => {
+    console.log("clic en conexión")
     ipcRenderer.send('connect-echidna');
 });
 

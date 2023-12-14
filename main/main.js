@@ -14,7 +14,7 @@ const { startWebServer } = require('./startWebServer');
 
 
 const PORT = 12653;
-const OPEN_DEV_TOOLS = false;
+const OPEN_DEV_TOOLS = true;
 let webServerRunning = false;
 let scratchWindowOpen = false;
 let lmlWindowOpen = false;
@@ -167,7 +167,7 @@ function createWindow() {
   setTimeout(() => {
     splash.close()
     homeWindow.show()
-    startEchidnaLink(homeWindow);
+    //startEchidnaLink(homeWindow);
   }, 0)
 
   ipcMain.on('open-scratch-window', () => {
@@ -183,6 +183,7 @@ function createWindow() {
   });
 
   ipcMain.on('connect-echidna', () => {
+    console.log("event connect-echidna");
     startEchidnaLink(homeWindow);
   });
 
