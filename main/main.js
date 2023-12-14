@@ -14,7 +14,7 @@ const { startWebServer } = require('./startWebServer');
 
 
 const PORT = 12653;
-const OPEN_DEV_TOOLS = true;
+const OPEN_DEV_TOOLS = false;
 let webServerRunning = false;
 let scratchWindowOpen = false;
 let lmlWindowOpen = false;
@@ -167,7 +167,7 @@ function createWindow() {
   setTimeout(() => {
     splash.close()
     homeWindow.show()
-    //startEchidnaLink(homeWindow);
+    startEchidnaLink(homeWindow);
   }, 0)
 
   ipcMain.on('open-scratch-window', () => {
