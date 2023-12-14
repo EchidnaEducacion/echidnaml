@@ -4,16 +4,62 @@ const { app,
   protocol,
   systemPreferences,
   Menu,
+  Tray,
+  Notification,
   ipcMain } = require('electron');
+const { echidnalink } = require('echidnalink-lib');
+const nativeImage = require('electron').nativeImage;
 const path = require('path');
 const { startWebServer } = require('./startWebServer');
 
 
 const PORT = 12653;
-const OPEN_DEV_TOOLS = true;
+const OPEN_DEV_TOOLS = false;
 let webServerRunning = false;
 let scratchWindowOpen = false;
 let lmlWindowOpen = false;
+let echidnalinkOn = false;
+let tray = null;
+
+
+function startEchidnaLink(w) {
+  console.log(`uno: ${echidnalinkOn}`);
+  if (echidnalinkOn) {
+    let n = new Notification({
+      title: "Atención",
+      body: "La placa echidna ya está conectada"
+    });
+    n.show();
+    return;
+  }
+
+  const iconPath = path.join(__dirname, '../images/echidna_40_24.png');
+  const trayIcon = nativeImage.createFromPath(iconPath);
+
+  tray = new Tray(trayIcon);
+
+  const contextMenu = Menu.buildFromTemplate([
+    { label: 'EchidnaLink v1.3.0' },
+    { type: 'separator' },
+    { label: 'Salir', click() { app.quit() } },
+  ])
+
+  let elink = echidnalink.startLink(tray);
+
+  elink.board.on('fail', () => {
+    echidnalinkOn = false;
+    w.webContents.send('echidnalink-status', 0);
+  });
+
+  elink.board.on('ready', () => {
+    echidnalinkOn = true;
+    w.webContents.send('echidnalink-status', 1);
+    tray.setToolTip('EchidnaLink activo');
+    tray.setContextMenu(contextMenu);
+  });
+
+  console.log(`dos: ${echidnalinkOn}`);
+}
 
 const isMac = process.platform === 'darwin';
 
@@ -105,7 +151,7 @@ function createWindow() {
     childWindow.webContents.on('will-prevent-unload', (e) => {
       e.preventDefault()
     })
-  })
+  });
 
   const splash = new BrowserWindow({
     width: 600,
@@ -121,6 +167,7 @@ function createWindow() {
   setTimeout(() => {
     splash.close()
     homeWindow.show()
+    startEchidnaLink(homeWindow);
   }, 0)
 
   ipcMain.on('open-scratch-window', () => {
@@ -133,6 +180,10 @@ function createWindow() {
     if (lmlWindowOpen) return;
     console.log("open-lml-window");
     createChildWindow(homeWindow, 'editor', 'LML Scratch');
+  });
+
+  ipcMain.on('connect-echidna', () => {
+    startEchidnaLink(homeWindow);
   });
 
   // Open the DevTools.

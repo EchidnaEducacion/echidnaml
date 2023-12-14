@@ -7,3 +7,11 @@ document.getElementById('buttonScratch').addEventListener('click', () => {
 document.getElementById('buttonLML').addEventListener('click', () => {
     ipcRenderer.send('open-lml-window');
 });
+
+document.getElementById('buttonEchidna').addEventListener('click', () => {
+    ipcRenderer.send('connect-echidna');
+});
+
+document.getElementById('buttonCloseNotification').addEventListener('click', () => {
+    document.getElementById('notificationEchidnaNoConnected').hidden = true;
+});
