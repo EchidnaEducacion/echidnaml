@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./bulma.min.css">
+    <link rel="stylesheet" href="./lmlstyles.css">
+    <script src="https://kit.fontawesome.com/bdd65911f1.js" crossorigin="anonymous"></script>
     <title>EchidnaML</title>
 
 </head>
@@ -18,7 +19,7 @@
                     <h2 class="subtitle is-centered">EchidaScracth y LearningML en tu computadora</h2>
                 </div>
                 <div class="column">
-                    <div id="notificationEchidnaConnecting" class="notification is-success">
+                    <div id="notificationEchidnaConnecting" class="notification is-primary">
                         Conectando con Echidna
                         <progress class="progress is-small is-dark" max="100">15%</progress>
                     </div>
@@ -41,7 +42,7 @@
         <div class="columns">
             <div class="column">
                 <div class="card">
-                    <header class="card-header">
+                    <header class="card-header is-primary">
                         <p class="card-header-title is-centered">
                             Programar con EchidnaScratch
                         </p>
@@ -62,8 +63,19 @@
                     
 
                     <footer class="card-footer">
-                        <button id="buttonScratch" class="button is-primary card-footer-item"">Abrir EchidnaScratch</button>
-                        <button id="buttonEchidna" class="button is-danger">Conectar</button>
+                        <button id="buttonScratch" class="button is-primary is-rounded card-footer-item">
+                            <span class="icon">
+                                <i class="fa-solid fa-right-to-bracket"></i>
+                            </span> 
+                            <span>EchidnaScratch</span>
+                        </button>
+                        <button id="buttonEchidna" class="button is-danger is-rounded card-footer-item">
+                            <span class="icon">
+                                <i id="iconPlug" class="fa-solid fa-plug"></i>
+                                <!-- <i class="fa-solid fa-plug-circle-check"></i> -->
+                            </span>                        
+                            <span id="textConectar">Conectar</span>
+                        </button>
                     </footer>
                 </div>
             </div>
@@ -90,7 +102,12 @@
                     </div>
                     
                     <footer class="card-footer">
-                        <button id="buttonLML" class="button is-primary card-footer-item"">Abrir LearningML</button>
+                        <button id="buttonLML" class="button is-primary is-rounded card-footer-item">
+                            <span class="icon">
+                                <i class="fa-solid fa-right-to-bracket"></i>
+                            </span>
+                            <span>Abrir LearningML</span>
+                        </button>
                     </footer>
                 </div>
             </div>

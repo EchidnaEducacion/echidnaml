@@ -17,6 +17,8 @@ document.getElementById('buttonCloseNotification').addEventListener('click', () 
 const buttonEchidna = document.getElementById('buttonEchidna');
 const notificationEchidnaNoConnected = document.getElementById('notificationEchidnaNoConnected');
 const notificationEchidnaConnecting = document.getElementById('notificationEchidnaConnecting');
+const iconPlug = document.getElementById('iconPlug');
+const textConectar = document.getElementById('textConectar');
 
 notificationEchidnaNoConnected.hidden = true;
 notificationEchidnaConnecting.hidden = false;
@@ -35,7 +37,10 @@ ipcRenderer.on('echidnalink-status', (_event, value) => {
         echidnalinkOn = true;
         buttonEchidna.classList.remove("is-danger");
         buttonEchidna.classList.add("is-success");
-        buttonEchidna.innerHTML = "Echidna conectado!";
+        textConectar.innerHTML = "Echidna conectado!";
+        iconPlug.classList.remove("fa-plug");
+        iconPlug.classList.add('fa-plug-circle-check');
+
         notificationEchidnaNoConnected.hidden = true;
     } else {
         echidnalinkOn = false;
