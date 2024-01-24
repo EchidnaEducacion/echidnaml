@@ -100,67 +100,67 @@ function createWindow() {
       .on('listening', () => {
         // and load the index.html of the app.
         webServerRunning = true
+        homeWindow.loadFile(path.join(__dirname, '../renderer/home.html'));
+        homeWindow.webContents.on('did-create-window', (childWindow) => {
+          console.log("did create window");
+          const [homeWindowX, homeWindowY] = homeWindow.getPosition();
+          let x = homeWindowX + 10
+          let y = homeWindowY + 10;
+          childWindow.setPosition(x, y);
+          // Para que se puedan cerrar las ventanas hijas con el aspa
+          childWindow.webContents.on('will-prevent-unload', (e) => {
+            e.preventDefault()
+          })
+        });
+
+        const splash = new BrowserWindow({
+          width: 600,
+          height: 700,
+          transparent: true,
+          frame: false,
+          alwaysOnTop: true
+        });
+
+        splash.loadFile(path.join(__dirname, '../renderer/splash.html'));
+        splash.center();
+
+        setTimeout(() => {
+          splash.close()
+          homeWindow.show()
+          startEchidnaLink(homeWindow);
+        }, 0)
+
+        ipcMain.on('open-scratch-window', (e, value) => {
+          console.log("open-scratch-window");
+          homeWindow.loadFile(path.join(__dirname, '../renderer/app.html'))
+            .then(() => {
+              homeWindow.webContents.send('switch-app',
+                {
+                  app: 'scratch',
+                  echidnalinkOn: value
+                });
+            });
+        });
+
+        ipcMain.on('open-lml-window', (e, value) => {
+          console.log("open-lml-window");
+
+          homeWindow.loadFile(path.join(__dirname, '../renderer/app.html'))
+            .then(() => {
+              homeWindow.webContents.send('switch-app', {
+                app: 'lml',
+                echidnalinkOn: value
+              });
+            })
+        });
+
+        ipcMain.on('connect-echidna', () => {
+          console.log("event connect-echidna");
+          startEchidnaLink(homeWindow);
+        });
       })
   }
 
-  homeWindow.loadFile(path.join(__dirname, '../renderer/home.html'));
-  homeWindow.webContents.on('did-create-window', (childWindow) => {
-    console.log("did create window");
-    const [homeWindowX, homeWindowY] = homeWindow.getPosition();
-    let x = homeWindowX + 10
-    let y = homeWindowY + 10;
-    childWindow.setPosition(x, y);
-    // Para que se puedan cerrar las ventanas hijas con el aspa
-    childWindow.webContents.on('will-prevent-unload', (e) => {
-      e.preventDefault()
-    })
-  });
-
-  const splash = new BrowserWindow({
-    width: 600,
-    height: 700,
-    transparent: true,
-    frame: false,
-    alwaysOnTop: true
-  });
-
-  splash.loadFile(path.join(__dirname, '../renderer/splash.html'));
-  splash.center();
-
-  setTimeout(() => {
-    splash.close()
-    homeWindow.show()
-    startEchidnaLink(homeWindow);
-  }, 0)
-
-  ipcMain.on('open-scratch-window', (e, value) => {
-    console.log("open-scratch-window");
-    homeWindow.loadFile(path.join(__dirname, '../renderer/app.html'))
-      .then(() => {
-        homeWindow.webContents.send('switch-app',
-          {
-            app: 'scratch',
-            echidnalinkOn: value
-          });
-      });
-  });
-
-  ipcMain.on('open-lml-window', (e, value) => {
-    console.log("open-lml-window");
-
-    homeWindow.loadFile(path.join(__dirname, '../renderer/app.html'))
-      .then(() => {
-        homeWindow.webContents.send('switch-app', {
-          app: 'lml',
-          echidnalinkOn: value
-        });
-      })
-  });
-
-  ipcMain.on('connect-echidna', () => {
-    console.log("event connect-echidna");
-    startEchidnaLink(homeWindow);
-  });
 
   // Open the DevTools.
   if (OPEN_DEV_TOOLS) homeWindow.webContents.openDevTools();
