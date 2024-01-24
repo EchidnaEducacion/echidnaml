@@ -187,9 +187,9 @@ function createWindow() {
   ipcMain.on('open-scratch-window', () => {
     if (scratchWindowOpen) return;
     console.log("open-scratch-window");
-    homeWindow.loadURL(`http://localhost:${PORT}/scratch`,
-      { name: 'LML Scratch', extraHeaders: 'pragma: no-cache\n' });
-    //createChildWindow(homeWindow, 'scratch', 'LML Scratch');
+    //homeWindow.loadURL(`http://localhost:${PORT}/scratch`,
+    //  { name: 'LML Scratch', extraHeaders: 'pragma: no-cache\n' });
+    homeWindow.loadFile(path.join(__dirname, '../renderer/app.html'))
   });
 
   ipcMain.on('open-lml-window', () => {
@@ -197,7 +197,6 @@ function createWindow() {
     console.log("open-lml-window");
     homeWindow.loadURL(`http://localhost:${PORT}/editor`,
       { name: 'LML Scratch', extraHeaders: 'pragma: no-cache\n' });
-    //createChildWindow(homeWindow, 'editor', 'LML Scratch');
   });
 
   ipcMain.on('connect-echidna', () => {
