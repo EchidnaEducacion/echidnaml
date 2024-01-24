@@ -103,7 +103,6 @@ function createWindow() {
   })
 
   homeWindow.loadFile(path.join(__dirname, '../renderer/home.html'));
-  //homeWindow.loadFile(path.join(__dirname, '../renderer/scratch.html'));
   homeWindow.webContents.on('did-create-window', (childWindow) => {
     console.log("did create window");
     const [homeWindowX, homeWindowY] = homeWindow.getPosition();
