@@ -91,7 +91,8 @@ function createChildWindow(hw, app, title) {
         webServerRunning = true
       })
   }
-  childWindow.loadURL(`http://localhost:${PORT}/${app}`, { name: title, extraHeaders: 'pragma: no-cache\n' })
+  childWindow.loadURL(`http://localhost:${PORT}/${app}`,
+    { name: title, extraHeaders: 'pragma: no-cache\n' })
   const [homeWindowX, homeWindowY] = hw.getPosition();
   let x = homeWindowX + 30;
   let y = homeWindowY + 30;
@@ -118,6 +119,19 @@ function createChildWindow(hw, app, title) {
 
 
 function createWindow() {
+
+  if (!webServerRunning) {
+    startWebServer.startWebServer(PORT)
+      .on('error', err => {
+        childWindow.loadFile("../renderer/error_init.html")
+        setTimeout(() => { app.quit() }, 5000)
+      })
+      .on('listening', () => {
+        // and load the index.html of the app.
+        webServerRunning = true
+      })
+  }
+
   const { menu } = require('./menu.js')
 
   Menu.setApplicationMenu(Menu.buildFromTemplate(menu))
@@ -173,13 +187,17 @@ function createWindow() {
   ipcMain.on('open-scratch-window', () => {
     if (scratchWindowOpen) return;
     console.log("open-scratch-window");
-    createChildWindow(homeWindow, 'scratch', 'LML Scratch');
+    homeWindow.loadURL(`http://localhost:${PORT}/scratch`,
+      { name: 'LML Scratch', extraHeaders: 'pragma: no-cache\n' });
+    //createChildWindow(homeWindow, 'scratch', 'LML Scratch');
   });
 
   ipcMain.on('open-lml-window', () => {
     if (lmlWindowOpen) return;
     console.log("open-lml-window");
-    createChildWindow(homeWindow, 'editor', 'LML Scratch');
+    homeWindow.loadURL(`http://localhost:${PORT}/editor`,
+      { name: 'LML Scratch', extraHeaders: 'pragma: no-cache\n' });
+    //createChildWindow(homeWindow, 'editor', 'LML Scratch');
   });
 
   ipcMain.on('connect-echidna', () => {
