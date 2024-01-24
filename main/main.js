@@ -67,56 +67,6 @@ protocol.registerSchemesAsPrivileged([
   { scheme: 'http', privileges: { standard: true, secure: true } }
 ]);
 
-function createChildWindow(hw, app, title) {
-  const childWindow = new BrowserWindow({
-    width: 1250,
-    height: 900,
-    minWidth: 800,
-    minHeight: 600,
-    show: false,
-    title: title,
-    webPreferences: {
-      preload: path.join(__dirname, 'preload.js')
-    }
-  })
-
-  if (!webServerRunning) {
-    startWebServer.startWebServer(PORT)
-      .on('error', err => {
-        childWindow.loadFile("../renderer/error_init.html")
-        setTimeout(() => { app.quit() }, 5000)
-      })
-      .on('listening', () => {
-        // and load the index.html of the app.
-        webServerRunning = true
-      })
-  }
-  childWindow.loadURL(`http://localhost:${PORT}/${app}`,
-    { name: title, extraHeaders: 'pragma: no-cache\n' })
-  const [homeWindowX, homeWindowY] = hw.getPosition();
-  let x = homeWindowX + 30;
-  let y = homeWindowY + 30;
-  // Para que se puedan cerrar la ventana con el aspa
-  childWindow.webContents.on('will-prevent-unload', (e) => {
-    e.preventDefault()
-  })
-  childWindow.on('close', () => {
-    if (app == 'scratch') {
-      scratchWindowOpen = false;
-    } else if (app == 'editor') {
-      lmlWindowOpen = false;
-    }
-  })
-  childWindow.show();
-  childWindow.setPosition(x, y);
-  if (OPEN_DEV_TOOLS) childWindow.webContents.openDevTools();
-  if (app == 'scratch') {
-    scratchWindowOpen = true;
-  } else if (app == 'editor') {
-    lmlWindowOpen = true;
-  }
-}
-
 
 function createWindow() {
 
@@ -154,8 +104,8 @@ function createWindow() {
     }
   })
 
-  //homeWindow.loadFile(path.join(__dirname, '../renderer/home.html'));
-  homeWindow.loadFile(path.join(__dirname, '../renderer/scratch.html'));
+  homeWindow.loadFile(path.join(__dirname, '../renderer/home.html'));
+  //homeWindow.loadFile(path.join(__dirname, '../renderer/scratch.html'));
   homeWindow.webContents.on('did-create-window', (childWindow) => {
     console.log("did create window");
     const [homeWindowX, homeWindowY] = homeWindow.getPosition();
@@ -186,18 +136,12 @@ function createWindow() {
   }, 0)
 
   ipcMain.on('open-scratch-window', () => {
-    if (scratchWindowOpen) return;
     console.log("open-scratch-window");
-    //homeWindow.loadURL(`http://localhost:${PORT}/scratch`,
-    //  { name: 'LML Scratch', extraHeaders: 'pragma: no-cache\n' });
     homeWindow.loadFile(path.join(__dirname, '../renderer/scratch.html'));
   });
 
-  ipcMain.on('open-lml-window', () => {
-    if (lmlWindowOpen) return;
-    console.log("open-lml-window");
-    //homeWindow.loadURL(`http://localhost:${PORT}/editor`,
-    //  { name: 'LML Scratch', extraHeaders: 'pragma: no-cache\n' });
+  ipcMain.on('open-lml-window', () => {    
+    console.log("open-lml-window");    
     homeWindow.loadFile(path.join(__dirname, '../renderer/editor.html'))
   });
 
