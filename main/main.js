@@ -1,6 +1,7 @@
 // Modules to control application life and create native browser window
 const { app,
   BrowserWindow,
+  screen,
   protocol,
   systemPreferences,
   Menu,
@@ -68,8 +69,10 @@ protocol.registerSchemesAsPrivileged([
 
 function createWindow() {
 
-
   const { menu } = require('./menu.js')
+
+  const primaryDisplay = screen.getPrimaryDisplay();
+  const { width, height } = primaryDisplay.size;
 
   Menu.setApplicationMenu(Menu.buildFromTemplate(menu))
 
@@ -79,10 +82,10 @@ function createWindow() {
   }
 
   const homeWindow = new BrowserWindow({
-    width: 1250,
-    height: 900,
+    width: Math.min(width, 1280),
+    height: Math.min(height, 960),
     minWidth: 800,
-    minHeight: 600,
+    minHeight: 450,
     show: false,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -146,7 +149,8 @@ function createWindow() {
               homeWindow.webContents.send('switch-app',
                 {
                   app: 'scratch',
-                  echidnalinkOn: value
+                  echidnalinkOn: value,
+                  size: homeWindow.getSize()
                 });
             });
         });
@@ -158,7 +162,8 @@ function createWindow() {
             .then(() => {
               homeWindow.webContents.send('switch-app', {
                 app: 'lml',
-                echidnalinkOn: value
+                echidnalinkOn: value,
+                size: homeWindow.getSize()
               });
             })
         });
