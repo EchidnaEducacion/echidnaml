@@ -16,8 +16,6 @@ const { startWebServer } = require('./startWebServer');
 const PORT = 12653;
 const OPEN_DEV_TOOLS = false;
 let webServerRunning = false;
-let scratchWindowOpen = false;
-let lmlWindowOpen = false;
 let echidnalinkOn = false;
 let tray = null;
 
@@ -137,16 +135,24 @@ function createWindow() {
 
   ipcMain.on('open-scratch-window', () => {
     console.log("open-scratch-window");
-    homeWindow.loadFile(path.join(__dirname, '../renderer/scratch.html'));
+    homeWindow.loadFile(path.join(__dirname, '../renderer/app.html'))
+      .then(() => {
+        homeWindow.webContents.send('switch-app', 'scratch');
+      });
   });
 
-  ipcMain.on('open-lml-window', () => {    
-    console.log("open-lml-window");    
-    homeWindow.loadFile(path.join(__dirname, '../renderer/editor.html'))
+  ipcMain.on('open-lml-window', () => {
+    console.log("open-lml-window");
+
+    homeWindow.loadFile(path.join(__dirname, '../renderer/app.html'))
+      .then(() => {
+        homeWindow.webContents.send('switch-app', 'lml');
+      })
   });
 
   ipcMain.on('connect-echidna', () => {
     console.log("event connect-echidna");
+    homeWindow.webContents.send('switch-app', 'scratch');
     startEchidnaLink(homeWindow);
   });
 
