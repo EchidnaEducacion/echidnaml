@@ -91,16 +91,25 @@ function createWindow() {
     }
   })
 
+  const errorWindow = new BrowserWindow({
+    width: 1100,
+    height: 200,
+    show: false,
+  })
+
   if (!webServerRunning) {
     startWebServer.startWebServer(PORT)
-      .on('error', err => {
-        homeWindow.loadFile("../renderer/error_init.html")
+      .on('error', err => {      
+        errorWindow.loadFile(path.join(__dirname, '../renderer/error_init.html'));
+        errorWindow.show();
         setTimeout(() => { app.quit() }, 5000)
       })
       .on('listening', () => {
         // and load the index.html of the app.
         webServerRunning = true
         homeWindow.loadFile(path.join(__dirname, '../renderer/home.html'));
+        //homeWindow.loadFile(path.join(__dirname, '../renderer/app.html'));
+
         homeWindow.webContents.on('did-create-window', (childWindow) => {
           console.log("did create window");
           const [homeWindowX, homeWindowY] = homeWindow.getPosition();
