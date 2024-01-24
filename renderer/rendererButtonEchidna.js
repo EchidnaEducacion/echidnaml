@@ -6,8 +6,9 @@ const iconPlug = document.getElementById('iconPlug');
 const textConectar = document.getElementById('textConectar');
 const notificationEchidnaConnecting = document.getElementById('notificationEchidnaConnecting');
 
-notificationEchidnaConnecting.hidden = false;
 notificationEchidnaNoConnected.hidden = true;
+
+notificationEchidnaConnecting.hidden = page == 'app';
 
 buttonEchidna.addEventListener('click', () => {
     if(echidnalinkOn) return;

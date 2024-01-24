@@ -1,5 +1,7 @@
 const { ipcRenderer } = require('electron');
 
+const page = "app";
+
 document.getElementById('buttonScratch').addEventListener('click', () => {
     document.getElementById('iScratch').style.display = 'block';
     document.getElementById('iEditor').style.display = 'none';
