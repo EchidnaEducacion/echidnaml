@@ -3,11 +3,11 @@ const { ipcRenderer } = require('electron');
 let echidnalinkOn = false;
 
 document.getElementById('buttonScratch').addEventListener('click', () => {
-    ipcRenderer.send('open-scratch-window');
+    ipcRenderer.send('open-scratch-window', echidnalinkOn);
 });
 
 document.getElementById('buttonLML').addEventListener('click', () => {
-    ipcRenderer.send('open-lml-window');
+    ipcRenderer.send('open-lml-window', echidnalinkOn);
 });
 
 document.getElementById('buttonCloseNotification').addEventListener('click', () => {
