@@ -7,10 +7,10 @@
 VERSION_SCRATCH_GUI=dev
 VERSION_SCRATCH_VM=dev
 
-rm -rf build scratch
-mkdir build scratch
+rm -rf build-scratch scratch
+mkdir build-scratch scratch
 
-cd build
+cd build-scratch
 
 # Scratch build
 ###############

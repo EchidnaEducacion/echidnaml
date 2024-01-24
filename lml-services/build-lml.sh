@@ -6,10 +6,10 @@
 
 VERSION_EDITOR=dev
 
-rm -rf build editor
-mkdir build
+rm -rf build-lml editor
+mkdir build-lml
 
-cd build
+cd build-lml
 
 # LearningML editor build
 #########################
