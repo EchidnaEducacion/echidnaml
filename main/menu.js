@@ -23,7 +23,7 @@ function openManualWindow(pdf) {
     }
   })
 
-  manualWindow.loadFile(path.join(__dirname, '../renderer/' + pdf + '.html'));
+  manualWindow.loadFile(path.join(__dirname, '../renderer/activities/' + pdf + '.html'));
 
   manualWindow.focus();
 
