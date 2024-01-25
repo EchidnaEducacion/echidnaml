@@ -10,8 +10,8 @@
     "postinstall": "electron-builder install-app-deps"
   },
   "build": {
-    "appId": "org.learningml",
-    "productName": "LearningMLDesktop",
+    "appId": "org.echidnaml",
+    "productName": "EchidnaML",
     "icon": "images/cabeza_genio.png",
     "mac": {
       "category": "org.learningml",
