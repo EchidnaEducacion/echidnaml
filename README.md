@@ -68,7 +68,7 @@ cada plataforma. Es decir, para construir los ejecutables de Linux, hay que lanz
 
 ```bash
 
-# npm dist
+# npm run dist
 
 ```
 
