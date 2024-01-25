@@ -16,6 +16,7 @@ const { startWebServer } = require('./startWebServer');
 
 const PORT = 12653;
 const OPEN_DEV_TOOLS = false;
+const splashTimeout = 0;
 let webServerRunning = false;
 let echidnalinkOn = false;
 let tray = null;
@@ -100,9 +101,11 @@ function createWindow() {
     show: false,
   })
 
+  let webserver;
+
   if (!webServerRunning) {
     startWebServer.startWebServer(PORT)
-      .on('error', err => {      
+      .on('error', err => {
         errorWindow.loadFile(path.join(__dirname, '../renderer/error_init.html'));
         errorWindow.show();
         setTimeout(() => { app.quit() }, 5000)
@@ -114,7 +117,13 @@ function createWindow() {
         //homeWindow.loadFile(path.join(__dirname, '../renderer/app.html'));
 
         homeWindow.webContents.on('will-prevent-unload', (e) => {
-          e.preventDefault();
+          console.log(e);
+          //e.preventDefault();
+        })
+
+        homeWindow.on('closed', function(){
+          console.log("window closed");
+          app.quit();
         })
 
         homeWindow.webContents.on('did-create-window', (childWindow) => {
@@ -144,7 +153,7 @@ function createWindow() {
           splash.close()
           homeWindow.show()
           startEchidnaLink(homeWindow);
-        }, 0)
+        }, splashTimeout)
 
         ipcMain.on('open-scratch-window', (e, value) => {
           console.log("open-scratch-window");
@@ -191,19 +200,25 @@ app.whenReady().then(() => {
   createWindow();
 
   app.on('activate', function () {
+    console.log("activate");
     // On macOS it's common to re-create a window in the app when the
     // dock icon is clicked and there are no other windows open.
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
   })
+
+  app.on('before-quit', function () {
+    console.log("will quit");
+  })
+
+  // Quit when all windows are closed, except on macOS. There, it's common
+  // for applications and their menu bar to stay active until the user quits
+  // explicitly with Cmd + Q.
+  app.on('window-all-closed', function () {
+    console.log("window all closed");
+    if (process.platform !== 'darwin') app.quit()
+  })
 })
 
-// Quit when all windows are closed, except on macOS. There, it's common
-// for applications and their menu bar to stay active until the user quits
-// explicitly with Cmd + Q.
-app.on('window-all-closed', function () {
-  console.log("quiiiiiiit");
-  if (process.platform !== 'darwin') app.quit()
-})
 
 // In this file you can include the rest of your app's specific main process
 // code. You can also put them in separate files and require them here.

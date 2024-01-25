@@ -74,9 +74,7 @@ cada plataforma. Es decir, para construir los ejecutables de Linux, hay que lanz
 
 ```
 
-Para construir el paquete deb en Linux hay que instalar `binutils` y para construir el paquete
-
-rpm hay que instalar `rpm`.
+Para construir el paquete deb en Linux hay que instalar `binutils` y para construir el paquete rpm hay que instalar `rpm`.
 
   
 
