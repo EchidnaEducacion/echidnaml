@@ -16,7 +16,7 @@ const { startWebServer } = require('./startWebServer');
 
 const PORT = 12653;
 const OPEN_DEV_TOOLS = false;
-const splashTimeout = 3000;
+const splashTimeout = 0;
 let webServerRunning = false;
 let echidnalinkOn = false;
 let tray = null;
