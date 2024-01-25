@@ -13,9 +13,9 @@ La estrategia para convertir LML en una aplicación de escritorio es la siguient
 # Instalación para el desarrollo
 
 - Clonar el repositorio.
-- Construir las aplicaciones `learningml-editor` y `lml-scratch`. Este paso es opcional, pues el repositorio ya viene con una versión compilada de learningml-editor y lml-scratch.
+- Construir las aplicaciones `lml-editor` y `lml-scratch`. Este paso es opcional, pues el repositorio ya viene con una versión compilada de lml-editor y lml-scratch.
 
-Para construir las aplicaciones `learningml-editor` y `lml-scratch`:
+Para construir las aplicaciones `lml-editor` y `lml-scratch`:
 
 Usar node v14.21.3
 
@@ -28,6 +28,7 @@ Usar node v14.21.3
 ## Instalar lml-desktop
 
 Usar node v18.19.0
+
 ```
 # git clone git@gitlab.com:lml-corp/lml-desktop.git
 # cd lml-desktop
@@ -35,7 +36,7 @@ Usar node v18.19.0
 # npm rebuild
 ```
 
-El comando `npm install` arrojará errores relacionados con `serialport` y `elctron`. El comando `npm rebuild` los resuelve.
+El comando `npm install` arrojará errores relacionados con `serialport` y `electron`. El comando `npm rebuild` los resuelve.
 
 Y para ejecutar la aplicación:
 
@@ -43,17 +44,17 @@ Y para ejecutar la aplicación:
 # npm start
 ```
 
-Nota: Si se vuelve a hacer una construcción de los servicios, es importante eliminar la cache de la aplicación borrando el directorio Cache de la aplicación electron.
+Nota importante!: Si se vuelve a hacer una construcción de los servicios, es importante eliminar la cache de la aplicación borrando el directorio Cache de la aplicación electron.
 
-Windows:
+En Windows:
 
 C:\Users\<user>\AppData\Roaming\<yourAppName>\Cache
 
-Linux:
+En Linux:
 
 /home/<user>/.config/<yourAppName>/Cache
 
-OS X:
+En OS X:
 
 /Users/<user>/Library/Application Support/<yourAppName>/Cache
 
