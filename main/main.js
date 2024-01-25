@@ -16,7 +16,7 @@ const { startWebServer } = require('./startWebServer');
 
 const PORT = 12653;
 const OPEN_DEV_TOOLS = false;
-const splashTimeout = 0;
+const splashTimeout = 3000;
 let webServerRunning = false;
 let echidnalinkOn = false;
 let tray = null;
@@ -101,8 +101,6 @@ function createWindow() {
     show: false,
   })
 
-  let webserver;
-
   if (!webServerRunning) {
     startWebServer.startWebServer(PORT)
       .on('error', err => {
@@ -118,7 +116,7 @@ function createWindow() {
 
         homeWindow.webContents.on('will-prevent-unload', (e) => {
           console.log(e);
-          //e.preventDefault();
+          e.preventDefault();
         })
 
         homeWindow.on('closed', function(){
