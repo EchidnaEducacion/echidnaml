@@ -14,7 +14,7 @@
     "productName": "EchidnaML",
     "icon": "images/cabeza_genio.png",
     "mac": {
-      "category": "org.learningml",
+      "category": "org.echidnaml",
       "icon": "images/cabeza_genio.icns"
     },
     "snap": {
@@ -43,12 +43,15 @@
       "icon": "images/cabeza_genio.ico"
     }
   },
-  "repository": "https://gitlab.com/learningml/learningml-desktop",
+  "repository": "https://gitlab.com/lml-corp/lml-desktop",
   "keywords": [
     "Electron",
     "LearningML",
     "Machine Learning",
-    "Computational Thinking"
+    "Computational Thinking",
+    "Echidna Black",
+    "Robotic",
+    "Education"
   ],
   "author": "Juan David Rodríguez García",
   "email": "juanda@juandarodriguez.es",
