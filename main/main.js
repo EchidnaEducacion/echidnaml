@@ -113,6 +113,10 @@ function createWindow() {
         homeWindow.loadFile(path.join(__dirname, '../renderer/home.html'));
         //homeWindow.loadFile(path.join(__dirname, '../renderer/app.html'));
 
+        homeWindow.webContents.on('will-prevent-unload', (e) => {
+          e.preventDefault();
+        })
+
         homeWindow.webContents.on('did-create-window', (childWindow) => {
           console.log("did create window");
           const [homeWindowX, homeWindowY] = homeWindow.getPosition();
@@ -197,6 +201,7 @@ app.whenReady().then(() => {
 // for applications and their menu bar to stay active until the user quits
 // explicitly with Cmd + Q.
 app.on('window-all-closed', function () {
+  console.log("quiiiiiiit");
   if (process.platform !== 'darwin') app.quit()
 })
 

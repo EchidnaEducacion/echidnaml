@@ -66,7 +66,7 @@ const menu = [
     submenu: [
       {
         label: 'Manual de LearningML',
-        click() { openManualWindow('pdf_viewer') }
+        click() { openManualWindow('manual') }
       },
     ]
   },
