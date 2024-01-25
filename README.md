@@ -68,31 +68,18 @@ cada plataforma. Es decir, para construir los ejecutables de Linux, hay que lanz
 
 ```bash
 
-# yarn
-
-# yarn dist
+# npm dist
 
 ```
 
 Para construir el paquete deb en Linux hay que instalar `binutils` y para construir el paquete rpm hay que instalar `rpm`.
 
-  
-
 En Linux se crea un directorio `dist` en cuyo interior se encuentra:
-
-  
 
 - Una aplicación autocontendida de tipo AppImage. Es muy útil para distribuirla, pues se trata de un solo archivo que puede ejecutarse directamente desde el navegador de archivos o desde una terminal.
 
-  
-
 - Un paquete debian
-
-  
-
 - Un directorio con el ejecutable y todas las dependencias necesarias para la ejecución de echidnalink.
-
-  
 
 # electron-quick-start
 
