@@ -91,7 +91,7 @@ function createWindow() {
   }
 
   let _height = 0.9 * height;
-  let _width = 1.33 * _height;
+  let _width = 1.78 * _height;
   console.log(`width: ${width}, height: ${height}`);
   console.log(`_width: ${_width}, _height: ${_height}`);
   const homeWindow = new BrowserWindow({
