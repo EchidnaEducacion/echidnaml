@@ -1,4 +1,4 @@
-# LearningML desktop
+# EchidnaML
 
 La estrategia para convertir LML en una aplicación de escritorio es la siguiente:
 
@@ -25,7 +25,7 @@ Usar node v14.21.3
 # ./build-scratch.sh
 ```
 
-## Instalar lml-desktop
+## Instalar echidnaml
 
 Usar node v18.19.0
 
@@ -57,6 +57,14 @@ En Linux:
 En OS X:
 
 /Users/<user>/Library/Application Support/<yourAppName>/Cache
+
+## Instalación en windows
+
+Para compilar correctamente en Windows, tanto en desarrollo como para la construcción de los ejecutables, es muy importante instalar:
+
+- python
+- npm install -g node-gyp
+- instalar visual studio express con carga de trabajo: desarrollo en c++ escritorio
 
 # Construcción de los instalables
 
