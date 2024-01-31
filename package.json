@@ -15,7 +15,8 @@
     "icon": "images/cabeza_genio.png",
     "mac": {
       "category": "org.echidnaml",
-      "icon": "images/cabeza_genio.icns"
+      "icon": "images/cabeza_genio.icns",
+      "identity": "5D8697FE43C42C340F30EFAD4788562E72490825"
     },
     "snap": {
       "grade": "stable",
