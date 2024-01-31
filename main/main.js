@@ -83,8 +83,6 @@ function createWindow() {
   const primaryDisplay = screen.getPrimaryDisplay();
   const { width, height } = primaryDisplay.size;
 
-  console.log(`width: ${width}, height: ${height}`);
-
   Menu.setApplicationMenu(Menu.buildFromTemplate(menu))
 
 
@@ -92,11 +90,15 @@ function createWindow() {
     systemPreferences.askForMediaAccess('camera').then(() => { console.log("OK camera") });
   }
 
+  let _height = 0.9 * height;
+  let _width = 1.78 * _height;
+  console.log(`width: ${width}, height: ${height}`);
+  console.log(`_width: ${_width}, _height: ${_height}`);
   const homeWindow = new BrowserWindow({
-    width: Math.min(width, 1280),
-    height: Math.min(height, 960),
-    minWidth: 800,
-    minHeight: 450,
+    width: parseInt(_width),
+    height: parseInt(_height),
+    minWidth: 1068,
+    minHeight: 600,
     show: false,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
