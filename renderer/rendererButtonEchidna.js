@@ -41,7 +41,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     ipcRenderer.on('switch-app', (_event, value) => {
 
-        document.getElementById("blockApp").style.height = `${value.size[1] - 150}px`;
+        document.getElementById("blockApp").style.height = `${0.8*value.size[1]}px`;
 
         if (value['echidnalinkOn']) {
             buttonEchidna.classList.remove("is-danger");
