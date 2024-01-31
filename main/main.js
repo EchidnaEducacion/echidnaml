@@ -83,6 +83,8 @@ function createWindow() {
   const primaryDisplay = screen.getPrimaryDisplay();
   const { width, height } = primaryDisplay.size;
 
+  console.log(`width: ${width}, height: ${height}`);
+
   Menu.setApplicationMenu(Menu.buildFromTemplate(menu))
 
 

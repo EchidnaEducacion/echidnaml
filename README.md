@@ -27,7 +27,7 @@ Usar node v14.21.3
 
 ## Instalar echidnaml
 
-Usar node v18.19.0
+Usar node v20.11.10
 
 ```
 # git clone git@gitlab.com:lml-corp/lml-desktop.git
