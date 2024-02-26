@@ -1,6 +1,6 @@
 {
   "name": "echidnaml",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "LearningML in the desktop with echidna and internet independent",
   "main": "main/main.js",
   "scripts": {
@@ -32,7 +32,7 @@
         "rpm",
         "snap"
       ],
-      "icon": "images/cabeza_genio.png",
+      "icon": "images/cabeza_genio.icns",
       "category": "Education",
       "maintainer": "juanda@juandarodriguez.es"
     },
