@@ -32,6 +32,11 @@ window.addEventListener('DOMContentLoaded', () => {
     
         } else {
             echidnalinkOn = false;
+            buttonEchidna.classList.add("is-danger");
+            buttonEchidna.classList.remove("is-success");
+            textConectar.innerHTML = "Conectar";
+            iconPlug.classList.add("fa-plug");
+            iconPlug.classList.remove('fa-plug-circle-check');
         }
     })
 

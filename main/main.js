@@ -15,11 +15,12 @@ const { startWebServer } = require('./startWebServer');
 
 
 const PORT = 12653;
-const OPEN_DEV_TOOLS = false;
+const OPEN_DEV_TOOLS = true;
 const splashTimeout = 0;
 let webServerRunning = false;
 let echidnalinkOn = false;
 let tray = null;
+let elink =  null;
 
 
 function startEchidnaLink(w) {
@@ -60,6 +61,7 @@ function startEchidnaLink(w) {
   });
 
   elink.board.on('close', () =>{
+    console.log("echidnaml: Se ha perdido la conexión con la placa");
     echidnalinkOn = false;
     w.webContents.send('echidnalink-status', 0);
   });
