@@ -22,6 +22,9 @@ document.getElementById('buttonCloseNotification').addEventListener('click', () 
 });
 
 window.addEventListener('DOMContentLoaded', () => {
+    if(page === 'app'){
+        ipcRenderer.send('ask-echidnalink-status');
+    }
     ipcRenderer.on('echidnalink-status', (_event, value) => {
         notificationEchidnaConnecting.hidden = true;
         if (value == "1") {

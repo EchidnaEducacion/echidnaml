@@ -195,7 +195,11 @@ function createWindow() {
           console.log("event connect-echidna");
           startEchidnaLink(homeWindow);
         });
-      })
+
+        ipcMain.on('ask-echidnalink-status', () => {
+          homeWindow.webContents.send('echidnalink-status', echidnalinkOn? 1 : 0);
+        });
+      });
   }
 
 
