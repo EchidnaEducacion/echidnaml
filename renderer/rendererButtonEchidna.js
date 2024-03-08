@@ -1,12 +1,10 @@
 let echidnalinkOn = false;
 
 const buttonEchidna = document.getElementById('buttonEchidna');
-const notificationEchidnaNoConnected = document.getElementById('notificationEchidnaNoConnected');
 const iconPlug = document.getElementById('iconPlug');
 const textConectar = document.getElementById('textConectar');
 const notificationEchidnaConnecting = document.getElementById('notificationEchidnaConnecting');
 
-notificationEchidnaNoConnected.hidden = true;
 
 notificationEchidnaConnecting.hidden = page == 'app';
 
@@ -17,9 +15,6 @@ buttonEchidna.addEventListener('click', () => {
     ipcRenderer.send('connect-echidna');
 });
 
-document.getElementById('buttonCloseNotification').addEventListener('click', () => {
-    document.getElementById('notificationEchidnaNoConnected').classList.remove('is-active');
-});
 
 window.addEventListener('DOMContentLoaded', () => {
     if(page === 'app'){
@@ -35,10 +30,8 @@ window.addEventListener('DOMContentLoaded', () => {
             iconPlug.classList.remove("fa-plug");
             iconPlug.classList.add('fa-plug-circle-check');
     
-            notificationEchidnaNoConnected.hidden = true;
         } else {
             echidnalinkOn = false;
-            document.getElementById('notificationEchidnaNoConnected').classList.add('is-active');
         }
     })
 
@@ -53,8 +46,6 @@ window.addEventListener('DOMContentLoaded', () => {
             textConectar.innerHTML = "Echidna conectado!";
             iconPlug.classList.remove("fa-plug");
             iconPlug.classList.add('fa-plug-circle-check');
-    
-            notificationEchidnaNoConnected.hidden = true;
         }
 
         if (value['app'] == 'scratch') {
