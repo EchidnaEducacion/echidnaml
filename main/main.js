@@ -59,6 +59,11 @@ function startEchidnaLink(w) {
     showConnectionError();
   });
 
+  elink.board.on('close', () =>{
+    echidnalinkOn = false;
+    w.webContents.send('echidnalink-status', 0);
+  });
+
   elink.board.on('ready', () => {
     echidnalinkOn = true;
     w.webContents.send('echidnalink-status', 1);
