@@ -9,9 +9,9 @@ const notificationEchidnaConnecting = document.getElementById('notificationEchid
 notificationEchidnaConnecting.hidden = page == 'app';
 
 buttonEchidna.addEventListener('click', () => {
-    if(echidnalinkOn) return;
+    //if(echidnalinkOn) return;
     console.log("clic en conexión");
-    notificationEchidnaConnecting.hidden = false;
+    notificationEchidnaConnecting.hidden = echidnalinkOn;
     ipcRenderer.send('connect-echidna');
 });
 
