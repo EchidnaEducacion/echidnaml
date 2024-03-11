@@ -15,10 +15,11 @@ const { startWebServer } = require('./startWebServer');
 
 
 const PORT = 12653;
-const OPEN_DEV_TOOLS = true;
+const OPEN_DEV_TOOLS = false;
 const splashTimeout = 0;
 let webServerRunning = false;
 let echidnalinkOn = false;
+let echidnalinHaveBeenDisconnected = false;
 let tray = null;
 let elink =  null;
 
@@ -45,7 +46,7 @@ function startEchidnaLink(w) {
     { label: 'Salir', click() { app.quit() } },
   ])
 
-  let elink = echidnalink.startLink(tray);
+  elink = echidnalink.startLink(tray);
 
   function showConnectionError(){
     echidnalinkOn = false;
@@ -62,8 +63,15 @@ function startEchidnaLink(w) {
 
   elink.board.on('close', () =>{
     console.log("echidnaml: Se ha perdido la conexión con la placa");
-    echidnalinkOn = false;
-    w.webContents.send('echidnalink-status', 0);
+    echidnalinkOn = false;   
+    echidnalinHaveBeenDisconnected = true; 
+    w.webContents.send('echidnalink-status', -1);
+    let n = new Notification({
+      title: "Atención",
+      body: "Se ha desconectado la placa. Debes cerrar la aplicación EchidnaML y volver a iniciarla para reconectarla"
+    });
+    n.show();
+    
   });
 
   elink.board.on('ready', () => {
@@ -180,6 +188,7 @@ function createWindow() {
                 {
                   app: 'scratch',
                   echidnalinkOn: value,
+                  echidnalinHaveBeenDisconnected: echidnalinHaveBeenDisconnected,
                   size: homeWindow.getSize()
                 });
             });
@@ -193,6 +202,7 @@ function createWindow() {
               homeWindow.webContents.send('switch-app', {
                 app: 'lml',
                 echidnalinkOn: value,
+                echidnalinHaveBeenDisconnected: echidnalinHaveBeenDisconnected,
                 size: homeWindow.getSize()
               });
             })

@@ -1,4 +1,5 @@
 let echidnalinkOn = false;
+let echidnaHasBeenDisconnected = false;
 
 const buttonEchidna = document.getElementById('buttonEchidna');
 const iconPlug = document.getElementById('iconPlug');
@@ -17,7 +18,7 @@ buttonEchidna.addEventListener('click', () => {
 
 
 window.addEventListener('DOMContentLoaded', () => {
-    if(page === 'app'){
+    if (page === 'app') {
         ipcRenderer.send('ask-echidnalink-status');
     }
     ipcRenderer.on('echidnalink-status', (_event, value) => {
@@ -29,20 +30,29 @@ window.addEventListener('DOMContentLoaded', () => {
             textConectar.innerHTML = "Echidna conectado!";
             iconPlug.classList.remove("fa-plug");
             iconPlug.classList.add('fa-plug-circle-check');
-    
+
         } else {
             echidnalinkOn = false;
             buttonEchidna.classList.add("is-danger");
             buttonEchidna.classList.remove("is-success");
-            textConectar.innerHTML = "Conectar";
-            iconPlug.classList.add("fa-plug");
+            if (value == "0") {
+                textConectar.innerHTML = "Conectar";
+                iconPlug.classList.add("fa-plug");
+            } else {
+                textConectar.innerHTML = "Se ha desconectado la  placa!";
+                buttonEchidna.disabled = true;
+                iconPlug.classList.add("fa-danger");
+                echidnaHasBeenDisconnected = true;
+            }
             iconPlug.classList.remove('fa-plug-circle-check');
+
+
         }
     })
 
     ipcRenderer.on('switch-app', (_event, value) => {
 
-        document.getElementById("blockApp").style.height = `${parseInt(0.85*value.size[1])}px`;
+        document.getElementById("blockApp").style.height = `${parseInt(0.85 * value.size[1])}px`;
         //document.getElementById("blockApp").style.width = `${parseInt(0.95*value.size[0])}px`;
 
         if (value['echidnalinkOn']) {
@@ -51,6 +61,13 @@ window.addEventListener('DOMContentLoaded', () => {
             textConectar.innerHTML = "Echidna conectado!";
             iconPlug.classList.remove("fa-plug");
             iconPlug.classList.add('fa-plug-circle-check');
+        }
+
+        if (value['echidnalinHaveBeenDisconnected']) {
+            textConectar.innerHTML = "Se ha desconectado la  placa!";
+            buttonEchidna.disabled = true;
+            iconPlug.classList.add("fa-danger");
+            echidnaHasBeenDisconnected = true;
         }
 
         if (value['app'] == 'scratch') {
