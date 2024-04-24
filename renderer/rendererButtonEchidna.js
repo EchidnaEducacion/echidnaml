@@ -1,11 +1,12 @@
 let echidnalinkOn = false;
-let echidnaHasBeenDisconnected = false;
+//let echidnaHasBeenDisconnected = false;
 
 const buttonEchidna = document.getElementById('buttonEchidna');
 const iconPlug = document.getElementById('iconPlug');
 const textConectar = document.getElementById('textConectar');
 const notificationEchidnaConnecting = document.getElementById('notificationEchidnaConnecting');
-
+const echidnaHasBeenDisconnected = document.getElementById('echidnaHasBeenDisconnected');
+const buttonCloseEchidnaHasBeenDisconnected = document.getElementById('buttonCloseEchidnaHasBeenDisconnected');
 
 notificationEchidnaConnecting.hidden = page == 'app';
 
@@ -16,6 +17,9 @@ buttonEchidna.addEventListener('click', () => {
     ipcRenderer.send('connect-echidna');
 });
 
+buttonCloseEchidnaHasBeenDisconnected.addEventListener('click', () => {
+    echidnaHasBeenDisconnected.classList.remove('is-active');
+})
 
 window.addEventListener('DOMContentLoaded', () => {
     if (page === 'app') {
@@ -42,7 +46,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 textConectar.innerHTML = "Se ha desconectado la  placa!";
                 buttonEchidna.disabled = true;
                 iconPlug.classList.add("fa-danger");
-                echidnaHasBeenDisconnected = true;
+                echidnaHasBeenDisconnected.classList.add('is-active');
             }
             iconPlug.classList.remove('fa-plug-circle-check');
 
