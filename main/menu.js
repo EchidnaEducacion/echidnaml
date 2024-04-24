@@ -1,4 +1,5 @@
 const { app, BrowserWindow, Menu, Tray } = require('electron');
+var pjson = require('../package.json');
 
 const path = require('path');
 
@@ -57,7 +58,9 @@ const menu = [
   {
     label: 'Archivo',
     submenu: [
-      isMac ? { role: 'close' } : { role: 'quit' }
+      isMac ? { role: 'close' } : { role: 'quit' },
+      {type: 'separator'},
+      {label: 'versión ' + pjson.version}
     ]
   },
   // { role: 'viewMenu' }
