@@ -44,14 +44,14 @@ window.addEventListener('DOMContentLoaded', () => {
             buttonEchidna.classList.add("is-danger");
             buttonEchidna.classList.remove("is-success");
             labelConexion.classList.add("is-danger");
+            labelConexion.innerHTML = "Echidna desconectado"; 
             labelConexion.classList.remove("is-success");            
             if (value == "0") {
                 textConectar.innerHTML = "Conectar";
-                labelConexion.innerHTML = "Echidna desconectado";         
+                        
                 iconPlug.classList.add("fa-plug");
             } else {
                 textConectar.innerHTML = "Se ha desconectado la  placa!";
-                labelConexion.innerHTML = "Echidna desconectado";         
                 buttonEchidna.disabled = true;
                 iconPlug.classList.add("fa-danger");
                 echidnaHasBeenDisconnected.classList.add('is-active');
@@ -72,7 +72,6 @@ window.addEventListener('DOMContentLoaded', () => {
             buttonEchidna.classList.add("is-success");
             labelConexion.classList.add("is-success");
             labelConexion.classList.remove("is-danger"); 
-            labelConexion.classList.add("is-danger");
             labelConexion.innerHTML = "Echidna conectado"; 
             textConectar.innerHTML = "Echidna conectado!";
             iconPlug.classList.remove("fa-plug");
