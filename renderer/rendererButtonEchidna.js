@@ -2,6 +2,7 @@ let echidnalinkOn = false;
 //let echidnaHasBeenDisconnected = false;
 
 const buttonEchidna = document.getElementById('buttonEchidna');
+const labelConexion = document.getElementById('labelConexion');
 const iconPlug = document.getElementById('iconPlug');
 const textConectar = document.getElementById('textConectar');
 const notificationEchidnaConnecting = document.getElementById('notificationEchidnaConnecting');
@@ -31,6 +32,9 @@ window.addEventListener('DOMContentLoaded', () => {
             echidnalinkOn = true;
             buttonEchidna.classList.remove("is-danger");
             buttonEchidna.classList.add("is-success");
+            labelConexion.classList.add("is-success");
+            labelConexion.classList.remove("is-danger");
+            labelConexion.innerHTML = "Echidna conectado";         
             textConectar.innerHTML = "Echidna conectado!";
             iconPlug.classList.remove("fa-plug");
             iconPlug.classList.add('fa-plug-circle-check');
@@ -39,11 +43,15 @@ window.addEventListener('DOMContentLoaded', () => {
             echidnalinkOn = false;
             buttonEchidna.classList.add("is-danger");
             buttonEchidna.classList.remove("is-success");
+            labelConexion.classList.add("is-danger");
+            labelConexion.classList.remove("is-success");            
             if (value == "0") {
                 textConectar.innerHTML = "Conectar";
+                labelConexion.innerHTML = "Echidna desconectado";         
                 iconPlug.classList.add("fa-plug");
             } else {
                 textConectar.innerHTML = "Se ha desconectado la  placa!";
+                labelConexion.innerHTML = "Echidna desconectado";         
                 buttonEchidna.disabled = true;
                 iconPlug.classList.add("fa-danger");
                 echidnaHasBeenDisconnected.classList.add('is-active');
@@ -62,6 +70,10 @@ window.addEventListener('DOMContentLoaded', () => {
         if (value['echidnalinkOn']) {
             buttonEchidna.classList.remove("is-danger");
             buttonEchidna.classList.add("is-success");
+            labelConexion.classList.add("is-success");
+            labelConexion.classList.remove("is-danger"); 
+            labelConexion.classList.add("is-danger");
+            labelConexion.innerHTML = "Echidna conectado"; 
             textConectar.innerHTML = "Echidna conectado!";
             iconPlug.classList.remove("fa-plug");
             iconPlug.classList.add('fa-plug-circle-check');
@@ -69,6 +81,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
         if (value['echidnalinHaveBeenDisconnected']) {
             textConectar.innerHTML = "Se ha desconectado la  placa!";
+            labelConexion.innerHTML = "Echidna desconectado";
             buttonEchidna.disabled = true;
             iconPlug.classList.add("fa-danger");
             echidnaHasBeenDisconnected = true;
