@@ -19,7 +19,7 @@
         </div>
         <div class="block mt-2 is-flex-direction-column is-justify-content-center">
             <div class="buttons">
-                <span id="labelConexion" class="tag is-danger m-3">Echidna desconectado</span>
+                <span id="labelConexion" class="tag is-danger is-medium m-2">Echidna desconectado</span>
                 
                 <button id="buttonScratch" class="button is-primary card-footer-item">
                     <span class="icon">
@@ -42,6 +42,22 @@
                 style="width:100%; height:100%; border: none; float: left;"></iframe>
             <iframe title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor"
                 style="display: none; width:100%; height:100%; border: none; float: left;"></iframe>
+        </div>
+
+        <div id="echidnaNotFound" class="modal">
+            <div class="modal-background"></div>
+            <div class="modal-card">
+                <header class="modal-card-head">
+                    <p class="modal-card-title">¡¡ATENCIÓN!!</p>
+                    <button id="buttonCloseEchidnaNotFound" class="delete" aria-label="close"></button>
+                </header>
+                <section class="modal-card-body">
+                    ¡Atención! No has conectado una placa Echidna al puerto USB. Puedes seguir usando LearningML y
+                    Scratch, pero los bloques Echidna no funcionarán. Para usar la placa debe conectar la 
+                    placa y reiniciar la aplicación.
+                </section>
+                            
+            </div>
         </div>
 
         <div id="echidnaHasBeenDisconnected" class="modal">
