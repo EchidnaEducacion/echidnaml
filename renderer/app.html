@@ -44,23 +44,7 @@
                 style="display: none; width:100%; height:100%; border: none; float: left;"></iframe>
         </div>
 
-        <div id="echidnaNotFound" class="modal">
-            <div class="modal-background"></div>
-            <div class="modal-card">
-                <header class="modal-card-head">
-                    <p class="modal-card-title">¡¡ATENCIÓN!!</p>
-                    <button id="buttonCloseEchidnaNotFound" class="delete" aria-label="close"></button>
-                </header>
-                <section class="modal-card-body">
-                    ¡Atención! No has conectado una placa Echidna al puerto USB. Puedes seguir usando LearningML y
-                    Scratch, pero los bloques Echidna no funcionarán. Para usar la placa debe conectarla 
-                    y reiniciar la aplicación.
-                </section>
-                            
-            </div>
-        </div>
-
-        <div id="echidnaHasBeenDisconnected" class="modal">
+        <div id="echidnaHasBeenDisconnected" hidden class="modal">
             <div class="modal-background"></div>
             <div class="modal-card">
                 <header class="modal-card-head">

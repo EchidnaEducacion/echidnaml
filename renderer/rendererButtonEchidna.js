@@ -9,14 +9,16 @@ const buttonCloseEchidnaNotFound = document.getElementById('buttonCloseEchidnaNo
 
 notificationEchidnaConnecting.hidden = page == 'app';
 
-
 buttonCloseEchidnaHasBeenDisconnected.addEventListener('click', () => {
     echidnaHasBeenDisconnected.classList.remove('is-active');
 })
 
-buttonCloseEchidnaNotFound.addEventListener('click', () => {
-    echidnaNotFound.classList.remove('is-active');
-})
+if(echidnaNotFound){
+    buttonCloseEchidnaNotFound.addEventListener('click', () => {
+        echidnaNotFound.classList.remove('is-active');
+    })
+}
+
 
 window.addEventListener('DOMContentLoaded', () => {
     if (page === 'app') {
@@ -38,9 +40,10 @@ window.addEventListener('DOMContentLoaded', () => {
             if (value != "0") {
                 echidnaHasBeenDisconnected.classList.add('is-active');
             } else {
-                echidnaNotFound.classList.add('is-active');
+                if(echidnaNotFound){
+                    echidnaNotFound.classList.add('is-active');
+                }    
             }
-
         }
     })
 
