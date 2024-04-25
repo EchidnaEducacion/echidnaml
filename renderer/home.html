@@ -18,8 +18,7 @@
                     <h1 class="title is-centered">Bienvenido a EchidnaML</h1>
                     <h2 class="subtitle is-centered">EchidaScracth y LearningML en tu computadora</h2>
                 </div>
-                <div class="column">
-                    <span id="labelConexion" class="tag is-danger">Echidna desconectado</span>
+                <div class="column">                    
                     <div id="notificationEchidnaConnecting" class="notification is-primary">
                         Conectando con Echidna
                         <progress class="progress is-small is-dark" max="100">15%</progress>
@@ -34,8 +33,10 @@
                 <div class="card">
                     <header class="card-header is-primary">
                         <p class="card-header-title is-centered">
-                            Programar con EchidnaScratch
+                            <span class="m-3">Programar con EchidnaScratch</span>
+                            <span   id="labelConexion" class="tag is-medium is-danger">Echidna desconectado</span>
                         </p>
+                        
                     </header>
                     <div class="card-image">
                         <figure class="image is-3by1">
@@ -55,12 +56,6 @@
 
 
                     <footer class="card-footer">
-                        <!-- <button id="buttonEchidna" class="button is-danger is-rounded card-footer-item">
-                            <span class="icon">
-                                <i id="iconPlug" class="fa-solid fa-plug"></i>
-                            </span>
-                            <span id="textConectar">Conectar</span>
-                        </button> -->
                         <button id="buttonScratch" class="button is-primary is-rounded card-footer-item">
                             <span class="icon">
                                 <i class="fa-solid fa-right-to-bracket"></i>
@@ -75,7 +70,7 @@
                 <div class="card">
                     <header class="card-header">
                         <p class="card-header-title is-centered">
-                            Crear Modelos de Machine Learning
+                            <span  class="m-3">Modelos de Machine Learning</span> 
                         </p>
                     </header>
                     <div class="card-image">
@@ -114,6 +109,22 @@
                     <a target="_blank" href="https://opensource.org/license/gpl-3-0">GNU GPL-3</a>.
                 </p>
             </div>
+        </div>
+    </div>
+
+    <div id="echidnaNotFound" class="modal">
+        <div class="modal-background"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">¡¡ATENCIÓN!!</p>
+                <button id="buttonCloseEchidnaNotFound" class="delete" aria-label="close"></button>
+            </header>
+            <section class="modal-card-body">
+                ¡Atención! No has conectado una placa Echidna al puerto USB. Puedes seguir usando LearningML y
+                Scratch, pero los bloques Echidna no funcionarán. Para usar la placa debe conectar la 
+                placa y reiniciar la aplicación.
+            </section>
+                        
         </div>
     </div>
 
