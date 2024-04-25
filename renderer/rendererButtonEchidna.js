@@ -1,22 +1,22 @@
 let echidnalinkOn = false;
 //let echidnaHasBeenDisconnected = false;
 
-const buttonEchidna = document.getElementById('buttonEchidna');
+//const buttonEchidna = document.getElementById('buttonEchidna');
 const labelConexion = document.getElementById('labelConexion');
-const iconPlug = document.getElementById('iconPlug');
-const textConectar = document.getElementById('textConectar');
+//const iconPlug = document.getElementById('iconPlug');
+//const textConectar = document.getElementById('textConectar');
 const notificationEchidnaConnecting = document.getElementById('notificationEchidnaConnecting');
 const echidnaHasBeenDisconnected = document.getElementById('echidnaHasBeenDisconnected');
 const buttonCloseEchidnaHasBeenDisconnected = document.getElementById('buttonCloseEchidnaHasBeenDisconnected');
 
 notificationEchidnaConnecting.hidden = page == 'app';
 
-buttonEchidna.addEventListener('click', () => {
+/* buttonEchidna.addEventListener('click', () => {
     //if(echidnalinkOn) return;
     console.log("clic en conexión");
     notificationEchidnaConnecting.hidden = echidnalinkOn;
     ipcRenderer.send('connect-echidna');
-});
+}); */
 
 buttonCloseEchidnaHasBeenDisconnected.addEventListener('click', () => {
     echidnaHasBeenDisconnected.classList.remove('is-active');
@@ -30,33 +30,33 @@ window.addEventListener('DOMContentLoaded', () => {
         notificationEchidnaConnecting.hidden = true;
         if (value == "1") {
             echidnalinkOn = true;
-            buttonEchidna.classList.remove("is-danger");
-            buttonEchidna.classList.add("is-success");
+            //buttonEchidna.classList.remove("is-danger");
+            //buttonEchidna.classList.add("is-success");
             labelConexion.classList.add("is-success");
             labelConexion.classList.remove("is-danger");
             labelConexion.innerHTML = "Echidna conectado";         
-            textConectar.innerHTML = "Echidna conectado!";
-            iconPlug.classList.remove("fa-plug");
-            iconPlug.classList.add('fa-plug-circle-check');
+            //textConectar.innerHTML = "Echidna conectado!";
+            //iconPlug.classList.remove("fa-plug");
+            //iconPlug.classList.add('fa-plug-circle-check');
 
         } else {
             echidnalinkOn = false;
-            buttonEchidna.classList.add("is-danger");
-            buttonEchidna.classList.remove("is-success");
+            //buttonEchidna.classList.add("is-danger");
+            //buttonEchidna.classList.remove("is-success");
             labelConexion.classList.add("is-danger");
             labelConexion.innerHTML = "Echidna desconectado"; 
             labelConexion.classList.remove("is-success");            
             if (value == "0") {
-                textConectar.innerHTML = "Conectar";
+                //textConectar.innerHTML = "Conectar";
                         
-                iconPlug.classList.add("fa-plug");
+                //iconPlug.classList.add("fa-plug");
             } else {
-                textConectar.innerHTML = "Se ha desconectado la  placa!";
-                buttonEchidna.disabled = true;
-                iconPlug.classList.add("fa-danger");
+                //textConectar.innerHTML = "Se ha desconectado la  placa!";
+               //buttonEchidna.disabled = true;
+                //iconPlug.classList.add("fa-danger");
                 echidnaHasBeenDisconnected.classList.add('is-active');
             }
-            iconPlug.classList.remove('fa-plug-circle-check');
+            //iconPlug.classList.remove('fa-plug-circle-check');
 
 
         }
@@ -68,21 +68,21 @@ window.addEventListener('DOMContentLoaded', () => {
         //document.getElementById("blockApp").style.width = `${parseInt(0.95*value.size[0])}px`;
 
         if (value['echidnalinkOn']) {
-            buttonEchidna.classList.remove("is-danger");
-            buttonEchidna.classList.add("is-success");
+            //buttonEchidna.classList.remove("is-danger");
+            //buttonEchidna.classList.add("is-success");
             labelConexion.classList.add("is-success");
             labelConexion.classList.remove("is-danger"); 
             labelConexion.innerHTML = "Echidna conectado"; 
-            textConectar.innerHTML = "Echidna conectado!";
-            iconPlug.classList.remove("fa-plug");
-            iconPlug.classList.add('fa-plug-circle-check');
+            //textConectar.innerHTML = "Echidna conectado!";
+            //iconPlug.classList.remove("fa-plug");
+            //iconPlug.classList.add('fa-plug-circle-check');
         }
 
         if (value['echidnalinHaveBeenDisconnected']) {
-            textConectar.innerHTML = "Se ha desconectado la  placa!";
+            //textConectar.innerHTML = "Se ha desconectado la  placa!";
             labelConexion.innerHTML = "Echidna desconectado";
-            buttonEchidna.disabled = true;
-            iconPlug.classList.add("fa-danger");
+            //buttonEchidna.disabled = true;
+            //iconPlug.classList.add("fa-danger");
             echidnaHasBeenDisconnected = true;
         }
 
