@@ -8,18 +8,43 @@
     <script src="./styles/fontawesome.js" crossorigin="anonymous"></script>
     <title>EchidnaML</title>
 
+    <style>
+        .center {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            width: 50%;
+          }
+
+          .bg-color-echidna {
+            background-color: #e66a00;
+          }
+          
+          .bg-color-lml {
+            background-color: #60CE70;
+          }
+
+          .bg-color-gris {
+            background-color: #4d505e;
+          }
+          
+          .color-blanco {
+            color: azure;
+          }
+    </style>
+
 </head>
 
 <body>
     <div class="container is-fluid">
-        <div class="box">
+        <div class="box bg-color-gris">
             <div class="columns">
                 <div class="column">
-                    <h1 class="title is-centered">Bienvenido a EchidnaML</h1>
-                    <h2 class="subtitle is-centered">EchidaScracth y LearningML en tu computadora</h2>
+                    <h1 class="title is-centered color-blanco">Bienvenido a EchidnaML</h1>
+                    <h2 class="subtitle is-centered color-blanco">EchidaScracth y LearningML en tu computadora</h2>
                 </div>
                 <div class="column">                    
-                    <div id="notificationEchidnaConnecting" class="notification is-primary">
+                    <div id="notificationEchidnaConnecting" class="notification bg-color-echidna">
                         Conectando con Echidna
                         <progress class="progress is-small is-dark" max="100">15%</progress>
                     </div>
@@ -31,18 +56,16 @@
         <div class="columns">
             <div class="column">
                 <div class="card">
-                    <header class="card-header is-primary">
+                    <header class="card-header is-primary bg-color-echidna">
                         <p class="card-header-title is-centered">
                             <span class="m-3">Programar con EchidnaScratch</span>
                             <span   id="labelConexion" class="tag is-medium is-danger">Echidna desconectado</span>
                         </p>
                         
                     </header>
-                    <div class="card-image">
-                        <figure class="image is-3by1">
-                            <img class="has-ratio" width="100" src="./images/echidnascratch.png"
-                                alt="Programar con EchidnaSratch">
-                        </figure>
+                    <div class="card-image">                        
+                        <img width= "350" class="center" src="./images/Icono_Echidna_sc.png"
+                                alt="Programar con EchidnaSratch">                        
                     </div>
                     <div class="card-content">
                         <div class="content">
@@ -56,7 +79,7 @@
 
 
                     <footer class="card-footer">
-                        <button id="buttonScratch" class="button is-primary is-rounded card-footer-item">
+                        <button id="buttonScratch" class="button bg-color-echidna is-rounded card-footer-item">
                             <span class="icon">
                                 <i class="fa-solid fa-right-to-bracket"></i>
                             </span>
@@ -68,15 +91,13 @@
 
             <div class="column">
                 <div class="card">
-                    <header class="card-header">
+                    <header class="card-header bg-color-lml">
                         <p class="card-header-title is-centered">
                             <span  class="m-3">Modelos de Machine Learning</span> 
                         </p>
                     </header>
                     <div class="card-image">
-                        <figure class="image is-3by1">
-                            <img width="200" src="./images/learningml.png" alt="Construir modelos con LearningML">
-                        </figure>
+                        <img width="350" class="center" src="./images/Icono_Echidna_ML.png" alt="Construir modelos con LearningML">
                     </div>
                     <div class="card-content">
                         <div class="content">
@@ -89,7 +110,7 @@
                     </div>
 
                     <footer class="card-footer">
-                        <button id="buttonLML" class="button is-primary is-rounded card-footer-item">
+                        <button id="buttonLML" class="button bg-color-lml is-rounded card-footer-item">
                             <span class="icon">
                                 <i class="fa-solid fa-right-to-bracket"></i>
                             </span>
