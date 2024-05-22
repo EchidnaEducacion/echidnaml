@@ -75,7 +75,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('iScratch').classList.remove('hidden-iframe');
                 document.getElementById('iScratch').style.display = 'none';
                 document.getElementById('buttonScratch').disabled = false;
-            }, 2000);
+            }, 3000);
         }
     })
 });
