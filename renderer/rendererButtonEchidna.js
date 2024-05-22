@@ -62,14 +62,14 @@ window.addEventListener('DOMContentLoaded', () => {
         }
 
         if (value['app'] == 'scratch') {
-            document.getElementById('iScratch').style.display = 'width:100%; height:100%; border: none; float: left;';
-            document.getElementById('iEditor').style.display = 'position: absolute; width:0; height:0; border:0;';
+            document.getElementById('iScratch').style.display = 'block';
+            document.getElementById('iEditor').style.display = 'none';
         }
 
         if (value['app'] == 'lml') {
-            document.getElementById('iScratch').style = 'position: absolute; width:0; height:0; border:0;';
-            document.getElementById('iEditor').style.display = 'width:100%; height:100%; border: none; float: left;';
-            //setTimeout(() => {document.getElementById('iScratch').style.display = 'none';}, 1000);
+            document.getElementById('iScratch').style.display = 'block';
+            document.getElementById('iEditor').style.display = 'block';
+            setTimeout(() => {document.getElementById('iScratch').style.display = 'none';}, 1000);
         }
     })
 });
