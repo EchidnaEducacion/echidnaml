@@ -73,7 +73,7 @@ window.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 document.getElementById('iScratch').classList.remove('hidden-iframe');
                 document.getElementById('iScratch').style.display = 'none';
-            }, 5000);
+            }, 1000);
         }
     })
 });
