@@ -34,5 +34,6 @@ document.getElementById('buttonScratch').addEventListener('click', () => {
 });
 
 document.getElementById('buttonLML').addEventListener('click', () => {
+    document.getElementById('buttonScratch').disabled = true;
     ipcRenderer.send('open-lml-window', echidnalinkOn);
 });
