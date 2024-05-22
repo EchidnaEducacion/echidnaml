@@ -67,8 +67,9 @@ window.addEventListener('DOMContentLoaded', () => {
         }
 
         if (value['app'] == 'lml') {
-            document.getElementById('iScratch').style.display = 'none';
+            document.getElementById('iScratch').style.display = 'block';
             document.getElementById('iEditor').style.display = 'block';
+            setTimeout(() => {document.getElementById('iScratch').style.display = 'none';}, 1000);
         }
     })
 });
