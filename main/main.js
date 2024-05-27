@@ -7,7 +7,9 @@ const { app,
   Menu,
   Tray,
   Notification,
-  ipcMain } = require('electron');
+  ipcMain,
+  globalShortcut
+} = require('electron');
 const { echidnalink } = require('echidnalink-lib');
 const nativeImage = require('electron').nativeImage;
 const path = require('path');
@@ -21,7 +23,7 @@ let webServerRunning = false;
 let echidnalinkOn = false;
 let echidnalinHaveBeenDisconnected = false;
 let tray = null;
-let elink =  null;
+let elink = null;
 
 
 function startEchidnaLink(w) {
@@ -48,7 +50,7 @@ function startEchidnaLink(w) {
 
   elink = echidnalink.startLink(tray);
 
-  function showConnectionError(){
+  function showConnectionError() {
     echidnalinkOn = false;
     w.webContents.send('echidnalink-status', 0);
   }
@@ -61,17 +63,17 @@ function startEchidnaLink(w) {
     showConnectionError();
   });
 
-  elink.board.on('close', () =>{
+  elink.board.on('close', () => {
     console.log("echidnaml: Se ha perdido la conexión con la placa");
-    echidnalinkOn = false;   
-    echidnalinHaveBeenDisconnected = true; 
+    echidnalinkOn = false;
+    echidnalinHaveBeenDisconnected = true;
     w.webContents.send('echidnalink-status', -1);
     let n = new Notification({
       title: "Atención",
       body: "Se ha desconectado la placa. Debes cerrar la aplicación EchidnaML y volver a iniciarla para reconectarla"
     });
     n.show();
-    
+
   });
 
   elink.board.on('ready', () => {
@@ -146,7 +148,7 @@ function createWindow() {
           e.preventDefault();
         })
 
-        homeWindow.on('closed', function(){
+        homeWindow.on('closed', function () {
           console.log("window closed");
           app.quit();
         })
@@ -214,11 +216,21 @@ function createWindow() {
         });
 
         ipcMain.on('ask-echidnalink-status', () => {
-          homeWindow.webContents.send('echidnalink-status', echidnalinkOn? 1 : 0);
+          homeWindow.webContents.send('echidnalink-status', echidnalinkOn ? 1 : 0);
         });
       });
   }
 
+  let zoomFactor = 1.0;
+  globalShortcut.register('CommandOrControl+Up', () => {
+    zoomFactor += 0.1;
+    homeWindow.webContents.setZoomFactor(zoomFactor);
+  });
+
+  globalShortcut.register('CommandOrControl+Down', () => {
+    zoomFactor -= 0.1;
+    homeWindow.webContents.setZoomFactor(zoomFactor);
+  });
 
   // Open the DevTools.
   if (OPEN_DEV_TOOLS) homeWindow.webContents.openDevTools();
