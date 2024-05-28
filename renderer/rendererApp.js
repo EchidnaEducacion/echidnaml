@@ -11,3 +11,7 @@ document.getElementById('buttonLML').addEventListener('click', () => {
     document.getElementById('iScratch').style.display = 'none';
     document.getElementById('iEditor').style.display = 'block';
 });
+
+document.getElementById('buttonSalir').addEventListener('click', () => {
+    ipcRenderer.send('exit');
+});

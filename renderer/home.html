@@ -44,14 +44,22 @@
         <div class="box bg-color-gris">
             <div class="columns">
                 <div class="column">
-                    <h1 class="title is-centered color-blanco">Bienvenido a EchidnaML</h1>
+                    <h1 class="title is-centered color-blanco">Bienvenido a EchidnaML (<span id="version"></span>)</h1>
                     <h2 class="subtitle is-centered color-blanco">EchidaScracth y LearningML en tu computadora</h2>
                 </div>
-                <div class="column">                    
+                <div class="column">                                       
                     <div id="notificationEchidnaConnecting" class="notification bg-color-echidna">
                         Conectando con Echidna
                         <progress class="progress is-small is-dark" max="100">15%</progress>
                     </div>
+                </div>
+                <div class="column has-text-right">
+                    <button id="buttonSalir" class="button is-rounded is-danger">
+                        <span class="icon">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                        </span>
+                        <span class="color-blanco">Salir</span>
+                    </button> 
                 </div>
             </div>
 

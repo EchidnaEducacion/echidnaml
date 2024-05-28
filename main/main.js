@@ -94,14 +94,9 @@ protocol.registerSchemesAsPrivileged([
 
 
 function createWindow() {
-
-  const { menu } = require('./menu.js')
-
+  
   const primaryDisplay = screen.getPrimaryDisplay();
   const { width, height } = primaryDisplay.size;
-
-  Menu.setApplicationMenu(Menu.buildFromTemplate(menu))
-
 
   if (isMac) {
     systemPreferences.askForMediaAccess('camera').then(() => { console.log("OK camera") });
@@ -123,6 +118,8 @@ function createWindow() {
       contextIsolation: false,
     }
   })
+
+  homeWindow.setMenu(null);
 
   const errorWindow = new BrowserWindow({
     width: 1100,
@@ -181,6 +178,10 @@ function createWindow() {
           homeWindow.show()
           startEchidnaLink(homeWindow);
         }, splashTimeout)
+
+        ipcMain.on('exit', () =>{
+          app.quit();
+        });
 
         ipcMain.on('open-scratch-window', (e, value) => {
           console.log("open-scratch-window");
