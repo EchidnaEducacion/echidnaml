@@ -1,6 +1,6 @@
 {
   "name": "echidnaml",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "LearningML in the desktop with echidna and internet independent",
   "main": "main/main.js",
   "scripts": {
@@ -15,7 +15,7 @@
     "icon": "images/cabeza_genio.png",
     "mac": {
       "category": "org.echidnaml",
-      "icon": "images/cabeza_genio.icns",
+      "icon": "images/echidna.icns",
       "identity": "5D8697FE43C42C340F30EFAD4788562E72490825"
     },
     "snap": {
@@ -32,7 +32,7 @@
         "rpm",
         "snap"
       ],
-      "icon": "images/cabeza_genio.icns",
+      "icon": "images/echidna.icns",
       "category": "Education",
       "maintainer": "juanda@juandarodriguez.es"
     },
@@ -41,7 +41,7 @@
         "portable",
         "msi"
       ],
-      "icon": "images/cabeza_genio.ico"
+      "icon": "images/echidna.ico"
     }
   },
   "repository": "https://gitlab.com/lml-corp/lml-desktop",
