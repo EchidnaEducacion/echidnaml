@@ -1,19 +1,11 @@
-Fecha:
+| Fecha | Informador | S.O. | Versión S.O. | Versión de EchidnaML |
+|    |  | | | |
 
-Informador:
 
-S.O.:
+| Descripción | Comportamiento esperado | Frecuencia |
+| | | |
 
-Versión S.O.: 
 
-Versión de EchidnaML: 
+# Captura de pantalla
 
-Descripción:
-
-Comportamiento esperado:
-
-Frecuencia:
-
-Captura de pantalla:
-
-Comentarios:
+# Comentarios:
