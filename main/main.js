@@ -48,42 +48,46 @@ function startEchidnaLink(w) {
     { label: 'Salir', click() { app.quit() } },
   ])
 
-  elink = echidnalink.startLink(tray);
+  echidnalink.startLink(tray).then(elink => {
+    elink.board.on('fail', (e) => {
+      console.log("Error al iniciar el link, posiblemente la placa no esté conectada: " + e.message);
+    });
+
+    tray.setToolTip('EchidnaLink activo');
+    tray.setContextMenu(contextMenu);
+    elink.board.on('fail', () => {
+      showConnectionError();
+    });
+
+    elink.board.on('error', () => {
+      showConnectionError();
+    });
+
+    elink.board.on('close', () => {
+      console.log("echidnaml: Se ha perdido la conexión con la placa");
+      echidnalinkOn = false;
+      echidnalinHaveBeenDisconnected = true;
+      w.webContents.send('echidnalink-status', -1);
+      let n = new Notification({
+        title: "Atención",
+        body: "Se ha desconectado la placa. Debes cerrar la aplicación EchidnaML y volver a iniciarla para reconectarla"
+      });
+      n.show();
+
+    });
+
+    elink.board.on('ready', () => {
+      echidnalinkOn = true;
+      w.webContents.send('echidnalink-status', 1);
+      tray.setToolTip('EchidnaLink activo');
+      tray.setContextMenu(contextMenu);
+    });
+  });
 
   function showConnectionError() {
     echidnalinkOn = false;
     w.webContents.send('echidnalink-status', 0);
   }
-
-  elink.board.on('fail', () => {
-    showConnectionError();
-  });
-
-  elink.board.on('error', () => {
-    showConnectionError();
-  });
-
-  elink.board.on('close', () => {
-    console.log("echidnaml: Se ha perdido la conexión con la placa");
-    echidnalinkOn = false;
-    echidnalinHaveBeenDisconnected = true;
-    w.webContents.send('echidnalink-status', -1);
-    let n = new Notification({
-      title: "Atención",
-      body: "Se ha desconectado la placa. Debes cerrar la aplicación EchidnaML y volver a iniciarla para reconectarla"
-    });
-    n.show();
-
-  });
-
-  elink.board.on('ready', () => {
-    echidnalinkOn = true;
-    w.webContents.send('echidnalink-status', 1);
-    tray.setToolTip('EchidnaLink activo');
-    tray.setContextMenu(contextMenu);
-  });
-
-  console.log(`dos: ${echidnalinkOn}`);
 }
 
 const isMac = process.platform === 'darwin';
@@ -94,7 +98,7 @@ protocol.registerSchemesAsPrivileged([
 
 
 function createWindow() {
-  
+
   const primaryDisplay = screen.getPrimaryDisplay();
   const { width, height } = primaryDisplay.size;
 
@@ -179,7 +183,7 @@ function createWindow() {
           startEchidnaLink(homeWindow);
         }, splashTimeout)
 
-        ipcMain.on('exit', () =>{
+        ipcMain.on('exit', () => {
           app.quit();
         });
 
