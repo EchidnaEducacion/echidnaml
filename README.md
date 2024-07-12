@@ -107,13 +107,16 @@ En electron la interfaz gráfica de usuario (GUI) se ejecuta en un proceso rende
 Por eso hemos tenido que hacer un cambio en las tareas de construcción de la aplicación. Concretamente, en el `package.json` del proyecto hemos añadido las tareas `dev-gui` y `build-gui`. La primera sirve para lanzar un servidor web de desarrollo para visualizar la GUI con `lit-dev` y la segunda para construir el desplegable (transpilación) que será el código html/css/javascript que se renderizará en el proceso *renderer* de electron. Además, hemos modificado las tareas `start` y `dist` para que antes de lanzar `electron` se construya el código html/css/javascript de la GUI.
 
 
-Si queremos trabajar en el desarrollo de la GUI lanzaremos el servidor de desarrollo de `lit` (en realidad de `vite`):
+La aplicación web que constituye la GUI se aloja en el directorio `gui` y tiene la estructura propia de una aplicación `lit-dev`. Por eso, si queremos trabajar en el desarrollo de la GUI lanzaremos el servidor de desarrollo de `lit` (en realidad de `vite`):
 
 ```bash
 npm run dev
 ```
+Esta instrucción inicia el servidor de desarrollo de `vite`. 
 
-Y cuando vayamos a trabajar en el proyecto principal lanzaremos la aplicación como siempre, es decir:
+Hemos añadido el fichero `vite.config.js` con el código necesario para que la raíz del proyecto sea el directorio `gui`.
+
+Por otro lado, cuando vayamos a trabajar en el proyecto principal lanzaremos la aplicación como siempre, es decir:
 
 ```bash
 npm start
