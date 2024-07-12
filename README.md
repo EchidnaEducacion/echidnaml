@@ -12,26 +12,11 @@ La estrategia para convertir LML en una aplicación de escritorio es la siguient
 
 # Instalación para el desarrollo
 
-- Clonar el repositorio.
-- Construir las aplicaciones `lml-editor` y `lml-scratch`. Este paso es opcional, pues el repositorio ya viene con una versión compilada de lml-editor y lml-scratch.
-
-Para construir las aplicaciones `lml-editor` y `lml-scratch`:
-
-Usar node v14.21.3
-
-```
-# cd lml-services
-# ./build-editor.sh
-# ./build-scratch.sh
-```
-
-## Instalar echidnaml
-
 Usar node v20.11.0
 
 ```
-# git clone git@gitlab.com:lml-corp/lml-desktop.git
-# cd lml-desktop
+# git clone git@gitlab.com:lml-corp/echidnaml.git
+# cd echidnaml
 # npm install
 # npm rebuild
 ```
@@ -57,6 +42,18 @@ En Linux:
 En OS X:
 
 /Users/<user>/Library/Application Support/<yourAppName>/Cache
+
+## Construcción de `lml-editor` y `lml-scracth`
+
+El repositorio ya viene con una versión compilada de lml-editor y lml-scratch. Pero si fuese necesario se pueden reconstruir de la siguiente manera:
+
+Usar node v14.21.3
+
+```
+# cd lml-services
+# ./build-editor.sh
+# ./build-scratch.sh
+```
 
 ## Instalación en windows
 
@@ -89,92 +86,33 @@ En Linux se crea un directorio `dist` en cuyo interior se encuentra:
 - Un paquete debian
 - Un directorio con el ejecutable y todas las dependencias necesarias para la ejecución de echidnalink.
 
-# electron-quick-start
+# Desarrollo de la interface gráfica de usuario
 
-  
+En electron la interfaz gráfica de usuario (GUI) se ejecuta en un proceso renderer (ver [modelo de procesos de electron](https://www.electronjs.org/docs/latest/tutorial/process-model)). Este proceso no es más que un navegador Chromium que renderiza los ficheros html/css/javascript de la GUI. Para el desarrollo de la GUI de *echidnaml* hemos usado el framework [lit-dev](https://lit.dev/), es decir hemos integrado *lit* con *electron*. 
 
-**Clone and run for a quick way to see Electron in action.**
+Por eso hemos tenido que hacer un cambio en las tareas de construcción de la aplicación. Concretamente, en el `package.json` del proyecto hemos modificado las tareas `dev` y `build` para que antes de lanzar el entorno de desarrollo o realizar la construcción del paquete, realice la construcción de la GUI. 
 
-  
+Es decir, en realidad tenemos dos proyectos de node.js:
 
-This is a minimal Electron application based on the [Quick Start Guide](https://electronjs.org/docs/latest/tutorial/quick-start) within the Electron documentation.
+1. El proyecto principal que usa `electron` como framework de desarrollo de aplicaciones de escritorio.
+2. La GUI que usa `lit-dev` como framework de desarrollo de aplicaciones web.
 
-  
-
-**Use this app along with the [Electron API Demos](https://electronjs.org/#get-started) app for API code examples to help you get started.**
-
-  
-
-A basic Electron application needs just these files:
-
-  
-
-- `package.json` - Points to the app's main file and lists its details and dependencies.
-
-- `main.js` - Starts the app and creates a browser window to render HTML. This is the app's **main process**.
-
-- `index.html` - A web page to render. This is the app's **renderer process**.
-
-  
-
-You can learn more about each of these components within the [Quick Start Guide](https://electronjs.org/docs/latest/tutorial/quick-start).
-
-  
-
-## To Use
-
-  
-
-To clone and run this repository you'll need [Git](https://git-scm.com) and [Node.js](https://nodejs.org/en/download/) (which comes with [npm](http://npmjs.com)) installed on your computer. From your command line:
-
-  
+Así pues, si queremos trabajar en el desarrollo de la GUI, tenemos que cambiar al directorio `gui` y, una vez dentro, lanzar el servidor de desarrollo:
 
 ```bash
-
-# Clone this repository
-
-git clone https://github.com/electron/electron-quick-start
-
-# Go into the repository
-
-cd electron-quick-start
-
-# Install dependencies
-
-npm install
-
-# Run the app
-
-npm start
-
+npm run dev
 ```
 
-  
+Y cuando vayamos a trabajar en el proyecto principal tenemos que colocarnos en el directorio raíz y lanzar la aplicación con:
 
-Note: If you're using Linux Bash for Windows, [see this guide](https://www.howtogeek.com/261575/how-to-run-graphical-linux-desktop-applications-from-windows-10s-bash-shell/) or use `node` from the command prompt.
+```bash
+npm start
+```
 
-  
+Esto realizará una construcción previa de la GUI y, acto seguido, lanzará la aplicación de escritorio cargando la GUI compilada (transpilada) en el directorio `gui/dist`.
 
-## Resources for Learning Electron
+Finalmente para construir la aplicación, desde el directorio raíz se hace:
 
-  
-
-- [electronjs.org/docs](https://electronjs.org/docs) - all of Electron's documentation
-
-- [electronjs.org/community#boilerplates](https://electronjs.org/community#boilerplates) - sample starter apps created by the community
-
-- [electron/electron-quick-start](https://github.com/electron/electron-quick-start) - a very basic starter Electron app
-
-- [electron/simple-samples](https://github.com/electron/simple-samples) - small applications with ideas for taking them further
-
-- [electron/electron-api-demos](https://github.com/electron/electron-api-demos) - an Electron app that teaches you how to use Electron
-
-- [hokein/electron-sample-apps](https://github.com/hokein/electron-sample-apps) - small demo apps for the various Electron APIs
-
-  
-
-## License
-
-  
-
-[CC0 1.0 (Public Domain)](LICENSE.md)
+```bash
+npm run dist
+```

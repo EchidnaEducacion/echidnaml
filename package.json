@@ -4,9 +4,9 @@
   "description": "LearningML in the desktop with echidna and internet independent",
   "main": "main/main.js",
   "scripts": {
-    "start": "electron .",
+    "start": "cd gui && npm run build && cd .. && electron .",
     "pack": "electron-builder --dir",
-    "dist": "electron-builder",
+    "dist": "cd gui && npm run build && cd .. && electron-builder",
     "postinstall": "electron-builder install-app-deps"
   },
   "build": {

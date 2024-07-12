@@ -141,7 +141,7 @@ function createWindow() {
       .on('listening', () => {
         // and load the index.html of the app.
         webServerRunning = true
-        homeWindow.loadFile(path.join(__dirname, '../renderer/home.html'));
+        homeWindow.loadFile(path.join(__dirname, '../gui/dist/index.html'));
         //homeWindow.loadFile(path.join(__dirname, '../renderer/app.html'));
 
         homeWindow.webContents.on('will-prevent-unload', (e) => {
@@ -189,7 +189,7 @@ function createWindow() {
 
         ipcMain.on('open-scratch-window', (e, value) => {
           console.log("open-scratch-window");
-          homeWindow.loadFile(path.join(__dirname, '../renderer/app.html'))
+          homeWindow.loadFile(path.join(__dirname, '../lit/dist/index.html'))
             .then(() => {
               homeWindow.webContents.send('switch-app',
                 {
@@ -204,7 +204,7 @@ function createWindow() {
         ipcMain.on('open-lml-window', (e, value) => {
           console.log("open-lml-window");
 
-          homeWindow.loadFile(path.join(__dirname, '../renderer/app.html'))
+          homeWindow.loadFile(path.join(__dirname, '../lit/dist/index.html'))
             .then(() => {
               homeWindow.webContents.send('switch-app', {
                 app: 'lml',
