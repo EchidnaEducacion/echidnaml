@@ -86,6 +86,20 @@ En Linux se crea un directorio `dist` en cuyo interior se encuentra:
 - Un paquete debian
 - Un directorio con el ejecutable y todas las dependencias necesarias para la ejecución de echidnalink.
 
+# Construcción de los iconos
+
+La construcción de los iconos en formatos ico y icsn se puede realizar a través de las herramientas `icotool` y `png2icns` de la siguiente manera:
+
+- png a ico
+```bash
+icotool -c -o output.ico input.png
+```
+
+- png a icsn
+```bash
+png2icns echidna.icns echidna.png
+```
+
 # Desarrollo de la interface gráfica de usuario
 
 En electron la interfaz gráfica de usuario (GUI) se ejecuta en un proceso renderer (ver [modelo de procesos de electron](https://www.electronjs.org/docs/latest/tutorial/process-model)). Este proceso no es más que un navegador Chromium que renderiza los ficheros html/css/javascript de la GUI. Para el desarrollo de la GUI de *echidnaml* hemos usado el framework [lit-dev](https://lit.dev/), es decir hemos integrado *lit* con *electron*. 
