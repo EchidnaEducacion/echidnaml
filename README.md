@@ -102,28 +102,24 @@ png2icns echidna.icns echidna.png
 
 # Desarrollo de la interface gráfica de usuario
 
-En electron la interfaz gráfica de usuario (GUI) se ejecuta en un proceso renderer (ver [modelo de procesos de electron](https://www.electronjs.org/docs/latest/tutorial/process-model)). Este proceso no es más que un navegador Chromium que renderiza los ficheros html/css/javascript de la GUI. Para el desarrollo de la GUI de *echidnaml* hemos usado el framework [lit-dev](https://lit.dev/), es decir hemos integrado *lit* con *electron*. 
+En electron la interfaz gráfica de usuario (GUI) se ejecuta en un proceso renderer (ver [modelo de procesos de electron](https://www.electronjs.org/docs/latest/tutorial/process-model)). Este proceso no es más que un navegador Chromium que renderiza los ficheros html/css/javascript de la GUI. Para el desarrollo de la GUI de *echidnaml* hemos usado el framework [lit-dev](https://lit.dev/), es decir hemos integrado *lit* con *electron*. Para ello, hemos añadido al `package.json` del proyecto las dependencias necesarias para desarrollar una aplicación web con `lit-dev`.
 
-Por eso hemos tenido que hacer un cambio en las tareas de construcción de la aplicación. Concretamente, en el `package.json` del proyecto hemos modificado las tareas `dev` y `build` para que antes de lanzar el entorno de desarrollo o realizar la construcción del paquete, realice la construcción de la GUI. 
+Por eso hemos tenido que hacer un cambio en las tareas de construcción de la aplicación. Concretamente, en el `package.json` del proyecto hemos añadido las tareas `dev-gui` y `build-gui`. La primera sirve para lanzar un servidor web de desarrollo para visualizar la GUI con `lit-dev` y la segunda para construir el desplegable (transpilación) que será el código html/css/javascript que se renderizará en el proceso *renderer* de electron. Además, hemos modificado las tareas `start` y `dist` para que antes de lanzar `electron` se construya el código html/css/javascript de la GUI.
 
-Es decir, en realidad tenemos dos proyectos de node.js:
 
-1. El proyecto principal que usa `electron` como framework de desarrollo de aplicaciones de escritorio.
-2. La GUI que usa `lit-dev` como framework de desarrollo de aplicaciones web.
-
-Así pues, si queremos trabajar en el desarrollo de la GUI, tenemos que cambiar al directorio `gui` y, una vez dentro, lanzar el servidor de desarrollo:
+Si queremos trabajar en el desarrollo de la GUI lanzaremos el servidor de desarrollo de `lit` (en realidad de `vite`):
 
 ```bash
 npm run dev
 ```
 
-Y cuando vayamos a trabajar en el proyecto principal tenemos que colocarnos en el directorio raíz y lanzar la aplicación con:
+Y cuando vayamos a trabajar en el proyecto principal lanzaremos la aplicación como siempre, es decir:
 
 ```bash
 npm start
 ```
 
-Esto realizará una construcción previa de la GUI y, acto seguido, lanzará la aplicación de escritorio cargando la GUI compilada (transpilada) en el directorio `gui/dist`.
+Esto realiza una construcción previa de la GUI y, acto seguido, lanzará la aplicación de escritorio cargando la GUI compilada (transpilada) en el directorio `gui/dist`.
 
 Finalmente para construir la aplicación, desde el directorio raíz se hace:
 
