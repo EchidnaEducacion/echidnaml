@@ -16,28 +16,29 @@ export class EchidnaMLHome extends LitElement {
     render() {
         return html`
 
-<language-menu></language-menu>
-
 <div class="container is-fluid">
         <div class="box bg-color-gris">
             <div class="columns">
                 <div class="column is-half">
                     <h1 class="title is-centered color-blanco">${msg("Welcome to EchidnaML")} (<span id="version"></span>)</h1>
-                    <h2 class="subtitle is-centered color-blanco">EchidaScracth y LearningML en tu computadora</h2>
+                    <h2 class="subtitle is-centered color-blanco">${msg("EchidaScracth and LearningML in your computer")}</h2>
                 </div>
                 <div class="column">                                       
                     <div id="notificationEchidnaConnecting" class="notification bg-color-echidna">
-                        Conectando con Echidna
+                        ${msg("Connecting with echidna board")}
                         <progress class="progress is-small is-dark" max="100">15%</progress>
                     </div>
                 </div>
                 <div class="column has-text-right is-one-fifth">
+                <button  class="button is-rounded" >
+                    <language-menu></language-menu>
+                </button>
                     <button id="buttonSalir" class="button is-rounded is-danger">
                         <span class="icon">
                             <i class="fa-solid fa-right-to-bracket"></i>
                         </span>
-                        <span class="color-blanco">Salir</span>
-                    </button> 
+                        <span class="color-blanco">${msg("Exit")}</span>
+                    </button>                     
                 </div>
             </div>
 
@@ -48,22 +49,18 @@ export class EchidnaMLHome extends LitElement {
                 <div class="card">
                     <header class="card-header is-primary bg-color-echidna">
                         <p class="card-header-title is-centered">
-                            <span class="color-blanco m-3">Programar con EchidnaScratch</span>
+                            <span class="color-blanco m-3">${msg("Code with EchidnaScratch")}</span>
                             <span   id="labelConexion" class="tag is-medium is-danger">Echidna desconectado</span>
                         </p>
                         
                     </header>
                     <div id="imgScratch" class="cursor-pointer card-image">                        
                         <img width= "350" class="center" src="./images/Icono_Echidna_sc.png"
-                                alt="Programar con EchidnaSratch">                        
+                                alt="${msg('Code with EchidnaScratch')}">                        
                     </div>
                     <div class="card-content">
                         <div class="content">
-                            Programa una aplicación con EchidnaScratch. Puedes usar todos los bloques de Scratch y,
-                            además,
-                            los bloques especiales para controlar la placa Echidna y los de LearningML para utilizar los
-                            modelos de Inteligencia Artificial construidos con el editor de Machine Learning.
-
+                            ${msg(`Program an app with EchidnaScratch. You can use all the Scratch blocks and, In addition the special blocks to control the Echidna board and the LearningML blocks to use the Artificial Intelligence models built with the Machine Learning editor.`)}                            
                         </div>
                     </div>
 
@@ -73,7 +70,7 @@ export class EchidnaMLHome extends LitElement {
                             <span class="icon">
                                 <i class="fa-solid fa-right-to-bracket"></i>
                             </span>
-                            <span class="color-blanco">EchidnaScratch</span>
+                            <span class="color-blanco">${msg('Open EchidnaScratch')}</span>
                         </button>
                     </footer>
                 </div>
@@ -83,19 +80,15 @@ export class EchidnaMLHome extends LitElement {
                 <div class="card">
                     <header class="card-header bg-color-lml">
                         <p class="card-header-title is-centered">
-                            <span  class="color-blanco m-3">Modelos de Machine Learning</span> 
+                            <span  class="color-blanco m-3">${msg("Machine Learning Models")}</span> 
                         </p>
                     </header>
                     <div id="imgLML" class="cursor-pointer card-image">
-                        <img width="350" class="center" src="./images/Icono_Echidna_ML.png" alt="Construir modelos con LearningML">
+                        <img width="350" class="center" src="./images/Icono_Echidna_ML.png" alt="${msg('Build models with LearningML')}">
                     </div>
                     <div class="card-content">
                         <div class="content">
-                            Construye modelos de Machine Learning capaces de reconocer textos, imágenes y conjuntos
-                            numéricos. Además, con EchidnaScratch, puedes programar una aplicación que usa el modelo de
-                            IA
-                            que has construido. Incluso puedes combinarlo para controlar la
-                            placa Echidna.
+                            ${msg('Build machine learning models capable of recognizing text, images, and assemblies Numerical. In addition, with EchidnaScratch, you can program an application that uses the AI that you have built. You can even combine it to control the Echidna plaque.')}                            
                         </div>
                     </div>
 
@@ -104,7 +97,7 @@ export class EchidnaMLHome extends LitElement {
                             <span class="icon">
                                 <i class="fa-solid fa-right-to-bracket"></i>
                             </span>
-                            <span class="color-blanco">Abrir LearningML</span>
+                            <span class="color-blanco">${msg('Open LearningML')}</span>
                         </button>
                     </footer>
                 </div>
