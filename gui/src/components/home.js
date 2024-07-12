@@ -1,4 +1,6 @@
-import { LitElement, html } from 'lit'
+import { LitElement, html } from 'lit';
+import { msg, updateWhenLocaleChanges } from '@lit/localize';
+import "./language-menu";
 
 
 export class EchidnaMLHome extends LitElement {
@@ -7,16 +9,20 @@ export class EchidnaMLHome extends LitElement {
     }
 
     constructor() {
-        super()
+        super();
+        updateWhenLocaleChanges(this);
     }
 
     render() {
         return html`
+
+<language-menu></language-menu>
+
 <div class="container is-fluid">
         <div class="box bg-color-gris">
             <div class="columns">
                 <div class="column is-half">
-                    <h1 class="title is-centered color-blanco">Bienvenido a EchidnaML (<span id="version"></span>)</h1>
+                    <h1 class="title is-centered color-blanco">${msg("Welcome to EchidnaML")} (<span id="version"></span>)</h1>
                     <h2 class="subtitle is-centered color-blanco">EchidaScracth y LearningML en tu computadora</h2>
                 </div>
                 <div class="column">                                       

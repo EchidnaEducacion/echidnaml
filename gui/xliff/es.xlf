@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+<file target-language="es" source-language="en" original="lit-localize-inputs" datatype="plaintext">
+<body>
+<trans-unit id="s0b858f421b8a2f85">
+  <source>Welcome to EchidnaML</source>
+  <target>Bienvenido a EchidnaML</target>
+</trans-unit>
+</body>
+</file>
+</xliff>
