@@ -13,6 +13,10 @@ export class EchidnaMLHome extends LitElement {
         updateWhenLocaleChanges(this);
     }
 
+    exit(){
+        window.electron.send('exit');
+    }
+
     render() {
         return html`
 
@@ -33,7 +37,7 @@ export class EchidnaMLHome extends LitElement {
                 <button  class="button is-rounded" >
                     <language-menu></language-menu>
                 </button>
-                    <button id="buttonSalir" class="button is-rounded is-danger">
+                    <button @click="${this.exit}" id="buttonSalir" class="button is-rounded is-danger">
                         <span class="icon">
                             <i class="fa-solid fa-right-to-bracket"></i>
                         </span>
