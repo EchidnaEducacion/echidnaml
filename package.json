@@ -4,10 +4,12 @@
   "description": "LearningML in the desktop with echidna and internet independent",
   "main": "main/main.js",
   "scripts": {
-    "start": "cd gui && npm run build && cd .. && electron .",
+    "start": "npm run build-gui && electron .",
     "pack": "electron-builder --dir",
-    "dist": "cd gui && npm run build && cd .. && electron-builder",
-    "postinstall": "electron-builder install-app-deps"
+    "dist": "npm run build-gui && electron-builder",
+    "postinstall": "electron-builder install-app-deps",
+    "dev-gui": "vite",
+    "build-gui": "vite build --base=./"
   },
   "build": {
     "appId": "org.echidnaml",
@@ -59,12 +61,16 @@
   "license": "GPL-3.0-only",
   "devDependencies": {
     "electron": "^28.0.0",
-    "electron-builder": "^24.9.1"
+    "electron-builder": "^24.9.1",
+    "@lit/localize-tools": "^0.7.2",
+    "vite": "^5.3.1"
   },
   "dependencies": {
     "echidnalink-lib": "1.0.16",
     "express": "^4.18.1",
     "node-abi": "^3.52.0",
-    "node-static": "^0.7.11"
+    "node-static": "^0.7.11",
+    "@lit/localize": "^0.12.1",
+    "lit": "^3.1.4"
     }
 }

@@ -31,6 +31,8 @@ export class EchidnaMLGUI extends LitElement {
         if(this.screen == 'app'){
             return html `<echidnaml-app></echidnaml-app>`
         }
+
+        return html`<echidnaml-home></echidnaml-home>`;
     }
     
     createRenderRoot() {
