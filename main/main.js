@@ -17,7 +17,7 @@ const { startWebServer } = require('./startWebServer');
 
 
 const PORT = 12653;
-const OPEN_DEV_TOOLS = false;
+const OPEN_DEV_TOOLS = true;
 const splashTimeout = 0;
 let webServerRunning = false;
 let echidnalinkOn = false;
@@ -141,7 +141,7 @@ function createWindow() {
       .on('listening', () => {
         // and load the index.html of the app.
         webServerRunning = true
-        homeWindow.loadFile(path.join(__dirname, '../gui/dist/index.html'));
+        homeWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=home`);
         //homeWindow.loadFile(path.join(__dirname, '../renderer/app.html'));
 
         homeWindow.webContents.on('will-prevent-unload', (e) => {

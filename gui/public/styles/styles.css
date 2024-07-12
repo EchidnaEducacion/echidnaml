@@ -1,0 +1,26 @@
+.center {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 50%;
+}
+
+.bg-color-echidna {
+    background-color: #ff6a00;
+}
+
+.bg-color-lml {
+    background-color: #60CE70;
+}
+
+.bg-color-gris {
+    background-color: #4d505e;
+}
+
+.color-blanco {
+    color: azure;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
