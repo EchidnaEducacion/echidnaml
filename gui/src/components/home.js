@@ -1,5 +1,6 @@
 import { LitElement, html } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
+import { classMap } from 'lit/directives/class-map.js';
 import pjson from '../../../package.json';
 import "./language-menu";
 
@@ -7,16 +8,40 @@ import "./language-menu";
 export class EchidnaMLHome extends LitElement {
 
     static properties = {
-    }    
+        echidnaStatus: { type: Boolean },
+        echidnaHasBeenDisconnectedModalVisible: { type: Boolean },
+        echidnaNotFoundVisible: { type: Boolean },
+        notificationEchidnaConnectingVisible: { type: Boolean }
+    }
 
-    constructor() {        
+    constructor() {
         super();
         console.log(pjson);
         this.version = pjson.version;
+        this.echidnaStatus = 0;
+        this.echidnaHasBeenDisconnectedModalVisible = false;
+        this.echidnaNotFoundVisible = false;
+        this.notificationEchidnaConnectingVisible = true;
         updateWhenLocaleChanges(this);
     }
 
-    exit(){
+    connectedCallback() {
+        super.connectedCallback();
+        window.electron.receive('echidnalink-status', (value) => {
+            console.log('echidnalink status');
+            this.echidnaStatus = value;
+            if (value == -1) {
+                this.echidnaHasBeenDisconnectedModalVisible = true;
+            } else if (value == 0) {
+                this.echidnaNotFoundVisible = true;
+            }
+
+            this.notificationEchidnaConnectingVisible = false;
+        });
+
+    }
+
+    exit() {
         window.electron.send('exit');
     }
 
@@ -31,7 +56,7 @@ export class EchidnaMLHome extends LitElement {
                     <h2 class="subtitle is-centered color-blanco">${msg("EchidaScracth and LearningML in your computer")}</h2>
                 </div>
                 <div class="column">                                       
-                    <div id="notificationEchidnaConnecting" class="notification bg-color-echidna">
+                    <div ?hidden=${!this.notificationEchidnaConnectingVisible} id="notificationEchidnaConnecting" class="notification bg-color-echidna">
                         ${msg("Connecting with echidna board")}
                         <progress class="progress is-small is-dark" max="100">15%</progress>
                     </div>
@@ -57,7 +82,14 @@ export class EchidnaMLHome extends LitElement {
                     <header class="card-header is-primary bg-color-echidna">
                         <p class="card-header-title is-centered">
                             <span class="color-blanco m-3">${msg("Code with EchidnaScratch")}</span>
-                            <span   id="labelConexion" class="tag is-medium is-danger">Echidna desconectado</span>
+                            <span 
+                                id="labelConexion"
+                                class=${classMap({ "tag": true, "is-medium": true, "is-danger": (this.echidnaStatus == 0 || this.echidnaStatus == -1), "is-success": this.echidnaStatus })}>
+                                    ${(this.echidnaStatus == 0 || this.echidnaStatus == -1)
+                ? msg('Echidna board disconnected')
+                : msg('Echidna board connected')
+            }
+                            </span>
                         </p>
                         
                     </header>
@@ -123,12 +155,12 @@ export class EchidnaMLHome extends LitElement {
         </div>
     </div>
 
-    <div id="echidnaNotFound" class="modal">
+    <div id="echidnaNotFound" class="${classMap({ "modal": true, "is-active": this.echidnaNotFoundVisible })}">
         <div class="modal-background"></div>
         <div class="modal-card">
             <header class="modal-card-head">
                 <p class="modal-card-title">¡¡ATENCIÓN!!</p>
-                <button id="buttonCloseEchidnaNotFound" class="delete" aria-label="close"></button>
+                <button @click="${() => { this.echidnaNotFoundVisible = false }}" id="buttonCloseEchidnaNotFound" class="delete" aria-label="close"></button>
             </header>
             <section class="modal-card-body">
                 ¡Atención! No has conectado una placa Echidna al puerto USB. Puedes seguir usando LearningML y
@@ -139,12 +171,12 @@ export class EchidnaMLHome extends LitElement {
         </div>
     </div>
 
-    <div id="echidnaHasBeenDisconnected" class="modal">
+    <div id="echidnaHasBeenDisconnected" class="${classMap({ "modal": true, "is-active": this.echidnaHasBeenDisconnectedModalVisible })}">
         <div class="modal-background"></div>
         <div class="modal-card">
             <header class="modal-card-head">
                 <p class="modal-card-title">¡¡ATENCIÓN!!</p>
-                <button id="buttonCloseEchidnaHasBeenDisconnected" class="delete" aria-label="close"></button>
+                <button @click="${() => { this.echidnaHasBeenDisconnectedModalVisible = false; }}" id="buttonCloseEchidnaHasBeenDisconnected" class="delete" aria-label="close"></button>
             </header>
             <section class="modal-card-body">
                 ¡Atención! La placa se ha desconectado. Puedes seguir usando LearningML y
