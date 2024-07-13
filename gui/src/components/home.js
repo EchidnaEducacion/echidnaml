@@ -1,15 +1,18 @@
 import { LitElement, html } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
+import pjson from '../../../package.json';
 import "./language-menu";
 
 
 export class EchidnaMLHome extends LitElement {
 
     static properties = {
-    }
+    }    
 
-    constructor() {
+    constructor() {        
         super();
+        console.log(pjson);
+        this.version = pjson.version;
         updateWhenLocaleChanges(this);
     }
 
@@ -24,7 +27,7 @@ export class EchidnaMLHome extends LitElement {
         <div class="box bg-color-gris">
             <div class="columns">
                 <div class="column is-half">
-                    <h1 class="title is-centered color-blanco">${msg("Welcome to EchidnaML")} (<span id="version"></span>)</h1>
+                    <h1 class="title is-centered color-blanco">${msg("Welcome to EchidnaML")} (<span id="version">${this.version}</span>)</h1>
                     <h2 class="subtitle is-centered color-blanco">${msg("EchidaScracth and LearningML in your computer")}</h2>
                 </div>
                 <div class="column">                                       
