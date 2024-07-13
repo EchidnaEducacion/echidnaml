@@ -16,7 +16,6 @@ export class EchidnaMLHome extends LitElement {
 
     constructor() {
         super();
-        console.log(pjson);
         this.version = pjson.version;
         this.echidnaStatus = 0;
         this.echidnaHasBeenDisconnectedModalVisible = false;
@@ -28,7 +27,6 @@ export class EchidnaMLHome extends LitElement {
     connectedCallback() {
         super.connectedCallback();
         window.electron.receive('echidnalink-status', (value) => {
-            console.log('echidnalink status');
             this.echidnaStatus = value;
             if (value == -1) {
                 this.echidnaHasBeenDisconnectedModalVisible = true;
@@ -86,9 +84,9 @@ export class EchidnaMLHome extends LitElement {
                                 id="labelConexion"
                                 class=${classMap({ "tag": true, "is-medium": true, "is-danger": (this.echidnaStatus == 0 || this.echidnaStatus == -1), "is-success": this.echidnaStatus })}>
                                     ${(this.echidnaStatus == 0 || this.echidnaStatus == -1)
-                ? msg('Echidna board disconnected')
-                : msg('Echidna board connected')
-            }
+                                        ? msg('Echidna board disconnected')
+                                        : msg('Echidna board connected')
+                                    }
                             </span>
                         </p>
                         
@@ -163,9 +161,7 @@ export class EchidnaMLHome extends LitElement {
                 <button @click="${() => { this.echidnaNotFoundVisible = false }}" id="buttonCloseEchidnaNotFound" class="delete" aria-label="close"></button>
             </header>
             <section class="modal-card-body">
-                ¡Atención! No has conectado una placa Echidna al puerto USB. Puedes seguir usando LearningML y
-                Scratch, pero los bloques Echidna no funcionarán. Para usar la placa debe conectarla 
-                y reiniciar la aplicación.
+                ${msg("Attention! You haven't connected an Echidna board to the USB port. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board you must connect it and restart the app.")}
             </section>
                         
         </div>
@@ -179,9 +175,7 @@ export class EchidnaMLHome extends LitElement {
                 <button @click="${() => { this.echidnaHasBeenDisconnectedModalVisible = false; }}" id="buttonCloseEchidnaHasBeenDisconnected" class="delete" aria-label="close"></button>
             </header>
             <section class="modal-card-body">
-                ¡Atención! La placa se ha desconectado. Puedes seguir usando LearningML y
-                    Scratch, pero los bloques Echidna no funcionarán. Para usar la placa de nuevo debes
-                    volver a conectar la placa y reiniciar la aplicación.
+                ${msg("Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board again you must reconnect it and restart the app.")}
             </section>
                         
         </div>
