@@ -39,6 +39,14 @@ export class EchidnaMLHome extends LitElement {
 
     }
 
+    changeScreen(screen) {
+        console.log(screen);
+        this.dispatchEvent(new CustomEvent('show-app', {
+            bubbles: true,
+            detail: screen
+        }));
+    }
+
     exit() {
         window.electron.send('exit');
     }
@@ -84,14 +92,14 @@ export class EchidnaMLHome extends LitElement {
                                 id="labelConexion"
                                 class=${classMap({ "tag": true, "is-medium": true, "is-danger": (this.echidnaStatus == 0 || this.echidnaStatus == -1), "is-success": this.echidnaStatus })}>
                                     ${(this.echidnaStatus == 0 || this.echidnaStatus == -1)
-                                        ? msg('Echidna board disconnected')
-                                        : msg('Echidna board connected')
-                                    }
+                ? msg('Echidna board disconnected')
+                : msg('Echidna board connected')
+            }
                             </span>
                         </p>
                         
                     </header>
-                    <div id="imgScratch" class="cursor-pointer card-image">                        
+                    <div @click="${() => { this.changeScreen('lml-scratch') }}" id="imgScratch" class="cursor-pointer card-image">                        
                         <img width= "350" class="center" src="./images/Icono_Echidna_sc.png"
                                 alt="${msg('Code with EchidnaScratch')}">                        
                     </div>
@@ -103,7 +111,7 @@ export class EchidnaMLHome extends LitElement {
 
 
                     <footer class="card-footer">
-                        <button id="buttonScratch" class="button bg-color-echidna is-rounded card-footer-item">
+                        <button @click="${() => { this.changeScreen('lml-scratch') }}" id="buttonScratch" class="button bg-color-echidna is-rounded card-footer-item">
                             <span class="icon">
                                 <i class="fa-solid fa-right-to-bracket"></i>
                             </span>
@@ -120,7 +128,7 @@ export class EchidnaMLHome extends LitElement {
                             <span  class="color-blanco m-3">${msg("Machine Learning Models")}</span> 
                         </p>
                     </header>
-                    <div id="imgLML" class="cursor-pointer card-image">
+                    <div @click="${() => { this.changeScreen('lml-editor') }}" id="imgLML" class="cursor-pointer card-image">
                         <img width="350" class="center" src="./images/Icono_Echidna_ML.png" alt="${msg('Build models with LearningML')}">
                     </div>
                     <div class="card-content">
@@ -130,7 +138,7 @@ export class EchidnaMLHome extends LitElement {
                     </div>
 
                     <footer class="card-footer">
-                        <button id="buttonLML" class="button bg-color-lml is-rounded card-footer-item">
+                        <button @click="${() => { this.changeScreen('lml-editor') }}" id="buttonLML" class="button bg-color-lml is-rounded card-footer-item">
                             <span class="icon">
                                 <i class="fa-solid fa-right-to-bracket"></i>
                             </span>
