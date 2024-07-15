@@ -31,15 +31,6 @@ export class EchidnaMLButtons extends LitElement {
     render() {
         return html`
 <div class="buttons">
-    <button  class="button is-rounded" >
-        <language-menu></language-menu>
-    </button>
-    <button @click="${this.exit}" id="buttonSalir" class="button is-rounded is-danger">
-        <span class="icon">
-            <i class="fa-solid fa-right-to-bracket"></i>
-        </span>
-        <span class="color-blanco">${msg("Exit")}</span>
-    </button>
 ${this.showLaunchButtons
     ? html`
     <button @click=${() => { this.openFrame('scratch')}} id="buttonScratch" class="button bg-color-echidna card-footer-item">
@@ -57,6 +48,15 @@ ${this.showLaunchButtons
     `
     : html``
 }           
+    <button  class="button is-rounded" >
+        <language-menu></language-menu>
+    </button>
+    <button @click="${this.exit}" id="buttonSalir" class="button is-rounded is-danger">
+        <span class="icon">
+            <i class="fa-solid fa-right-to-bracket"></i>
+        </span>
+        <span class="color-blanco">${msg("Exit")}</span>
+    </button>
 
 </div>
     `

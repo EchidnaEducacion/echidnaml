@@ -128,8 +128,15 @@ export class EchidnaMLGUI extends LitElement {
 <div class="container is-fluid">
 
     <echidnaml-connection-progress visible=${this.notificationEchidnaConnectingVisible}></echidnaml-connection-progress>
-    <div class="block mt-2 is-flex-direction-column is-justify-content-center">
-        <echidnaml-buttons ?showLaunchButtons=${true}></echidnaml-buttons>
+    <div class="block mt-2 is-flex-direction-column is-justify-content-center">   
+        <div class="columns">
+            <div class="column is-one-fifth">
+                <echidnaml-status echidnaStatus=${this.echidnaStatus}></echidnaml-status>
+            </div>
+            <div class="column">
+                <echidnaml-buttons ?showLaunchButtons=${true}></echidnaml-buttons>
+            </div>
+        </div>     
     </div>
     
     <div id="blockApp" class="block">
