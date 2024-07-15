@@ -15,7 +15,7 @@ export class EchidnaMLGUI extends LitElement {
         echidnaStatus: { type: Number },
         echidnaHasBeenDisconnectedModalVisible: { type: Boolean },
         echidnaNotFoundVisible: { type: Boolean },
-        notificationEchidnaConnectingVisible: { type: Boolean }        
+        notificationEchidnaConnectingVisible: { type: Number }        
     }
 
     constructor() {
@@ -25,7 +25,7 @@ export class EchidnaMLGUI extends LitElement {
         this.echidnaStatus = null;
         this.echidnaHasBeenDisconnectedModalVisible = false;
         this.echidnaNotFoundVisible = false;
-        this.notificationEchidnaConnectingVisible = true;
+        this.notificationEchidnaConnectingVisible = 1;
         updateWhenLocaleChanges(this);
     }
 
@@ -54,7 +54,7 @@ export class EchidnaMLGUI extends LitElement {
                 this.echidnaNotFoundVisible = true;
             }
             
-            this.notificationEchidnaConnectingVisible = false;
+            this.notificationEchidnaConnectingVisible = 0;
         });
     }
 
@@ -68,7 +68,7 @@ export class EchidnaMLGUI extends LitElement {
                     <h2 class="subtitle is-centered color-blanco">${msg("EchidaScracth and LearningML in your computer")}</h2>
                 </div>
                 <div class="column">                                       
-                    <echidnaml-connection-progress ?visible=${this.notificationEchidnaConnectingVisible}>
+                    <echidnaml-connection-progress visible=${this.notificationEchidnaConnectingVisible}>
                     </echidnaml-connection-progress>
                 </div>                
                 <div class="column has-text-right is-one-fifth">                    
@@ -127,7 +127,7 @@ export class EchidnaMLGUI extends LitElement {
         return html`
 <div class="container is-fluid">
 
-    <echidnaml-connection-progress ?visible=${this.notificationEchidnaConnectingVisible}></echidnaml-connection-progress>
+    <echidnaml-connection-progress visible=${this.notificationEchidnaConnectingVisible}></echidnaml-connection-progress>
     <div class="block mt-2 is-flex-direction-column is-justify-content-center">
         <echidnaml-buttons ?showLaunchButtons=${true}></echidnaml-buttons>
     </div>
