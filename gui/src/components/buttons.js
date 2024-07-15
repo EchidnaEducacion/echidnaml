@@ -12,6 +12,10 @@ export class EchidnaMLButtons extends LitElement {
         updateWhenLocaleChanges(this);
     }
 
+    exit() {
+        window.electron.send('exit');
+    }
+
     render() {
         return html`
  <button  class="button is-rounded" >

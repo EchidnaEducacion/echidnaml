@@ -52,10 +52,6 @@ export class EchidnaMLHome extends LitElement {
         }));
     }
 
-    exit() {
-        window.electron.send('exit');
-    }
-
     render() {
         return html`
 
