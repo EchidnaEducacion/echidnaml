@@ -42,15 +42,7 @@ export class EchidnaMLHome extends LitElement {
             this.notificationEchidnaConnectingVisible = false;
         });
 
-    }
-
-    changeScreen(screen) {
-        console.log(screen);
-        this.dispatchEvent(new CustomEvent('show-app', {
-            bubbles: true,
-            detail: screen
-        }));
-    }
+    }    
 
     render() {
         return html`

@@ -25,6 +25,14 @@ export class EchidnaMLAppCard extends LitElement {
         updateWhenLocaleChanges(this);
     }
 
+    changeScreen(screen) {
+        console.log(screen);
+        this.dispatchEvent(new CustomEvent('show-app', {
+            bubbles: true,
+            detail: screen
+        }));
+    }
+
     render() {
         return html`
 <div class="card">
