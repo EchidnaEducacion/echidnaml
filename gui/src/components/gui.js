@@ -15,7 +15,7 @@ export class EchidnaMLGUI extends LitElement {
         echidnaStatus: { type: Number },
         echidnaHasBeenDisconnectedModalVisible: { type: Boolean },
         echidnaNotFoundVisible: { type: Boolean },
-        notificationEchidnaConnectingVisible: { type: Boolean }
+        notificationEchidnaConnectingVisible: { type: Boolean }        
     }
 
     constructor() {
@@ -40,6 +40,10 @@ export class EchidnaMLGUI extends LitElement {
         this.addEventListener("show-app", e => {
             this.screen = 'app';
         });
+
+        this.addEventListener("open-frame", frame => {
+            this.scratchVisible = (frame == 'scratch');
+        })
 
         window.electron.receive('echidnalink-status', (value) => {
             console.log("status received");
@@ -123,39 +127,15 @@ export class EchidnaMLGUI extends LitElement {
         return html`
 <div class="container is-fluid">
 
-    <div id="notificationEchidnaConnecting" class="notification bg-color-echidna">
-        Conectando con Echidna
-        <progress class="progress is-small is-dark" max="100">15%</progress>
-    </div>
+    <echidnaml-connection-progress ?visible=${this.notificationEchidnaConnectingVisible}></echidnaml-connection-progress>
     <div class="block mt-2 is-flex-direction-column is-justify-content-center">
-        <div class="buttons">
-            <span id="labelConexion" class="tag is-danger is-medium m-2">Echidna desconectado</span>
-            <button id="buttonSalir" class="button is-rounded is-danger">
-                <span class="icon">
-                    <i class="fa-solid fa-right-to-bracket"></i>
-                </span>
-                <span class="color-blanco">Salir</span>
-            </button> 
-            <button id="buttonScratch" class="button bg-color-echidna card-footer-item">
-                <span class="icon">
-                    <i class="fa-solid fa-right-to-bracket"></i>
-                </span>
-                <span>EchidnaScratch</span>
-            </button>
-            <button id="buttonLML" class="button bg-color-lml card-footer-item">
-                <span class="icon">
-                    <i class="fa-solid fa-right-to-bracket"></i>
-                </span>
-                <span>LearningML</span>
-            </button>
-
-        </div>
+        <echidnaml-buttons ?showLaunchButtons=${true}></echidnaml-buttons>
     </div>
-
+    
     <div id="blockApp" class="block">
-        <iframe title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch"
+        <iframe ?hidden=${this.scratchVisible} title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch"
             style="width:100%; height:100%; border: none; float: left;"></iframe>
-        <iframe title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor"
+        <iframe ?hidden=${!this.scratchVisible} title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor"
             style="display: none; width:100%; height:100%; border: none; float: left;"></iframe>
     </div>
 
@@ -174,19 +154,6 @@ export class EchidnaMLGUI extends LitElement {
                         
         </div>
     </div>
-    <!-- <div class="block">
-        <div class="notification is-primary is-light">
-            <div class="content has-text-centered">
-                <p>
-                    <strong>EchidnaML® </strong> copyright by <a target="_blank"
-                        href="https://web.learningml.org">LearningML</a> and <a target="_blank"
-                        href="https://echidna.es">Echidna Educación</a>. The source code is licensed
-                    <a target="_blank" href="https://opensource.org/license/agpl-v3/">GNU Affero GPL</a>.
-                </p>
-            </div>
-        </div>
-    </div>     -->
-
     
 </div>        
         `

@@ -5,10 +5,12 @@ import "./language-menu";
 export class EchidnaMLButtons extends LitElement {
 
     static properties = {
+        showLaunchButtons: { type: Boolean}
     }
 
     constructor() {
         super();
+        this.showLaunchButtons = false;
         updateWhenLocaleChanges(this);
     }
 
@@ -16,18 +18,47 @@ export class EchidnaMLButtons extends LitElement {
         window.electron.send('exit');
     }
 
+    openFrame(frame) {
+        const event = new CustomEvent('open-frame', {
+            bubbles: true,
+            composed: true,
+            detail: frame
+        });
+
+        this.dispatchEvent(event);
+    }
+
     render() {
         return html`
- <button  class="button is-rounded" >
-    <language-menu></language-menu>
-</button>
-<button @click="${this.exit}" id="buttonSalir" class="button is-rounded is-danger">
-    <span class="icon">
-        <i class="fa-solid fa-right-to-bracket"></i>
-    </span>
-    <span class="color-blanco">${msg("Exit")}</span>
-</button>                     
+<div class="buttons">
+    <button  class="button is-rounded" >
+        <language-menu></language-menu>
+    </button>
+    <button @click="${this.exit}" id="buttonSalir" class="button is-rounded is-danger">
+        <span class="icon">
+            <i class="fa-solid fa-right-to-bracket"></i>
+        </span>
+        <span class="color-blanco">${msg("Exit")}</span>
+    </button>
+${this.showLaunchButtons
+    ? html`
+    <button @click=${() => { this.openFrame('scratch')}} id="buttonScratch" class="button bg-color-echidna card-footer-item">
+        <span class="icon">
+            <i class="fa-solid fa-right-to-bracket"></i>
+        </span>
+        <span>EchidnaScratch</span>
+    </button>
+    <button @click=${() => { this.openFrame('learningml')}} id="buttonLML" class="button bg-color-lml card-footer-item">
+        <span class="icon">
+            <i class="fa-solid fa-right-to-bracket"></i>
+        </span>
+        <span>LearningML</span>
+    </button> 
+    `
+    : html``
+}           
 
+</div>
     `
     }
 
