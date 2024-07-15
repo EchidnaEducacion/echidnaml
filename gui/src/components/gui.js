@@ -13,8 +13,8 @@ export class EchidnaMLGUI extends LitElement {
     static properties = {
         screen: { type: String },
         echidnaStatus: { type: Number },
-        echidnaHasBeenDisconnectedModalVisible: { type: Boolean },
-        echidnaNotFoundVisible: { type: Boolean },
+        echidnaHasBeenDisconnectedModalVisible: { type: Number },
+        echidnaNotFoundVisible: { type: Number },
         notificationEchidnaConnectingVisible: { type: Number }        
     }
 
@@ -23,8 +23,8 @@ export class EchidnaMLGUI extends LitElement {
         this.screen = 'home';
         this.version = pjson.version;
         this.echidnaStatus = null;
-        this.echidnaHasBeenDisconnectedModalVisible = false;
-        this.echidnaNotFoundVisible = false;
+        this.echidnaHasBeenDisconnectedModalVisible = 0;
+        this.echidnaNotFoundVisible = 0;
         this.notificationEchidnaConnectingVisible = 1;
         updateWhenLocaleChanges(this);
     }
@@ -49,9 +49,9 @@ export class EchidnaMLGUI extends LitElement {
             console.log("status received");
             this.echidnaStatus = value;
             if (value == -1) {
-                this.echidnaHasBeenDisconnectedModalVisible = true;
+                this.echidnaHasBeenDisconnectedModalVisible = 1;
             } else if (value == 0) {
-                this.echidnaNotFoundVisible = true;
+                this.echidnaNotFoundVisible = 1;
             }
             
             this.notificationEchidnaConnectingVisible = 0;
@@ -108,14 +108,14 @@ export class EchidnaMLGUI extends LitElement {
     </div>
 
     <echidnaml-modal-message
-        ?visible=${this.echidnaNotFoundVisible}
+        visible=${this.echidnaNotFoundVisible}
         summary="${msg('Attention!')}",
         description="${msg('Attention! You haven\'t connected an Echidna board to the USB port. You can continue to use LearningML and Scratch, but Echidna blocks won\'t work. To use the board you must connect it and restart the app.')}"
     >
     </echidnaml-modal-message>
 
     <echidnaml-modal-message
-        ?visible=${this.echidnaHasBeenDisconnectedModalVisible}
+        visible=${this.echidnaHasBeenDisconnectedModalVisible}
         summary="${msg('Attention!')}",
         description="${msg('Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won\'t work. To use the board again you must reconnect it and restart the app.')}"
     >
