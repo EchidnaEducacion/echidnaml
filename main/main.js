@@ -185,36 +185,7 @@ function createWindow() {
 
         ipcMain.on('exit', () => {
           app.quit();
-        });
-
-        ipcMain.on('open-scratch-window', (e, value) => {
-          console.log("open-scratch-window");
-          homeWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=app`);
-          // homeWindow.loadFile(path.join(__dirname, '../lit/dist/index.html?screen=app'))
-          //   .then(() => {
-          //     homeWindow.webContents.send('switch-app',
-          //       {
-          //         app: 'scratch',
-          //         echidnalinkOn: value,
-          //         echidnalinHaveBeenDisconnected: echidnalinHaveBeenDisconnected,
-          //         size: homeWindow.getSize()
-          //       });
-          //   });
-        });
-
-        ipcMain.on('open-lml-window', (e, value) => {
-          console.log("open-lml-window");
-          homeWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=app`);
-          // homeWindow.loadFile(path.join(__dirname, '../lit/dist/index.html?screen=app'))
-          //   .then(() => {
-          //     homeWindow.webContents.send('switch-app', {
-          //       app: 'lml',
-          //       echidnalinkOn: value,
-          //       echidnalinHaveBeenDisconnected: echidnalinHaveBeenDisconnected,
-          //       size: homeWindow.getSize()
-          //     });
-          //   })
-        });
+        });        
 
         ipcMain.on('connect-echidna', () => {
           console.log("event connect-echidna");
