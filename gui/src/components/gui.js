@@ -15,7 +15,7 @@ export class EchidnaMLGUI extends LitElement {
         echidnaStatus: { type: Number },
         echidnaHasBeenDisconnectedModalVisible: { type: Number },
         echidnaNotFoundVisible: { type: Number },
-        notificationEchidnaConnectingVisible: { type: Number }        
+        notificationEchidnaConnectingVisible: { type: Number }
     }
 
     constructor() {
@@ -53,7 +53,7 @@ export class EchidnaMLGUI extends LitElement {
             } else if (value == 0) {
                 this.echidnaNotFoundVisible = 1;
             }
-            
+
             this.notificationEchidnaConnectingVisible = 0;
         });
     }
@@ -139,21 +139,12 @@ export class EchidnaMLGUI extends LitElement {
             style="display: none; width:100%; height:100%; border: none; float: left;"></iframe>
     </div>
 
-    <div id="echidnaHasBeenDisconnected" hidden class="modal">
-        <div class="modal-background"></div>
-        <div class="modal-card">
-            <header class="modal-card-head">
-                <p class="modal-card-title">¡¡ATENCIÓN!!</p>
-                <button id="buttonCloseEchidnaHasBeenDisconnected" class="delete" aria-label="close"></button>
-            </header>
-            <section class="modal-card-body">
-                ¡Atención! La placa se ha desconectado. Puedes seguir usando LearningML y
-                    Scratch, pero los bloques Echidna no funcionarán. Para usar la placa de nuevo debes
-                    volver a conectar la placa y reiniciar la aplicación.
-            </section>
-                        
-        </div>
-    </div>
+    <echidnaml-modal-message
+        visible=${this.echidnaHasBeenDisconnectedModalVisible}
+        summary="${msg('Attention!')}",
+        description="${msg('Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won\'t work. To use the board again you must reconnect it and restart the app.')}"
+    >
+    </echidnaml-modal-message>
     
 </div>        
         `
