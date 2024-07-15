@@ -32,6 +32,10 @@ export class EchidnaMLGUI extends LitElement {
     connectedCallback() {
         super.connectedCallback();
 
+        this.windowHeight = `${parseInt(0.85 * window.innerHeight)}px`;
+
+        console.log(this.windowHeight);
+
         const url = new URL(window.location.href);
         const params = new URLSearchParams(url.search);
         const screen = params.get('screen');
@@ -56,6 +60,7 @@ export class EchidnaMLGUI extends LitElement {
 
             this.notificationEchidnaConnectingVisible = 0;
         });
+        
     }
 
     homeTemplate() {
@@ -139,12 +144,19 @@ export class EchidnaMLGUI extends LitElement {
         </div>     
     </div>
     
-    <div id="blockApp" class="block">
+    <div id="blockApp" style="height: ${this.windowHeight};" class="block">
         <iframe ?hidden=${this.scratchVisible} title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch"
             style="width:100%; height:100%; border: none; float: left;"></iframe>
         <iframe ?hidden=${!this.scratchVisible} title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor"
             style="display: none; width:100%; height:100%; border: none; float: left;"></iframe>
     </div>
+
+    <echidnaml-modal-message
+        visible=${this.echidnaNotFoundVisible}
+        summary="${msg('Attention!')}",
+        description="${msg('Attention! You haven\'t connected an Echidna board to the USB port. You can continue to use LearningML and Scratch, but Echidna blocks won\'t work. To use the board you must connect it and restart the app.')}"
+    >
+    </echidnaml-modal-message>
 
     <echidnaml-modal-message
         visible=${this.echidnaHasBeenDisconnectedModalVisible}
