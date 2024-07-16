@@ -50,7 +50,17 @@ export class EchidnaMLGUI extends LitElement {
                 return;
             }
             this.screen = 'app';
-            this.scratchVisible = (event.detail == 'scratch');
+            this.scratchVisible = event.detail == 'scratch';
+        });
+
+        this.addEventListener("modal-closed", event =>{
+            if(event.detail == 'echidnaNotFound'){
+                this.echidnaNotFoundVisible = 0;
+            }
+
+            if(event.detail == 'echidnaHasBeenDisconnected'){
+                this.echidnaHasBeenDisconnectedModalVisible = 0;
+            }
         });
         
 
@@ -118,6 +128,7 @@ export class EchidnaMLGUI extends LitElement {
     </div>
 
     <echidnaml-modal-message
+        name="echidnaNotFound"
         visible=${this.echidnaNotFoundVisible}
         summary="${msg('Attention!')}",
         description="${msg('Attention! You haven\'t connected an Echidna board to the USB port. You can continue to use LearningML and Scratch, but Echidna blocks won\'t work. To use the board you must connect it and restart the app.')}"
@@ -125,6 +136,7 @@ export class EchidnaMLGUI extends LitElement {
     </echidnaml-modal-message>
 
     <echidnaml-modal-message
+        name="echidnaHasBeenDisconnected"
         visible=${this.echidnaHasBeenDisconnectedModalVisible}
         summary="${msg('Attention!')}",
         description="${msg('Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won\'t work. To use the board again you must reconnect it and restart the app.')}"
@@ -159,6 +171,7 @@ export class EchidnaMLGUI extends LitElement {
     </div>
 
     <echidnaml-modal-message
+        name="echidnaNotFound"
         visible=${this.echidnaNotFoundVisible}
         summary="${msg('Attention!')}",
         description="${msg('Attention! You haven\'t connected an Echidna board to the USB port. You can continue to use LearningML and Scratch, but Echidna blocks won\'t work. To use the board you must connect it and restart the app.')}"
@@ -166,6 +179,7 @@ export class EchidnaMLGUI extends LitElement {
     </echidnaml-modal-message>
 
     <echidnaml-modal-message
+        name="echidnaHasBeenDisconnected"
         visible=${this.echidnaHasBeenDisconnectedModalVisible}
         summary="${msg('Attention!')}",
         description="${msg('Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won\'t work. To use the board again you must reconnect it and restart the app.')}"

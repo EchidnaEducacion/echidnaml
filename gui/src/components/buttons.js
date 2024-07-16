@@ -18,9 +18,7 @@ export class EchidnaMLButtons extends LitElement {
         window.electron.send('exit');
     }
 
-    openFrame(frame) {
-        console.log("Send event open-frame");
-        console.log(frame);
+    openFrame(frame) {        
         const event = new CustomEvent('show-app', {
             bubbles: true,
             composed: true,
