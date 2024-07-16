@@ -4,8 +4,6 @@ const { app,
   screen,
   protocol,
   systemPreferences,
-  Menu,
-  Tray,
   Notification,
   ipcMain,
   globalShortcut
@@ -18,7 +16,7 @@ const { startWebServer } = require('./startWebServer');
 
 const PORT = 12653;
 const OPEN_DEV_TOOLS = false;
-const splashTimeout = 3000;
+const splashTimeout = 0;
 let webServerRunning = false;
 let echidnalinkOn = false;
 let echidnalinHaveBeenDisconnected = false;
@@ -35,24 +33,11 @@ function startEchidnaLink(w) {
     return;
   }
 
-  const iconPath = path.join(__dirname, '../images/echidna_40_24.png');
-  const trayIcon = nativeImage.createFromPath(iconPath);
-
-  tray = new Tray(trayIcon);
-
-  const contextMenu = Menu.buildFromTemplate([
-    { label: 'EchidnaLink v1.3.0' },
-    { type: 'separator' },
-    { label: 'Salir', click() { app.quit() } },
-  ])
-
   echidnalink.startLink(tray).then(elink => {
     elink.board.on('fail', (e) => {
       console.log("Error al iniciar el link, posiblemente la placa no esté conectada: " + e.message);
     });
 
-    tray.setToolTip('EchidnaLink activo');
-    tray.setContextMenu(contextMenu);
     elink.board.on('fail', () => {
       showConnectionError();
     });
@@ -77,8 +62,6 @@ function startEchidnaLink(w) {
     elink.board.on('ready', () => {
       echidnalinkOn = true;
       w.webContents.send('echidnalink-status', 1);
-      tray.setToolTip('EchidnaLink activo');
-      tray.setContextMenu(contextMenu);
     });
   });
 
