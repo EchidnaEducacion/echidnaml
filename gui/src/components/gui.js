@@ -44,11 +44,7 @@ export class EchidnaMLGUI extends LitElement {
         const screen = params.get('screen');
         this.screen = screen;
 
-        this.addEventListener("show-app", event => {
-            if(this.notificationEchidnaConnectingVisible){
-                alert(msg('Please, wait until board status is resolved'));
-                return;
-            }
+        this.addEventListener("show-app", event => {                    
             this.screen = 'app';
             this.scratchVisible = event.detail == 'scratch';
         });
@@ -91,8 +87,11 @@ export class EchidnaMLGUI extends LitElement {
                     <echidnaml-connection-progress visible=${this.notificationEchidnaConnectingVisible}>
                     </echidnaml-connection-progress>
                 </div>                
-                <div class="column has-text-right is-one-fifth">                    
-                    <echidnaml-buttons></echidnaml-buttons>                     
+                <div class="column is-one-fifth">                    
+                    <div class="block is-pulled-right">
+                        <echidnaml-buttons></echidnaml-buttons>
+                    </div>
+                                         
                 </div>
             </div>
 

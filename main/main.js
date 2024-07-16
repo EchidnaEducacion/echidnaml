@@ -23,8 +23,6 @@ let webServerRunning = false;
 let echidnalinkOn = false;
 let echidnalinHaveBeenDisconnected = false;
 let tray = null;
-let elink = null;
-
 
 function startEchidnaLink(w) {
   console.log(`uno: ${echidnalinkOn}`);
