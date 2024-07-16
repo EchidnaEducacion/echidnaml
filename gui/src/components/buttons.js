@@ -19,7 +19,9 @@ export class EchidnaMLButtons extends LitElement {
     }
 
     openFrame(frame) {
-        const event = new CustomEvent('open-frame', {
+        console.log("Send event open-frame");
+        console.log(frame);
+        const event = new CustomEvent('show-app', {
             bubbles: true,
             composed: true,
             detail: frame

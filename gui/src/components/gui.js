@@ -7,6 +7,7 @@ import "./status";
 import "./connetion-progress";
 import "./app-card";
 import "./modal-message";
+import { classMap } from 'lit/directives/class-map.js';
 
 export class EchidnaMLGUI extends LitElement {
 
@@ -15,7 +16,8 @@ export class EchidnaMLGUI extends LitElement {
         echidnaStatus: { type: Number },
         echidnaHasBeenDisconnectedModalVisible: { type: Number },
         echidnaNotFoundVisible: { type: Number },
-        notificationEchidnaConnectingVisible: { type: Number }
+        notificationEchidnaConnectingVisible: { type: Number },
+        scratchVisible: { type: Boolean }
     }
 
     constructor() {
@@ -26,6 +28,7 @@ export class EchidnaMLGUI extends LitElement {
         this.echidnaHasBeenDisconnectedModalVisible = 0;
         this.echidnaNotFoundVisible = 0;
         this.notificationEchidnaConnectingVisible = 1;
+        this.scratchVisible = true;
         updateWhenLocaleChanges(this);
     }
 
@@ -41,13 +44,15 @@ export class EchidnaMLGUI extends LitElement {
         const screen = params.get('screen');
         this.screen = screen;
 
-        this.addEventListener("show-app", e => {
+        this.addEventListener("show-app", event => {
+            if(this.notificationEchidnaConnectingVisible){
+                alert(msg('Please, wait until board status is resolved'));
+                return;
+            }
             this.screen = 'app';
+            this.scratchVisible = (event.detail == 'scratch');
         });
-
-        this.addEventListener("open-frame", frame => {
-            this.scratchVisible = (frame == 'scratch');
-        })
+        
 
         window.electron.receive('echidnalink-status', (value) => {
             console.log("status received");
@@ -145,10 +150,12 @@ export class EchidnaMLGUI extends LitElement {
     </div>
     
     <div id="blockApp" style="height: ${this.windowHeight};" class="block">
-        <iframe ?hidden=${this.scratchVisible} title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch"
-            style="width:100%; height:100%; border: none; float: left;"></iframe>
-        <iframe ?hidden=${!this.scratchVisible} title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor"
-            style="display: none; width:100%; height:100%; border: none; float: left;"></iframe>
+        <iframe title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch"
+            style="width:100%; height:100%; border: none; float: left;"
+            class="${classMap({"hidden-iframe": !this.scratchVisible})}"></iframe>
+        <iframe title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor"
+            style="width:100%; height:100%; border: none; float: left;"
+            class="${classMap({"hidden-iframe": this.scratchVisible})}"></iframe>
     </div>
 
     <echidnaml-modal-message
