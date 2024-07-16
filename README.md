@@ -114,7 +114,7 @@ npm run dev
 ```
 Esta instrucción inicia el servidor de desarrollo de `vite`. 
 
-Hemos añadido el fichero `vite.config.js` con el código necesario para que la raíz del proyecto sea el directorio `gui`.
+Hemos añadido el fichero `vite.config.js` con el código necesario para que la raíz del proyecto `lit-dev` sea el directorio `gui`.
 
 Por otro lado, cuando vayamos a trabajar en el proyecto principal lanzaremos la aplicación como siempre, es decir:
 

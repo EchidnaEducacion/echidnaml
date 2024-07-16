@@ -18,7 +18,7 @@ const { startWebServer } = require('./startWebServer');
 
 const PORT = 12653;
 const OPEN_DEV_TOOLS = false;
-const splashTimeout = 0;
+const splashTimeout = 3000;
 let webServerRunning = false;
 let echidnalinkOn = false;
 let echidnalinHaveBeenDisconnected = false;
@@ -172,7 +172,7 @@ function createWindow() {
           alwaysOnTop: true
         });
 
-        splash.loadFile(path.join(__dirname, '../renderer/splash.html'));
+        splash.loadFile(path.join(__dirname, '../gui/splash.html'));
         splash.center();
 
         setTimeout(() => {
