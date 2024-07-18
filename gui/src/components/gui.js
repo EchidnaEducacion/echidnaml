@@ -17,7 +17,8 @@ export class EchidnaMLGUI extends LitElement {
         echidnaHasBeenDisconnectedModalVisible: { type: Number },
         echidnaNotFoundVisible: { type: Number },
         notificationEchidnaConnectingVisible: { type: Number },
-        scratchVisible: { type: Boolean }
+        scratchVisible: { type: Boolean },
+        locale: { type: Boolean }
     }
 
     constructor() {
@@ -29,6 +30,7 @@ export class EchidnaMLGUI extends LitElement {
         this.echidnaNotFoundVisible = 0;
         this.notificationEchidnaConnectingVisible = 1;
         this.scratchVisible = true;
+        this.locale = 'en';
         updateWhenLocaleChanges(this);
     }
 
@@ -44,21 +46,25 @@ export class EchidnaMLGUI extends LitElement {
         const screen = params.get('screen');
         this.screen = screen;
 
-        this.addEventListener("show-app", event => {                    
+        this.addEventListener("show-app", event => {
             this.screen = 'app';
             this.scratchVisible = event.detail == 'scratch';
         });
 
-        this.addEventListener("modal-closed", event =>{
-            if(event.detail == 'echidnaNotFound'){
+        this.addEventListener("modal-closed", event => {
+            if (event.detail == 'echidnaNotFound') {
                 this.echidnaNotFoundVisible = 0;
             }
 
-            if(event.detail == 'echidnaHasBeenDisconnected'){
+            if (event.detail == 'echidnaHasBeenDisconnected') {
                 this.echidnaHasBeenDisconnectedModalVisible = 0;
             }
         });
-        
+
+        this.addEventListener("locale-changed", event => {
+            this.locale = event.detail;
+            this.requestUpdate();
+        });
 
         window.electron.receive('echidnalink-status', (value) => {
             console.log("status received");
@@ -71,7 +77,7 @@ export class EchidnaMLGUI extends LitElement {
 
             this.notificationEchidnaConnectingVisible = 0;
         });
-        
+
     }
 
     homeTemplate() {
@@ -161,12 +167,12 @@ export class EchidnaMLGUI extends LitElement {
     </div>
     
     <div id="blockApp" style="height: ${this.windowHeight};" class="block">
-        <iframe title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch"
+        <iframe title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch/?locale=${this.locale}"
             style="width:100%; height:100%; border: none; float: left;"
-            class="${classMap({"hidden-iframe": !this.scratchVisible})}"></iframe>
-        <iframe title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor"
+            class="${classMap({ "hidden-iframe": !this.scratchVisible })}"></iframe>
+        <iframe title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor/?locale=${this.locale}"
             style="width:100%; height:100%; border: none; float: left;"
-            class="${classMap({"hidden-iframe": this.scratchVisible})}"></iframe>
+            class="${classMap({ "hidden-iframe": this.scratchVisible })}"></iframe>
     </div>
 
     <echidnaml-modal-message

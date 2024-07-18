@@ -23,6 +23,11 @@ export class LanguageMenu extends LitElement {
         url.searchParams.set('locale', newLocale);
         window.history.pushState(null, '', url.toString());
         setLocaleFromUrl();
+
+        this.dispatchEvent(new CustomEvent('locale-changed', {
+          bubbles: true,
+          detail: newLocale
+      }));
     }
 }
 
