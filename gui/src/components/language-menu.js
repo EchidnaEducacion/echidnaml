@@ -7,6 +7,13 @@ const localeNames = {
   en: 'English',
   'es': 'Español',
   'ca': 'Catalá',
+  'gl': 'Galego',
+  'eu': 'Euskara',
+  'it': 'Italiano',
+  'de': 'Deutsch',
+  'el': 'Ελληνικά',
+  'pt': 'Português',
+  'nl': 'Nederlands'
 };
 
 export class LanguageMenu extends LitElement {

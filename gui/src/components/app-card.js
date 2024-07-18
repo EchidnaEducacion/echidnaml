@@ -19,9 +19,9 @@ export class EchidnaMLAppCard extends LitElement {
         this.echidnaStatus = 0;
         this.icon = null;
         this.screen = null;
-        this.summary = "Summary text"
-        this.description = "Description text";
-        this.buttonText = "Button text;"
+        this.summary = msg("Summary text")
+        this.description = msg("Description text");
+        this.buttonText = msg("Button text");
         updateWhenLocaleChanges(this);
     }
 
@@ -38,7 +38,7 @@ export class EchidnaMLAppCard extends LitElement {
 <div class="card">
     <header class="card-header is-primary bg-color-echidna">
         <p class="card-header-title is-centered">
-            <span class="color-blanco m-3">${msg(this.summary)}</span>
+            <span class="color-blanco m-3">${this.summary}</span>
             <echidnaml-status ?hidden=${!this.showEchidnaStatus} echidnaStatus=${this.echidnaStatus}></echidnaml-status>            
         </p>
         
@@ -49,7 +49,7 @@ export class EchidnaMLAppCard extends LitElement {
     </div>
     <div class="card-content">
         <div class="content">
-            ${msg(this.description)}
+            ${this.description}
         </div>
     </div>
 
@@ -59,7 +59,7 @@ export class EchidnaMLAppCard extends LitElement {
             <span class="icon">
                 <i class="fa-solid fa-right-to-bracket"></i>
             </span>
-            <span class="color-blanco">${msg(this.buttonText)}</span>
+            <span class="color-blanco">${this.buttonText}</span>
         </button>
     </footer>
 </div>

@@ -15,8 +15,8 @@ export class EchidnaMLModalMessage extends LitElement {
         super();
         this.name = "";
         this.visible = 0;
-        this.summary = "HELLO!";
-        this.description = "How are you?";
+        this.summary = msg("HELLO!");
+        this.description = msg("How are you?");
         updateWhenLocaleChanges(this);
     }
 
@@ -41,7 +41,7 @@ export class EchidnaMLModalMessage extends LitElement {
             <button @click="${ this.closeModal }" class="delete" aria-label="close"></button>
         </header>
         <section class="modal-card-body">
-            ${msg(this.description)}
+            ${this.description}
         </section>
                     
     </div>

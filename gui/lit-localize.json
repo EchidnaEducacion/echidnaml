@@ -1,7 +1,17 @@
 {
   "$schema": "https://raw.githubusercontent.com/lit/lit/main/packages/localize-tools/config.schema.json",
   "sourceLocale": "en",
-  "targetLocales": ["es", "ca"],
+  "targetLocales": [
+    "es",
+    "ca",
+    "gl",
+    "eu",
+    "it",
+    "de",
+    "el",
+    "pt",
+    "nl"
+  ],
   "inputFiles": [
     "src/**/*.js"
   ],

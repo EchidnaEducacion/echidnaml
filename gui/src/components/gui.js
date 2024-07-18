@@ -110,9 +110,9 @@ export class EchidnaMLGUI extends LitElement {
                     echidnaStatus=${this.echidnaStatus}
                     icon="./images/Icono_Echidna_sc.png"
                     screen="scratch"
-                    summary="Code with EchidnaScratch"
-                    description="Program an app with EchidnaScratch. You can use all the Scratch blocks and, In addition the special blocks to control the Echidna board and the LearningML blocks to use the Artificial Intelligence models built with the Machine Learning editor."
-                    buttonText="Open EchidnaScratch"
+                    summary=${msg("Code with EchidnaScratch")}
+                    description=${msg("Program an app with EchidnaScratch. You can use all the Scratch blocks and, In addition the special blocks to control the Echidna board and the LearningML blocks to use the Artificial Intelligence models built with the Machine Learning editor.")}
+                    buttonText=${msg("Open EchidnaScratch")}
                     >
                 </echidnaml-app-card>               
             </div>
@@ -120,9 +120,9 @@ export class EchidnaMLGUI extends LitElement {
                 <echidnaml-app-card                    
                     icon="./images/Icono_Echidna_ML.png"
                     screen="lml"
-                    summary="Machine Learning Models"
-                    description="Build machine learning models capable of recognizing text, images, and assemblies Numerical. In addition, with EchidnaScratch, you can program an application that uses the AI that you have built. You can even combine it to control the Echidna plaque."
-                    buttonText="Open LearningML"
+                    summary=${msg("Machine Learning Models")}
+                    description=${msg("Build machine learning models capable of recognizing text, images, and assemblies Numerical. In addition, with EchidnaScratch, you can program an application that uses the AI that you have built. You can even combine it to control the Echidna plaque.")}
+                    buttonText=${msg("Open LearningML")}
                     >
                 </echidnaml-app-card>
                 

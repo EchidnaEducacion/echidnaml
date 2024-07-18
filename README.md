@@ -72,9 +72,7 @@ Para construir ejecutables/instalables, hay que ejecutar los siguientes comandos
 cada plataforma. Es decir, para construir los ejecutables de Linux, hay que lanzarlos desde una plataforma Linux, y lo mismo para los demás.
 
 ```bash
-
-# npm run dist
-
+npm run dist
 ```
 
 Para construir el paquete deb en Linux hay que instalar `binutils` y para construir el paquete rpm hay que instalar `rpm`.
@@ -129,3 +127,25 @@ Finalmente para construir la aplicación, desde el directorio raíz se hace:
 ```bash
 npm run dist
 ```
+
+# Traducciones
+
+En el archivo `gui/lit-localize.json` se configura el sistema de traducción. Lo importante es el `targetLocales`, donde se especifica en un array los idiomas a los que se traducirá la aplicación.
+
+Para construir los archivos xliff hay que colocarse en el directorio `gui` y ejecutar el comando:
+
+```bash
+../node_modules/.bin/lit-localize extract
+```
+
+Que genera la carpeta `gui/xliff` con los archivos de traducción. Se editan estos ficheros con las traducciones correspondientes. 
+
+>Atención: La instrucción `../node_modules/.bin/lit-localize extract` vuelve a generar los ficheros xliff, por tanto si se habían editado se perderán las traducciones.
+
+A continuación se generán los archivos javascript que usa la aplicación para traducir lanzando el comando:
+
+```bash
+./node_modules/.bin/lit-localize build 
+```
+
+Referencia: https://lit.dev/docs/localization/overview/
