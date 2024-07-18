@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+<file target-language="el" source-language="en" original="lit-localize-inputs" datatype="plaintext">
+<body>
+<trans-unit id="sfb149537c1cb624a">
+  <source>Summary text</source>
+  <target>Κείμενο σύνοψης</target>
+</trans-unit>
+<trans-unit id="sdcc209984f6a313c">
+  <source>Description text</source>
+  <target>Κείμενο περιγραφής</target>
+</trans-unit>
+<trans-unit id="sbba25f7b32fdf484">
+  <source>Button text</source>
+  <target>Κείμενο κουμπιού</target>
+</trans-unit>
+<trans-unit id="se588b8a657c5bff2">
+  <source>Code with EchidnaScratch</source>
+  <target>Κωδικοποίηση με EchidnaScratch</target>
+</trans-unit>
+<trans-unit id="s122c4e6c8ff0ed45">
+  <source>Exit</source>
+  <target>Έξοδος</target>
+</trans-unit>
+<trans-unit id="sc21c6f2cee6c4dcd">
+  <source>Connecting with echidna board</source>
+  <target>Σύνδεση με το Echidna board</target>
+</trans-unit>
+<trans-unit id="s4ddad532bd732b3a">
+  <source>Echidna board disconnected</source>
+  <target>Το Echidna board αποσυνδέθηκε</target>
+</trans-unit>
+<trans-unit id="s0d2ed075a6af1f60">
+  <source>Echidna board connected</source>
+  <target>Το Echidna board συνδέθηκε</target>
+</trans-unit>
+<trans-unit id="sb9f5454d67a0d8fe">
+  <source>HELLO!</source>
+  <target>ΓΕΙΑ ΣΟΥ!</target>
+</trans-unit>
+<trans-unit id="sad232adbc983f521">
+  <source>How are you?</source>
+  <target>Πώς είσαι;</target>
+</trans-unit>
+<trans-unit id="s0b858f421b8a2f85">
+  <source>Welcome to EchidnaML</source>
+  <target>Καλώς ήρθατε στο EchidnaML</target>
+</trans-unit>
+<trans-unit id="s4eb0f83d4f9b049c">
+  <source>EchidaScracth and LearningML in your computer</source>
+  <target>EchidaScratch και LearningML στον υπολογιστή σας</target>
+</trans-unit>
+<trans-unit id="sb51e5a2f0b58272e">
+  <source>Program an app with EchidnaScratch. You can use all the Scratch blocks and, In addition the special blocks to control the Echidna board and the LearningML blocks to use the Artificial Intelligence models built with the Machine Learning editor.</source>
+  <target>Προγραμματίστε μια εφαρμογή με το EchidnaScratch. Μπορείτε να χρησιμοποιήσετε όλους τους μπλοκ Scratch και, επιπλέον, τα ειδικά μπλοκ για να ελέγξετε το Echidna board και τα μπλοκ LearningML για να χρησιμοποιήσετε τα μοντέλα Τεχνητής Νοημοσύνης που δημιουργήθηκαν με τον επεξεργαστή Machine Learning.</target>
+</trans-unit>
+<trans-unit id="s848ccd308b21ef25">
+  <source>Open EchidnaScratch</source>
+  <target>Ανοίξτε το EchidnaScratch</target>
+</trans-unit>
+<trans-unit id="s34cc50d4fc10b726">
+  <source>Machine Learning Models</source>
+  <target>Μοντέλα Machine Learning</target>
+</trans-unit>
+<trans-unit id="sb6164b67593248b7">
+  <source>Build machine learning models capable of recognizing text, images, and assemblies Numerical. In addition, with EchidnaScratch, you can program an application that uses the AI that you have built. You can even combine it to control the Echidna plaque.</source>
+  <target>Δημιουργήστε μοντέλα machine learning που μπορούν να αναγνωρίζουν κείμενο, εικόνες και αριθμητικές συναρμολογήσεις. Επιπλέον, με το EchidnaScratch, μπορείτε να προγραμματίσετε μια εφαρμογή που χρησιμοποιεί την ΤΝ που έχετε δημιουργήσει. Μπορείτε ακόμη να τα συνδυάσετε για να ελέγξετε την πλακέτα Echidna.</target>
+</trans-unit>
+<trans-unit id="sb2a256842ef0e708">
+  <source>Open LearningML</source>
+  <target>Ανοίξτε το LearningML</target>
+</trans-unit>
+<trans-unit id="sa4813e49fcbbb268">
+  <source>Attention!</source>
+  <target>Προσοχή!</target>
+</trans-unit>
+<trans-unit id="sc0cbb95788042338">
+  <source>Attention! You haven't connected an Echidna board to the USB port. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board you must connect it and restart the app.</source>
+  <target>Προσοχή! Δεν έχετε συνδέσει το Echidna board στη θύρα USB. Μπορείτε να συνεχίσετε να χρησιμοποιείτε το LearningML και το Scratch, αλλά τα μπλοκ Echidna δεν θα λειτουργούν. Για να χρησιμοποιήσετε το board, πρέπει να το συνδέσετε και να επανεκκινήσετε την εφαρμογή.</target>
+</trans-unit>
+<trans-unit id="s8abb00054c5b4954">
+  <source>Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board again you must reconnect it and restart the app.</source>
+  <target>Προσοχή! Το board έχει αποσυνδεθεί. Μπορείτε να συνεχίσετε να χρησιμοποιείτε το LearningML και το Scratch, αλλά τα μπλοκ Echidna δεν θα λειτουργούν. Για να χρησιμοποιήσετε ξανά το board, πρέπει να το επανασυνδέσετε και να επανεκκινήσετε την εφαρμογή.</target>
+</trans-unit>
+</body>
+</file>
+</xliff>
