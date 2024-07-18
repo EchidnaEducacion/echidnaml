@@ -16,7 +16,6 @@ const { startWebServer } = require('./startWebServer');
 
 const PORT = 12653;
 const OPEN_DEV_TOOLS = false;
-const splashTimeout = 0;
 let webServerRunning = false;
 let echidnalinkOn = false;
 let echidnalinHaveBeenDisconnected = false;
@@ -147,26 +146,13 @@ function createWindow() {
           })
         });
 
-        const splash = new BrowserWindow({
-          width: 600,
-          height: 700,
-          transparent: true,
-          frame: false,
-          alwaysOnTop: true
-        });
+        homeWindow.show()
+        startEchidnaLink(homeWindow);
 
-        splash.loadFile(path.join(__dirname, '../gui/splash.html'));
-        splash.center();
-
-        setTimeout(() => {
-          splash.close()
-          homeWindow.show()
-          startEchidnaLink(homeWindow);
-        }, splashTimeout)
 
         ipcMain.on('exit', () => {
           app.quit();
-        });        
+        });
 
         ipcMain.on('connect-echidna', () => {
           console.log("event connect-echidna");
