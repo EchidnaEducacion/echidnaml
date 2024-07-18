@@ -9,7 +9,6 @@ const { app,
   globalShortcut
 } = require('electron');
 const { echidnalink } = require('echidnalink-lib');
-const nativeImage = require('electron').nativeImage;
 const path = require('path');
 const { startWebServer } = require('./startWebServer');
 
