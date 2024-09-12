@@ -12,3 +12,8 @@ Versión 1.0.8 - 2024-09-12
 - Se incorpora internacionalización a 10 lenguajes
 - Se optimiza la interfaz de usuario usando el framework `lit` en sustitución de los ficheros HTML/javascript originales
 - Se simplifica la estructura del código para una mejor mantenibilidad y rendimiento.
+
+Versión 1.0.9 - 2024-09-12
+--------------------------------
+
+- Se arregla problema con echidnalink-lib cuando no se detecta la placa

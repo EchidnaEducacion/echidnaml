@@ -18,7 +18,6 @@ const OPEN_DEV_TOOLS = false;
 let webServerRunning = false;
 let echidnalinkOn = false;
 let echidnalinHaveBeenDisconnected = false;
-let tray = null;
 
 function startEchidnaLink(w) {
   console.log(`uno: ${echidnalinkOn}`);
@@ -31,7 +30,7 @@ function startEchidnaLink(w) {
     return;
   }
 
-  echidnalink.startLink(tray).then(elink => {
+  echidnalink.startLink().then(elink => {
     elink.board.on('fail', (e) => {
       console.log("Error al iniciar el link, posiblemente la placa no esté conectada: " + e.message);
     });
