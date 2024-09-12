@@ -6,9 +6,9 @@ Arreglado:
 - Se ha solucionado el problema de conexión de la placa Echidna con algunos equipos Windows.
 
 
-Versión 1.0.8 - 2024-XX-XX
+Versión 1.0.8 - 2024-09-12
 --------------------------------
 
 - Se incorpora internacionalización a 10 lenguajes
 - Se optimiza la interfaz de usuario usando el framework `lit` en sustitución de los ficheros HTML/javascript originales
-- Se simplificar la estructura del código para una mejor mantenibilidad y rendimiento.
+- Se simplifica la estructura del código para una mejor mantenibilidad y rendimiento.
