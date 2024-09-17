@@ -4,7 +4,7 @@ La estrategia para convertir LML en una aplicación de escritorio es la siguient
 
 1. Construir el paquete lml-editor (https://gitlab.com/lml-corp/lml-editor rama dev, usar node v14.21.3) 
 
-2. Construir el paquete lml-scratch (https://gitlab.com/lml-corp/lml-scratch-gui, https://gitlab.com/lml-corp/lml-scratch-vm rama dev, https://gitlab.com/lml-corp/lml-scratch-l10n rama main, usar node v14.21.3)
+2. Construir el paquete lml-scratch (https://gitlab.com/lml-corp/lml-scratch-gui, https://gitlab.com/lml-corp/lml-scratch-vm rama `echidnaml`, https://gitlab.com/lml-corp/lml-scratch-l10n rama main, usar node v14.21.3)
 
 3. El archivo main.js de electron se encarga de abrir un servidor que escucha en el puerto 12653.
 
