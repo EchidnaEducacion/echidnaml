@@ -18,8 +18,23 @@ function selectSerialPort() {
 
 }
 
-function startLink(tray) {
+function startBoard(io) {
 
+    return selectSerialPort().then(port => {
+
+        let board;
+        if (port != undefined) {
+            console.log(port);
+            board = new EchidnaBoard.EchidnaBoard(io, port);
+        }
+
+        return board;
+
+    });
+
+}
+
+function startWebSocket() {
     const httpPort = 12652;
     const httpServer = http.createServer();
     const io = new Server(httpServer, {
@@ -30,20 +45,9 @@ function startLink(tray) {
     });
 
     httpServer.listen(httpPort);
-    console.log(`Server listening on http://localhost:${httpPort}`);
-
-    return selectSerialPort().then(port => {
-                
-        let board;
-        if(port != undefined){
-            console.log(port);
-            board = new EchidnaBoard.EchidnaBoard(io, tray, port);            
-        }
-
-        return board;
-        
-    });
-
+    console.log(`WebSocket Server listening on http://localhost:${httpPort}`);
+    
+    return io;
 }
 
-exports.echidnalink = { startLink }
+exports.echidnalink = { startBoard, startWebSocket }

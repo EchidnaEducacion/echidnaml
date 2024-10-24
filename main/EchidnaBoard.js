@@ -49,29 +49,6 @@ const ANALOG_PINS = {
     a7: '7'
 }
 
-function fail(e) {
-    let m = (e.message == 'No connected device found') ?
-        TEXTS.NOT_CONNECTED : e
-    let n = new Notification({
-        title: TEXTS.ERROR,
-        body: m
-    });
-    if (this.tray != null) {
-        this.tray.destroy();
-    }
-
-    n.show();
-}
-
-function ready() {
-    // Aquí this es un objeto board
-    console.log('Arduino is ready.');
-    let n = new Notification({
-        title: TEXTS.PERFECT,
-        body: TEXTS.READY
-    });
-    n.show();
-}
 
 function resetEchidna(board) {
     if (!board.isReady) return;
@@ -305,10 +282,7 @@ function define_events(io, board) {
     }
 }
 
-function EchidnaBoard(io, tray, port) {
-    
-
-    this.tray = tray;
+function EchidnaBoard(io, port) {
 
     const serialport = new SerialPort({
         path: port['path'], baudRate: 57600
@@ -325,19 +299,7 @@ function EchidnaBoard(io, tray, port) {
         }, 2000);
 
         console.log('Pin 12 encendido');
-    });
-
-    // this.board = new five.Board(options);
-    // this.board.on("fail", fail.bind(this));
-    // this.board.on("ready", ready.bind(this));
-
-    // this.board.on("close", () => {
-    //     if(this.tray != null){
-    //         this.tray.destroy();
-    //     }
-
-    //     io.close();
-    // });
+    });    
 
     io.on("connection", define_events(io, this.board));
     io.on("disconnect", function () {

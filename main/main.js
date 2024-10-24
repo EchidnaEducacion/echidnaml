@@ -31,12 +31,12 @@ function startEchidnaLink(w) {
     return;
   }
 
-  echidnalink.startLink().then(elink => {
+  let io = echidnalink.startWebSocket()
+  echidnalink.startBoard(io).then(elink => {
 
     if (elink == null) {
       showConnectionError();
     } else {
-      console.log(elink);     
 
       elink.board.on('close', () => {
         console.log("echidnaml: Se ha perdido la conexión con la placa");
