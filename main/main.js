@@ -35,11 +35,12 @@ function startEchidnaLink(w) {
 
     if (elink == null) {
       console.log("NUUUULLLLLL");
-      showConnectionError();
+      setTimeout(() => {showConnectionError();}, 1000);
+      
 
     } else {
       console.log(elink);
-      
+
       elink.board.on('fail', (e) => {
         console.log("Error al iniciar el link, posiblemente la placa no esté conectada: " + e.message);
       });
@@ -141,23 +142,10 @@ function createWindow() {
         homeWindow.on('closed', function () {
           console.log("window closed");
           app.quit();
-        })
+        })        
 
-        homeWindow.webContents.on('did-create-window', (childWindow) => {
-          console.log("did create window");
-          const [homeWindowX, homeWindowY] = homeWindow.getPosition();
-          let x = homeWindowX + 10
-          let y = homeWindowY + 10;
-          childWindow.setPosition(x, y);
-          // Para que se puedan cerrar las ventanas hijas con el aspa
-          childWindow.webContents.on('will-prevent-unload', (e) => {
-            e.preventDefault()
-          })
-        });
-
-        homeWindow.show()
-        startEchidnaLink(homeWindow);
-
+        homeWindow.show()  
+        startEchidnaLink(homeWindow);      
 
         ipcMain.on('exit', () => {
           app.quit();
