@@ -37,7 +37,7 @@ function startLink(tray) {
         let board;
         if(port != undefined){
             console.log(port);
-            board = new EchidnaBoard.EchidnaBoard(io, tray, httpServer, port);            
+            board = new EchidnaBoard.EchidnaBoard(io, tray, port);            
         }
 
         return board;

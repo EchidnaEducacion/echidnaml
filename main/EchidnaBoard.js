@@ -60,7 +60,6 @@ function fail(e) {
         this.tray.destroy();
     }
 
-    this.server.close();
     n.show();
 }
 
@@ -306,11 +305,10 @@ function define_events(io, board) {
     }
 }
 
-function EchidnaBoard(io, tray, server, port) {
+function EchidnaBoard(io, tray, port) {
     
 
     this.tray = tray;
-    this.server = server;
 
     const serialport = new SerialPort({
         path: port['path'], baudRate: 57600
@@ -338,7 +336,6 @@ function EchidnaBoard(io, tray, server, port) {
     //         this.tray.destroy();
     //     }
 
-    //     this.server.close();
     //     io.close();
     // });
 

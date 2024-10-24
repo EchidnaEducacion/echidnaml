@@ -36,19 +36,7 @@ function startEchidnaLink(w) {
     if (elink == null) {
       showConnectionError();
     } else {
-      console.log(elink);
-
-      elink.board.on('fail', (e) => {
-        console.log("Error al iniciar el link, posiblemente la placa no esté conectada: " + e.message);
-      });
-
-      elink.board.on('fail', () => {
-        showConnectionError();
-      });
-
-      elink.board.on('error', () => {
-        showConnectionError();
-      });
+      console.log(elink);     
 
       elink.board.on('close', () => {
         console.log("echidnaml: Se ha perdido la conexión con la placa");
