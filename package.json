@@ -60,17 +60,19 @@
   "email": "juanda@juandarodriguez.es",
   "license": "GPL-3.0-only",
   "devDependencies": {
+    "@lit/localize-tools": "^0.7.2",
     "electron": "^28.0.0",
     "electron-builder": "^24.9.1",
-    "@lit/localize-tools": "^0.7.2",
     "vite": "^5.3.1"
   },
   "dependencies": {
+    "@lit/localize": "^0.12.1",
     "express": "^4.18.1",
+    "firmata-io": "^2.3.0",
+    "lit": "^3.1.4",
     "node-abi": "^3.52.0",
     "node-static": "^0.7.11",
-    "@lit/localize": "^0.12.1",
-    "lit": "^3.1.4",
-    "serialport": "^12.0.0"
+    "serialport": "^12.0.0",
+    "socket.io": "^4.8.0"
   }
 }

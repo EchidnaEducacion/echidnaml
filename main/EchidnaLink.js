@@ -10,24 +10,12 @@ const { EchidnaBoard } = require('./EchidnaBoard.js');
  * @returns Promise(string | null)
  */
 function selectSerialPort() {
-    const platform = os.platform();
-    console.log(`Plaform: ${platform}`);
-    if (platform == 'win32') {
-        return SerialPort.list().then(ports => {
-            let maxComNumber = 0;
-            ports.forEach(port => {
-                console.log(port);
-                const comNumber = parseInt(port.path.replace('COM', ''), 10);
-                if (comNumber > maxComNumber) {
-                    maxComNumber = comNumber;
-                }
-            });
 
-            return `COM${maxComNumber}`;
-        });
-    } else {
-        return Promise.resolve(null);
-    }
+    return SerialPort.list().then(ports => {
+        console.log(ports);
+        return ports.find(device => device.manufacturer === '1a86');
+    });
+
 }
 
 function startLink(tray) {
@@ -44,10 +32,16 @@ function startLink(tray) {
     httpServer.listen(httpPort);
     console.log(`Server listening on http://localhost:${httpPort}`);
 
-    return selectSerialPort().then(comPort => {
+    return selectSerialPort().then(port => {
+                
+        let board;
+        if(port != undefined){
+            console.log(port);
+            board = new EchidnaBoard.EchidnaBoard(io, tray, httpServer, port);            
+        }
 
-        let board = new EchidnaBoard.EchidnaBoard(io, tray, httpServer, comPort);
         return board;
+        
     });
 
 }

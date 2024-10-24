@@ -11,6 +11,7 @@ const { app,
 const { echidnalink } = require('./EchidnaLink');
 const path = require('path');
 const { startWebServer } = require('./startWebServer');
+const { link } = require('fs');
 
 
 const PORT = 12653;
@@ -31,35 +32,45 @@ function startEchidnaLink(w) {
   }
 
   echidnalink.startLink().then(elink => {
-    elink.board.on('fail', (e) => {
-      console.log("Error al iniciar el link, posiblemente la placa no esté conectada: " + e.message);
-    });
 
-    elink.board.on('fail', () => {
+    if (elink == null) {
+      console.log("NUUUULLLLLL");
       showConnectionError();
-    });
 
-    elink.board.on('error', () => {
-      showConnectionError();
-    });
-
-    elink.board.on('close', () => {
-      console.log("echidnaml: Se ha perdido la conexión con la placa");
-      echidnalinkOn = false;
-      echidnalinHaveBeenDisconnected = true;
-      w.webContents.send('echidnalink-status', -1);
-      let n = new Notification({
-        title: "Atención",
-        body: "Se ha desconectado la placa. Debes cerrar la aplicación EchidnaML y volver a iniciarla para reconectarla"
+    } else {
+      console.log(elink);
+      
+      elink.board.on('fail', (e) => {
+        console.log("Error al iniciar el link, posiblemente la placa no esté conectada: " + e.message);
       });
-      n.show();
 
-    });
+      elink.board.on('fail', () => {
+        showConnectionError();
+      });
 
-    elink.board.on('ready', () => {
-      echidnalinkOn = true;
-      w.webContents.send('echidnalink-status', 1);
-    });
+      elink.board.on('error', () => {
+        showConnectionError();
+      });
+
+      elink.board.on('close', () => {
+        console.log("echidnaml: Se ha perdido la conexión con la placa");
+        echidnalinkOn = false;
+        echidnalinHaveBeenDisconnected = true;
+        w.webContents.send('echidnalink-status', -1);
+        let n = new Notification({
+          title: "Atención",
+          body: "Se ha desconectado la placa. Debes cerrar la aplicación EchidnaML y volver a iniciarla para reconectarla"
+        });
+        n.show();
+
+      });
+
+      elink.board.on('ready', () => {
+        echidnalinkOn = true;
+        w.webContents.send('echidnalink-status', 1);
+      });
+    }
+
   });
 
   function showConnectionError() {

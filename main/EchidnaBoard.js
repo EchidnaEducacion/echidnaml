@@ -1,4 +1,5 @@
-const five = require('johnny-five');
+const { SerialPort } = require('serialport')
+const Firmata = require("firmata-io")(SerialPort);
 const { Notification } = require('electron')
 
 const TEXTS = {
@@ -305,28 +306,41 @@ function define_events(io, board) {
     }
 }
 
-function EchidnaBoard(io, tray, server, comPort = null) {
-    let options = { repl: false };
-    if (comPort != null) {
-        options.port = comPort;
-    }
-
-    console.log(options);
+function EchidnaBoard(io, tray, server, port) {
+    
 
     this.tray = tray;
     this.server = server;
-    this.board = new five.Board(options);
-    this.board.on("fail", fail.bind(this));
-    this.board.on("ready", ready.bind(this));
 
-    this.board.on("close", () => {
-        if(this.tray != null){
-            this.tray.destroy();
-        }
-        
-        this.server.close();
-        io.close();
+    const serialport = new SerialPort({
+        path: port['path'], baudRate: 57600
+    })
+
+    this.board = new Firmata(serialport, () => {
+        // Establece el pin 12 como salida
+        this.board.pinMode(12, this.board.MODES.OUTPUT);
+
+        // Enciende el pin 12 (HIGH)
+        this.board.digitalWrite(12, this.board.HIGH);
+        setTimeout(() => {
+            this.board.digitalWrite(12, this.board.LOW);
+        }, 2000);
+
+        console.log('Pin 12 encendido');
     });
+
+    // this.board = new five.Board(options);
+    // this.board.on("fail", fail.bind(this));
+    // this.board.on("ready", ready.bind(this));
+
+    // this.board.on("close", () => {
+    //     if(this.tray != null){
+    //         this.tray.destroy();
+    //     }
+
+    //     this.server.close();
+    //     io.close();
+    // });
 
     io.on("connection", define_events(io, this.board));
     io.on("disconnect", function () {
