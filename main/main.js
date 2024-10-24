@@ -137,13 +137,17 @@ function createWindow() {
         })
 
         homeWindow.on('ready-to-show', () => {
-          homeWindow.show()  
+          homeWindow.show()
           startEchidnaLink(homeWindow);
         })
 
 
         ipcMain.on('exit', () => {
           app.quit();
+        });
+
+        ipcMain.on('change-port', (event, port) => {
+          console.log(port);
         });
 
         ipcMain.on('connect-echidna', () => {

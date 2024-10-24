@@ -69,7 +69,7 @@ ${this.showLaunchButtons
     <div class="field is-grouped">
         <p class="control">
             <button class="${classMap({ "button": true , "is-rounded": true, "is-loading": this.connectingEchidna })}" >
-             ${this.activePort}   <ports-menu></ports-menu>
+             ${this.activePort}<ports-menu></ports-menu>
             </button>
         </p>
 
