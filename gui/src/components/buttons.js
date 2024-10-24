@@ -1,16 +1,20 @@
 import { LitElement, html } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
+import { classMap } from 'lit/directives/class-map.js';
 import "./language-menu";
+import "./ports-menu";
 
 export class EchidnaMLButtons extends LitElement {
 
     static properties = {
-        showLaunchButtons: { type: Boolean}
+        showLaunchButtons: { type: Boolean},
+        connectingEchidna: { type: Boolean}
     }
 
     constructor() {
         super();
         this.showLaunchButtons = false;
+        this.connectingEchidna = false;
         updateWhenLocaleChanges(this);
     }
 
@@ -48,15 +52,29 @@ ${this.showLaunchButtons
     `
     : html``
 }           
-    <button  class="button is-rounded" >
-        <language-menu></language-menu>
-    </button>
-    <button @click="${this.exit}" id="buttonSalir" class="button is-rounded is-danger">
-        <span class="icon">
-            <i class="fa-solid fa-right-to-bracket"></i>
-        </span>
-        <span class="color-blanco">${msg("Exit")}</span>
-    </button>
+
+    <div class="field is-grouped">
+        <p class="control"> ${this.connectingEchidna}
+            <button class="${classMap({ "button": true , "is-rounded": true, "is-loading": this.connectingEchidna })}" >
+                <ports-menu></ports-menu>
+            </button>
+        </p>
+
+        <p class="control">
+            <button  class="button is-rounded" >
+                <language-menu></language-menu>
+            </button>
+        </p> 
+               
+        <p class="control">
+            <button @click="${this.exit}" id="buttonSalir" class="button is-rounded is-danger">
+                <span class="icon">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                </span>
+                <span class="color-blanco">${msg("Exit")}</span>
+            </button>
+        </p>
+    </div>
 
 </div>
     `

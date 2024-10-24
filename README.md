@@ -108,7 +108,7 @@ Por eso hemos tenido que hacer un cambio en las tareas de construcción de la ap
 La aplicación web que constituye la GUI se aloja en el directorio `gui` y tiene la estructura propia de una aplicación `lit-dev`. Por eso, si queremos trabajar en el desarrollo de la GUI lanzaremos el servidor de desarrollo de `lit` (en realidad de `vite`):
 
 ```bash
-npm run dev
+npm run dev-gui
 ```
 Esta instrucción inicia el servidor de desarrollo de `vite`. 
 

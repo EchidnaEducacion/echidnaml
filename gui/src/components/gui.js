@@ -89,13 +89,10 @@ export class EchidnaMLGUI extends LitElement {
                     <h1 class="title is-centered color-blanco">${msg("Welcome to EchidnaML")} (<span id="version">${this.version}</span>)</h1>
                     <h2 class="subtitle is-centered color-blanco">${msg("EchidaScracth and LearningML in your computer")}</h2>
                 </div>
-                <div class="column">                                       
-                    <echidnaml-connection-progress visible=${this.notificationEchidnaConnectingVisible}>
-                    </echidnaml-connection-progress>
-                </div>                
-                <div class="column is-one-fifth">                    
+                              
+                <div class="column">                    
                     <div class="block is-pulled-right">
-                        <echidnaml-buttons></echidnaml-buttons>
+                        <echidnaml-buttons ?connectingEchidna="${this.notificationEchidnaConnectingVisible}"></echidnaml-buttons>
                     </div>
                                          
                 </div>

@@ -1,6 +1,5 @@
 const { SerialPort } = require('serialport')
 const Firmata = require("firmata-io")(SerialPort);
-const { Notification } = require('electron')
 
 const TEXTS = {
     ERROR: 'Error',
