@@ -8,7 +8,7 @@ const { app,
   ipcMain,
   globalShortcut
 } = require('electron');
-const { echidnalink } = require('echidnalink-lib');
+const { echidnalink } = require('./EchidnaLink');
 const path = require('path');
 const { startWebServer } = require('./startWebServer');
 
