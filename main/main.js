@@ -34,10 +34,7 @@ function startEchidnaLink(w) {
   echidnalink.startLink().then(elink => {
 
     if (elink == null) {
-      console.log("NUUUULLLLLL");
-      setTimeout(() => {showConnectionError();}, 1000);
-      
-
+      showConnectionError();
     } else {
       console.log(elink);
 
@@ -142,10 +139,13 @@ function createWindow() {
         homeWindow.on('closed', function () {
           console.log("window closed");
           app.quit();
-        })        
+        })
 
-        homeWindow.show()  
-        startEchidnaLink(homeWindow);      
+        homeWindow.on('ready-to-show', () => {
+          homeWindow.show()  
+          startEchidnaLink(homeWindow);
+        })
+
 
         ipcMain.on('exit', () => {
           app.quit();
