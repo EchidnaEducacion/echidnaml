@@ -5,8 +5,6 @@ const { SerialPort } = require('serialport');
 const { EchidnaBoard } = require('./EchidnaBoard.js');
 
 /**
- * En el caso de windows lista los puertos disponibles y elige el mayor.
- * En otro caso devuelve null, para que johnny five se encargue de elegirlo
  * @returns Promise(string | null)
  */
 function selectSerialPort() {
@@ -16,6 +14,12 @@ function selectSerialPort() {
         return ports.find(device => device.manufacturer === '1a86');
     });
 
+}
+
+function getPorts(){
+    return SerialPort.list().then(ports => {
+        return ports.filter(device => device.manufacturer === '1a86');
+    });
 }
 
 function startBoard(io) {
@@ -50,4 +54,4 @@ function startWebSocket() {
     return io;
 }
 
-exports.echidnalink = { startBoard, startWebSocket }
+exports.echidnalink = { startBoard, startWebSocket, getPorts }

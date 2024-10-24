@@ -15,7 +15,7 @@ const { link } = require('fs');
 
 
 const PORT = 12653;
-const OPEN_DEV_TOOLS = false;
+const OPEN_DEV_TOOLS = true;
 let webServerRunning = false;
 let echidnalinkOn = false;
 let echidnalinHaveBeenDisconnected = false;
@@ -38,6 +38,10 @@ function startEchidnaLink(w) {
       showConnectionError();
     } else {
 
+      echidnalink.getPorts().then(ports => {
+        w.webContents.send('echidnalink-ports', ports);
+      })
+
       elink.board.on('close', () => {
         console.log("echidnaml: Se ha perdido la conexión con la placa");
         echidnalinkOn = false;
@@ -53,6 +57,9 @@ function startEchidnaLink(w) {
 
       elink.board.on('ready', () => {
         echidnalinkOn = true;
+        console.log("AQUIIIIII");
+        console.log(elink.board.transport.settings.path);
+        w.webContents.send('echidnalink-active-port', elink.board.transport.settings.path)
         w.webContents.send('echidnalink-status', 1);
       });
     }

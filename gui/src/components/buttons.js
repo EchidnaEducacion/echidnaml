@@ -8,15 +8,28 @@ export class EchidnaMLButtons extends LitElement {
 
     static properties = {
         showLaunchButtons: { type: Boolean},
-        connectingEchidna: { type: Boolean}
+        connectingEchidna: { type: Boolean},
+        activePort: { type: String }
     }
 
     constructor() {
         super();
         this.showLaunchButtons = false;
         this.connectingEchidna = false;
+        this.activePort = "kakakakak";
         updateWhenLocaleChanges(this);
     }
+
+    connectedCallback() {
+        super.connectedCallback();
+    
+        window.electron.receive('echidnalink-active-port', port => {
+          console.log("active port received");
+          console.log(port);
+          this.activePort = port ;
+        });
+        
+      }
 
     exit() {
         window.electron.send('exit');
@@ -54,9 +67,9 @@ ${this.showLaunchButtons
 }           
 
     <div class="field is-grouped">
-        <p class="control"> ${this.connectingEchidna}
+        <p class="control">
             <button class="${classMap({ "button": true , "is-rounded": true, "is-loading": this.connectingEchidna })}" >
-                <ports-menu></ports-menu>
+             ${this.activePort}   <ports-menu></ports-menu>
             </button>
         </p>
 
@@ -65,7 +78,7 @@ ${this.showLaunchButtons
                 <language-menu></language-menu>
             </button>
         </p> 
-               
+
         <p class="control">
             <button @click="${this.exit}" id="buttonSalir" class="button is-rounded is-danger">
                 <span class="icon">
