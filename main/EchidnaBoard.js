@@ -309,26 +309,26 @@ function EchidnaBoard(io, port) {
         });
 
         console.log("OOOOPPEEENNN");
-            console.log(`Conectado al puerto serie en ${port} con baudRate 57600.`);
+        console.log(`Conectado al puerto serie en ${port} con baudRate 57600.`);
 
-            this.board = new Firmata(this.serialport, () => {
-                // Establece el pin 12 como salida
-                this.board.pinMode(12, this.board.MODES.OUTPUT);
+        this.board = new Firmata(this.serialport, () => {
+            // Establece el pin 12 como salida
+            this.board.pinMode(12, this.board.MODES.OUTPUT);
 
-                // Enciende el pin 12 (HIGH)
-                this.board.digitalWrite(12, this.board.HIGH);
-                setTimeout(() => {
-                    this.board.digitalWrite(12, this.board.LOW);
-                }, 2000);
+            // Enciende el pin 12 (HIGH)
+            this.board.digitalWrite(12, this.board.HIGH);
+            setTimeout(() => {
+                this.board.digitalWrite(12, this.board.LOW);
+            }, 2000);
 
-                console.log('Pin 12 encendido');
-            });
+            console.log('Pin 12 encendido');
+        });
 
-            io.on("connection", define_events(io, this.board));
-            io.on("disconnect", function () {
-                console.log('Disconnection ...');
-                console.log(client);
-            });
+        io.on("connection", define_events(io, this.board));
+        io.on("disconnect", function () {
+            console.log('Disconnection ...');
+            console.log(client);
+        });
 
 
     } catch (error) {
