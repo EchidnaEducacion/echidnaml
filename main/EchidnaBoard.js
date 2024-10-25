@@ -1,5 +1,6 @@
 const { SerialPort } = require('serialport')
 const Firmata = require("firmata-io")(SerialPort);
+const EventEmitter = require('events');
 
 const TEXTS = {
     ERROR: 'Error',
@@ -285,6 +286,8 @@ function EchidnaBoard(io, port) {
 
     console.log(`In new EchidnaBoard with port ${port}`)
 
+    this.eventEmitter = new EventEmitter();
+
     this.closeBoard = () => {
         this.serialport.close((err) => {
             if (err) {
@@ -308,27 +311,39 @@ function EchidnaBoard(io, port) {
             // Aquí puedes incluir lógica adicional, como reintentar la conexión o notificar al usuario
         });
 
-        console.log("OOOOPPEEENNN");
-        console.log(`Conectado al puerto serie en ${port} con baudRate 57600.`);
+        this.serialport.on('open', () => {
+            console.log(`Conectado al puerto serie en ${port} con baudRate 57600.`);
 
-        this.board = new Firmata(this.serialport, () => {
-            // Establece el pin 12 como salida
-            this.board.pinMode(12, this.board.MODES.OUTPUT);
+            this.board = new Firmata(this.serialport, () => {
+                // Establece el pin 12 como salida
+                this.board.pinMode(12, this.board.MODES.OUTPUT);
 
-            // Enciende el pin 12 (HIGH)
-            this.board.digitalWrite(12, this.board.HIGH);
-            setTimeout(() => {
-                this.board.digitalWrite(12, this.board.LOW);
-            }, 2000);
+                // Enciende el pin 12 (HIGH)
+                this.board.digitalWrite(12, this.board.HIGH);
+                setTimeout(() => {
+                    this.board.digitalWrite(12, this.board.LOW);
+                }, 2000);
 
-            console.log('Pin 12 encendido');
+                console.log('Pin 12 encendido');
+            });
+
+            this.board.on('close', () => {
+                console.log("echidnaboard: Se ha perdido la conexión con la placa");                
+                this.eventEmitter.emit('board-closed');
+            });
+
+            this.board.on('ready', () => {
+                console.log("echidnaboard: placa lista");                
+                this.eventEmitter.emit('board-ready');
+            })
+
+            io.on("connection", define_events(io, this.board));
+            io.on("disconnect", function () {
+                console.log('Disconnection ...');
+                console.log(client);
+            });
         });
 
-        io.on("connection", define_events(io, this.board));
-        io.on("disconnect", function () {
-            console.log('Disconnection ...');
-            console.log(client);
-        });
 
 
     } catch (error) {

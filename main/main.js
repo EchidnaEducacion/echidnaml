@@ -11,8 +11,6 @@ const { app,
 const { echidnalink } = require('./EchidnaLink');
 const path = require('path');
 const { startWebServer } = require('./startWebServer');
-const { link } = require('fs');
-
 
 const PORT = 12653;
 const OPEN_DEV_TOOLS = true;
@@ -46,13 +44,12 @@ function startEchidnaLink(w, io, port = null) {
 
       elink = _elink;
 
-      elink.board.on('close', () => {
+      elink.eventEmitter.on('board-closed', () => {
         console.log(`changingPort is ${changingPort}`)
         if (changingPort){ // la desconexión se ha producido voluntariamente por un cambio de placa
           console.log("paso de avisar");
           return;
         }
-        console.log("echidnaml: Se ha perdido la conexión con la placa");
         echidnalinkOn[elink.board.transport.settings.path] = false;
         console.log(echidnalinkOn);
         echidnalinHaveBeenDisconnected = true;
@@ -70,7 +67,8 @@ function startEchidnaLink(w, io, port = null) {
 
       });
 
-      elink.board.on('ready', () => {
+      elink.eventEmitter.on('board-ready', () => {
+        console.log("EVENT EMMITERR")
         let portPath = elink.board.transport.settings.path;
         echidnalinkOn[portPath] = true;
         activePort = portPath;
