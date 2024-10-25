@@ -43,8 +43,6 @@ function startEchidnaLink(w, io, port = null) {
       showConnectionError();
     } else {
 
-      console.log("Kuukukukuuuu");
-
       elink = _elink;
 
       // elink.board.on('close', () => {
@@ -163,8 +161,7 @@ function createWindow() {
           console.log(port);
           elink.closeBoard();
           echidnalinkOn[activePort] = false;
-          setTimeout(() => {startEchidnaLink(homeWindow, io, port);},1000)
-          
+          startEchidnaLink(homeWindow, io, port);
         });
 
         ipcMain.on('connect-echidna', () => {
