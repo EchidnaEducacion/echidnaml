@@ -16,7 +16,7 @@ export class EchidnaMLButtons extends LitElement {
         super();
         this.showLaunchButtons = false;
         this.connectingEchidna = false;
-        this.activePort = "kakakakak";
+        this.activePort = localStorage.getItem('activePort','');
         updateWhenLocaleChanges(this);
     }
 
@@ -27,6 +27,7 @@ export class EchidnaMLButtons extends LitElement {
           console.log("active port received");
           console.log(port);
           this.activePort = port ;
+          localStorage.setItem('activePort', port);
         });
         
       }

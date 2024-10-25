@@ -167,7 +167,7 @@ function createWindow() {
             echidnalink.getPorts().then(ports => {
               homeWindow.webContents.send('echidnalink-ports', ports);
             })
-          }, 1000)
+          }, 3000)
           io = echidnalink.startWebSocket()
           startEchidnaLink(homeWindow, io);
         })
