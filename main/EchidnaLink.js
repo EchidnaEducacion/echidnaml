@@ -11,14 +11,14 @@ function selectSerialPort() {
 
     return SerialPort.list().then(ports => {
         console.log(ports);
-        return ports.find(device => device.manufacturer === '1a86')['path'];
+        return ports.find(device => device.productId === '0043' || device.productId === '7523')['path'];
     });
 
 }
 
 function getPorts() {
     return SerialPort.list().then(ports => {
-        return ports.filter(device => device.manufacturer === '1a86');
+        return ports.filter(device => device.productId === '0043' || device.productId === '7523');
     });
 }
 
