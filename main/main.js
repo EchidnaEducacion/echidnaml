@@ -23,7 +23,10 @@ let elink;
 let echidnalinHaveBeenDisconnected = false;
 
 function startEchidnaLink(w, io, port = null) {
-  if (port != null && port in echidnalinkOn && echidnalink[port]) {
+
+  console.log(`startEchidnaLink ${port}`);
+
+  if (port != null && port in echidnalinkOn && echidnalinkOn[port]) {
     let n = new Notification({
       title: "Atención",
       body: `La placa echidna ya está conectada en el puerto ${port}`
@@ -32,26 +35,31 @@ function startEchidnaLink(w, io, port = null) {
     return;
   }
 
+  console.log(`startEchidnaLink ${port} starting board`);
+
   echidnalink.startBoard(io, port).then(_elink => {
     if (_elink == null) {
+      console.log("Connection error");
       showConnectionError();
     } else {
 
+      console.log("Kuukukukuuuu");
+
       elink = _elink;
 
-      elink.board.on('close', () => {
-        console.log("echidnaml: Se ha perdido la conexión con la placa");
-        echidnalinkOn[elink.board.transport.settings.path] = false;
-        console.log(echidnalinkOn);
-        echidnalinHaveBeenDisconnected = true;
-        w.webContents.send('echidnalink-status', -1);
-        let n = new Notification({
-          title: "Atención",
-          body: "Se ha desconectado la placa. Debes cerrar la aplicación EchidnaML y volver a iniciarla para reconectarla"
-        });
-        n.show();
+      // elink.board.on('close', () => {
+      //   console.log("echidnaml: Se ha perdido la conexión con la placa");
+      //   echidnalinkOn[elink.board.transport.settings.path] = false;
+      //   console.log(echidnalinkOn);
+      //   echidnalinHaveBeenDisconnected = true;
+      //   w.webContents.send('echidnalink-status', -1);
+      //   let n = new Notification({
+      //     title: "Atención",
+      //     body: "Se ha desconectado la placa. Debes cerrar la aplicación EchidnaML y volver a iniciarla para reconectarla"
+      //   });
+      //   n.show();
 
-      });
+      // });
 
       elink.board.on('ready', () => {
         let portPath = elink.board.transport.settings.path;
@@ -121,6 +129,7 @@ function createWindow() {
         setTimeout(() => { app.quit() }, 5000)
       })
       .on('listening', () => {
+        let io;
         // and load the index.html of the app.
         webServerRunning = true
         homeWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=home`);
@@ -141,7 +150,7 @@ function createWindow() {
           echidnalink.getPorts().then(ports => {
             homeWindow.webContents.send('echidnalink-ports', ports);
           })
-          let io = echidnalink.startWebSocket()
+          io = echidnalink.startWebSocket()
           startEchidnaLink(homeWindow, io);
         })
 
@@ -153,7 +162,9 @@ function createWindow() {
         ipcMain.on('change-port', (event, port) => {
           console.log(port);
           elink.closeBoard();
-          //startEchidnaLink(homeWindow, io, port);
+          echidnalinkOn[activePort] = false;
+          setTimeout(() => {startEchidnaLink(homeWindow, io, port);},1000)
+          
         });
 
         ipcMain.on('connect-echidna', () => {

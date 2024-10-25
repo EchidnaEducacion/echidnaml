@@ -11,7 +11,7 @@ function selectSerialPort() {
 
     return SerialPort.list().then(ports => {
         console.log(ports);
-        return ports.find(device => device.manufacturer === '1a86');
+        return ports.find(device => device.manufacturer === '1a86')['path'];
     });
 
 }
@@ -34,10 +34,12 @@ function startBoardInPort(io, port) {
 
 function startBoard(io, port = null) {
 
-    if (port != null) {
-        return Promise.resolve(startBoardInPort(port));
+    if (port != null) {        
+        console.log(`startBoard in port ${port}, port defined`);
+        return Promise.resolve(startBoardInPort(io, port));
     } else {
         return selectSerialPort().then(port => {
+            console.log(`startBoard in port ${port}, port searched`);
             return startBoardInPort(io, port);
         });
     }
