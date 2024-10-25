@@ -308,7 +308,7 @@ function EchidnaBoard(io, port) {
         // Manejo de eventos de error en la conexión
         this.serialport.on('error', (err) => {
             console.error(`Error al conectar con el puerto serie: ${err.message}`);
-            // Aquí puedes incluir lógica adicional, como reintentar la conexión o notificar al usuario
+            this.eventEmitter.emit('serialport-error');
         });
 
         this.serialport.on('open', () => {

@@ -44,9 +44,19 @@ function startEchidnaLink(w, io, port = null) {
 
       elink = _elink;
 
+      elink.eventEmitter.on('serialport-error', () => {
+        console.log("Serialport error");
+        w.webContents.send('echidnalink-status', -1);
+        let n = new Notification({
+          title: "Atención",
+          body: "No he podido conectar con la placa.¿La has desconectado mi amor?"
+        });
+        n.show();
+      })
+
       elink.eventEmitter.on('board-closed', () => {
         console.log(`changingPort is ${changingPort}`)
-        if (changingPort){ // la desconexión se ha producido voluntariamente por un cambio de placa
+        if (changingPort) { // la desconexión se ha producido voluntariamente por un cambio de placa
           console.log("paso de avisar");
           return;
         }
@@ -68,7 +78,6 @@ function startEchidnaLink(w, io, port = null) {
       });
 
       elink.eventEmitter.on('board-ready', () => {
-        console.log("EVENT EMMITERR")
         let portPath = elink.board.transport.settings.path;
         echidnalinkOn[portPath] = true;
         activePort = portPath;
@@ -154,9 +163,11 @@ function createWindow() {
 
         homeWindow.on('ready-to-show', () => {
           homeWindow.show();
-          echidnalink.getPorts().then(ports => {
-            homeWindow.webContents.send('echidnalink-ports', ports);
-          })
+          setInterval(() => {
+            echidnalink.getPorts().then(ports => {
+              homeWindow.webContents.send('echidnalink-ports', ports);
+            })
+          }, 1000)
           io = echidnalink.startWebSocket()
           startEchidnaLink(homeWindow, io);
         })
@@ -170,8 +181,8 @@ function createWindow() {
           console.log(port);
           changingPort = true;
           elink.closeBoard();
-          setTimeout(() => {changingPort = false;},100);
-          
+          setTimeout(() => { changingPort = false; }, 100);
+
           echidnalinkOn[activePort] = false;
           startEchidnaLink(homeWindow, io, port);
         });
