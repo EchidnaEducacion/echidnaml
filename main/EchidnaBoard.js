@@ -283,11 +283,32 @@ function define_events(io, board) {
 
 function EchidnaBoard(io, port) {
 
-    const serialport = new SerialPort({
+    this.closeBoard = () => {
+        // Primero, cerrar la conexión de Firmata
+        this.board.transport.close((err) => {
+            if (err) {
+                console.error('Error al cerrar la conexión de Firmata:', err.message);
+            } else {
+                console.log('Conexión de Firmata cerrada');
+            }
+
+            // Luego, cerrar el puerto serie
+            this.serialport.close((err) => {
+                if (err) {
+                    console.error('Error al cerrar el puerto serie:', err.message);
+                } else {
+                    console.log('Puerto serie cerrado correctamente');
+                }
+            });
+        });
+
+    }
+
+    this.serialport = new SerialPort({
         path: port['path'], baudRate: 57600
     })
 
-    this.board = new Firmata(serialport, () => {
+    this.board = new Firmata(this.serialport, () => {
         // Establece el pin 12 como salida
         this.board.pinMode(12, this.board.MODES.OUTPUT);
 
@@ -298,7 +319,7 @@ function EchidnaBoard(io, port) {
         }, 2000);
 
         console.log('Pin 12 encendido');
-    });    
+    });
 
     io.on("connection", define_events(io, this.board));
     io.on("disconnect", function () {

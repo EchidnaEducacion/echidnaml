@@ -19,6 +19,7 @@ const OPEN_DEV_TOOLS = true;
 let webServerRunning = false;
 let echidnalinkOn = {};
 let activePort;
+let elink;
 let echidnalinHaveBeenDisconnected = false;
 
 function startEchidnaLink(w, io, port = null) {
@@ -31,10 +32,13 @@ function startEchidnaLink(w, io, port = null) {
     return;
   }
 
-  echidnalink.startBoard(io, port).then(elink => {
-    if (elink == null) {
+  echidnalink.startBoard(io, port).then(_elink => {
+    if (_elink == null) {
       showConnectionError();
     } else {
+
+      elink = _elink;
+
       elink.board.on('close', () => {
         console.log("echidnaml: Se ha perdido la conexión con la placa");
         echidnalinkOn[elink.board.transport.settings.path] = false;
@@ -148,7 +152,8 @@ function createWindow() {
 
         ipcMain.on('change-port', (event, port) => {
           console.log(port);
-          startEchidnaLink(homeWindow, io, port);
+          elink.closeBoard();
+          //startEchidnaLink(homeWindow, io, port);
         });
 
         ipcMain.on('connect-echidna', () => {
