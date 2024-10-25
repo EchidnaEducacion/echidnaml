@@ -32,11 +32,15 @@ function startBoardInPort(io, port) {
     return board;
 }
 
-function startBoard(io) {
+function startBoard(io, port = null) {
 
-    return selectSerialPort().then(port => {
-        return startBoardInPort(io, port);
-    });
+    if (port != null) {
+        return Promise.resolve(startBoardInPort(port));
+    } else {
+        return selectSerialPort().then(port => {
+            return startBoardInPort(io, port);
+        });
+    }
 
 }
 

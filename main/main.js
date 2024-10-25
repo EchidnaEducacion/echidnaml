@@ -17,33 +17,28 @@ const { link } = require('fs');
 const PORT = 12653;
 const OPEN_DEV_TOOLS = true;
 let webServerRunning = false;
-let echidnalinkOn = false;
+let echidnalinkOn = {};
+let activePort;
 let echidnalinHaveBeenDisconnected = false;
 
-function startEchidnaLink(w, io) {
-  console.log(`uno: ${echidnalinkOn}`);
-  if (echidnalinkOn) {
+function startEchidnaLink(w, io, port = null) {
+  if (port != null && port in echidnalinkOn && echidnalink[port]) {
     let n = new Notification({
       title: "Atención",
-      body: "La placa echidna ya está conectada"
+      body: `La placa echidna ya está conectada en el puerto ${port}`
     });
     n.show();
     return;
   }
 
-  echidnalink.startBoard(io).then(elink => {
-
+  echidnalink.startBoard(io, port).then(elink => {
     if (elink == null) {
       showConnectionError();
     } else {
-
-      echidnalink.getPorts().then(ports => {
-        w.webContents.send('echidnalink-ports', ports);
-      })
-
       elink.board.on('close', () => {
         console.log("echidnaml: Se ha perdido la conexión con la placa");
-        echidnalinkOn = false;
+        echidnalinkOn[elink.board.transport.settings.path] = false;
+        console.log(echidnalinkOn);
         echidnalinHaveBeenDisconnected = true;
         w.webContents.send('echidnalink-status', -1);
         let n = new Notification({
@@ -55,10 +50,12 @@ function startEchidnaLink(w, io) {
       });
 
       elink.board.on('ready', () => {
-        echidnalinkOn = true;
-        console.log("AQUIIIIII");
-        console.log(elink.board.transport.settings.path);
-        w.webContents.send('echidnalink-active-port', elink.board.transport.settings.path)
+        let portPath = elink.board.transport.settings.path;
+        echidnalinkOn[portPath] = true;
+        activePort = portPath;
+        console.log(echidnalinkOn);
+        console.log(portPath);
+        w.webContents.send('echidnalink-active-port', portPath)
         w.webContents.send('echidnalink-status', 1);
       });
     }
@@ -66,7 +63,7 @@ function startEchidnaLink(w, io) {
   });
 
   function showConnectionError() {
-    echidnalinkOn = false;
+    //echidnalinkOn[portPath] = false;
     w.webContents.send('echidnalink-status', 0);
   }
 }
@@ -137,6 +134,9 @@ function createWindow() {
 
         homeWindow.on('ready-to-show', () => {
           homeWindow.show();
+          echidnalink.getPorts().then(ports => {
+            homeWindow.webContents.send('echidnalink-ports', ports);
+          })
           let io = echidnalink.startWebSocket()
           startEchidnaLink(homeWindow, io);
         })
@@ -148,6 +148,7 @@ function createWindow() {
 
         ipcMain.on('change-port', (event, port) => {
           console.log(port);
+          startEchidnaLink(homeWindow, io, port);
         });
 
         ipcMain.on('connect-echidna', () => {
@@ -155,8 +156,8 @@ function createWindow() {
           startEchidnaLink(homeWindow);
         });
 
-        ipcMain.on('ask-echidnalink-status', () => {
-          homeWindow.webContents.send('echidnalink-status', echidnalinkOn ? 1 : 0);
+        ipcMain.on('ask-echidnalink-status', (event, portPath) => {
+          homeWindow.webContents.send('echidnalink-status', echidnalinkOn[portPath] ? 1 : 0);
         });
       });
   }
