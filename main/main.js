@@ -63,6 +63,11 @@ function startEchidnaLink(w, io, port = null) {
         });
         n.show();
 
+        // volvemos a obtener los puertos con placas
+        echidnalink.getPorts().then(ports => {
+          w.webContents.send('echidnalink-ports', ports);
+        })
+
       });
 
       elink.board.on('ready', () => {

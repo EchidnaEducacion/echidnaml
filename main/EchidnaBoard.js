@@ -289,35 +289,51 @@ function EchidnaBoard(io, port) {
         this.serialport.close((err) => {
             if (err) {
                 console.error('Error al cerrar el puerto serie:', err.message);
-            } else {                
+            } else {
                 console.log('Puerto serie cerrado correctamente');
             }
         });
     }
 
 
-    this.serialport = new SerialPort({
-        path: port, baudRate: 57600
-    })
+    try {
+        this.serialport = new SerialPort({
+            path: port,
+            baudRate: 57600,
+        });
 
-    this.board = new Firmata(this.serialport, () => {
-        // Establece el pin 12 como salida
-        this.board.pinMode(12, this.board.MODES.OUTPUT);
+        // Manejo de eventos de error en la conexión
+        this.serialport.on('error', (err) => {
+            console.error(`Error al conectar con el puerto serie: ${err.message}`);
+            // Aquí puedes incluir lógica adicional, como reintentar la conexión o notificar al usuario
+        });
 
-        // Enciende el pin 12 (HIGH)
-        this.board.digitalWrite(12, this.board.HIGH);
-        setTimeout(() => {
-            this.board.digitalWrite(12, this.board.LOW);
-        }, 2000);
+        console.log("OOOOPPEEENNN");
+            console.log(`Conectado al puerto serie en ${port} con baudRate 57600.`);
 
-        console.log('Pin 12 encendido');
-    });
+            this.board = new Firmata(this.serialport, () => {
+                // Establece el pin 12 como salida
+                this.board.pinMode(12, this.board.MODES.OUTPUT);
 
-    io.on("connection", define_events(io, this.board));
-    io.on("disconnect", function () {
-        console.log('Disconnection ...');
-        console.log(client);
-    });
+                // Enciende el pin 12 (HIGH)
+                this.board.digitalWrite(12, this.board.HIGH);
+                setTimeout(() => {
+                    this.board.digitalWrite(12, this.board.LOW);
+                }, 2000);
+
+                console.log('Pin 12 encendido');
+            });
+
+            io.on("connection", define_events(io, this.board));
+            io.on("disconnect", function () {
+                console.log('Disconnection ...');
+                console.log(client);
+            });
+
+
+    } catch (error) {
+        console.error(`Error al intentar inicializar el puerto serie: ${error.message}`);
+    }
 }
 
 exports.EchidnaBoard = { EchidnaBoard }
