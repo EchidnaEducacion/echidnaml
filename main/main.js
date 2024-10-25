@@ -20,7 +20,7 @@ let webServerRunning = false;
 let echidnalinkOn = false;
 let echidnalinHaveBeenDisconnected = false;
 
-function startEchidnaLink(w) {
+function startEchidnaLink(w, io) {
   console.log(`uno: ${echidnalinkOn}`);
   if (echidnalinkOn) {
     let n = new Notification({
@@ -31,7 +31,6 @@ function startEchidnaLink(w) {
     return;
   }
 
-  let io = echidnalink.startWebSocket()
   echidnalink.startBoard(io).then(elink => {
 
     if (elink == null) {
@@ -137,8 +136,9 @@ function createWindow() {
         })
 
         homeWindow.on('ready-to-show', () => {
-          homeWindow.show()
-          startEchidnaLink(homeWindow);
+          homeWindow.show();
+          let io = echidnalink.startWebSocket()
+          startEchidnaLink(homeWindow, io);
         })
 
 

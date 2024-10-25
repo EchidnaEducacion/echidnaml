@@ -16,24 +16,26 @@ function selectSerialPort() {
 
 }
 
-function getPorts(){
+function getPorts() {
     return SerialPort.list().then(ports => {
         return ports.filter(device => device.manufacturer === '1a86');
     });
 }
 
+function startBoardInPort(io, port) {
+    let board;
+    if (port != undefined) {
+        console.log(port);
+        board = new EchidnaBoard.EchidnaBoard(io, port);
+    }
+
+    return board;
+}
+
 function startBoard(io) {
 
     return selectSerialPort().then(port => {
-
-        let board;
-        if (port != undefined) {
-            console.log(port);
-            board = new EchidnaBoard.EchidnaBoard(io, port);
-        }
-
-        return board;
-
+        return startBoardInPort(io, port);
     });
 
 }
@@ -50,7 +52,7 @@ function startWebSocket() {
 
     httpServer.listen(httpPort);
     console.log(`WebSocket Server listening on http://localhost:${httpPort}`);
-    
+
     return io;
 }
 
