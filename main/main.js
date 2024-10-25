@@ -20,6 +20,7 @@ let webServerRunning = false;
 let echidnalinkOn = {};
 let activePort;
 let elink;
+let changingPort = false;
 let echidnalinHaveBeenDisconnected = false;
 
 function startEchidnaLink(w, io, port = null) {
@@ -45,19 +46,24 @@ function startEchidnaLink(w, io, port = null) {
 
       elink = _elink;
 
-      // elink.board.on('close', () => {
-      //   console.log("echidnaml: Se ha perdido la conexión con la placa");
-      //   echidnalinkOn[elink.board.transport.settings.path] = false;
-      //   console.log(echidnalinkOn);
-      //   echidnalinHaveBeenDisconnected = true;
-      //   w.webContents.send('echidnalink-status', -1);
-      //   let n = new Notification({
-      //     title: "Atención",
-      //     body: "Se ha desconectado la placa. Debes cerrar la aplicación EchidnaML y volver a iniciarla para reconectarla"
-      //   });
-      //   n.show();
+      elink.board.on('close', () => {
+        console.log(`changingPort is ${changingPort}`)
+        if (changingPort){ // la desconexión se ha producido voluntariamente por un cambio de placa
+          console.log("paso de avisar");
+          return;
+        }
+        console.log("echidnaml: Se ha perdido la conexión con la placa");
+        echidnalinkOn[elink.board.transport.settings.path] = false;
+        console.log(echidnalinkOn);
+        echidnalinHaveBeenDisconnected = true;
+        w.webContents.send('echidnalink-status', -1);
+        let n = new Notification({
+          title: "Atención",
+          body: "Se ha desconectado la placa. Debes cerrar la aplicación EchidnaML y volver a iniciarla para reconectarla"
+        });
+        n.show();
 
-      // });
+      });
 
       elink.board.on('ready', () => {
         let portPath = elink.board.transport.settings.path;
@@ -159,7 +165,10 @@ function createWindow() {
 
         ipcMain.on('change-port', (event, port) => {
           console.log(port);
+          changingPort = true;
           elink.closeBoard();
+          setTimeout(() => {changingPort = false;},100);
+          
           echidnalinkOn[activePort] = false;
           startEchidnaLink(homeWindow, io, port);
         });

@@ -286,36 +286,16 @@ function EchidnaBoard(io, port) {
     console.log(`In new EchidnaBoard with port ${port}`)
 
     this.closeBoard = () => {
-        // Primero, cerrar la conexión de Firmata
-         this.serialport.close((err) => {
+        this.serialport.close((err) => {
             if (err) {
                 console.error('Error al cerrar el puerto serie:', err.message);
-            } else {
+            } else {                
                 console.log('Puerto serie cerrado correctamente');
             }
         });
-        // this.board.transport.close((err) => {
-        //     if (err) {
-        //         console.error('Error al cerrar la conexión de Firmata:', err.message);
-        //     } else {
-        //         console.log('Conexión de Firmata cerrada');
-        //     }
-
-        //     console.log(this.serialport);
-
-        //     // Luego, cerrar el puerto serie
-        //     this.serialport.close((err) => {
-        //         if (err) {
-        //             console.error('Error al cerrar el puerto serie:', err.message);
-        //         } else {
-        //             console.log('Puerto serie cerrado correctamente');
-        //         }
-        //     });
-        // });
-
     }
 
-    
+
     this.serialport = new SerialPort({
         path: port, baudRate: 57600
     })
