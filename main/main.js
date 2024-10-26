@@ -180,6 +180,7 @@ function createWindow() {
         ipcMain.on('change-port', (event, portPath) => {
           console.log(portPath);
           changingPort = true;
+          // si no había ningún puerto abierto no lo cierres
           if(activePort != '') elink.closeBoard();
           setTimeout(() => { changingPort = false; }, 100);
           echidnalinkOn[activePort] = false;

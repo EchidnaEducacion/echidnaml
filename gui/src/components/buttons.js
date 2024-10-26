@@ -36,7 +36,14 @@ export class EchidnaMLButtons extends LitElement {
                 this.activePort = '';
                 localStorage.setItem('activePort', '');
             }
+            if(value == 1){
+                this.connectingEchidna = false;
+            }
         });
+
+        this.addEventListener('connectingEchidna', () => {
+            this.connectingEchidna = true;
+        })
         
       }
 

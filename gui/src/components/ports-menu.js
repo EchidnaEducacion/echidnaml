@@ -27,6 +27,8 @@ export class PortsMenu extends LitElement {
   changePort(port){
     console.log("Función changePort");
     console.log(port);
+    const event = new Event('connectingEchidna', {bubbles: true, composed: true});
+    this.dispatchEvent(event);
     window.electron.send('change-port', port);
   }
 

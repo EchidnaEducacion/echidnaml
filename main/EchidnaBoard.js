@@ -318,13 +318,11 @@ function EchidnaBoard(io, portPath) {
                 // Establece el pin 12 como salida
                 this.board.pinMode(12, this.board.MODES.OUTPUT);
 
-                // Enciende el pin 12 (HIGH)
-                this.board.digitalWrite(12, this.board.HIGH);
+                // Enciende y apaga el pin 13 (HIGH) para saber qué placa se ha activado
+                this.board.digitalWrite(13, this.board.HIGH);
                 setTimeout(() => {
-                    this.board.digitalWrite(12, this.board.LOW);
+                    this.board.digitalWrite(13, this.board.LOW);
                 }, 2000);
-
-                console.log('Pin 12 encendido');
             });
 
             this.board.on('close', () => {
