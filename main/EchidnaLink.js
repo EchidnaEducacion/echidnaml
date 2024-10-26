@@ -7,7 +7,7 @@ const { EchidnaBoard } = require('./EchidnaBoard.js');
 /**
  * @returns Promise(string | null)
  */
-function selectSerialPort() {
+function selectSerialPortPath() {
 
     return SerialPort.list().then(ports => {
         console.log(ports);
@@ -24,25 +24,25 @@ function getPorts() {
     });
 }
 
-function startBoardInPort(io, port) {
+function startBoardInPort(io, portPath) {
     let board;
-    if (port != undefined) {
-        console.log(port);
-        board = new EchidnaBoard.EchidnaBoard(io, port);
+    if (portPath != undefined) {
+        console.log(portPath);
+        board = new EchidnaBoard.EchidnaBoard(io, portPath);
     }
 
     return board;
 }
 
-function startBoard(io, port = null) {
+function startBoard(io, portPath = null) {
 
-    if (port != null) {        
-        console.log(`startBoard in port ${port}, port defined`);
-        return Promise.resolve(startBoardInPort(io, port));
+    if (portPath != null) {        
+        console.log(`startBoard in port ${portPath}, port defined`);
+        return Promise.resolve(startBoardInPort(io, portPath));
     } else {
-        return selectSerialPort().then(port => {
-            console.log(`startBoard in port ${port}, port searched`);
-            return startBoardInPort(io, port);
+        return selectSerialPortPath().then(portPath => {
+            console.log(`startBoard in port ${portPath}, port searched`);
+            return startBoardInPort(io, portPath);
         });
     }
 
