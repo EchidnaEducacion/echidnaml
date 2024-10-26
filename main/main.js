@@ -21,22 +21,22 @@ let elink;
 let changingPort = false;
 let echidnalinHaveBeenDisconnected = false;
 
-function startEchidnaLink(w, io, port = null) {
+function startEchidnaLink(w, io, portPath = null) {
 
-  console.log(`startEchidnaLink ${port}`);
+  console.log(`startEchidnaLink ${portPath}`);
 
-  if (port != null && port in echidnalinkOn && echidnalinkOn[port]) {
+  if (portPath != null && portPath in echidnalinkOn && echidnalinkOn[portPath]) {
     let n = new Notification({
       title: "Atención",
-      body: `La placa echidna ya está conectada en el puerto ${port}`
+      body: `La placa echidna ya está conectada en el puerto ${portPath}`
     });
     n.show();
     return;
   }
 
-  console.log(`startEchidnaLink ${port} starting board`);
+  console.log(`startEchidnaLink ${portPath} starting board`);
 
-  echidnalink.startBoard(io, port).then(_elink => {
+  echidnalink.startBoard(io, portPath).then(_elink => {
     if (_elink == null) {
       console.log("Connection error");
       showConnectionError();
@@ -177,14 +177,14 @@ function createWindow() {
           app.quit();
         });
 
-        ipcMain.on('change-port', (event, port) => {
-          console.log(port);
+        ipcMain.on('change-port', (event, portPath) => {
+          console.log(portPath);
           changingPort = true;
           elink.closeBoard();
           setTimeout(() => { changingPort = false; }, 100);
 
           echidnalinkOn[activePort] = false;
-          startEchidnaLink(homeWindow, io, port);
+          startEchidnaLink(homeWindow, io, portPath);
         });
 
         ipcMain.on('connect-echidna', () => {
