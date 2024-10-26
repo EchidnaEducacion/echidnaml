@@ -12,8 +12,8 @@ function selectSerialPortPath() {
     return SerialPort.list().then(ports => {
         console.log(ports);
         let echidnaPorts = ports.find(device => device.productId === '0043' || device.productId === '7523');        
-        console.log(echidnaPorts);
-        return echidnaPorts['path']
+        
+        return (echidnaPorts == undefined)? null : echidnaPorts['path']
     });
 
 }

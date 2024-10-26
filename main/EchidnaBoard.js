@@ -282,9 +282,9 @@ function define_events(io, board) {
     }
 }
 
-function EchidnaBoard(io, port) {
+function EchidnaBoard(io, portPath) {
 
-    console.log(`In new EchidnaBoard with port ${port}`)
+    console.log(`In new EchidnaBoard with port ${portPath}`)
 
     this.eventEmitter = new EventEmitter();
 
@@ -301,7 +301,7 @@ function EchidnaBoard(io, port) {
 
     try {
         this.serialport = new SerialPort({
-            path: port,
+            path: portPath,
             baudRate: 57600,
         });
 
@@ -312,7 +312,7 @@ function EchidnaBoard(io, port) {
         });
 
         this.serialport.on('open', () => {
-            console.log(`Conectado al puerto serie en ${port} con baudRate 57600.`);
+            console.log(`Conectado al puerto serie en ${portPath} con baudRate 57600.`);
 
             this.board = new Firmata(this.serialport, () => {
                 // Establece el pin 12 como salida
