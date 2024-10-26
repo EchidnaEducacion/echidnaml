@@ -29,10 +29,19 @@ export class EchidnaMLButtons extends LitElement {
           this.activePort = port ;
           localStorage.setItem('activePort', port);
         });
+
+        window.electron.receive('echidnalink-status', (value) => {            
+            console.log("status received");
+            if(value == -1 || value == 0) {
+                this.activePort = '';
+                localStorage.setItem('activePort', '');
+            }
+        });
         
       }
 
     exit() {
+        localStorage.setItem('activePort', '');
         window.electron.send('exit');
     }
 

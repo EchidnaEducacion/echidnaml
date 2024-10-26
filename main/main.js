@@ -16,7 +16,7 @@ const PORT = 12653;
 const OPEN_DEV_TOOLS = true;
 let webServerRunning = false;
 let echidnalinkOn = {};
-let activePort;
+let activePort = '';
 let elink;
 let changingPort = false;
 let echidnalinHaveBeenDisconnected = false;
@@ -180,9 +180,8 @@ function createWindow() {
         ipcMain.on('change-port', (event, portPath) => {
           console.log(portPath);
           changingPort = true;
-          elink.closeBoard();
+          if(activePort != '') elink.closeBoard();
           setTimeout(() => { changingPort = false; }, 100);
-
           echidnalinkOn[activePort] = false;
           startEchidnaLink(homeWindow, io, portPath);
         });

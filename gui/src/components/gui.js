@@ -66,7 +66,7 @@ export class EchidnaMLGUI extends LitElement {
             this.requestUpdate();
         });
 
-        window.electron.receive('echidnalink-status', (value) => {
+        window.electron.receive('echidnalink-status', (value) => {            
             console.log("status received");
             this.echidnaStatus = value;
             if (value == -1) {
