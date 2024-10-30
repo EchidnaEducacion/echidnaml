@@ -201,7 +201,7 @@ function digitalInput(data, board, io) {
 
     console.log(data);
 
-    configurePin(data.id, five.Pin.INPUT, board, io);
+    configurePin(data.id, board.MODES.INPUT, board, io);
 
     /* board.pins[data.id].query(function(state) {
         io.emit('digitalInputValue', { id: data.id, value: state.value })
