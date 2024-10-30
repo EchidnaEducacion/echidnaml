@@ -54,45 +54,41 @@ function resetEchidna(board) {
     if (!board.isReady) return;
     console.log("reseting echidna ...");
     for (let pin in DIGITAL_PINS) {
-        board.digitalWrite(DIGITAL_PINS[pin], 0);
-        board.analogWrite(DIGITAL_PINS[pin], 0);
+        board.digitalWrite(DIGITAL_PINS[pin], board.LOW);
+        board.analogWrite(DIGITAL_PINS[pin], board.LOW);
     }
+    console.log("Echidna has been reset");
 }
 
 function configurePin(pinName, mode, board, io = null) {
     if (!board.isReady) return;
 
-    if (mode == five.Pin.INPUT) {
-        board.pinMode(DIGITAL_PINS[pinName], mode);
+    board.pinMode(DIGITAL_PINS[pinName], mode);
+    if (mode == board.MODES.INPUT) {        
         board.digitalRead(DIGITAL_PINS[pinName], function (value) {
             io.emit('digitalInputValue', { id: pinName, value: value });
         })
-    } else if (mode == five.Pin.OUTPUT) {
-        board.pinMode(DIGITAL_PINS[pinName], mode);
-    } else if (mode == five.Pin.ANALOG) {
-        board.pinMode(ANALOG_PINS[pinName], mode);
+    } else if (mode == board.MODES.ANALOG) {
         board.analogRead(ANALOG_PINS[pinName], function (value) {
             io.emit('analogInputValue', { id: pinName, value: value });
         })
-    } else if (mode == five.Pin.PWM) {
-        board.pinMode(DIGITAL_PINS[pinName], mode);
     }
 
 }
 
 function led(data, board) {
-    if (!board.isReady) return;
+    if (!board.isReady) return;    
 
     console.log(data)
 
     let pinName = LEDS[data.name];
 
-    configurePin(pinName, five.Pin.OUTPUT, board);
+    configurePin(pinName, board.MODES.OUTPUT, board);
 
     if (data.action == 'on') {
-        board.digitalWrite(DIGITAL_PINS[pinName], 1);
+        board.digitalWrite(DIGITAL_PINS[pinName], board.HIGH);
     } else if (data.action == 'off') {
-        board.digitalWrite(DIGITAL_PINS[pinName], 0);
+        board.digitalWrite(DIGITAL_PINS[pinName], board.LOW);
     } else {
         console.log(data.action);
         console.log("LED: orden no reconocida");
@@ -221,10 +217,15 @@ function analogInput(data, board, io) {
 
 function define_events(io, board) {
     return function (client) {
-        // client es un socket
+        // client es un socket que se usa para que desde Scratch se 
+        // puedan emitir ordenes de control al proceso main de electron
         console.log("Cliente conectado con id: " + client.id);
 
+        /**
+         * TODO: candidata a ser borrada
+         */
         client.on('join', function (handshake) {
+            console.log("HANDSHAKEEEEEE");
             console.log(handshake);
         });
 
@@ -284,10 +285,13 @@ function define_events(io, board) {
 
 function EchidnaBoard(io, portPath) {
 
-    console.log(`In new EchidnaBoard with port ${portPath}`)
+    console.log(`Connecting a EchidnaBoard in port ${portPath}`)
 
+    // Para pasar notificaciones de conexión dentro del proceso main
     this.eventEmitter = new EventEmitter();
 
+    // Función para cerrar el puero serie a voluntad. Se usa justo antes de
+    // cambiar de puerto.
     this.closeBoard = () => {
         this.serialport.close((err) => {
             if (err) {
@@ -315,10 +319,11 @@ function EchidnaBoard(io, portPath) {
             console.log(`Conectado al puerto serie en ${portPath} con baudRate 57600.`);
 
             this.board = new Firmata(this.serialport, () => {
-                // Establece el pin 12 como salida
-                this.board.pinMode(12, this.board.MODES.OUTPUT);
+                // Establece el pin 13 como salida
+                this.board.pinMode(13, this.board.MODES.OUTPUT);
 
-                // Enciende y apaga el pin 13 (HIGH) para saber qué placa se ha activado
+                // Enciende y apaga el pin 13 (HIGH) para saber qué placa se ha activad.
+                // Útil si se tienen varias placas echidna conectadas
                 this.board.digitalWrite(13, this.board.HIGH);
                 setTimeout(() => {
                     this.board.digitalWrite(13, this.board.LOW);
@@ -326,12 +331,12 @@ function EchidnaBoard(io, portPath) {
             });
 
             this.board.on('close', () => {
-                console.log("echidnaboard: Se ha perdido la conexión con la placa");                
+                console.log("echidnaboard: Se ha perdido la conexión con la placa");
                 this.eventEmitter.emit('board-closed');
             });
 
             this.board.on('ready', () => {
-                console.log("echidnaboard: placa lista");                
+                console.log("echidnaboard: placa lista");
                 this.eventEmitter.emit('board-ready');
             })
 
