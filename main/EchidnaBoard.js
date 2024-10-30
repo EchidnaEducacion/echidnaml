@@ -102,7 +102,7 @@ function rgb(data, board) {
 
     for (let color in RGB) {
         let pinName = RGB[color];
-        configurePin(pinName, five.Pin.PWM, board);
+        configurePin(pinName, board.MODES.PWM, board);
     }
 
     if (data.action == 'color') {
