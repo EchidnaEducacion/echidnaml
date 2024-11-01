@@ -63,17 +63,21 @@ function resetEchidna(board) {
 function configurePin(pinName, mode, board, io = null) {
     if (!board.isReady) return;
 
-    board.pinMode(DIGITAL_PINS[pinName], mode);
-    if (mode == board.MODES.INPUT) {        
+    if (mode == board.MODES.INPUT) {     
+        board.pinMode(DIGITAL_PINS[pinName], mode);   
         board.digitalRead(DIGITAL_PINS[pinName], function (value) {
             io.emit('digitalInputValue', { id: pinName, value: value });
         })
+    } else if (mode == board.MODES.OUTPUT) {
+        board.pinMode(DIGITAL_PINS[pinName], mode);
     } else if (mode == board.MODES.ANALOG) {
+        board.pinMode(ANALOG_PINS[pinName], mode);  
         board.analogRead(ANALOG_PINS[pinName], function (value) {
             io.emit('analogInputValue', { id: pinName, value: value });
         })
+    } else if (mode == board.MODES.PWM){
+        board.pinMode(DIGITAL_PINS[pinName], mode);
     }
-
 }
 
 function led(data, board) {
@@ -212,7 +216,7 @@ function analogInput(data, board, io) {
     if (!board.isReady) return;
 
     console.log(data);
-    configurePin(data.id, five.Pin.ANALOG, board, io);
+    configurePin(data.id, board.MODES.ANALOG, board, io);
 }
 
 function define_events(io, board) {
