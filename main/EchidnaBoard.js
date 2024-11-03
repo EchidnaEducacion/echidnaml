@@ -63,25 +63,25 @@ function resetEchidna(board) {
 function configurePin(pinName, mode, board, io = null) {
     if (!board.isReady) return;
 
-    if (mode == board.MODES.INPUT) {     
-        board.pinMode(DIGITAL_PINS[pinName], mode);   
+    if (mode == board.MODES.INPUT) {
+        board.pinMode(DIGITAL_PINS[pinName], mode);
         board.digitalRead(DIGITAL_PINS[pinName], function (value) {
             io.emit('digitalInputValue', { id: pinName, value: value });
         })
     } else if (mode == board.MODES.OUTPUT) {
         board.pinMode(DIGITAL_PINS[pinName], mode);
     } else if (mode == board.MODES.ANALOG) {
-        board.pinMode(ANALOG_PINS[pinName], mode);  
+        board.pinMode(ANALOG_PINS[pinName], mode);
         board.analogRead(ANALOG_PINS[pinName], function (value) {
             io.emit('analogInputValue', { id: pinName, value: value });
         })
-    } else if (mode == board.MODES.PWM){
+    } else if (mode == board.MODES.PWM) {
         board.pinMode(DIGITAL_PINS[pinName], mode);
     }
 }
 
 function led(data, board) {
-    if (!board.isReady) return;    
+    if (!board.isReady) return;
 
     console.log(data)
 
@@ -124,17 +124,16 @@ function servo(data, board) {
 
     // No sé lo que pasa, pero en el momento en que se crean los
     // servos, el pin 9 PWM (rgb rojo) deja de funcionar.
-    // Así que en el momento en que se use el servo, el pin 9 se jode
-    if (!board.servos) board.servos = {};
-    board.servos[data['pin']] = new five.Servo(DIGITAL_PINS[data['pin']]);
-
+    // Así que en el momento en que se use el servo, el pin 9 se jod
     let pin = data['pin'];
     if (pin != 'd4' && pin != 'd7' && pin != 'd8') {
         console.log("pin no válido para servo")
         return;
     }
-    let angle = data["angle"]
-    board.servos[pin].to(angle);
+
+    board.servoConfig(DIGITAL_PINS[pin], 0, 180);
+    let angle = data["angle"];
+    board.servoWrite(DIGITAL_PINS[pin], angle);
 }
 
 function piezoOnOff(data, board) {
