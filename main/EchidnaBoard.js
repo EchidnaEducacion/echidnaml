@@ -141,7 +141,7 @@ function piezoOnOff(data, board) {
     console.log(data);
     if (!board.isReady) return;
 
-    configurePin(PIEZO, five.Pin.PWM, board);
+    configurePin(PIEZO, board.MODES.PWM, board);
 
     if (data['action'] == 'on') {
         board.analogWrite(DIGITAL_PINS[PIEZO], 100);
