@@ -160,7 +160,7 @@ function piezo(data, board) {
     if (!board.isReady) return;
 
     if (data['action'] == 'playsound') {
-        configurePin(PIEZO, five.Pin.PWM, board);
+        configurePin(PIEZO, board.MODES.PWM, board);
         let intensity = 100;
         if ('intensity' in data) {
             intensity = parseFloat(data['intensity']);
@@ -194,7 +194,7 @@ function digitalOutput(data, board) {
 
     console.log(data);
 
-    configurePin(data.id, five.Pin.OUTPUT, board);
+    configurePin(data.id, board.MODES.OUTPUT, board);
 
     board.digitalWrite(DIGITAL_PINS[data.id], data.value);
 }
