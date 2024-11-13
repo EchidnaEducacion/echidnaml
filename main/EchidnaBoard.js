@@ -81,9 +81,9 @@ function configurePin(pinName, mode, board, io = null) {
 }
 
 function led(data, board) {
-    if (!board.isReady) return;
-
     console.log(data)
+
+    if (!board.isReady) return;
 
     let pinName = LEDS[data.name];
 
@@ -100,9 +100,9 @@ function led(data, board) {
 }
 
 function rgb(data, board) {
-    if (!board.isReady) return;
-
     console.log(data);
+
+    if (!board.isReady) return;
 
     for (let color in RGB) {
         let pinName = RGB[color];
@@ -120,7 +120,9 @@ function rgb(data, board) {
 }
 
 function servo(data, board) {
-    if (!board.isReady) return;
+    console.log(data)
+    
+    if (!board.isReady) return;    
 
     // No sé lo que pasa, pero en el momento en que se crean los
     // servos, el pin 9 PWM (rgb rojo) deja de funcionar.
@@ -137,8 +139,8 @@ function servo(data, board) {
 }
 
 function piezoOnOff(data, board) {
-    console.log("PIEZO-ON/OFF");
     console.log(data);
+
     if (!board.isReady) return;
 
     configurePin(PIEZO, board.MODES.PWM, board);
@@ -154,9 +156,8 @@ function piezoOnOff(data, board) {
 }
 
 function piezo(data, board) {
-
-    console.log("PIEZO");
     console.log(data);
+
     if (!board.isReady) return;
 
     if (data['action'] == 'playsound') {
@@ -174,8 +175,8 @@ function piezo(data, board) {
 }
 
 function playSong(data, board) {
-    console.log("PLAYSONG");
     console.log(data);
+
     if (!board.isReady) return;
 
     let piezo = new five.Piezo(DIGITAL_PINS[PIEZO]);
@@ -190,9 +191,9 @@ function playSong(data, board) {
 }
 
 function digitalOutput(data, board) {
-    if (!board.isReady) return;
-
     console.log(data);
+
+    if (!board.isReady) return;
 
     configurePin(data.id, board.MODES.OUTPUT, board);
 
@@ -200,9 +201,9 @@ function digitalOutput(data, board) {
 }
 
 function digitalInput(data, board, io) {
-    if (!board.isReady) return;
-
     console.log(data);
+
+    if (!board.isReady) return;
 
     configurePin(data.id, board.MODES.INPUT, board, io);
 
@@ -212,9 +213,10 @@ function digitalInput(data, board, io) {
 }
 
 function analogInput(data, board, io) {
+    console.log(data);
+
     if (!board.isReady) return;
 
-    console.log(data);
     configurePin(data.id, board.MODES.ANALOG, board, io);
 }
 
@@ -245,42 +247,52 @@ function define_events(io, board) {
 
         // Outputs
         client.on('led', data => {
+            console.log("led event");    
             led(data, board);
         });
 
         client.on('rgb', data => {
+            console.log("rgb event");            
             rgb(data, board);
         });
 
         client.on('servo', data => {
+            console.log("servo event")            
             servo(data, board);
         });
 
         client.on('piezo-on-off', data => {
+            console.log("piezo-on-off event")            
             piezoOnOff(data, board);
         });
 
         client.on('piezo', data => {
+            console.log("piezo event");        
             piezo(data, board);
         });
 
         client.on('piezo-analog', data => {
+            console.log("piezo-analog event");        
             piezo(data, board);
         });
 
         client.on('play-song', data => {
+            console.log("play-song event")            
             playSong(data, board);
         });
 
         client.on('digitalOutput', data => {
+            console.log("digitalOutput event")            
             digitalOutput(data, board);
         })
 
         client.on('digitalInput', data => {
+            console.log("digitalInput event");
             digitalInput(data, board, io);
         })
 
         client.on('analogInput', data => {
+            console.log("analogInput event")            
             analogInput(data, board, io);
         })
     }
