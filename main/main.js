@@ -17,7 +17,7 @@ const OPEN_DEV_TOOLS = true;
 let webServerRunning = false;
 let echidnalinkOn = {};
 let activePort = '';
-let elink;
+let _board_;
 let changingPort = false;
 let echidnalinHaveBeenDisconnected = false;
 
@@ -36,15 +36,17 @@ function startEchidnaLink(w, io, portPath = null) {
 
   console.log(`startEchidnaLink ${portPath} starting board`);
 
-  echidnalink.startBoard(io, portPath).then(_elink => {
-    if (_elink == null) {
+  echidnalink.startBoard(io, portPath).then(b => {
+    if (b == null) {
       console.log("Connection error");
       showConnectionError();
     } else {
 
-      elink = _elink;
+      _board_ = b;
 
-      elink.eventEmitter.on('serialport-error', () => {
+      _board_.init();
+
+      _board_.eventEmitter.on('serialport-error', () => {
         console.log("Serialport error");
         w.webContents.send('echidnalink-status', -1);
         let n = new Notification({
@@ -54,13 +56,13 @@ function startEchidnaLink(w, io, portPath = null) {
         n.show();
       })
 
-      elink.eventEmitter.on('board-closed', () => {
+      _board_.eventEmitter.on('board-closed', () => {
         console.log(`changingPort is ${changingPort}`)
         if (changingPort) { // la desconexión se ha producido voluntariamente por un cambio de placa
           console.log("paso de avisar");
           return;
         }
-        echidnalinkOn[elink.board.transport.settings.path] = false;
+        echidnalinkOn[_board_.board.transport.settings.path] = false;
         console.log(echidnalinkOn);
         echidnalinHaveBeenDisconnected = true;
         w.webContents.send('echidnalink-status', -1);
@@ -77,8 +79,8 @@ function startEchidnaLink(w, io, portPath = null) {
 
       });
 
-      elink.eventEmitter.on('board-ready', () => {
-        let portPath = elink.board.transport.settings.path;
+      _board_.eventEmitter.on('board-ready', () => {
+        let portPath = _board_.board.transport.settings.path;
         echidnalinkOn[portPath] = true;
         activePort = portPath;
         console.log(echidnalinkOn);
@@ -181,7 +183,7 @@ function createWindow() {
           console.log(portPath);
           changingPort = true;
           // si no había ningún puerto abierto no lo cierres
-          if(activePort != '') elink.closeBoard();
+          if(activePort != '') _board_.closeBoard();
           setTimeout(() => { changingPort = false; }, 100);
           echidnalinkOn[activePort] = false;
           startEchidnaLink(homeWindow, io, portPath);
