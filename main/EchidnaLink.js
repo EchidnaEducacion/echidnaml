@@ -28,10 +28,10 @@ function startBoardInPort(io, portPath) {
     let board;
     if (portPath != undefined) {
         console.log(portPath);
-        board = new EchidnaBoard.EchidnaBoard(io, portPath);
+        board = EchidnaBoard.EchidnaBoard.getInstance();
     }
 
-    return board;
+    return {board, portPath};
 }
 
 function startBoard(io, portPath = null) {

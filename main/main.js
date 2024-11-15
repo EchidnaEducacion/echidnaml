@@ -42,9 +42,9 @@ function startEchidnaLink(w, io, portPath = null) {
       showConnectionError();
     } else {
 
-      _board_ = b;
+      _board_ = b.board;
 
-      _board_.init();
+      _board_.init(io, b.portPath);
 
       _board_.eventEmitter.on('serialport-error', () => {
         console.log("Serialport error");

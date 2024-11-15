@@ -51,20 +51,33 @@ const ANALOG_PINS = {
 
 class EchidnaBoard {
 
-    constructor(io, portPath, baudRate = 57600) {
-        this.io = io;
-        this.portPath = portPath;
-        this.baudRate = baudRate;
+
+    static instance = null;
+
+    constructor() {
+        if (EchidnaBoard.instance) {
+            return EchidnaBoard.instance; // Retorna la instancia ya creada
+        }
+        
         this.eventEmitter = new EventEmitter();
         this.serialport;
         this.board;
+        EchidnaBoard.instance = this;
     }
 
-    init() {
+    static getInstance(portPath) {
+        if (!EchidnaBoard.instance) {
+            EchidnaBoard.instance = new EchidnaBoard(); // Crea una nueva instancia si no existe
+        }
+        return EchidnaBoard.instance;
+    }
+
+    init(io, portPath, baudRate = 57600) {
+        console.log(portPath);
         try {
             this.serialport = new SerialPort({
-                path: this.portPath,
-                baudRate: this.baudRate,
+                path: portPath,
+                baudRate: baudRate,
             });
 
             // Manejo de eventos de error en la conexión
@@ -74,7 +87,7 @@ class EchidnaBoard {
             });
 
             this.serialport.on('open', () => {
-                console.log(`Conectado al puerto serie en ${this.portPath} con baudRate ${this.baudRate}`);
+                console.log(`Conectado al puerto serie en ${portPath} con baudRate ${baudRate}`);
 
                 this.board = new Firmata(this.serialport, () => {
                     this.hello();
@@ -90,12 +103,12 @@ class EchidnaBoard {
                     this.eventEmitter.emit('board-ready');
                 })
 
-                this.io.on("connection", client => {
+                io.on("connection", client => {
                     console.log(`client connected with id ${client.id}`);
                     this.define_events(client);
                 });
 
-                this.io.on("disconnect", client =>  {
+                io.on("disconnect", client =>  {
                     console.log(`Disconnection of client ${client.id}`);
                 });
             });
@@ -150,7 +163,7 @@ class EchidnaBoard {
     }
     
     led(data) {
-        console.log(data)
+        console.log(this.board.transport.path)
     
         if (!this.board.isReady) return;
     
