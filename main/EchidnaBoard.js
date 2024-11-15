@@ -121,8 +121,8 @@ function rgb(data, board) {
 
 function servo(data, board) {
     console.log(data)
-    
-    if (!board.isReady) return;    
+
+    if (!board.isReady) return;
 
     // No sé lo que pasa, pero en el momento en que se crean los
     // servos, el pin 9 PWM (rgb rojo) deja de funcionar.
@@ -220,82 +220,82 @@ function analogInput(data, board, io) {
     configurePin(data.id, board.MODES.ANALOG, board, io);
 }
 
-function define_events(io, board) {
-    return function (client) {
-        // client es un socket que se usa para que desde Scratch se 
-        // puedan emitir ordenes de control al proceso main de electron
-        console.log("Cliente conectado con id: " + client.id);
+function define_events(io, board, client) {
 
-        /**
-         * TODO: candidata a ser borrada
-         */
-        client.on('join', function (handshake) {
-            console.log("HANDSHAKEEEEEE");
-            console.log(handshake);
-        });
+    // client es un socket que se usa para que desde Scratch se 
+    // puedan emitir ordenes de control al proceso main de electron
+    console.log("Cliente conectado con id: " + client.id);
 
-        client.on('client_disconnect', data => {
+    /**
+     * TODO: candidata a ser borrada
+     */
+    client.on('join', function (handshake) {
+        console.log("HANDSHAKEEEEEE");
+        console.log(handshake);
+    });
 
-            resetEchidna(board);
-            console.log("Cliente desconectado ..." + data.id);
-        })
+    client.on('client_disconnect', data => {
 
-        client.on('reset', data => {
-            console.log("Reset event fired");
-            resetEchidna(board);
-        });
+        resetEchidna(board);
+        console.log("Cliente desconectado ..." + data.id);
+    })
 
-        // Outputs
-        client.on('led', data => {
-            console.log("led event");    
-            led(data, board);
-        });
+    client.on('reset', data => {
+        console.log("Reset event fired");
+        resetEchidna(board);
+    });
 
-        client.on('rgb', data => {
-            console.log("rgb event");            
-            rgb(data, board);
-        });
+    // Outputs
+    client.on('led', data => {
+        console.log("led event");
+        led(data, board);
+    });
 
-        client.on('servo', data => {
-            console.log("servo event")            
-            servo(data, board);
-        });
+    client.on('rgb', data => {
+        console.log("rgb event");
+        rgb(data, board);
+    });
 
-        client.on('piezo-on-off', data => {
-            console.log("piezo-on-off event")            
-            piezoOnOff(data, board);
-        });
+    client.on('servo', data => {
+        console.log("servo event")
+        servo(data, board);
+    });
 
-        client.on('piezo', data => {
-            console.log("piezo event");        
-            piezo(data, board);
-        });
+    client.on('piezo-on-off', data => {
+        console.log("piezo-on-off event")
+        piezoOnOff(data, board);
+    });
 
-        client.on('piezo-analog', data => {
-            console.log("piezo-analog event");        
-            piezo(data, board);
-        });
+    client.on('piezo', data => {
+        console.log("piezo event");
+        piezo(data, board);
+    });
 
-        client.on('play-song', data => {
-            console.log("play-song event")            
-            playSong(data, board);
-        });
+    client.on('piezo-analog', data => {
+        console.log("piezo-analog event");
+        piezo(data, board);
+    });
 
-        client.on('digitalOutput', data => {
-            console.log("digitalOutput event")            
-            digitalOutput(data, board);
-        })
+    client.on('play-song', data => {
+        console.log("play-song event")
+        playSong(data, board);
+    });
 
-        client.on('digitalInput', data => {
-            console.log("digitalInput event");
-            digitalInput(data, board, io);
-        })
+    client.on('digitalOutput', data => {
+        console.log("digitalOutput event")
+        digitalOutput(data, board);
+    })
 
-        client.on('analogInput', data => {
-            console.log("analogInput event")            
-            analogInput(data, board, io);
-        })
-    }
+    client.on('digitalInput', data => {
+        console.log("digitalInput event");
+        digitalInput(data, board, io);
+    })
+
+    client.on('analogInput', data => {
+        console.log("analogInput event")
+        analogInput(data, board, io);
+    })
+
 }
 
 function EchidnaBoard(io, portPath) {
@@ -350,12 +350,17 @@ function EchidnaBoard(io, portPath) {
                 this.eventEmitter.emit('board-closed');
             });
 
-            this.board.on('ready', () => {
+            this.board.on('ready', client => {
                 console.log("echidnaboard: placa lista");
+                console.log(client);
+                //define_events(io, this.board)
                 this.eventEmitter.emit('board-ready');
             })
 
-            io.on("connection", define_events(io, this.board));
+            io.on("connection", client => {
+                define_events(io, this.board, client);
+            });
+
             io.on("disconnect", function () {
                 console.log('Disconnection ...');
                 console.log(client);
