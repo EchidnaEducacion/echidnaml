@@ -26,9 +26,9 @@ function getPorts() {
 
 function startBoardInPort(io, portPath) {
     let board;
-    if (portPath != undefined) {
-        console.log(portPath);
+    if (portPath != undefined) {        
         board = EchidnaBoard.EchidnaBoard.getInstance();
+        console.log(`board created in port ${portPath}`);
     }
 
     return {board, portPath};
@@ -37,11 +37,11 @@ function startBoardInPort(io, portPath) {
 function startBoard(io, portPath = null) {
 
     if (portPath != null) {        
-        console.log(`startBoard in port ${portPath}, port defined`);
+        console.log(`startingBoard in port ${portPath}, port defined`);
         return Promise.resolve(startBoardInPort(io, portPath));
     } else {
         return selectSerialPortPath().then(portPath => {
-            console.log(`startBoard in port ${portPath}, port searched`);
+            console.log(`startingBoard in port ${portPath}, the port has been found automatically.`);
             return startBoardInPort(io, portPath);
         });
     }
@@ -59,7 +59,7 @@ function startWebSocket() {
     });
 
     httpServer.listen(httpPort);
-    console.log(`WebSocket Server listening on http://localhost:${httpPort}`);
+    console.log(`webSocket server (io) listening on http://localhost:${httpPort}`);
 
     return io;
 }

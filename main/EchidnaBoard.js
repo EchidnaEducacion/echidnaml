@@ -73,7 +73,14 @@ class EchidnaBoard {
     }
 
     init(io, portPath, baudRate = 57600) {
-        console.log(portPath);
+        this.io = io;        
+        console.log(`init board in port ${portPath} and baudRate ${baudRate}`);
+
+        // Lanzamos este evento cada vez que se conecta una placa. Es recogido por Scratch para
+        // desactivar todos los pines de entrada que hayan sido configurados y a los que se les 
+        // haya registrado un callback de lectura para garantizar que vuelven a registrarse con
+        // la nueva placa.
+        io.emit('new-board-connected');
         try {
             this.serialport = new SerialPort({
                 path: portPath,
@@ -87,19 +94,19 @@ class EchidnaBoard {
             });
 
             this.serialport.on('open', () => {
-                console.log(`Conectado al puerto serie en ${portPath} con baudRate ${baudRate}`);
+                console.log(`connected to port ${portPath} with baudRate ${baudRate}`);
 
                 this.board = new Firmata(this.serialport, () => {
                     this.hello();
                 });
 
                 this.board.on('close', () => {
-                    console.log("echidnaboard: Se ha perdido la conexión con la placa");
+                    console.log("echidnaboard: conexion lost");
                     this.eventEmitter.emit('board-closed');
                 });
 
                 this.board.on('ready', () => {
-                    console.log("echidnaboard: placa preparada");                  
+                    console.log("echidnaboard: board is ready");                  
                     this.eventEmitter.emit('board-ready');
                 })
 
@@ -116,7 +123,7 @@ class EchidnaBoard {
 
 
         } catch (error) {
-            console.error(`Error al intentar inicializar el puerto serie: ${error.message}`);
+            console.error(`Error when init port: ${error.message}`);
         }
     }
 
@@ -143,11 +150,15 @@ class EchidnaBoard {
     }
     
     configurePin(pinName, mode) {
+        console.log("Configuring pin");
+        console.log(`pinName: ${pinName}, mode: ${mode}`);
         if (!this.board.isReady) return;
     
         if (mode == this.board.MODES.INPUT) {
             this.board.pinMode(DIGITAL_PINS[pinName], mode);
             this.board.digitalRead(DIGITAL_PINS[pinName], value => {
+                console.log("digital read callback");
+                console.log(`{ id: ${pinName}, value: ${value} }`);
                 this.io.emit('digitalInputValue', { id: pinName, value: value });
             })
         } else if (mode == this.board.MODES.OUTPUT) {
@@ -155,6 +166,8 @@ class EchidnaBoard {
         } else if (mode == this.board.MODES.ANALOG) {
             this.board.pinMode(ANALOG_PINS[pinName], mode);
             this.board.analogRead(ANALOG_PINS[pinName], value => {
+                console.log("analog read callback");
+                console.log(`{ id: ${pinName}, value: ${value} }`);
                 this.io.emit('analogInputValue', { id: pinName, value: value });
             })
         } else if (mode == this.board.MODES.PWM) {
@@ -267,9 +280,10 @@ class EchidnaBoard {
     }
     
     digitalInput(data) {
-        console.log(data);
-    
+        console.log(`function 'digitalInput with data: ${JSON.stringify(data)}`);
+        
         if (!this.board.isReady) return;
+        console.log(`board is ready in function digitalInput`);
     
         this.configurePin(data.id, this.board.MODES.INPUT);
     
@@ -285,10 +299,6 @@ class EchidnaBoard {
 
     define_events(client) {
 
-        // client es un socket que se usa para que desde Scratch se 
-        // puedan emitir ordenes de control al proceso main de electron
-        console.log("Cliente conectado con id: " + client.id);
-    
         /**
          * TODO: candidata a ser borrada
          */

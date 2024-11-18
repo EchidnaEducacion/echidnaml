@@ -23,7 +23,7 @@ let echidnalinHaveBeenDisconnected = false;
 
 function startEchidnaLink(w, io, portPath = null) {
 
-  console.log(`startEchidnaLink ${portPath}`);
+  console.log(`startEchidnaLink function called with port: ${portPath}`);
 
   if (portPath != null && portPath in echidnalinkOn && echidnalinkOn[portPath]) {
     let n = new Notification({
@@ -33,8 +33,6 @@ function startEchidnaLink(w, io, portPath = null) {
     n.show();
     return;
   }
-
-  console.log(`startEchidnaLink ${portPath} starting board`);
 
   echidnalink.startBoard(io, portPath).then(b => {
     if (b == null) {
@@ -82,9 +80,8 @@ function startEchidnaLink(w, io, portPath = null) {
       _board_.eventEmitter.on('board-ready', () => {
         let portPath = _board_.board.transport.settings.path;
         echidnalinkOn[portPath] = true;
-        activePort = portPath;
-        console.log(echidnalinkOn);
-        console.log(portPath);
+        activePort = portPath;        
+        console.log(`board-ready even received, echidnalinkOn: ${JSON.stringify(echidnalinkOn)}, activePort: ${activePort}`);
         w.webContents.send('echidnalink-active-port', portPath)
         w.webContents.send('echidnalink-status', 1);
       });
@@ -165,12 +162,15 @@ function createWindow() {
 
         homeWindow.on('ready-to-show', () => {
           homeWindow.show();
+          // Comprobamos cada 3 segundos si hay alguna placa nueva conectada
           setInterval(() => {
             echidnalink.getPorts().then(ports => {
               homeWindow.webContents.send('echidnalink-ports', ports);
             })
           }, 3000)
-          io = echidnalink.startWebSocket()
+          console.log(`starting websocket`);
+          io = echidnalink.startWebSocket();
+          console.log(`creating new board in a port found automatically ('ready-to-show' event)`);
           startEchidnaLink(homeWindow, io);
         })
 
@@ -180,15 +180,20 @@ function createWindow() {
         });
 
         ipcMain.on('change-port', (event, portPath) => {
-          console.log(portPath);
+          console.log(`changing port to ${portPath}`);
           changingPort = true;
           // si no había ningún puerto abierto no lo cierres
+          console.log(`closing board`);
           if(activePort != '') _board_.closeBoard();
           setTimeout(() => { changingPort = false; }, 100);
           echidnalinkOn[activePort] = false;
+          console.log(`creating new board in port ${portPath} ('change-port' event)`);
           startEchidnaLink(homeWindow, io, portPath);
         });
 
+        /**
+         * Este evento se puede borrar. REVISAR
+         */
         ipcMain.on('connect-echidna', () => {
           console.log("event connect-echidna");
           startEchidnaLink(homeWindow);
