@@ -13,7 +13,7 @@ const path = require('path');
 const { startWebServer } = require('./startWebServer');
 
 const PORT = 12653;
-const OPEN_DEV_TOOLS = true;
+const OPEN_DEV_TOOLS = false;
 let webServerRunning = false;
 let echidnalinkOn = {};
 let activePort = '';
