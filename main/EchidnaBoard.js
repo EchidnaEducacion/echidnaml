@@ -203,15 +203,10 @@ class EchidnaBoard {
             let pinName = RGB[color];
             this.configurePin(pinName, this.board.MODES.PWM);
         }
-    
-        if (data.action == 'color') {
-            this.board.analogWrite(DIGITAL_PINS[RGB["red"]], data.color["red"]);
-            this.board.analogWrite(DIGITAL_PINS[RGB["green"]], data.color["green"]);
-            this.board.analogWrite(DIGITAL_PINS[RGB["blue"]], data.color["blue"]);
-        } else {
-            console.log(data.action);
-            console.log("RGB: orden no reconocida");
-        }
+
+        this.board.analogWrite(DIGITAL_PINS[RGB["red"]], data.color["red"]);
+        this.board.analogWrite(DIGITAL_PINS[RGB["green"]], data.color["green"]);
+        this.board.analogWrite(DIGITAL_PINS[RGB["blue"]], data.color["blue"]);
     }
     
     servo(data) {
