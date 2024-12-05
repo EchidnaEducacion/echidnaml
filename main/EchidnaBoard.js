@@ -2,6 +2,41 @@ const { SerialPort } = require('serialport')
 const Firmata = require("firmata-io")(SerialPort);
 const EventEmitter = require('events');
 
+function writeToTransport(board, data) {
+    board.pending++;
+    board.transport.write(Buffer.from(data), () => board.pending--);
+}
+
+function getValue(d) {
+    const combined = (d[1] << 8) | d[0];
+    const adjusted = combined >> 4;
+    const isNegative = adjusted & 0x0800; // 0x0800 es 0000 1000 0000 0000 en binario
+    let decimalValue;
+    if (isNegative) {
+        // Si es negativo, obtener el complemento a dos
+        decimalValue = adjusted - 4096; // 4096 = 2^12
+    } else {
+        // Si es positivo, el valor es el mismo
+        decimalValue = adjusted;
+    }
+
+    return decimalValue;
+}
+
+Firmata.prototype.systemReset = function () {
+    writeToTransport(this, [0xFF]);
+}
+
+const LIS3DH_ADDRESS = 0x18;
+
+// Registros del LIS3DH
+const LIS3DH_REG_CTRL1 = 0x20; // Registro de configuración del control
+const LIS3DH_REG_OUT_X_L = 0x28; // Registro de salida del eje X (byte bajo)
+
+// Configuración para el LIS3DH
+const LIS3DH_POWER_ON = 0x07; // Habilita el eje X, Y, Z y modo normal
+const LIS3DH_1HZ = 0x10; // Configura el rango de datos a 1 Hz
+
 const TEXTS = {
     ERROR: 'Error',
     PERFECT: 'Perfecto!',
@@ -360,12 +395,48 @@ class EchidnaBoard {
         })
 
         client.on('deactivate-i2c', () => {
-            this.board.i2cStop({
-                address: 0x18
+            this.board.systemReset();
+            client.emit('new-board-connected');
+        })
+
+        client.on('read-accelerometer', (msg, callback) => {
+
+            if (!this.i2cActive) {
+                // Dirección I2C del LIS3DH (puede ser 0x18 o 0x19 dependiendo de tu modelo)
+
+                // Inicializa el I2C
+                this.board.i2cConfig();
+
+                // Configura el LIS3DH
+                this.board.i2cWrite(LIS3DH_ADDRESS, LIS3DH_REG_CTRL1, LIS3DH_POWER_ON | LIS3DH_1HZ);
+
+                console.log("LIS3DH configurado. Leyendo datos...");
+                this.i2cActive = true;
+            }
+
+            // Solicita lectura de 6 bytes: X_L, X_H, Y_L, Y_H, Z_L, Z_H
+            // El operador | 0x80 activa el modo "auto increment" para permitir la
+            // lectura secuencial de múltiples registros.
+            this.board.i2cReadOnce(LIS3DH_ADDRESS, LIS3DH_REG_OUT_X_L | 0x80, 6, (data) => {
+                console.log(data);
+                const x = getValue(data.slice(0, 2)); // Combina bytes y ajusta el formato
+                const y = getValue(data.slice(2, 4));
+                const z = getValue(data.slice(4, 6));
+
+                // Convierte los valores a G (depende del rango configurado, aquí asumimos ±2G)
+                const scale = 0.001; // Escala para ±2G
+                console.log(`X: ${(x * scale).toFixed(3)} G, Y: ${(y * scale).toFixed(3)} G, Z: ${(z * scale).toFixed(3)} G`);
+                callback({
+                    x: (x * scale).toFixed(3),
+                    y: (y * scale).toFixed(3),
+                    z: (z * scale).toFixed(3)
+                });
             });
         })
 
-        client.on('activate-i2c', () => {
+        client.on('activate-i2c', (message, callback) => {
+            //this.board.systemReset();
+            //client.emit('new-board-connected');
             // Dirección I2C del LIS3DH (puede ser 0x18 o 0x19 dependiendo de tu modelo)
             const LIS3DH_ADDRESS = 0x18;
 
@@ -386,41 +457,7 @@ class EchidnaBoard {
 
             console.log("LIS3DH configurado. Leyendo datos...");
 
-            function getValue(d) {
-                const combined = (d[1] << 8) | d[0];
-                const adjusted = combined >> 4;
-                const isNegative = adjusted & 0x0800; // 0x0800 es 0000 1000 0000 0000 en binario
-                let decimalValue;
-                if (isNegative) {
-                    // Si es negativo, obtener el complemento a dos
-                    decimalValue = adjusted - 4096; // 4096 = 2^12
-                } else {
-                    // Si es positivo, el valor es el mismo
-                    decimalValue = adjusted;
-                }
-
-                return decimalValue;
-            }
-
-
-            // Solicita lectura de 6 bytes: X_L, X_H, Y_L, Y_H, Z_L, Z_H
-            // El operador | 0x80 activa el modo "auto increment" para permitir la
-            // lectura secuencial de múltiples registros.
-            this.board.i2cRead(LIS3DH_ADDRESS, LIS3DH_REG_OUT_X_L | 0x80, 6, (data) => {
-                console.log(data);
-                const x = getValue(data.slice(0, 2)); // Combina bytes y ajusta el formato
-                const y = getValue(data.slice(2, 4));
-                const z = getValue(data.slice(4, 6));
-
-                // Convierte los valores a G (depende del rango configurado, aquí asumimos ±2G)
-                const scale = 0.001; // Escala para ±2G
-                console.log(`X: ${(x * scale).toFixed(3)} G, Y: ${(y * scale).toFixed(3)} G, Z: ${(z * scale).toFixed(3)} G`);
-                this.io.emit('accelerometer-value', {
-                    x: (x * scale).toFixed(3),
-                    y: (y * scale).toFixed(3),
-                    z: (z * scale).toFixed(3)
-                });
-            });
+            callback("OK");
 
         })
 
