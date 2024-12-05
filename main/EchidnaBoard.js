@@ -399,6 +399,18 @@ class EchidnaBoard {
             client.emit('new-board-connected');
         })
 
+        client.on('read-joystick', (msg, callback) => {
+            console.log(msg);
+            let pin = (msg.pos == 'x')? '0' : '1';
+
+            this.board.analogRead(pin, (value) => {
+                console.log(`Valor leído del pin A0: ${value}`);
+                callback(value);
+                // Una vez leído el valor, puedes detener la lectura si solo necesitas una vez.
+                this.board.reportAnalogPin(pin, 0); // Detener los reportes del pin A0.
+              });
+        })
+
         client.on('read-accelerometer', (msg, callback) => {
 
             if (!this.i2cActive) {
