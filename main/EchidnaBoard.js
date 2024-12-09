@@ -100,7 +100,7 @@ class EchidnaBoard {
         EchidnaBoard.instance = this;
     }
 
-    static getInstance(portPath) {
+    static getInstance() {
         if (!EchidnaBoard.instance) {
             EchidnaBoard.instance = new EchidnaBoard(); // Crea una nueva instancia si no existe
         }
@@ -394,11 +394,6 @@ class EchidnaBoard {
             this.analogInput(data);
         })
 
-        client.on('deactivate-i2c', () => {
-            this.board.systemReset();
-            client.emit('new-board-connected');
-        })
-
         client.on('read-button', (msg) => {
             console.log(msg);
             let pin = (msg.button == 'sr') ? '2' : '3';
@@ -514,6 +509,11 @@ class EchidnaBoard {
 
             callback("OK");
 
+        })
+
+        client.on('deactivate-i2c', () => {
+            this.board.systemReset();
+            client.emit('new-board-connected');
         })
 
     }
