@@ -399,16 +399,56 @@ class EchidnaBoard {
             client.emit('new-board-connected');
         })
 
-        client.on('read-joystick', (msg, callback) => {
+        client.on('read-accelerometer', (msg, callback) => {
             console.log(msg);
-            let pin = (msg.pos == 'x')? '0' : '1';
-
-            this.board.analogRead(pin, (value) => {
+            let pin = (msg.pos == 'x') ? '2' : '3';
+            this.board.pinMode(pin, this.board.MODES.ANALOG);
+            this.board.analogRead(pin, value => {
                 console.log(`Valor leído del pin A${pin}: ${value}`);
-                callback(value);
-                // Una vez leído el valor, puedes detener la lectura si solo necesitas una vez.
-                this.board.reportAnalogPin(pin, 0); // Detener los reportes del pin A0.
-              });
+                client.emit(`accelerometer-${msg.pos}`, value);
+            });
+
+            // if (!this.i2cActive) {
+            //     // Dirección I2C del LIS3DH (puede ser 0x18 o 0x19 dependiendo de tu modelo)
+
+            //     // Inicializa el I2C
+            //     this.board.i2cConfig();
+
+            //     // Configura el LIS3DH
+            //     this.board.i2cWrite(LIS3DH_ADDRESS, LIS3DH_REG_CTRL1, LIS3DH_POWER_ON | LIS3DH_1HZ);
+
+            //     console.log("LIS3DH configurado. Leyendo datos...");
+            //     this.i2cActive = true;
+            // }
+
+            // // Solicita lectura de 6 bytes: X_L, X_H, Y_L, Y_H, Z_L, Z_H
+            // // El operador | 0x80 activa el modo "auto increment" para permitir la
+            // // lectura secuencial de múltiples registros.
+            // this.board.i2cReadOnce(LIS3DH_ADDRESS, LIS3DH_REG_OUT_X_L | 0x80, 6, (data) => {
+            //     console.log(data);
+            //     const x = getValue(data.slice(0, 2)); // Combina bytes y ajusta el formato
+            //     const y = getValue(data.slice(2, 4));
+            //     const z = getValue(data.slice(4, 6));
+
+            //     // Convierte los valores a G (depende del rango configurado, aquí asumimos ±2G)
+            //     const scale = 0.001; // Escala para ±2G
+            //     console.log(`X: ${(x * scale).toFixed(3)} G, Y: ${(y * scale).toFixed(3)} G, Z: ${(z * scale).toFixed(3)} G`);
+            //     callback({
+            //         x: (x * scale).toFixed(3),
+            //         y: (y * scale).toFixed(3),
+            //         z: (z * scale).toFixed(3)
+            //     });
+            // });
+        })
+
+        client.on('read-joystick', (msg) => {
+            console.log(msg);
+            let pin = (msg.pos == 'x') ? '0' : '1';
+            this.board.pinMode(pin, this.board.MODES.ANALOG);
+            this.board.analogRead(pin, value => {
+                console.log(`Valor leído del pin A${pin}: ${value}`);
+                client.emit(`joystick-${msg.pos}`, value);
+            });
         })
 
         client.on('read-temperature', (msg, callback) => {
@@ -420,41 +460,6 @@ class EchidnaBoard {
                 callback(value);
                 // Una vez leído el valor, puedes detener la lectura si solo necesitas una vez.
                 this.board.reportAnalogPin(pin, 0); // Detener los reportes del pin A0.
-              });
-        })
-
-        client.on('read-accelerometer', (msg, callback) => {
-
-            if (!this.i2cActive) {
-                // Dirección I2C del LIS3DH (puede ser 0x18 o 0x19 dependiendo de tu modelo)
-
-                // Inicializa el I2C
-                this.board.i2cConfig();
-
-                // Configura el LIS3DH
-                this.board.i2cWrite(LIS3DH_ADDRESS, LIS3DH_REG_CTRL1, LIS3DH_POWER_ON | LIS3DH_1HZ);
-
-                console.log("LIS3DH configurado. Leyendo datos...");
-                this.i2cActive = true;
-            }
-
-            // Solicita lectura de 6 bytes: X_L, X_H, Y_L, Y_H, Z_L, Z_H
-            // El operador | 0x80 activa el modo "auto increment" para permitir la
-            // lectura secuencial de múltiples registros.
-            this.board.i2cReadOnce(LIS3DH_ADDRESS, LIS3DH_REG_OUT_X_L | 0x80, 6, (data) => {
-                console.log(data);
-                const x = getValue(data.slice(0, 2)); // Combina bytes y ajusta el formato
-                const y = getValue(data.slice(2, 4));
-                const z = getValue(data.slice(4, 6));
-
-                // Convierte los valores a G (depende del rango configurado, aquí asumimos ±2G)
-                const scale = 0.001; // Escala para ±2G
-                console.log(`X: ${(x * scale).toFixed(3)} G, Y: ${(y * scale).toFixed(3)} G, Z: ${(z * scale).toFixed(3)} G`);
-                callback({
-                    x: (x * scale).toFixed(3),
-                    y: (y * scale).toFixed(3),
-                    z: (z * scale).toFixed(3)
-                });
             });
         })
 
