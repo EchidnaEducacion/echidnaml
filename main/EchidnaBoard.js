@@ -399,6 +399,16 @@ class EchidnaBoard {
             client.emit('new-board-connected');
         })
 
+        client.on('read-button', (msg) => {
+            console.log(msg);
+            let pin = (msg.button == 'sr') ? '2' : '3';
+            this.board.pinMode(pin, this.board.MODES.INPUT);
+            this.board.digitalRead(pin, value => {
+                console.log(`Valor leído del pin ${pin}: ${value}`);
+                client.emit(`button-${msg.button}`, value);
+            });
+        })
+
         client.on('read-accelerometer', (msg, callback) => {
             console.log(msg);
             let pin = (msg.pos == 'x') ? '2' : '3';
