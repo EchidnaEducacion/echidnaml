@@ -470,6 +470,15 @@ class EchidnaBoard {
             });
         })
 
+        client.on('read-microphone', () => {
+            let pin = '7';
+            this.board.pinMode(pin, this.board.MODES.ANALOG);
+            this.board.analogRead(pin, value => {
+                console.log(`Valor leído del pin A${pin}: ${value}`);
+                client.emit(`microphone`, value);
+            });
+        })
+
         client.on('activate-i2c', (message, callback) => {
             //this.board.systemReset();
             //client.emit('new-board-connected');
