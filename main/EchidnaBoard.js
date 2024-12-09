@@ -185,29 +185,37 @@ class EchidnaBoard {
     }
 
     configurePin(pinName, mode) {
-        console.log("Configuring pin");
-        console.log(`pinName: ${pinName}, mode: ${mode}`);
+        console.log(`Configuring pin: pinName = ${pinName}, mode = ${mode}`);
         if (!this.board.isReady) return;
 
-        if (mode == this.board.MODES.INPUT) {
-            this.board.pinMode(DIGITAL_PINS[pinName], mode);
-            this.board.digitalRead(DIGITAL_PINS[pinName], value => {
-                console.log("digital read callback");
-                console.log(`{ id: ${pinName}, value: ${value} }`);
-                this.io.emit('digitalInputValue', { id: pinName, value: value });
-            })
-        } else if (mode == this.board.MODES.OUTPUT) {
-            this.board.pinMode(DIGITAL_PINS[pinName], mode);
-        } else if (mode == this.board.MODES.ANALOG) {
-            this.board.pinMode(ANALOG_PINS[pinName], mode);
-            this.board.analogRead(ANALOG_PINS[pinName], value => {
-                console.log("analog read callback");
-                console.log(`{ id: ${pinName}, value: ${value} }`);
-                this.io.emit('analogInputValue', { id: pinName, value: value });
-            })
-        } else if (mode == this.board.MODES.PWM) {
-            this.board.pinMode(DIGITAL_PINS[pinName], mode);
+        const pin = mode === this.board.MODES.ANALOG ? ANALOG_PINS[pinName] : DIGITAL_PINS[pinName];
+        this.board.pinMode(pin, mode);
+
+        if (mode === this.board.MODES.INPUT) {
+            this.board.digitalRead(pin, value => {
+                console.log(`Digital read callback: { id: ${pinName}, value: ${value} }`);
+                this.io.emit('digitalInputValue', { id: pinName, value });
+            });
+        } else if (mode === this.board.MODES.ANALOG) {
+            this.board.analogRead(pin, value => {
+                console.log(`Analog read callback: { id: ${pinName}, value: ${value} }`);
+                this.io.emit('analogInputValue', { id: pinName, value });
+            });
         }
+    }
+
+
+    configureAndRead(pin, mode, readType, clientEvent, transform = (v) => v) {
+        this.board.pinMode(pin, mode);
+        const readFn = readType === 'digital'
+            ? this.board.digitalRead.bind(this.board)
+            : this.board.analogRead.bind(this.board);
+
+        console.log(readFn);
+        readFn(pin, (value) => {
+            console.log(`Valor leído del pin ${readType === 'digital' ? '' : 'A'}${pin}: ${value}`);
+            this.io.emit(clientEvent, transform(value));
+        });
     }
 
     led(data) {
@@ -396,93 +404,43 @@ class EchidnaBoard {
 
         client.on('read-button', (msg) => {
             console.log(msg);
-            let pin = (msg.button == 'sr') ? '2' : '3';
-            this.board.pinMode(pin, this.board.MODES.INPUT);
-            this.board.digitalRead(pin, value => {
-                console.log(`Valor leído del pin ${pin}: ${value}`);
-                client.emit(`button-${msg.button}`, value);
-            });
-        })
+            const pin = msg.button === 'sr' ? '2' : '3';
+            this.configureAndRead(pin, this.board.MODES.INPUT, 'digital', `button-${msg.button}`);
+        });
 
-        client.on('read-accelerometer', (msg, callback) => {
+        client.on('read-accelerometer', (msg) => {
             console.log(msg);
-            let pin = (msg.pos == 'x') ? '2' : '3';
-            this.board.pinMode(pin, this.board.MODES.ANALOG);
-            this.board.analogRead(pin, value => {
-                console.log(`Valor leído del pin A${pin}: ${value}`);
-                client.emit(`accelerometer-${msg.pos}`, value);
-            });
-
-            // if (!this.i2cActive) {
-            //     // Dirección I2C del LIS3DH (puede ser 0x18 o 0x19 dependiendo de tu modelo)
-
-            //     // Inicializa el I2C
-            //     this.board.i2cConfig();
-
-            //     // Configura el LIS3DH
-            //     this.board.i2cWrite(LIS3DH_ADDRESS, LIS3DH_REG_CTRL1, LIS3DH_POWER_ON | LIS3DH_1HZ);
-
-            //     console.log("LIS3DH configurado. Leyendo datos...");
-            //     this.i2cActive = true;
-            // }
-
-            // // Solicita lectura de 6 bytes: X_L, X_H, Y_L, Y_H, Z_L, Z_H
-            // // El operador | 0x80 activa el modo "auto increment" para permitir la
-            // // lectura secuencial de múltiples registros.
-            // this.board.i2cReadOnce(LIS3DH_ADDRESS, LIS3DH_REG_OUT_X_L | 0x80, 6, (data) => {
-            //     console.log(data);
-            //     const x = getValue(data.slice(0, 2)); // Combina bytes y ajusta el formato
-            //     const y = getValue(data.slice(2, 4));
-            //     const z = getValue(data.slice(4, 6));
-
-            //     // Convierte los valores a G (depende del rango configurado, aquí asumimos ±2G)
-            //     const scale = 0.001; // Escala para ±2G
-            //     console.log(`X: ${(x * scale).toFixed(3)} G, Y: ${(y * scale).toFixed(3)} G, Z: ${(z * scale).toFixed(3)} G`);
-            //     callback({
-            //         x: (x * scale).toFixed(3),
-            //         y: (y * scale).toFixed(3),
-            //         z: (z * scale).toFixed(3)
-            //     });
-            // });
-        })
+            const pin = msg.pos === 'x' ? '2' : '3';
+            this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', `accelerometer-${msg.pos}`);
+        });
 
         client.on('read-joystick', (msg) => {
             console.log(msg);
-            let pin = (msg.pos == 'x') ? '0' : '1';
-            this.board.pinMode(pin, this.board.MODES.ANALOG);
-            this.board.analogRead(pin, value => {
-                console.log(`Valor leído del pin A${pin}: ${value}`);
-                client.emit(`joystick-${msg.pos}`, value);
-            });
-        })
+            const pin = msg.pos === 'x' ? '0' : '1';
+            this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', `joystick-${msg.pos}`);
+        });
 
         client.on('read-light', () => {
-            let pin = '5';
-            this.board.pinMode(pin, this.board.MODES.ANALOG);
-            this.board.analogRead(pin, value => {
-                console.log(`Valor leído del pin A${pin}: ${value}`);
-                client.emit(`light`, value);
-            });
-        })
+            const pin = '5';
+            this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', `light`);
+        });
 
         client.on('read-temperature', () => {
-            let pin = '6';
-            this.board.pinMode(pin, this.board.MODES.ANALOG);
-            this.board.analogRead(pin, value => {
-                console.log(`Valor leído del pin A${pin}: ${value}`);
-                let temp = parseFloat(0.48828125 * value).toFixed(2); 
-                client.emit(`temperature`, temp);
-            });
-        })
+            const pin = '6';
+            this.configureAndRead(
+                pin,
+                this.board.MODES.ANALOG,
+                'analog',
+                `temperature`,
+                (value) => parseFloat(0.48828125 * value).toFixed(2)
+            );
+        });
 
         client.on('read-microphone', () => {
-            let pin = '7';
-            this.board.pinMode(pin, this.board.MODES.ANALOG);
-            this.board.analogRead(pin, value => {
-                console.log(`Valor leído del pin A${pin}: ${value}`);
-                client.emit(`microphone`, value);
-            });
+            const pin = '7';
+            this.configureAndRead(pin, this, this.board.MODES.ANALOG, 'analog', 'microphone');
         })
+
 
         client.on('activate-i2c', (message, callback) => {
             //this.board.systemReset();
