@@ -451,15 +451,22 @@ class EchidnaBoard {
             });
         })
 
-        client.on('read-temperature', (msg, callback) => {
-            console.log(msg);
-            let pin = 6;
+        client.on('read-light', () => {
+            let pin = '5';
+            this.board.pinMode(pin, this.board.MODES.ANALOG);
+            this.board.analogRead(pin, value => {
+                console.log(`Valor leído del pin A${pin}: ${value}`);
+                client.emit(`light`, value);
+            });
+        })
 
-            this.board.analogRead(pin, (value) => {
-                console.log(`Valor leído del pin A6: ${value}`);
-                callback(value);
-                // Una vez leído el valor, puedes detener la lectura si solo necesitas una vez.
-                this.board.reportAnalogPin(pin, 0); // Detener los reportes del pin A0.
+        client.on('read-temperature', () => {
+            let pin = '6';
+            this.board.pinMode(pin, this.board.MODES.ANALOG);
+            this.board.analogRead(pin, value => {
+                console.log(`Valor leído del pin A${pin}: ${value}`);
+                let temp = parseFloat(0.48828125 * value).toFixed(2); 
+                client.emit(`temperature`, temp);
             });
         })
 
