@@ -35,7 +35,7 @@ function startEchidnaLink(w, io, portPath = null) {
   }
 
   echidnalink.startBoard(io, portPath).then(b => {
-    if (b == null) {
+    if (b.board == null) {
       console.log("Connection error");
       showConnectionError();
     } else {
