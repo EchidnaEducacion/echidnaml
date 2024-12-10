@@ -185,22 +185,28 @@ class EchidnaBoard {
     }
 
     configurePin(pinName, mode) {
-        console.log(`Configuring pin: pinName = ${pinName}, mode = ${mode}`);
+        console.log("Configuring pin");
+        console.log(`pinName: ${pinName}, mode: ${mode}`);
         if (!this.board.isReady) return;
 
-        const pin = mode === this.board.MODES.ANALOG ? ANALOG_PINS[pinName] : DIGITAL_PINS[pinName];
-        this.board.pinMode(pin, mode);
-
-        if (mode === this.board.MODES.INPUT) {
-            this.board.digitalRead(pin, value => {
-                console.log(`Digital read callback: { id: ${pinName}, value: ${value} }`);
-                this.io.emit('digitalInputValue', { id: pinName, value });
-            });
-        } else if (mode === this.board.MODES.ANALOG) {
-            this.board.analogRead(pin, value => {
-                console.log(`Analog read callback: { id: ${pinName}, value: ${value} }`);
-                this.io.emit('analogInputValue', { id: pinName, value });
-            });
+        if (mode == this.board.MODES.INPUT) {
+            this.board.pinMode(DIGITAL_PINS[pinName], mode);
+            this.board.digitalRead(DIGITAL_PINS[pinName], value => {
+                console.log("digital read callback");
+                console.log(`{ id: ${pinName}, value: ${value} }`);
+                this.io.emit('digitalInputValue', { id: pinName, value: value });
+            })
+        } else if (mode == this.board.MODES.OUTPUT) {
+            this.board.pinMode(DIGITAL_PINS[pinName], mode);
+        } else if (mode == this.board.MODES.ANALOG) {
+            this.board.pinMode(ANALOG_PINS[pinName], mode);
+            this.board.analogRead(ANALOG_PINS[pinName], value => {
+                console.log("analog read callback");
+                console.log(`{ id: ${pinName}, value: ${value} }`);
+                this.io.emit('analogInputValue', { id: pinName, value: value });
+            })
+        } else if (mode == this.board.MODES.PWM) {
+            this.board.pinMode(DIGITAL_PINS[pinName], mode);
         }
     }
 
