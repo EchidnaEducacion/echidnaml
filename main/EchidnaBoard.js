@@ -97,6 +97,7 @@ class EchidnaBoard {
         this.eventEmitter = new EventEmitter();
         this.serialport;
         this.board;
+        this.isI2C = false;
         EchidnaBoard.instance = this;
     }
 
