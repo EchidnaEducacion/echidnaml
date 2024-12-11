@@ -97,7 +97,7 @@ class EchidnaBoard {
         this.eventEmitter = new EventEmitter();
         this.serialport;
         this.board;
-        this.isI2C = false;
+        this.isI2C = true;
         EchidnaBoard.instance = this;
     }
 
@@ -134,6 +134,7 @@ class EchidnaBoard {
 
                 this.board = new Firmata(this.serialport, () => {
                     this.hello();
+                    if (this.isI2C) this.initI2C();
                 });
 
                 this.board.on('close', () => {
@@ -173,6 +174,18 @@ class EchidnaBoard {
         setTimeout(() => {
             this.board.digitalWrite(13, this.board.LOW);
         }, 2000);
+    }
+
+    initI2C() {
+
+        // Inicializa el I2C
+        this.board.i2cConfig();
+
+        // Configura el LIS3DH
+        this.board.i2cWrite(LIS3DH_ADDRESS, LIS3DH_REG_CTRL1, LIS3DH_POWER_ON | LIS3DH_1HZ);
+
+        console.log("LIS3DH configurado. Leyendo datos...");       
+
     }
 
     resetEchidna() {
@@ -417,8 +430,32 @@ class EchidnaBoard {
 
         client.on('read-accelerometer', (msg) => {
             console.log(msg);
-            const pin = msg.pos === 'x' ? '2' : '3';
-            this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', `accelerometer-${msg.pos}`);
+            if (this.isI2C) {
+                // Solicita lectura de 6 bytes: X_L, X_H, Y_L, Y_H, Z_L, Z_H
+                // El operador | 0x80 activa el modo "auto increment" para permitir la
+                // lectura secuencial de múltiples registros.
+                setInterval(() => {
+                    this.board.i2cReadOnce(LIS3DH_ADDRESS, LIS3DH_REG_OUT_X_L | 0x80, 6, (data) => {
+                        //console.log(data);
+                        const x = getValue(data.slice(0, 2)); // Combina bytes y ajusta el formato
+                        const y = getValue(data.slice(2, 4));
+                        const z = getValue(data.slice(4, 6));
+
+                        // Convierte los valores a G (depende del rango configurado, aquí asumimos ±2G)
+                        const scale = 0.001; // Escala para ±2G
+                        this.io.emit('accelerometer-x', (x * scale).toFixed(3));
+                        this.io.emit('accelerometer-y', (y * scale).toFixed(3));
+                        this.io.emit('accelerometer-z', (z * scale).toFixed(3));
+
+                        console.log(`X: ${(x * scale).toFixed(3)} G, Y: ${(y * scale).toFixed(3)} G, Z: ${(z * scale).toFixed(3)} G`);
+                    })}
+                    , 200);
+
+            } else {
+                const pin = msg.pos === 'x' ? '2' : '3';
+                this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', `accelerometer-${msg.pos}`);
+            }
+
         });
 
         client.on('read-joystick', (msg) => {
