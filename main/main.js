@@ -80,7 +80,7 @@ function startEchidnaLink(w, io, portPath = null) {
       _board_.eventEmitter.on('board-ready', () => {
         let portPath = _board_.board.transport.settings.path;
         echidnalinkOn[portPath] = true;
-        activePort = portPath;        
+        activePort = portPath;
         console.log(`board-ready even received, echidnalinkOn: ${JSON.stringify(echidnalinkOn)}, activePort: ${activePort}`);
         w.webContents.send('echidnalink-active-port', portPath)
         w.webContents.send('echidnalink-status', 1);
@@ -155,6 +155,15 @@ function createWindow() {
           e.preventDefault();
         })
 
+        // Este evento garantiza que el DOM ha sido cargado completamente, 
+        // entonces se notifica al proceso renderer (lit) para que pueda tomar
+        // con seguridad la medida de la pantalla. Si no se hace esto, en muchas ocasiones,
+        // de manera aleatoria, `window.innerHeight` es 0px y los iframes de Scratch y LearningML
+        // no se pintan.
+        homeWindow.webContents.on('did-finish-load', () => {
+          homeWindow.webContents.send('ready-to-measure');
+        });
+
         homeWindow.on('closed', function () {
           console.log("window closed");
           app.quit();
@@ -184,7 +193,7 @@ function createWindow() {
           changingPort = true;
           // si no había ningún puerto abierto no lo cierres
           console.log(`closing board`);
-          if(activePort != '') _board_.closeBoard();
+          if (activePort != '') _board_.closeBoard();
           setTimeout(() => { changingPort = false; }, 100);
           echidnalinkOn[activePort] = false;
           console.log(`creating new board in port ${portPath} ('change-port' event)`);
