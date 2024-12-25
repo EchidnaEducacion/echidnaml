@@ -37,14 +37,20 @@ export class EchidnaMLGUI extends LitElement {
     connectedCallback() {
         super.connectedCallback();
 
-        this.windowHeight = `${parseInt(0.85 * window.innerHeight)}px`;
+        // Se toma la medida de la pantalla solo cuando el DOM está completamente cargado
+        window.electron.receive('ready-to-measure', () => {
+            this.windowHeight = `${parseInt(0.85 * window.innerHeight)}px`;
 
-        console.log(this.windowHeight);
+            console.log(this.windowHeight);
 
-        const url = new URL(window.location.href);
-        const params = new URLSearchParams(url.search);
-        const screen = params.get('screen');
-        this.screen = screen;
+            const url = new URL(window.location.href);
+            const params = new URLSearchParams(url.search);
+            const screen = params.get('screen');
+            this.screen = screen;
+
+        })
+
+
 
         this.addEventListener("show-app", event => {
             this.screen = 'app';
@@ -66,7 +72,7 @@ export class EchidnaMLGUI extends LitElement {
             this.requestUpdate();
         });
 
-        window.electron.receive('echidnalink-status', (value) => {            
+        window.electron.receive('echidnalink-status', (value) => {
             console.log("status received");
             this.echidnaStatus = value;
             if (value == -1) {
