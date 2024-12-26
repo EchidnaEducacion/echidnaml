@@ -39,7 +39,7 @@ export class EchidnaMLGUI extends LitElement {
 
         // Se toma la medida de la pantalla solo cuando el DOM está completamente cargado
         window.electron.receive('ready-to-measure', () => {
-            this.windowHeight = `${parseInt(0.85 * window.innerHeight)}px`;
+            this.windowHeight = `${parseInt(0.90 * window.innerHeight)}px`;
 
             console.log(this.windowHeight);
 
