@@ -251,11 +251,31 @@ class EchidnaBoard {
         for (let color in RGB) {
             let pinName = RGB[color];
             this.configurePin(pinName, this.board.MODES.PWM);
+            if(parseInt(data.color[color]) > 255){
+                data.color[color] = 255;                
+            }         
         }
+
+        console.log(data.color);
 
         this.board.analogWrite(DIGITAL_PINS[RGB["red"]], data.color["red"]);
         this.board.analogWrite(DIGITAL_PINS[RGB["green"]], data.color["green"]);
         this.board.analogWrite(DIGITAL_PINS[RGB["blue"]], data.color["blue"]);
+    }
+
+    greenIntensity(data){
+        console.log(data);        
+
+        if(parseInt(data.intensity) > this.board.RESOLUTION.PWM){
+            data.intensity = 255;
+        }
+
+        console.log(`intensity = ${data.intensity}`);
+
+        const greenLEDPin = 'd11'
+        this.configurePin(greenLEDPin, this.board.MODES.PWM);
+        this.board.analogWrite(DIGITAL_PINS[greenLEDPin], data.intensity);
+
     }
 
     servo(data) {
@@ -373,6 +393,11 @@ class EchidnaBoard {
             this.rgb(data);
         });
 
+        client.on('green-intensity', data => {
+            console.log("green-intensity event fired");
+            this.greenIntensity(data);
+        });
+        
         client.on('servo', data => {
             console.log("servo event fired")
             this.servo(data);
