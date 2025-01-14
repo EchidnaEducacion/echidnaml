@@ -189,8 +189,10 @@ class EchidnaBoard {
                 this.board.i2cWrite(LIS3DH_ADDRESS, LIS3DH_REG_CTRL1, LIS3DH_POWER_ON | LIS3DH_1HZ);
 
                 console.log("LIS3DH configurado. Leyendo datos...");
+                this.isI2C = true;
             } else {
                 console.log("No se detectó el LIS3DH en la dirección I2C:", LIS3DH_ADDRESS);
+                this.isI2C = false;
                 //this.board.systemReset();
             }
         });
