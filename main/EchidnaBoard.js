@@ -313,25 +313,6 @@ class EchidnaBoard {
 
     }
 
-    piezo(data) {
-        console.log(data);
-
-        if (!this.board.isReady) return;
-
-        if (data['action'] == 'playsound') {
-            this.configurePin(PIEZO, this.board.MODES.PWM);
-            let intensity = 100;
-            if ('intensity' in data) {
-                intensity = parseFloat(data['intensity']);
-            }
-            console.log(`Intensity: ${intensity}`)
-            this.board.analogWrite(DIGITAL_PINS[PIEZO], intensity);
-            setTimeout(() => { this.board.analogWrite(DIGITAL_PINS[PIEZO], 0); }, data.duration)
-        }
-
-
-    }
-
     digitalOutput(data) {
         console.log(data);
 
@@ -382,16 +363,6 @@ class EchidnaBoard {
         client.on('piezo-on-off', data => {
             console.log("piezo-on-off event fired")
             this.piezoOnOff(data);
-        });
-
-        client.on('piezo', data => {
-            console.log("piezo event fired");
-            this.piezo(data);
-        });
-
-        client.on('piezo-analog', data => {
-            console.log("piezo-analog event fired");
-            this.piezo(data);
         });
 
         client.on('digitalOutput', data => {
