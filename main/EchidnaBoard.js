@@ -494,7 +494,7 @@ class EchidnaBoard {
 
         client.on('read-microphone', () => {
             const pin = '7';
-            this.configureAndRead(pin, this, this.board.MODES.ANALOG, 'analog', 'microphone');
+            this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', 'microphone');
         })
 
 
