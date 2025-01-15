@@ -7,7 +7,7 @@ function writeToTransport(board, data) {
     board.transport.write(Buffer.from(data), () => board.pending--);
 }
 
-function getValue(d) {
+function getI2CAccelerometerValue(d) {
     const combined = (d[1] << 8) | d[0];
     const adjusted = combined >> 4;
     const isNegative = adjusted & 0x0800; // 0x0800 es 0000 1000 0000 0000 en binario
@@ -391,9 +391,9 @@ class EchidnaBoard {
 
                 this.board.i2cRead(LIS3DH_ADDRESS, LIS3DH_REG_OUT_X_L | 0x80, 6, (data) => {
                     //console.log(data);
-                    const x = getValue(data.slice(0, 2)); // Combina bytes y ajusta el formato
-                    const y = getValue(data.slice(2, 4));
-                    const z = getValue(data.slice(4, 6));
+                    const x = getI2CAccelerometerValue(data.slice(0, 2)); // Combina bytes y ajusta el formato
+                    const y = getI2CAccelerometerValue(data.slice(2, 4));
+                    const z = getI2CAccelerometerValue(data.slice(4, 6));
 
                     // Convierte los valores a G (depende del rango configurado, aquí asumimos ±2G)
                     const scale = 0.001; // Escala para ±2G
