@@ -203,32 +203,6 @@ class EchidnaBoard {
         console.log("Echidna has been reset");
     }
 
-    configurePin(pinName, mode) {
-        console.log("Configuring pin");
-        console.log(`pinName: ${pinName}, mode: ${mode}`);
-        if (!this.board.isReady) return;
-
-        if (mode == this.board.MODES.INPUT) {
-            this.board.pinMode(DIGITAL_PINS[pinName], mode);
-            this.board.digitalRead(DIGITAL_PINS[pinName], value => {
-                console.log("digital read callback");
-                console.log(`{ id: ${pinName}, value: ${value} }`);
-                this.io.emit('digitalInputValue', { id: pinName, value: value });
-            })
-        } else if (mode == this.board.MODES.OUTPUT) {
-            this.board.pinMode(DIGITAL_PINS[pinName], mode);
-        } else if (mode == this.board.MODES.ANALOG) {
-            this.board.pinMode(ANALOG_PINS[pinName], mode);
-            this.board.analogRead(ANALOG_PINS[pinName], value => {
-                console.log("analog read callback");
-                console.log(`{ id: ${pinName}, value: ${value} }`);
-                this.io.emit('analogInputValue', { id: pinName, value: value });
-            })
-        } else if (mode == this.board.MODES.PWM) {
-            this.board.pinMode(DIGITAL_PINS[pinName], mode);
-        }
-    }
-
 
     configureAndRead(pin, mode, readType, clientEvent, transform = (v) => v) {
         this.board.pinMode(pin, mode);
@@ -254,7 +228,7 @@ class EchidnaBoard {
 
         let pinName = LEDS[data.name];
 
-        this.configurePin(pinName, this.board.MODES.OUTPUT);
+        this.board.pinMode(DIGITAL_PINS[pinName], this.board.MODES.OUTPUT);
 
         if (data.action == 'on') {
             this.board.digitalWrite(DIGITAL_PINS[pinName], this.board.HIGH);
@@ -272,8 +246,8 @@ class EchidnaBoard {
         if (!this.board.isReady) return;
 
         for (let color in RGB) {
-            let pinName = RGB[color];
-            this.configurePin(pinName, this.board.MODES.PWM);
+            let pinName = RGB[color];            
+            this.board.pinMode(DIGITAL_PINS[pinName], this.board.MODES.PWM);
         }
 
         this.board.analogWrite(DIGITAL_PINS[RGB["red"]], data.color["red"]);
@@ -305,7 +279,7 @@ class EchidnaBoard {
 
         if (!this.board.isReady) return;
 
-        this.configurePin(PIEZO, this.board.MODES.PWM);
+        this.board.pinMode(DIGITAL_PINS[PIEZO], this.board.MODES.PWM);
 
         if (data['action'] == 'on') {
             this.board.analogWrite(DIGITAL_PINS[PIEZO], 100);
@@ -322,8 +296,8 @@ class EchidnaBoard {
 
         if (!this.board.isReady) return;
 
-        this.configurePin(data.id, this.board.MODES.OUTPUT);
-
+        this.board.pinMode(DIGITAL_PINS[data.id], this.board.MODES.OUTPUT);
+        
         this.board.digitalWrite(DIGITAL_PINS[data.id], data.value);
     }    
 
