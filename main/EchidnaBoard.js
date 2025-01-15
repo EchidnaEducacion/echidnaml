@@ -434,6 +434,7 @@ class EchidnaBoard {
             this.analogInput(data);
         })
 
+
         client.on('digital-input', (msg) => {
             console.log(msg);
             const pin = DIGITAL_PINS[msg.pin];
@@ -474,6 +475,12 @@ class EchidnaBoard {
                 this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', `accelerometer-${msg.pos}`);
             }
 
+        });
+
+        client.on('analog-input', (msg) => {
+            console.log(msg);
+            const pin = ANALOG_PINS[msg.pin];
+            this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', `analog-input-${msg.pin}`);
         });
 
         client.on('read-joystick', (msg) => {
