@@ -37,13 +37,6 @@ const LIS3DH_REG_OUT_X_L = 0x28; // Registro de salida del eje X (byte bajo)
 const LIS3DH_POWER_ON = 0x07; // Habilita el eje X, Y, Z y modo normal
 const LIS3DH_1HZ = 0x10; // Configura el rango de datos a 1 Hz
 
-const TEXTS = {
-    ERROR: 'Error',
-    PERFECT: 'Perfecto!',
-    READY: 'Echidna está conectado y listo para ser controlado con Scratch!',
-    NOT_CONNECTED: 'No encuentro al echidna, asegurate de que está conectado.'
-}
-
 const LEDS = {
     red: 'd13',
     yellow: 'd12',
@@ -347,25 +340,7 @@ class EchidnaBoard {
         this.configurePin(data.id, this.board.MODES.OUTPUT);
 
         this.board.digitalWrite(DIGITAL_PINS[data.id], data.value);
-    }
-
-    digitalInput(data) {
-        console.log(`function 'digitalInput with data: ${JSON.stringify(data)}`);
-
-        if (!this.board.isReady) return;
-        console.log(`board is ready in function digitalInput`);
-
-        this.configurePin(data.id, this.board.MODES.INPUT);
-
-    }
-
-    analogInput(data, io) {
-        console.log(data);
-
-        if (!this.board.isReady) return;
-
-        this.configurePin(data.id, this.board.MODES.ANALOG);
-    }
+    }    
 
     define_events(client) {
 
@@ -422,18 +397,7 @@ class EchidnaBoard {
         client.on('digitalOutput', data => {
             console.log("digitalOutput event fired")
             this.digitalOutput(data);
-        })
-
-        client.on('digitalInput', data => {
-            console.log("digitalInput event fired");
-            this.digitalInput(data);
-        })
-
-        client.on('analogInput', data => {
-            console.log("analogInput event fired")
-            this.analogInput(data);
-        })
-
+        })        
 
         client.on('digital-input', (msg) => {
             console.log(msg);
