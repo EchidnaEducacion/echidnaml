@@ -243,6 +243,10 @@ class EchidnaBoard {
         });
     }
 
+    //
+    // Funciones para controlar los actuadores
+    //
+
     led(data) {
         console.log(this.board.transport.path)
 
@@ -262,7 +266,7 @@ class EchidnaBoard {
         }
     }
 
-    rgb(data, board) {
+    rgb(data) {
         console.log(data);
 
         if (!this.board.isReady) return;
@@ -323,6 +327,10 @@ class EchidnaBoard {
         this.board.digitalWrite(DIGITAL_PINS[data.id], data.value);
     }    
 
+    //
+    // FIN Funciones para controlar los actuadores
+    //
+
     define_events(client) {
 
         /**
@@ -370,6 +378,8 @@ class EchidnaBoard {
             this.digitalOutput(data);
         })        
 
+        // Inputs
+
         client.on('digital-input', (msg) => {
             console.log(msg);
             const pin = DIGITAL_PINS[msg.pin];
@@ -380,36 +390,6 @@ class EchidnaBoard {
             console.log(msg);
             const pin = msg.button === 'sr' ? '2' : '3';
             this.configureAndRead(pin, this.board.MODES.INPUT, 'digital', `button-${msg.button}`);
-        });
-
-        client.on('read-accelerometer', (msg) => {
-            console.log(msg);
-            if (this.isI2C) {
-                // Solicita lectura de 6 bytes: X_L, X_H, Y_L, Y_H, Z_L, Z_H
-                // El operador | 0x80 activa el modo "auto increment" para permitir la
-                // lectura secuencial de múltiples registros.
-
-                this.board.i2cRead(LIS3DH_ADDRESS, LIS3DH_REG_OUT_X_L | 0x80, 6, (data) => {
-                    //console.log(data);
-                    const x = getI2CAccelerometerValue(data.slice(0, 2)); // Combina bytes y ajusta el formato
-                    const y = getI2CAccelerometerValue(data.slice(2, 4));
-                    const z = getI2CAccelerometerValue(data.slice(4, 6));
-
-                    // Convierte los valores a G (depende del rango configurado, aquí asumimos ±2G)
-                    const scale = 0.001; // Escala para ±2G
-                    this.io.emit('accelerometer-x', (x * scale).toFixed(3));
-                    this.io.emit('accelerometer-y', (y * scale).toFixed(3));
-                    this.io.emit('accelerometer-z', (z * scale).toFixed(3));
-
-                    //console.log(`X: ${(x * scale).toFixed(3)} G, Y: ${(y * scale).toFixed(3)} G, Z: ${(z * scale).toFixed(3)} G`);
-                })
-
-
-            } else {
-                const pin = msg.pos === 'x' ? '2' : '3';
-                this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', `accelerometer-${msg.pos}`);
-            }
-
         });
 
         client.on('analog-input', (msg) => {
@@ -445,38 +425,35 @@ class EchidnaBoard {
             this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', 'microphone');
         })
 
+        client.on('read-accelerometer', (msg) => {
+            console.log(msg);
+            if (this.isI2C) {
+                // Solicita lectura de 6 bytes: X_L, X_H, Y_L, Y_H, Z_L, Z_H
+                // El operador | 0x80 activa el modo "auto increment" para permitir la
+                // lectura secuencial de múltiples registros.
 
-        client.on('activate-i2c', (message, callback) => {
-            //this.board.systemReset();
-            //client.emit('new-board-connected');
-            // Dirección I2C del LIS3DH (puede ser 0x18 o 0x19 dependiendo de tu modelo)
-            const LIS3DH_ADDRESS = 0x18;
+                this.board.i2cRead(LIS3DH_ADDRESS, LIS3DH_REG_OUT_X_L | 0x80, 6, (data) => {
+                    //console.log(data);
+                    const x = getI2CAccelerometerValue(data.slice(0, 2)); // Combina bytes y ajusta el formato
+                    const y = getI2CAccelerometerValue(data.slice(2, 4));
+                    const z = getI2CAccelerometerValue(data.slice(4, 6));
 
-            // Registros del LIS3DH
-            const LIS3DH_REG_CTRL1 = 0x20; // Registro de configuración del control
-            const LIS3DH_REG_OUT_X_L = 0x28; // Registro de salida del eje X (byte bajo)
+                    // Convierte los valores a G (depende del rango configurado, aquí asumimos ±2G)
+                    const scale = 0.001; // Escala para ±2G
+                    this.io.emit('accelerometer-x', (x * scale).toFixed(3));
+                    this.io.emit('accelerometer-y', (y * scale).toFixed(3));
+                    this.io.emit('accelerometer-z', (z * scale).toFixed(3));
 
-            // Configuración para el LIS3DH
-            const LIS3DH_POWER_ON = 0x07; // Habilita el eje X, Y, Z y modo normal
-            const LIS3DH_1HZ = 0x10; // Configura el rango de datos a 1 Hz
+                    //console.log(`X: ${(x * scale).toFixed(3)} G, Y: ${(y * scale).toFixed(3)} G, Z: ${(z * scale).toFixed(3)} G`);
+                })
 
 
-            // Inicializa el I2C
-            this.board.i2cConfig();
+            } else {
+                const pin = msg.pos === 'x' ? '2' : '3';
+                this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', `accelerometer-${msg.pos}`);
+            }
 
-            // Configura el LIS3DH
-            this.board.i2cWrite(LIS3DH_ADDRESS, LIS3DH_REG_CTRL1, LIS3DH_POWER_ON | LIS3DH_1HZ);
-
-            console.log("LIS3DH configurado. Leyendo datos...");
-
-            callback("OK");
-
-        })
-
-        client.on('deactivate-i2c', () => {
-            this.board.systemReset();
-            client.emit('new-board-connected');
-        })
+        });        
 
     }
     // Función para cerrar el puero serie a voluntad. Se usa justo antes de
