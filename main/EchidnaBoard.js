@@ -434,6 +434,12 @@ class EchidnaBoard {
             this.analogInput(data);
         })
 
+        client.on('digital-input', (msg) => {
+            console.log(msg);
+            const pin = DIGITAL_PINS[msg.pin];
+            this.configureAndRead(pin, this.board.MODES.INPUT, 'digital', `digital-input-${msg.pin}`);
+        });
+
         client.on('read-button', (msg) => {
             console.log(msg);
             const pin = msg.button === 'sr' ? '2' : '3';
