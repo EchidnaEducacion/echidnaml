@@ -204,7 +204,7 @@ class EchidnaBoard {
     }
 
 
-    configureAndRead(pin, mode, readType, clientEvent, transform = (v) => v) {
+    configurePinAndRead(pin, mode, readType, clientEvent, transform = (v) => v) {
         this.board.pinMode(pin, mode);
         const readFn = readType === 'digital'
             ? this.board.digitalRead.bind(this.board)
@@ -357,35 +357,35 @@ class EchidnaBoard {
         client.on('digital-input', (msg) => {
             console.log(msg);
             const pin = DIGITAL_PINS[msg.pin];
-            this.configureAndRead(pin, this.board.MODES.INPUT, 'digital', `digital-input-${msg.pin}`);
+            this.configurePinAndRead(pin, this.board.MODES.INPUT, 'digital', `digital-input-${msg.pin}`);
         });
 
         client.on('read-button', (msg) => {
             console.log(msg);
             const pin = msg.button === 'sr' ? '2' : '3';
-            this.configureAndRead(pin, this.board.MODES.INPUT, 'digital', `button-${msg.button}`);
+            this.configurePinAndRead(pin, this.board.MODES.INPUT, 'digital', `button-${msg.button}`);
         });
 
         client.on('analog-input', (msg) => {
             console.log(msg);
             const pin = ANALOG_PINS[msg.pin];
-            this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', `analog-input-${msg.pin}`);
+            this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `analog-input-${msg.pin}`);
         });
 
         client.on('read-joystick', (msg) => {
             console.log(msg);
             const pin = msg.pos === 'x' ? '0' : '1';
-            this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', `joystick-${msg.pos}`);
+            this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `joystick-${msg.pos}`);
         });
 
         client.on('read-light', () => {
             const pin = '5';
-            this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', `light`);
+            this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `light`);
         });
 
         client.on('read-temperature', () => {
             const pin = '6';
-            this.configureAndRead(
+            this.configurePinAndRead(
                 pin,
                 this.board.MODES.ANALOG,
                 'analog',
@@ -396,7 +396,7 @@ class EchidnaBoard {
 
         client.on('read-microphone', () => {
             const pin = '7';
-            this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', 'microphone');
+            this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', 'microphone');
         })
 
         client.on('read-accelerometer', (msg) => {
@@ -424,7 +424,7 @@ class EchidnaBoard {
 
             } else {
                 const pin = msg.pos === 'x' ? '2' : '3';
-                this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', `accelerometer-${msg.pos}`);
+                this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `accelerometer-${msg.pos}`);
             }
 
         });        
