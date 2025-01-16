@@ -425,10 +425,22 @@ class EchidnaBoard {
             
             console.log(msg.pin in ['i6', 'i7']);
             console.log(this.isI2C);
-            if(['i6', 'i7'].includes(msg.pin) && !this.isI2C){    
-                this.configurePinAndRead(pin, this.board.MODES.INPUT, 'digital', `mkmk-input-${msg.pin}`);
+            if(['i6', 'i7'].includes(msg.pin) && !this.isI2C){   
+                this.configurePinAndRead(                
+                    pin, 
+                    this.board.MODES.INPUT,
+                    'digital',
+                    `mkmk-input-${msg.pin}`,
+                    v => v == 1 
+                );
             } else {
-                this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `mkmk-input-${msg.pin}`);
+                this.configurePinAndRead(
+                    pin,
+                    this.board.MODES.ANALOG,
+                    'analog',
+                    `mkmk-input-${msg.pin}`,
+                    v => v > 100
+                );
             }            
         })
 
