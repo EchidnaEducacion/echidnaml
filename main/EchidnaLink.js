@@ -11,9 +11,9 @@ function selectSerialPortPath() {
 
     return SerialPort.list().then(ports => {
         console.log(ports);
-        let echidnaPorts = ports.find(device => device.productId === '0043' || device.productId === '7523');        
-        
-        return (echidnaPorts == undefined)? null : echidnaPorts['path']
+        let echidnaPorts = ports.find(device => device.productId === '0043' || device.productId === '7523');
+
+        return (echidnaPorts == undefined) ? null : echidnaPorts['path']
     });
 
 }
@@ -24,25 +24,25 @@ function getPorts() {
     });
 }
 
-function startBoardInPort(io, portPath) {
+function startBoardInPort(portPath) {
     let board;
-    if (portPath != undefined) {        
+    if (portPath != undefined) {
         board = EchidnaBoard.EchidnaBoard.getInstance();
         console.log(`board created in port ${portPath}`);
     }
 
-    return {board, portPath};
+    return { board, portPath };
 }
 
-function startBoard(io, portPath = null) {
+function startBoard(portPath = null) {
 
-    if (portPath != null) {        
+    if (portPath != null) {
         console.log(`startingBoard in port ${portPath}, port defined`);
-        return Promise.resolve(startBoardInPort(io, portPath));
+        return Promise.resolve(startBoardInPort(portPath));
     } else {
         return selectSerialPortPath().then(portPath => {
             console.log(`startingBoard in port ${portPath}, the port has been found automatically.`);
-            return startBoardInPort(io, portPath);
+            return startBoardInPort(portPath);
         });
     }
 
