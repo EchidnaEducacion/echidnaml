@@ -209,10 +209,9 @@ class EchidnaBoard {
         const readFn = readType === 'digital'
             ? this.board.digitalRead.bind(this.board)
             : this.board.analogRead.bind(this.board);
-
-        console.log(readFn);
+        
         readFn(pin, (value) => {
-            console.log(`Valor leído del pin ${readType === 'digital' ? '' : 'A'}${pin}: ${value}`);
+            //console.log(`Valor leído del pin ${readType === 'digital' ? '' : 'A'}${pin}: ${value}`);
             this.io.emit(clientEvent, transform(value));
         });
     }
@@ -222,8 +221,6 @@ class EchidnaBoard {
     //
 
     led(data) {
-        console.log(this.board.transport.path)
-
         if (!this.board.isReady) return;
 
         let pinName = LEDS[data.name];
@@ -241,8 +238,6 @@ class EchidnaBoard {
     }
 
     rgb(data) {
-        console.log(data);
-
         if (!this.board.isReady) return;
 
         for (let color in RGB) {
@@ -256,8 +251,6 @@ class EchidnaBoard {
     }
 
     servo(data) {
-        console.log(data)
-
         if (!this.board.isReady) return;
 
         // No sé lo que pasa, pero en el momento en que se crean los
@@ -275,14 +268,12 @@ class EchidnaBoard {
     }
 
     piezoOnOff(data) {
-        console.log(data);
-
         if (!this.board.isReady) return;
 
         this.board.pinMode(DIGITAL_PINS[PIEZO], this.board.MODES.PWM);
 
         if (data['action'] == 'on') {
-            this.board.analogWrite(DIGITAL_PINS[PIEZO], 100);
+            this.board.analogWrite(DIGITAL_PINS[PIEZO], 200);
         }
 
         if (data['action'] == 'off') {
@@ -292,8 +283,6 @@ class EchidnaBoard {
     }
 
     digitalOutput(data) {
-        console.log(data);
-
         if (!this.board.isReady) return;
 
         this.board.pinMode(DIGITAL_PINS[data.id], this.board.MODES.OUTPUT);
@@ -361,25 +350,25 @@ class EchidnaBoard {
         });
 
         client.on('read-button', (msg) => {
-            console.log(msg);
+            //console.log(msg);
             const pin = msg.button === 'sr' ? '2' : '3';
             this.configurePinAndRead(pin, this.board.MODES.INPUT, 'digital', `button-${msg.button}`);
         });
 
         client.on('analog-input', (msg) => {
-            console.log(msg);
+            //console.log(msg);
             const pin = ANALOG_PINS[msg.pin];
             this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `analog-input-${msg.pin}`);
         });
 
         client.on('read-joystick', (msg) => {
-            console.log(msg);
+            //console.log(msg);
             const pin = msg.pos === 'x' ? '0' : '1';
             this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `joystick-${msg.pos}`);
         });
 
         client.on('read-light', () => {
-            const pin = '5';
+            const pin = this.isI2C? '3' : '5';
             this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `light`);
         });
 
@@ -400,7 +389,7 @@ class EchidnaBoard {
         })
 
         client.on('read-accelerometer', (msg) => {
-            console.log(msg);
+            //console.log(msg);
             if (this.isI2C) {
                 // Solicita lectura de 6 bytes: X_L, X_H, Y_L, Y_H, Z_L, Z_H
                 // El operador | 0x80 activa el modo "auto increment" para permitir la
