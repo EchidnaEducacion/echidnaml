@@ -209,7 +209,7 @@ class EchidnaBoard {
         const readFn = readType === 'digital'
             ? this.board.digitalRead.bind(this.board)
             : this.board.analogRead.bind(this.board);
-        
+
         readFn(pin, (value) => {
             //console.log(`Valor leído del pin ${readType === 'digital' ? '' : 'A'}${pin}: ${value}`);
             this.io.emit(clientEvent, transform(value));
@@ -241,7 +241,7 @@ class EchidnaBoard {
         if (!this.board.isReady) return;
 
         for (let color in RGB) {
-            let pinName = RGB[color];            
+            let pinName = RGB[color];
             this.board.pinMode(DIGITAL_PINS[pinName], this.board.MODES.PWM);
         }
 
@@ -250,7 +250,7 @@ class EchidnaBoard {
         this.board.analogWrite(DIGITAL_PINS[RGB["blue"]], data.color["blue"]);
     }
 
-    greenIntensity(data){
+    greenIntensity(data) {
         console.log(data);
         if (!this.board.isReady) return;
 
@@ -296,9 +296,9 @@ class EchidnaBoard {
         if (!this.board.isReady) return;
 
         this.board.pinMode(DIGITAL_PINS[data.id], this.board.MODES.OUTPUT);
-        
+
         this.board.digitalWrite(DIGITAL_PINS[data.id], data.value);
-    }    
+    }
 
     //
     // FIN Funciones para controlar los actuadores
@@ -354,7 +354,7 @@ class EchidnaBoard {
         client.on('digitalOutput', data => {
             console.log("digitalOutput event fired")
             this.digitalOutput(data);
-        })        
+        })
 
         // Inputs
 
@@ -383,7 +383,7 @@ class EchidnaBoard {
         });
 
         client.on('read-light', () => {
-            const pin = this.isI2C? '3' : '5';
+            const pin = this.isI2C ? '3' : '5';
             this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `light`);
         });
 
@@ -401,6 +401,35 @@ class EchidnaBoard {
         client.on('read-microphone', () => {
             const pin = '7';
             this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', 'microphone');
+        })
+
+        client.on('read-mkmk', msg => {
+            console.log(msg)
+            let pins = {
+                'i0': '0',
+                'i1': '1',
+                'i2': '2',
+                'i3': '3',
+                'i4': '4',
+                'i5': '5',
+                'i6': '6',
+                'i7': '7'
+            }
+
+            if (!this.isI2C) {
+                pins['i6'] = '2',
+                pins['i7'] = '3'
+            } 
+
+            let pin = pins[msg.pin]
+            
+            console.log(msg.pin in ['i6', 'i7']);
+            console.log(this.isI2C);
+            if(['i6', 'i7'].includes(msg.pin) && !this.isI2C){    
+                this.configurePinAndRead(pin, this.board.MODES.INPUT, 'digital', `mkmk-input-${msg.pin}`);
+            } else {
+                this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `mkmk-input-${msg.pin}`);
+            }            
         })
 
         client.on('read-accelerometer', (msg) => {
@@ -431,7 +460,7 @@ class EchidnaBoard {
                 this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `accelerometer-${msg.pos}`);
             }
 
-        });        
+        });
 
     }
     // Función para cerrar el puero serie a voluntad. Se usa justo antes de
