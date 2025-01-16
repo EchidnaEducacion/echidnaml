@@ -23,16 +23,7 @@ let echidnalinHaveBeenDisconnected = false;
 
 function startEchidnaLink(w, io, portPath = null) {
 
-  console.log(`startEchidnaLink function called with port: ${portPath}`);
-
-  if (portPath != null && portPath in echidnalinkOn && echidnalinkOn[portPath]) {
-    let n = new Notification({
-      title: "Atención",
-      body: `La placa echidna ya está conectada en el puerto ${portPath}`
-    });
-    n.show();
-    return;
-  }
+  console.log(`startEchidnaLink function called with port: ${portPath}`);  
 
   echidnalink.startBoard(portPath).then(b => {
     if (b.board == null) {
