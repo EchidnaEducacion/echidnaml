@@ -186,7 +186,7 @@ class EchidnaBoard {
             } else {
                 console.log("No se detectó el LIS3DH en la dirección I2C:", LIS3DH_ADDRESS);
                 this.isI2C = false;
-                //this.board.systemReset();
+                this.board.systemReset();
             }
         });
 
