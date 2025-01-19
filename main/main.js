@@ -21,6 +21,17 @@ let _board_;
 let changingPort = false;
 let echidnalinHaveBeenDisconnected = false;
 
+function changePort(homeWindow, io, portPath) {
+  changingPort = true;
+  // si no había ningún puerto abierto no lo cierres
+  console.log(`closing board`);
+  if (activePort != '') _board_.closeBoard();
+  setTimeout(() => { changingPort = false; }, 100);
+  echidnalinkOn[activePort] = false;
+  console.log(`creating new board in port ${portPath} ('change-port' event)`);
+  startEchidnaLink(homeWindow, io, portPath);
+}
+
 function startEchidnaLink(w, io, portPath = null) {
 
   console.log(`startEchidnaLink function called with port: ${portPath}`);
@@ -89,15 +100,8 @@ function startEchidnaLink(w, io, portPath = null) {
         });
 
         _board_.eventEmitter.on('change-port', portPath => {
-          console.log(`------changing port to ${portPath}`);
-          changingPort = true;
-          // si no había ningún puerto abierto no lo cierres
-          console.log(`closing board`);
-          if (activePort != '') _board_.closeBoard();
-          setTimeout(() => { changingPort = false; }, 100);
-          echidnalinkOn[activePort] = false;
-          console.log(`creating new board in port ${portPath} ('change-port' event)`);
-          startEchidnaLink(homeWindow, io, portPath);
+          console.log(`Board is not I2C and A5 level is low. Reseting port to ${portPath}`);
+          changePort(homeWindow, io, portPath);
         })
 
         _board_.eventsRegistered = true;
@@ -208,14 +212,7 @@ function createWindow() {
 
         ipcMain.on('change-port', (event, portPath) => {
           console.log(`changing port to ${portPath}`);
-          changingPort = true;
-          // si no había ningún puerto abierto no lo cierres
-          console.log(`closing board`);
-          if (activePort != '') _board_.closeBoard();
-          setTimeout(() => { changingPort = false; }, 100);
-          echidnalinkOn[activePort] = false;
-          console.log(`creating new board in port ${portPath} ('change-port' event)`);
-          startEchidnaLink(homeWindow, io, portPath);
+          changePort(homeWindow, io, portPath);
         });
 
         /**
