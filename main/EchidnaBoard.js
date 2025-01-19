@@ -79,7 +79,6 @@ const ANALOG_PINS = {
 
 class EchidnaBoard {
 
-
     static instance = null;
 
     constructor() {
@@ -90,7 +89,7 @@ class EchidnaBoard {
         this.eventEmitter = new EventEmitter();
         this.serialport;
         this.board;
-        this.isI2C = true;
+        this.isI2C = true; // suponemos que la placa es I2C
         EchidnaBoard.instance = this;
     }
 
@@ -125,9 +124,21 @@ class EchidnaBoard {
             this.serialport.on('open', () => {
                 console.log(`connected to port ${portPath} with baudRate ${baudRate}`);
 
-                this.board = new Firmata(this.serialport, () => {
-                    this.hello();
-                    this.initI2C();
+                this.board = new Firmata(this.serialport, () => {                    
+                    // Si la placa no es I2C no hacemos la inicialización de I2C.
+                    // La primera vez que se pasa por aquí `this.isI2C` es true pues
+                    // así lo hemos supuesto en la creación del objeto `EchidnaBoard`,
+                    // pero en la función `this.initI2C` se comprueba si realmente es 
+                    // o no I2C y se asigna a `this.isI2C` el valor false si no lo es.
+                    // Además, en esa misma función se llama al evento `change-port` para
+                    // que se comience el proceso de crear el puerto y la conexión firmata
+                    // desde el principio, pero cuando se llega a este punto, al ser 
+                    // `this.isI2C` false, no se vuelve a realizar la llamada a `this.initI2C`
+                    // la cual deja al software colgado cuando el valor de A5 es bajo, es decir
+                    // cuando hay poca luz sobre la LDR. Como sabemos que no es I2C, no
+                    // tenemos que llamar a `this.initI2C`.
+                    if(!this.isI2C) return;
+                    this.initI2C(portPath);
                 });
 
                 this.board.on('close', () => {
@@ -169,13 +180,36 @@ class EchidnaBoard {
         }, 2000);
     }
 
-    initI2C() {
+    initI2C(portPath) {
 
         // Inicializa el I2C
         this.board.i2cConfig();
 
+        let isResponseReceived = false;
+
+        // La función `this.board.i2cReadOnce`, si el valor de A5 es bajo (poca luz en LDR),
+        // deja al sofware colgado. Este timeout espera un tiempo de 3 segundos. Si 
+        // `isResponseReceived` es true (se recibió respuesta y todo fue bien), no se ejecuta
+        // nada, pero si es false (aún no se ha pasado por la linea 206 (`isResponseReceived = true))
+        // se pone `this.isI2C` a false y se hace un cambio de puerto (al mismo puerto), lo cual
+        // vuelve a realizar el proceso de apertura de puerto y creación de la conexión firmata.
+        // Esta vez, sin embargo, no se llamará a `this.initI2C`, pues ya no es nacesario al conocer que
+        // la placa no es I2C, evitando la llamada a `this.board.i2cReadOnce` que deja la placa colgada 
+        // hasta que A5 tiene un nivel alto (suficiente luz en la LDR).
+        const timeoutId = setTimeout(() => {
+            if (!isResponseReceived) {
+                console.error("Timeout: No se recibió respuesta del dispositivo I2C.");
+                this.isI2C = false;
+                this.eventEmitter.emit('change-port', portPath);                
+                //this.board.systemReset(); // O maneja el error de otra forma
+            }
+        }, 3000);
+        
         this.board.i2cReadOnce(LIS3DH_ADDRESS, 0x0F, 1, (data) => {
-            console.log(`data ${data}`)
+            console.log(`data ${data}`);
+            clearTimeout(timeoutId); // Cancela el temporizador si se recibe una respuesta
+            isResponseReceived = true;
+
             if (data.length > 0 && data[0] === 0x33) {
                 console.log("LIS3DH detectado en la dirección I2C:", LIS3DH_ADDRESS);
                 // Configura el LIS3DH

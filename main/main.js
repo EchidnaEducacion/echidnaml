@@ -25,6 +25,8 @@ function startEchidnaLink(w, io, portPath = null) {
 
   console.log(`startEchidnaLink function called with port: ${portPath}`);
 
+  let homeWindow = w;
+
   echidnalink.startBoard(portPath).then(b => {
     if (b.board == null) {
       console.log("Connection error");
@@ -85,7 +87,19 @@ function startEchidnaLink(w, io, portPath = null) {
           w.webContents.send('echidnalink-active-port', portPath)
           w.webContents.send('echidnalink-status', 1);
         });
-        
+
+        _board_.eventEmitter.on('change-port', portPath => {
+          console.log(`------changing port to ${portPath}`);
+          changingPort = true;
+          // si no había ningún puerto abierto no lo cierres
+          console.log(`closing board`);
+          if (activePort != '') _board_.closeBoard();
+          setTimeout(() => { changingPort = false; }, 100);
+          echidnalinkOn[activePort] = false;
+          console.log(`creating new board in port ${portPath} ('change-port' event)`);
+          startEchidnaLink(homeWindow, io, portPath);
+        })
+
         _board_.eventsRegistered = true;
       }
 
