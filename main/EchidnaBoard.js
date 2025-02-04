@@ -36,6 +36,8 @@ const LIS3DH_REG_OUT_X_L = 0x28; // Registro de salida del eje X (byte bajo)
 // Configuración para el LIS3DH
 const LIS3DH_POWER_ON = 0x07; // Habilita el eje X, Y, Z y modo normal
 const LIS3DH_1HZ = 0x10; // Configura el rango de datos a 1 Hz
+const LIS3DH_100HZ = 0x50; // Configura el rango de datos a 100 Hz
+
 
 const LEDS = {
     red: 'd13',
@@ -213,7 +215,7 @@ class EchidnaBoard {
             if (data.length > 0 && data[0] === 0x33) {
                 console.log("LIS3DH detectado en la dirección I2C:", LIS3DH_ADDRESS);
                 // Configura el LIS3DH
-                this.board.i2cWrite(LIS3DH_ADDRESS, LIS3DH_REG_CTRL1, LIS3DH_POWER_ON | LIS3DH_1HZ);
+                this.board.i2cWrite(LIS3DH_ADDRESS, LIS3DH_REG_CTRL1, LIS3DH_POWER_ON | LIS3DH_100HZ);
 
                 console.log("LIS3DH configurado. Leyendo datos...");
                 this.isI2C = true;
