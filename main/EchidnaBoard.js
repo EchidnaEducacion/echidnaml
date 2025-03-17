@@ -84,13 +84,9 @@ class EchidnaBoard {
     static instance = null;
 
     constructor() {
-        if (EchidnaBoard.instance) {
-            return EchidnaBoard.instance; // Retorna la instancia ya creada
-        }
-
         this.eventEmitter = new EventEmitter();
-        this.serialport;
-        this.board;
+        this.serialport = null;
+        this.board = null;
         this.isI2C = true; // suponemos que la placa es I2C
         EchidnaBoard.instance = this;
     }
@@ -453,13 +449,13 @@ class EchidnaBoard {
             }
 
             if (!this.isI2C) {
-                pins['i6'] = '2',
-                pins['i7'] = '3'
+                pins['i6'] = '2';
+                pins['i7'] = '3';
             } 
 
             let pin = pins[msg.pin]
             
-            console.log(msg.pin in ['i6', 'i7']);
+            console.log(['i6', 'i7'].indexOf(msg.pin) > -1);
             console.log(this.isI2C);
             if(['i6', 'i7'].includes(msg.pin) && !this.isI2C){   
                 this.configurePinAndRead(                
