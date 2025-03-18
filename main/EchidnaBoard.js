@@ -183,22 +183,7 @@ class EchidnaBoard {
         } catch (error) {
             console.error(`Error when init port: ${error.message}`);
         }
-    }
-
-    /**
-     * Realiza una señal visual en la placa para indicar que está activa.
-     */
-    hello() {
-        // Establece el pin 13 como salida
-        this.board.pinMode(13, this.board.MODES.OUTPUT);
-
-        // Enciende y apaga el pin 13 (HIGH) para saber qué placa se ha activad.
-        // Útil si se tienen varias placas echidna conectadas
-        this.board.digitalWrite(13, this.board.HIGH);
-        setTimeout(() => {
-            this.board.digitalWrite(13, this.board.LOW);
-        }, 2000);
-    }
+    }    
 
     /**
      * Inicializa la comunicación I2C con el acelerómetro LIS3DH.
@@ -214,7 +199,7 @@ class EchidnaBoard {
         // La función `this.board.i2cReadOnce`, si el valor de A5 es bajo (poca luz en LDR),
         // deja al sofware colgado. Este timeout espera un tiempo de 3 segundos. Si 
         // `isResponseReceived` es true (se recibió respuesta y todo fue bien), no se ejecuta
-        // nada, pero si es false (aún no se ha pasado por la linea 206 (`isResponseReceived = true))
+        // nada, pero si es false (aún no se ha pasado por la linea `isResponseReceived = true)
         // se pone `this.isI2C` a false y se hace un cambio de puerto (al mismo puerto), lo cual
         // vuelve a realizar el proceso de apertura de puerto y creación de la conexión firmata.
         // Esta vez, sin embargo, no se llamará a `this.initI2C`, pues ya no es nacesario al conocer que
