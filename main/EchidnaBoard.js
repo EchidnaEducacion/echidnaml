@@ -2,11 +2,21 @@ const { SerialPort } = require('serialport')
 const Firmata = require("firmata-io")(SerialPort);
 const EventEmitter = require('events');
 
+/**
+ * Escribe datos en el transporte serie de la placa.
+ * @param {object} board - La instancia de la placa.
+ * @param {Array} data - Los datos a escribir en el transporte.
+ */
 function writeToTransport(board, data) {
     board.pending++;
     board.transport.write(Buffer.from(data), () => board.pending--);
 }
 
+/**
+ * Convierte los datos del acelerómetro I2C a un valor decimal.
+ * @param {Array} d - Datos del acelerómetro.
+ * @returns {number} - Valor decimal ajustado del acelerómetro.
+ */
 function getI2CAccelerometerValue(d) {
     const combined = (d[1] << 8) | d[0];
     const adjusted = combined >> 4;
@@ -23,6 +33,9 @@ function getI2CAccelerometerValue(d) {
     return decimalValue;
 }
 
+/**
+ * Reinicia el sistema Firmata de la placa.
+ */
 Firmata.prototype.systemReset = function () {
     writeToTransport(this, [0xFF]);
 }
@@ -98,6 +111,12 @@ class EchidnaBoard {
         return EchidnaBoard.instance;
     }
 
+    /**
+     * Inicializa la placa Echidna con el puerto y la velocidad de baudios especificados.
+     * @param {object} io - La instancia del servidor WebSocket.
+     * @param {string} portPath - El path del puerto serie.
+     * @param {number} baudRate - La velocidad de baudios para la conexión serie.
+     */
     init(io, portPath, baudRate = 57600) {
         this.io = io;
         console.log(`init board in port ${portPath} and baudRate ${baudRate}`);
@@ -166,6 +185,9 @@ class EchidnaBoard {
         }
     }
 
+    /**
+     * Realiza una señal visual en la placa para indicar que está activa.
+     */
     hello() {
         // Establece el pin 13 como salida
         this.board.pinMode(13, this.board.MODES.OUTPUT);
@@ -178,6 +200,10 @@ class EchidnaBoard {
         }, 2000);
     }
 
+    /**
+     * Inicializa la comunicación I2C con el acelerómetro LIS3DH.
+     * @param {string} portPath - El path del puerto serie.
+     */
     initI2C(portPath) {
 
         // Inicializa el I2C
@@ -225,6 +251,9 @@ class EchidnaBoard {
 
     }
 
+    /**
+     * Restablece todos los pines digitales y analógicos de la placa Echidna.
+     */
     resetEchidna() {
         if (!this.board.isReady) return;
         console.log("reseting echidna ...");
@@ -236,6 +265,14 @@ class EchidnaBoard {
     }
 
 
+    /**
+     * Configura un pin para lectura y emite el valor leído a través de un evento.
+     * @param {number} pin - El número del pin a configurar.
+     * @param {number} mode - El modo del pin (entrada/salida).
+     * @param {string} readType - El tipo de lectura ('digital' o 'analog').
+     * @param {string} clientEvent - El evento a emitir con el valor leído.
+     * @param {function} transform - Función opcional para transformar el valor leído.
+     */
     configurePinAndRead(pin, mode, readType, clientEvent, transform = (v) => v) {
         this.board.pinMode(pin, mode);
         const readFn = readType === 'digital'
@@ -252,6 +289,10 @@ class EchidnaBoard {
     // Funciones para controlar los actuadores
     //
 
+    /**
+     * Controla el estado de un LED en la placa.
+     * @param {object} data - Datos que contienen el nombre del LED y la acción ('on' o 'off').
+     */
     led(data) {
         if (!this.board.isReady) return;
 
@@ -269,6 +310,10 @@ class EchidnaBoard {
         }
     }
 
+    /**
+     * Controla el color de un LED RGB en la placa.
+     * @param {object} data - Datos que contienen los valores de color para el LED RGB.
+     */
     rgb(data) {
         if (!this.board.isReady) return;
 
@@ -282,6 +327,10 @@ class EchidnaBoard {
         this.board.analogWrite(DIGITAL_PINS[RGB["blue"]], data.color["blue"]);
     }
 
+    /**
+     * Ajusta la intensidad del LED verde en la placa.
+     * @param {object} data - Datos que contienen la intensidad deseada.
+     */
     greenIntensity(data) {
         console.log(data);
         if (!this.board.isReady) return;
@@ -292,6 +341,10 @@ class EchidnaBoard {
         this.board.analogWrite(DIGITAL_PINS[pinName], data.intensity);
     }
 
+    /**
+     * Controla el ángulo de un servo conectado a la placa.
+     * @param {object} data - Datos que contienen el pin y el ángulo del servo.
+     */
     servo(data) {
         if (!this.board.isReady) return;
 
@@ -309,6 +362,10 @@ class EchidnaBoard {
         this.board.servoWrite(DIGITAL_PINS[pin], angle);
     }
 
+    /**
+     * Controla el estado de un zumbador piezoeléctrico en la placa.
+     * @param {object} data - Datos que contienen la acción ('on' o 'off').
+     */
     piezoOnOff(data) {
         if (!this.board.isReady) return;
 
@@ -324,6 +381,10 @@ class EchidnaBoard {
 
     }
 
+    /**
+     * Establece el estado de un pin digital como salida en la placa.
+     * @param {object} data - Datos que contienen el pin y el valor a escribir.
+     */
     digitalOutput(data) {
         if (!this.board.isReady) return;
 
@@ -336,6 +397,10 @@ class EchidnaBoard {
     // FIN Funciones para controlar los actuadores
     //
 
+    /**
+     * Define los eventos de entrada y salida para la comunicación con el cliente.
+     * @param {object} client - La instancia del cliente conectado.
+     */
     define_events(client) {
 
         /**
@@ -509,6 +574,9 @@ class EchidnaBoard {
     }
     // Función para cerrar el puero serie a voluntad. Se usa justo antes de
     // cambiar de puerto.
+    /**
+     * Cierra el puerto serie de la placa de forma controlada.
+     */
     closeBoard() {
         this.serialport.close((err) => {
             if (err) {
