@@ -1,6 +1,5 @@
 const http = require("http");
 const { Server } = require("socket.io");
-const os = require('os');
 const { SerialPort } = require('serialport');
 const { EchidnaBoard } = require('./EchidnaBoard.js');
 
