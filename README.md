@@ -149,3 +149,19 @@ A continuación se generán los archivos javascript que usa la aplicación para 
 ```
 
 Referencia: https://lit.dev/docs/localization/overview/
+
+## Flujo de inicialización de la placa
+
+El flujo de inicialización de la placa comienza en el archivo `main/main.js` dentro de la función `startEchidnaLink(homeWindow, io);` cuando la `homeWindow` está `ready-to-show`. A continuación se describe el proceso detallado:
+
+1. **Inicio de la función `startEchidnaLink`:** Se llama a `echidnalink.startBoard(portPath)` para iniciar la placa en el puerto especificado o encontrar uno automáticamente si no se proporciona.
+
+2. **Conexión de la placa:** Si la conexión es exitosa, se inicializa la placa llamando a `_board_.init(io, b.portPath);`.
+
+3. **Registro de eventos:** Se registran eventos importantes como `serialport-error`, `board-closed`, `board-ready`, y `change-port` para manejar errores de conexión, desconexiones, y cambios de puerto.
+
+4. **Manejo de errores:** Si ocurre un error de conexión, se notifica al usuario mediante una notificación de sistema.
+
+5. **Notificación de estado:** Una vez que la placa está lista, se envía una notificación al proceso renderer para actualizar el estado de la conexión.
+
+Este flujo asegura que la placa se inicializa correctamente y que el sistema está preparado para manejar cualquier error o cambio de estado que pueda ocurrir durante la operación.
