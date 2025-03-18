@@ -444,20 +444,20 @@ class EchidnaBoard {
                 'i3': '3',
                 'i4': '4',
                 'i5': '5',
-                'i6': '6',
-                'i7': '7'
+                'i6': '2',
+                'i7': '3'
             }
 
-            if (!this.isI2C) {
-                pins['i6'] = '2';
-                pins['i7'] = '3';
+            if (this.isI2C) {
+                pins['i4'] = '6';
+                pins['i5'] = '7';
             } 
 
             let pin = pins[msg.pin]
             
             console.log(['i6', 'i7'].indexOf(msg.pin) > -1);
             console.log(this.isI2C);
-            if(['i6', 'i7'].includes(msg.pin) && !this.isI2C){   
+            if(['i6', 'i7'].includes(msg.pin)){   
                 this.configurePinAndRead(                
                     pin, 
                     this.board.MODES.INPUT,
