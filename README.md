@@ -170,7 +170,7 @@ Se ha implementado un temporizador que a los 3 segundos hace `this.isI2C = false
 
 Este bloqueo provocado por la ausencia de luz no ocurre con la placa `black-i2c`, porque el sensor de luz está en A3. Obviamente, en la placa I2C, A4 y A5 están diseñados para comportarse como I2C, puesto que tienen un sensor I2C conectado :-).
 
-Pero la cosa no termina ahí. Cuando
+Pero la cosa no termina ahí. El flujo de detección de placa comienza configurando el I2C con una llamada a `this.initI2C(portPath)`. Pero si se detecta que la placa NO es I2C hay que resetear esta configuración, para que A4 y A5 dejen de comportarse como pines I2C. Esto se hace con la función `this.board.systemReset()`.
 
 # Traducciones
 
