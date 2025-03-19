@@ -120,8 +120,22 @@ class EchidnaBoard {
      */
     init(io, portPath, baudRate = 57600) {
         this.io = io;
-        if (this.boardBlockedDueToLowLevelInA5) {         
-            this.boardBlockedDueToLowLevelInA5 = false;               
+
+        /**
+         * Si `this.boardBlockedDueToLowLevelInA5` es true es porque la placa es `black` y hay poca luz (A5 es low)
+         * y el código asociado al temporizador se ejecutó al realizar la consulta I2C para detectar el LIS3DH.
+         * Entonces restauramos el valor de `this.boardBlockedDueToLowLevelInA5` a `false` para dejarlo 
+         * preparado para el siguiente cambio de placa. Además, no cambiamos `this.isI2C`, que es `false`. 
+         * Esto evitará que se llame la función de inicialización y configuración `this.initI2C()`.
+         * 
+         * Si `this.boardBlockedDueToLowLevelInA5` es false, es porque se está realizando el inicio de una placa
+         * y el flujo de detección está iniciándose.
+         * 
+         * Ver la explicación sobre este extraño fenómeno en el apartado:
+         * `# El problema del sensor de luz A5 y la detección del tipo de placa` del README.md
+         */
+        if (this.boardBlockedDueToLowLevelInA5) {
+            this.boardBlockedDueToLowLevelInA5 = false;
         } else {
             this.isI2C = true; // suponemos que la placa es I2C
         }
@@ -149,18 +163,11 @@ class EchidnaBoard {
                 console.log(`connected to port ${portPath} with baudRate ${baudRate}`);
 
                 this.board = new Firmata(this.serialport, () => {
-                    // Si la placa no es I2C no hacemos la inicialización de I2C.
-                    // La primera vez que se pasa por aquí `this.isI2C` es true pues
-                    // así lo hemos supuesto en la creación del objeto `EchidnaBoard`,
-                    // pero en la función `this.initI2C` se comprueba si realmente es 
-                    // o no I2C y se asigna a `this.isI2C` el valor false si no lo es.
-                    // Además, en esa misma función se llama al evento `change-port` para
-                    // que se comience el proceso de crear el puerto y la conexión firmata
-                    // desde el principio, pero cuando se llega a este punto, al ser 
-                    // `this.isI2C` false, no se vuelve a realizar la llamada a `this.initI2C`
-                    // la cual deja al software colgado cuando el valor de A5 es bajo, es decir
-                    // cuando hay poca luz sobre la LDR. Como sabemos que no es I2C, no
-                    // tenemos que llamar a `this.initI2C`.
+                    /** 
+                     * Si la placa no es I2C no hacemos la inicialización de I2C.
+                     * Ver la explicación sobre este extraño fenómeno en el apartado:
+                     * `# El problema del sensor de luz A5 y la detección del tipo de placa` del README.md
+                     */
                     if (!this.isI2C) return;
                     this.initI2C(portPath);
                 });
@@ -203,22 +210,25 @@ class EchidnaBoard {
 
         let isResponseReceived = false;
 
-        // La función `this.board.i2cReadOnce`, si el valor de A5 es bajo (poca luz en LDR),
-        // deja al sofware colgado. Este timeout espera un tiempo de 3 segundos. Si 
-        // `isResponseReceived` es true (se recibió respuesta y todo fue bien), no se ejecuta
-        // nada, pero si es false (aún no se ha pasado por la linea `isResponseReceived = true)
-        // se pone `this.isI2C` a false y se hace un cambio de puerto (al mismo puerto), lo cual
-        // vuelve a realizar el proceso de apertura de puerto y creación de la conexión firmata.
-        // Esta vez, sin embargo, no se llamará a `this.initI2C`, pues ya no es nacesario al conocer que
-        // la placa no es I2C, evitando la llamada a `this.board.i2cReadOnce` que deja la placa colgada 
-        // hasta que A5 tiene un nivel alto (suficiente luz en la LDR).
+        /**
+         * Si el valor de A5 es bajo (poca luz en LDR) la función `this.board.i2cReadOnce` deja al 
+         * sofware colgado. Este timeout espera un tiempo de 3 segundos. Si `isResponseReceived` es true
+         * (se recibió respuesta) se desactiva el timeout, pero si es false (aún no se ha pasado por la 
+         * linea `isResponseReceived = true se pone `this.isI2C` a false y se hace un cambio de puerto
+         * (al mismo puerto), lo cual vuelve a realizar el proceso de apertura de puerto y creación de 
+         * la conexión firmata. Esta vez, sin embargo, no se llamará a `this.initI2C`, pues ya no es 
+         * necesario al conocer que la placa no es I2C, evitando la llamada a `this.board.i2cReadOnce` 
+         * que deja la placa colgada hasta que A5 tiene un nivel alto (suficiente luz en la LDR).
+         * 
+         * Ver la explicación sobre este extraño fenómeno en el apartado:
+         * `# El problema del sensor de luz A5 y la detección del tipo de placa` del README.md
+         */    
         const timeoutId = setTimeout(() => {
             if (!isResponseReceived) {
                 console.error("Timeout: No se recibió respuesta del dispositivo I2C.");
                 this.isI2C = false;
                 this.boardBlockedDueToLowLevelInA5 = true;
                 this.eventEmitter.emit('change-port', portPath);
-                //this.board.systemReset(); // O maneja el error de otra forma
             }
         }, 3000);
 
@@ -240,8 +250,6 @@ class EchidnaBoard {
                 this.board.systemReset();
             }
         });
-
-
     }
 
     /**
@@ -273,7 +281,6 @@ class EchidnaBoard {
             : this.board.analogRead.bind(this.board);
 
         readFn(pin, (value) => {
-            //console.log(`Valor leído del pin ${readType === 'digital' ? '' : 'A'}${pin}: ${value}`);
             this.io.emit(clientEvent, transform(value));
         });
     }
