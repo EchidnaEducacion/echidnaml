@@ -128,6 +128,50 @@ Finalmente para construir la aplicación, desde el directorio raíz se hace:
 npm run dist
 ```
 
+# El problema del sensor de luz A5 y la detección del tipo de placa
+
+Este es un problema bastante curioso que ha exigido una solución también curiosa.
+
+Para saber si la placa que se conecta es de tipo `black-i2c` o `black` hay que realizar una configurar los pines A4 y A5 para que entiendan el protocolo I2C. Esto se hace con la linea:
+
+```javascript
+this.board.i2cConfig();
+```
+
+Y no hay problema. Una vez configurado se realiza una consulta sobre esos pines para saber si, realmente, hay algún dispositivo I2C o no hay nada. En el primer caso la placa es de tipo `black-i2c` y en el segundo es `black`. La consulta se hace mediante este trozo de código:
+
+```javascript
+this.board.i2cReadOnce(LIS3DH_ADDRESS, 0x0F, 1, (data) => {
+            console.log(`data ${data}`);
+            clearTimeout(timeoutId); // Cancela el temporizador si se recibe una respuesta
+            isResponseReceived = true;
+
+            if (data.length > 0 && data[0] === 0x33) {
+                console.log("LIS3DH detectado en la dirección I2C:", LIS3DH_ADDRESS);
+                // Configura el LIS3DH
+                this.board.i2cWrite(LIS3DH_ADDRESS, LIS3DH_REG_CTRL1, LIS3DH_POWER_ON | LIS3DH_100HZ);
+
+                console.log("LIS3DH configurado. Leyendo datos...");
+                this.isI2C = true;
+            } else {
+                console.log("No se detectó el LIS3DH en la dirección I2C:", LIS3DH_ADDRESS);
+                this.isI2C = false;
+                this.board.systemReset();
+            }
+        });
+```
+Este código lee en la dirección `LIS3DH_ADDRESS` que es la dirección I2C del sensor LIS3DH. Si la placa es `black-i2c`, el valor recibido en data[0] debe ser `0x33`, que es el valor esperado en el registro `0x0F` para identificar correctamente el sensor LIS3DH. En caso contrario (data.length == 0 o el dato recibido no es `0x33`) no hay sensor LIS3DH en la dirección esperada y, por lo tanto, la placa es de tipo `black`.
+
+Y ahora viene el problema curioso. Para que se pueda enviar datos al I2C, el valor de A5 debe ser `high`. Pero si la placa es `black` en A5 está el detector de luz. Y si hay poca luz el valor de A5 es `low`, con lo que no se puede enviar nunca la petición. En este caso, el código permanece bloqueado a la espera de que se resuelva la petición. Y no se resolverá hasta que haya suficiente luz en para que el valor de A5 suba hasta considerarse `high`. 
+
+Una solución, por tanto, es mover la placa hacia un sitio donde haya luz o iluminarla. Pero claro, no es una solución muy elegante. Así que hay que pensar una solución curiosa, que es la siguiente.
+
+Se ha implementado un temporizador que a los 3 segundos hace `this.isI2C = false`. Este temporizador se elimina (`clearTimeout(timeoutId)`) si se recibe respuesta I2C, ya sea la esperada o no, lo importante es que se reciba respuesta. En ese caso el código del temporizador no se ejecuta. Pero si pasan 3 segundos y el temporizador sigue funcionando, es la placa está en un ambiente poco luminoso, A5 es `low` y la petición está bloqueada. Así que se trata de una placa `black` con poca luz. Por tanto hacemos `this.isI2C = false`. 
+
+Este bloqueo provocado por la ausencia de luz no ocurre con la placa `black-i2c`, porque el sensor de luz está en A3. Obviamente, en la placa I2C, A4 y A5 están diseñados para comportarse como I2C, puesto que tienen un sensor I2C conectado :-).
+
+Pero la cosa no termina ahí. Cuando
+
 # Traducciones
 
 En el archivo `gui/lit-localize.json` se configura el sistema de traducción. Lo importante es el `targetLocales`, donde se especifica en un array los idiomas a los que se traducirá la aplicación.

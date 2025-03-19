@@ -101,6 +101,7 @@ class EchidnaBoard {
         this.serialport = null;
         this.board = null;
         this.isI2C = null;
+        this.boardBlockedDueToLowLevelInA5 = false;
         EchidnaBoard.instance = this;
     }
 
@@ -119,7 +120,12 @@ class EchidnaBoard {
      */
     init(io, portPath, baudRate = 57600) {
         this.io = io;
-        this.isI2C = true; // suponemos que la placa es I2C
+        if (this.boardBlockedDueToLowLevelInA5) {         
+            this.boardBlockedDueToLowLevelInA5 = false;               
+        } else {
+            this.isI2C = true; // suponemos que la placa es I2C
+        }
+
         console.log(`init board in port ${portPath} and baudRate ${baudRate}`);
 
         // Lanzamos este evento cada vez que se conecta una placa. Es recogido por Scratch para
@@ -210,6 +216,7 @@ class EchidnaBoard {
             if (!isResponseReceived) {
                 console.error("Timeout: No se recibió respuesta del dispositivo I2C.");
                 this.isI2C = false;
+                this.boardBlockedDueToLowLevelInA5 = true;
                 this.eventEmitter.emit('change-port', portPath);
                 //this.board.systemReset(); // O maneja el error de otra forma
             }
