@@ -100,7 +100,7 @@ class EchidnaBoard {
         this.eventEmitter = new EventEmitter();
         this.serialport = null;
         this.board = null;
-        this.isI2C = true; // suponemos que la placa es I2C
+        this.isI2C = null;
         EchidnaBoard.instance = this;
     }
 
@@ -119,6 +119,7 @@ class EchidnaBoard {
      */
     init(io, portPath, baudRate = 57600) {
         this.io = io;
+        this.isI2C = true; // suponemos que la placa es I2C
         console.log(`init board in port ${portPath} and baudRate ${baudRate}`);
 
         // Lanzamos este evento cada vez que se conecta una placa. Es recogido por Scratch para
@@ -141,7 +142,7 @@ class EchidnaBoard {
             this.serialport.on('open', () => {
                 console.log(`connected to port ${portPath} with baudRate ${baudRate}`);
 
-                this.board = new Firmata(this.serialport, () => {                    
+                this.board = new Firmata(this.serialport, () => {
                     // Si la placa no es I2C no hacemos la inicialización de I2C.
                     // La primera vez que se pasa por aquí `this.isI2C` es true pues
                     // así lo hemos supuesto en la creación del objeto `EchidnaBoard`,
@@ -154,7 +155,7 @@ class EchidnaBoard {
                     // la cual deja al software colgado cuando el valor de A5 es bajo, es decir
                     // cuando hay poca luz sobre la LDR. Como sabemos que no es I2C, no
                     // tenemos que llamar a `this.initI2C`.
-                    if(!this.isI2C) return;
+                    if (!this.isI2C) return;
                     this.initI2C(portPath);
                 });
 
@@ -183,7 +184,7 @@ class EchidnaBoard {
         } catch (error) {
             console.error(`Error when init port: ${error.message}`);
         }
-    }    
+    }
 
     /**
      * Inicializa la comunicación I2C con el acelerómetro LIS3DH.
@@ -209,11 +210,11 @@ class EchidnaBoard {
             if (!isResponseReceived) {
                 console.error("Timeout: No se recibió respuesta del dispositivo I2C.");
                 this.isI2C = false;
-                this.eventEmitter.emit('change-port', portPath);                
+                this.eventEmitter.emit('change-port', portPath);
                 //this.board.systemReset(); // O maneja el error de otra forma
             }
         }, 3000);
-        
+
         this.board.i2cReadOnce(LIS3DH_ADDRESS, 0x0F, 1, (data) => {
             console.log(`data ${data}`);
             clearTimeout(timeoutId); // Cancela el temporizador si se recibe una respuesta
@@ -501,19 +502,19 @@ class EchidnaBoard {
             if (this.isI2C) {
                 pins['i4'] = '6';
                 pins['i5'] = '7';
-            } 
+            }
 
             let pin = pins[msg.pin]
-            
+
             console.log(['i6', 'i7'].indexOf(msg.pin) > -1);
             console.log(this.isI2C);
-            if(['i6', 'i7'].includes(msg.pin)){   
-                this.configurePinAndRead(                
-                    pin, 
+            if (['i6', 'i7'].includes(msg.pin)) {
+                this.configurePinAndRead(
+                    pin,
                     this.board.MODES.INPUT,
                     'digital',
                     `mkmk-input-${msg.pin}`,
-                    v => v == 1 
+                    v => v == 1
                 );
             } else {
                 this.configurePinAndRead(
@@ -523,7 +524,7 @@ class EchidnaBoard {
                     `mkmk-input-${msg.pin}`,
                     v => v > 100
                 );
-            }            
+            }
         })
 
         client.on('read-accelerometer', (msg) => {
