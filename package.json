@@ -30,9 +30,7 @@
     "linux": {
       "target": [
         "AppImage",
-        "deb",
-        "rpm",
-        "snap"
+        "deb"
       ],
       "icon": "images/echidna.icns",
       "category": "Education",
