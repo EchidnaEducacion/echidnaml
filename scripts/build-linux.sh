@@ -40,5 +40,5 @@ scp "$APPIMAGE_FILE" root@learningml.org:/learningml/pro/wordpress/code/echidnam
 
 # Mostrar URLs de los archivos subidos
 echo "✅ Archivos subidos correctamente:"
-echo "➡️ https://lalalala.es/ruta/a/dev/echidnaml_${VERSION}_amd64.deb"
-echo "➡️ https://lalalala.es/ruta/a/dev/EchidnaML-${VERSION}.AppImage"
+echo "➡️ https://web.learningml.org/echidnaml/echidnaml_${VERSION}_amd64.deb"
+echo "➡️ https://web.learningml.org/echidnaml/EchidnaML-${VERSION}.AppImage"
