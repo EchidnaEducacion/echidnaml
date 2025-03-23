@@ -488,7 +488,7 @@ class EchidnaBoard {
 
         client.on('read-temperature', () => {
             const pin = '6';
-            const tempCoef = this.isI2C ? 0.1296 : 0.4884;            
+            const tempCoef = this.isI2C ? 0.1268 : 0.4884;            
             this.configurePinAndRead(
                 pin,
                 this.board.MODES.ANALOG,
