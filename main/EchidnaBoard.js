@@ -115,6 +115,8 @@ class EchidnaBoard {
     /**
      * Inicializa la placa Echidna con el puerto y la velocidad de baudios especificados.
      * @param {object} io - La instancia del servidor WebSocket.
+     * @param {object} win - La BrowserWindow que representa al proceso renderer de electron. Se requiere para enviar
+     *                       mensajes desde la placa al proceso renderer.
      * @param {string} portPath - El path del puerto serie.
      * @param {number} baudRate - La velocidad de baudios para la conexión serie.
      */
