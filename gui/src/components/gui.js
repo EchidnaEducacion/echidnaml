@@ -160,8 +160,9 @@ export class EchidnaMLGUI extends LitElement {
     `
     }
 
-    appTemplate() {
+    appTemplate() {        
         return html`
+        <h1>placa: ${this.echidnaBoardType}</h1>
 <div class="container is-fluid">
 
     <echidnaml-connection-progress visible=${this.notificationEchidnaConnectingVisible}></echidnaml-connection-progress>
