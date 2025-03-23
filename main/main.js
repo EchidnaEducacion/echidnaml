@@ -21,20 +21,24 @@ let _board_;
 let changingPort = false;
 let echidnalinHaveBeenDisconnected = false;
 
+function changePort(homeWindow, io, portPath) {
+  changingPort = true;
+  // si no había ningún puerto abierto no lo cierres
+  console.log(`closing board`);
+  if (activePort != '') _board_.closeBoard();
+  setTimeout(() => { changingPort = false; }, 100);
+  echidnalinkOn[activePort] = false;
+  console.log(`creating new board in port ${portPath} ('change-port' event)`);
+  startEchidnaLink(homeWindow, io, portPath);
+}
+
 function startEchidnaLink(w, io, portPath = null) {
 
   console.log(`startEchidnaLink function called with port: ${portPath}`);
 
-  if (portPath != null && portPath in echidnalinkOn && echidnalinkOn[portPath]) {
-    let n = new Notification({
-      title: "Atención",
-      body: `La placa echidna ya está conectada en el puerto ${portPath}`
-    });
-    n.show();
-    return;
-  }
+  let homeWindow = w;
 
-  echidnalink.startBoard(io, portPath).then(b => {
+  echidnalink.startBoard(portPath).then(b => {
     if (b.board == null) {
       console.log("Connection error");
       showConnectionError();
@@ -44,47 +48,65 @@ function startEchidnaLink(w, io, portPath = null) {
 
       _board_.init(io, b.portPath);
 
-      _board_.eventEmitter.on('serialport-error', () => {
-        console.log("Serialport error");
-        w.webContents.send('echidnalink-status', -1);
-        let n = new Notification({
-          title: "Atención",
-          body: "No he podido conectar con la placa.¿La has desconectado mi amor?"
-        });
-        n.show();
-      })
+      // `_board_ es un singleton, y solo necesitamos registrar los manejadores de
+      // eventos una sola vez. Pero `startEchidnaLink()` se llama cada vez que cambiamos
+      // de puerto. Por ello debemos asegurarnos de que el registro de los manejadores de 
+      // eventos se realice una sola vez para evitar que se ejecute el código de los 
+      // manejadores varias veces. Esta es la función del atributo `eventsRegistered`, 
+      // el cual se pone a `true` la primera vez que se registran los manejadores.
+      if (!_board_.eventsRegistered) {
 
-      _board_.eventEmitter.on('board-closed', () => {
-        console.log(`changingPort is ${changingPort}`)
-        if (changingPort) { // la desconexión se ha producido voluntariamente por un cambio de placa
-          console.log("paso de avisar");
-          return;
-        }
-        echidnalinkOn[_board_.board.transport.settings.path] = false;
-        console.log(echidnalinkOn);
-        echidnalinHaveBeenDisconnected = true;
-        w.webContents.send('echidnalink-status', -1);
-        let n = new Notification({
-          title: "Atención",
-          body: "Se ha desconectado la placa. Debes cerrar la aplicación EchidnaML y volver a iniciarla para reconectarla"
-        });
-        n.show();
-
-        // volvemos a obtener los puertos con placas
-        echidnalink.getPorts().then(ports => {
-          w.webContents.send('echidnalink-ports', ports);
+        _board_.eventEmitter.on('serialport-error', () => {
+          console.log("Serialport error");
+          w.webContents.send('echidnalink-status', -1);
+          let n = new Notification({
+            title: "Atención",
+            body: "No he podido conectar con la placa.¿La has desconectado mi amor?"
+          });
+          n.show();
         })
 
-      });
 
-      _board_.eventEmitter.on('board-ready', () => {
-        let portPath = _board_.board.transport.settings.path;
-        echidnalinkOn[portPath] = true;
-        activePort = portPath;
-        console.log(`board-ready even received, echidnalinkOn: ${JSON.stringify(echidnalinkOn)}, activePort: ${activePort}`);
-        w.webContents.send('echidnalink-active-port', portPath)
-        w.webContents.send('echidnalink-status', 1);
-      });
+        _board_.eventEmitter.on('board-closed', () => {
+          console.log(`changingPort is ${changingPort}`)
+          if (changingPort) { // la desconexión se ha producido voluntariamente por un cambio de placa
+            console.log("paso de avisar");
+            return;
+          }
+          echidnalinkOn[_board_.board.transport.settings.path] = false;
+          console.log(echidnalinkOn);
+          echidnalinHaveBeenDisconnected = true;
+          w.webContents.send('echidnalink-status', -1);
+          let n = new Notification({
+            title: "Atención",
+            body: "Se ha desconectado la placa. Debes cerrar la aplicación EchidnaML y volver a iniciarla para reconectarla"
+          });
+          n.show();
+
+          // volvemos a obtener los puertos con placas
+          echidnalink.getPorts().then(ports => {
+            w.webContents.send('echidnalink-ports', ports);
+          })
+
+        });
+
+        _board_.eventEmitter.on('board-ready', () => {
+          let portPath = _board_.board.transport.settings.path;
+          echidnalinkOn[portPath] = true;
+          activePort = portPath;
+          console.log(`board-ready even received, echidnalinkOn: ${JSON.stringify(echidnalinkOn)}, activePort: ${activePort}`);
+          w.webContents.send('echidnalink-active-port', portPath)
+          w.webContents.send('echidnalink-status', 1);
+        });
+
+        _board_.eventEmitter.on('change-port', portPath => {
+          console.log(`Board is not I2C and A5 level is low. Reseting port to ${portPath}`);
+          changePort(homeWindow, io, portPath);
+        })
+
+        _board_.eventsRegistered = true;
+      }
+
     }
 
   });
@@ -190,14 +212,7 @@ function createWindow() {
 
         ipcMain.on('change-port', (event, portPath) => {
           console.log(`changing port to ${portPath}`);
-          changingPort = true;
-          // si no había ningún puerto abierto no lo cierres
-          console.log(`closing board`);
-          if (activePort != '') _board_.closeBoard();
-          setTimeout(() => { changingPort = false; }, 100);
-          echidnalinkOn[activePort] = false;
-          console.log(`creating new board in port ${portPath} ('change-port' event)`);
-          startEchidnaLink(homeWindow, io, portPath);
+          changePort(homeWindow, io, portPath);
         });
 
         /**

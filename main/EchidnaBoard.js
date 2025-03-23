@@ -2,12 +2,22 @@ const { SerialPort } = require('serialport')
 const Firmata = require("firmata-io")(SerialPort);
 const EventEmitter = require('events');
 
+/**
+ * Escribe datos en el transporte serie de la placa.
+ * @param {object} board - La instancia de la placa.
+ * @param {Array} data - Los datos a escribir en el transporte.
+ */
 function writeToTransport(board, data) {
     board.pending++;
     board.transport.write(Buffer.from(data), () => board.pending--);
 }
 
-function getValue(d) {
+/**
+ * Convierte los datos del acelerómetro I2C a un valor decimal.
+ * @param {Array} d - Datos del acelerómetro.
+ * @returns {number} - Valor decimal ajustado del acelerómetro.
+ */
+function getI2CAccelerometerValue(d) {
     const combined = (d[1] << 8) | d[0];
     const adjusted = combined >> 4;
     const isNegative = adjusted & 0x0800; // 0x0800 es 0000 1000 0000 0000 en binario
@@ -23,6 +33,9 @@ function getValue(d) {
     return decimalValue;
 }
 
+/**
+ * Reinicia el sistema Firmata de la placa.
+ */
 Firmata.prototype.systemReset = function () {
     writeToTransport(this, [0xFF]);
 }
@@ -36,13 +49,8 @@ const LIS3DH_REG_OUT_X_L = 0x28; // Registro de salida del eje X (byte bajo)
 // Configuración para el LIS3DH
 const LIS3DH_POWER_ON = 0x07; // Habilita el eje X, Y, Z y modo normal
 const LIS3DH_1HZ = 0x10; // Configura el rango de datos a 1 Hz
+const LIS3DH_100HZ = 0x50; // Configura el rango de datos a 100 Hz
 
-const TEXTS = {
-    ERROR: 'Error',
-    PERFECT: 'Perfecto!',
-    READY: 'Echidna está conectado y listo para ser controlado con Scratch!',
-    NOT_CONNECTED: 'No encuentro al echidna, asegurate de que está conectado.'
-}
 
 const LEDS = {
     red: 'd13',
@@ -86,17 +94,14 @@ const ANALOG_PINS = {
 
 class EchidnaBoard {
 
-
     static instance = null;
 
     constructor() {
-        if (EchidnaBoard.instance) {
-            return EchidnaBoard.instance; // Retorna la instancia ya creada
-        }
-
         this.eventEmitter = new EventEmitter();
-        this.serialport;
-        this.board;
+        this.serialport = null;
+        this.board = null;
+        this.isI2C = null;
+        this.boardBlockedDueToLowLevelInA5 = false;
         EchidnaBoard.instance = this;
     }
 
@@ -107,8 +112,34 @@ class EchidnaBoard {
         return EchidnaBoard.instance;
     }
 
+    /**
+     * Inicializa la placa Echidna con el puerto y la velocidad de baudios especificados.
+     * @param {object} io - La instancia del servidor WebSocket.
+     * @param {string} portPath - El path del puerto serie.
+     * @param {number} baudRate - La velocidad de baudios para la conexión serie.
+     */
     init(io, portPath, baudRate = 57600) {
         this.io = io;
+
+        /**
+         * Si `this.boardBlockedDueToLowLevelInA5` es true es porque la placa es `black` y hay poca luz (A5 es low)
+         * y el código asociado al temporizador se ejecutó al realizar la consulta I2C para detectar el LIS3DH.
+         * Entonces restauramos el valor de `this.boardBlockedDueToLowLevelInA5` a `false` para dejarlo 
+         * preparado para el siguiente cambio de placa. Además, no cambiamos `this.isI2C`, que es `false`. 
+         * Esto evitará que se llame la función de inicialización y configuración `this.initI2C()`.
+         * 
+         * Si `this.boardBlockedDueToLowLevelInA5` es false, es porque se está realizando el inicio de una placa
+         * y el flujo de detección está iniciándose.
+         * 
+         * Ver la explicación sobre este extraño fenómeno en el apartado:
+         * `# El problema del sensor de luz A5 y la detección del tipo de placa` del README.md
+         */
+        if (this.boardBlockedDueToLowLevelInA5) {
+            this.boardBlockedDueToLowLevelInA5 = false;
+        } else {
+            this.isI2C = true; // suponemos que la placa es I2C
+        }
+
         console.log(`init board in port ${portPath} and baudRate ${baudRate}`);
 
         // Lanzamos este evento cada vez que se conecta una placa. Es recogido por Scratch para
@@ -132,7 +163,13 @@ class EchidnaBoard {
                 console.log(`connected to port ${portPath} with baudRate ${baudRate}`);
 
                 this.board = new Firmata(this.serialport, () => {
-                    this.hello();
+                    /** 
+                     * Si la placa no es I2C no hacemos la inicialización de I2C.
+                     * Ver la explicación sobre este extraño fenómeno en el apartado:
+                     * `# El problema del sensor de luz A5 y la detección del tipo de placa` del README.md
+                     */
+                    if (!this.isI2C) return;
+                    this.initI2C(portPath);
                 });
 
                 this.board.on('close', () => {
@@ -162,18 +199,62 @@ class EchidnaBoard {
         }
     }
 
-    hello() {
-        // Establece el pin 13 como salida
-        this.board.pinMode(13, this.board.MODES.OUTPUT);
+    /**
+     * Inicializa la comunicación I2C con el acelerómetro LIS3DH.
+     * @param {string} portPath - El path del puerto serie.
+     */
+    initI2C(portPath) {
 
-        // Enciende y apaga el pin 13 (HIGH) para saber qué placa se ha activad.
-        // Útil si se tienen varias placas echidna conectadas
-        this.board.digitalWrite(13, this.board.HIGH);
-        setTimeout(() => {
-            this.board.digitalWrite(13, this.board.LOW);
-        }, 2000);
+        // Inicializa el I2C
+        this.board.i2cConfig();
+
+        let isResponseReceived = false;
+
+        /**
+         * Si el valor de A5 es bajo (poca luz en LDR) la función `this.board.i2cReadOnce` deja al 
+         * sofware colgado. Este timeout espera un tiempo de 3 segundos. Si `isResponseReceived` es true
+         * (se recibió respuesta) se desactiva el timeout, pero si es false (aún no se ha pasado por la 
+         * linea `isResponseReceived = true se pone `this.isI2C` a false y se hace un cambio de puerto
+         * (al mismo puerto), lo cual vuelve a realizar el proceso de apertura de puerto y creación de 
+         * la conexión firmata. Esta vez, sin embargo, no se llamará a `this.initI2C`, pues ya no es 
+         * necesario al conocer que la placa no es I2C, evitando la llamada a `this.board.i2cReadOnce` 
+         * que deja la placa colgada hasta que A5 tiene un nivel alto (suficiente luz en la LDR).
+         * 
+         * Ver la explicación sobre este extraño fenómeno en el apartado:
+         * `# El problema del sensor de luz A5 y la detección del tipo de placa` del README.md
+         */    
+        const timeoutId = setTimeout(() => {
+            if (!isResponseReceived) {
+                console.error("Timeout: No se recibió respuesta del dispositivo I2C.");
+                this.isI2C = false;
+                this.boardBlockedDueToLowLevelInA5 = true;
+                this.eventEmitter.emit('change-port', portPath);
+            }
+        }, 3000);
+
+        this.board.i2cReadOnce(LIS3DH_ADDRESS, 0x0F, 1, (data) => {
+            console.log(`data ${data}`);
+            clearTimeout(timeoutId); // Cancela el temporizador si se recibe una respuesta
+            isResponseReceived = true;
+
+            if (data.length > 0 && data[0] === 0x33) {
+                console.log("LIS3DH detectado en la dirección I2C:", LIS3DH_ADDRESS);
+                // Configura el LIS3DH
+                this.board.i2cWrite(LIS3DH_ADDRESS, LIS3DH_REG_CTRL1, LIS3DH_POWER_ON | LIS3DH_100HZ);
+
+                console.log("LIS3DH configurado. Leyendo datos...");
+                this.isI2C = true;
+            } else {
+                console.log("No se detectó el LIS3DH en la dirección I2C:", LIS3DH_ADDRESS);
+                this.isI2C = false;
+                this.board.systemReset();
+            }
+        });
     }
 
+    /**
+     * Restablece todos los pines digitales y analógicos de la placa Echidna.
+     */
     resetEchidna() {
         if (!this.board.isReady) return;
         console.log("reseting echidna ...");
@@ -184,54 +265,40 @@ class EchidnaBoard {
         console.log("Echidna has been reset");
     }
 
-    configurePin(pinName, mode) {
-        console.log("Configuring pin");
-        console.log(`pinName: ${pinName}, mode: ${mode}`);
-        if (!this.board.isReady) return;
 
-        if (mode == this.board.MODES.INPUT) {
-            this.board.pinMode(DIGITAL_PINS[pinName], mode);
-            this.board.digitalRead(DIGITAL_PINS[pinName], value => {
-                console.log("digital read callback");
-                console.log(`{ id: ${pinName}, value: ${value} }`);
-                this.io.emit('digitalInputValue', { id: pinName, value: value });
-            })
-        } else if (mode == this.board.MODES.OUTPUT) {
-            this.board.pinMode(DIGITAL_PINS[pinName], mode);
-        } else if (mode == this.board.MODES.ANALOG) {
-            this.board.pinMode(ANALOG_PINS[pinName], mode);
-            this.board.analogRead(ANALOG_PINS[pinName], value => {
-                console.log("analog read callback");
-                console.log(`{ id: ${pinName}, value: ${value} }`);
-                this.io.emit('analogInputValue', { id: pinName, value: value });
-            })
-        } else if (mode == this.board.MODES.PWM) {
-            this.board.pinMode(DIGITAL_PINS[pinName], mode);
-        }
-    }
-
-
-    configureAndRead(pin, mode, readType, clientEvent, transform = (v) => v) {
+    /**
+     * Configura un pin para lectura y emite el valor leído a través de un evento.
+     * @param {number} pin - El número del pin a configurar.
+     * @param {number} mode - El modo del pin (entrada/salida).
+     * @param {string} readType - El tipo de lectura ('digital' o 'analog').
+     * @param {string} clientEvent - El evento a emitir con el valor leído.
+     * @param {function} transform - Función opcional para transformar el valor leído.
+     */
+    configurePinAndRead(pin, mode, readType, clientEvent, transform = (v) => v) {
         this.board.pinMode(pin, mode);
         const readFn = readType === 'digital'
             ? this.board.digitalRead.bind(this.board)
             : this.board.analogRead.bind(this.board);
 
-        console.log(readFn);
         readFn(pin, (value) => {
-            console.log(`Valor leído del pin ${readType === 'digital' ? '' : 'A'}${pin}: ${value}`);
             this.io.emit(clientEvent, transform(value));
         });
     }
 
-    led(data) {
-        console.log(this.board.transport.path)
+    //
+    // Funciones para controlar los actuadores
+    //
 
+    /**
+     * Controla el estado de un LED en la placa.
+     * @param {object} data - Datos que contienen el nombre del LED y la acción ('on' o 'off').
+     */
+    led(data) {
         if (!this.board.isReady) return;
 
         let pinName = LEDS[data.name];
 
-        this.configurePin(pinName, this.board.MODES.OUTPUT);
+        this.board.pinMode(DIGITAL_PINS[pinName], this.board.MODES.OUTPUT);
 
         if (data.action == 'on') {
             this.board.digitalWrite(DIGITAL_PINS[pinName], this.board.HIGH);
@@ -243,17 +310,16 @@ class EchidnaBoard {
         }
     }
 
-    rgb(data, board) {
-        console.log(data);
-
+    /**
+     * Controla el color de un LED RGB en la placa.
+     * @param {object} data - Datos que contienen los valores de color para el LED RGB.
+     */
+    rgb(data) {
         if (!this.board.isReady) return;
 
         for (let color in RGB) {
             let pinName = RGB[color];
-            this.configurePin(pinName, this.board.MODES.PWM);
-            if(parseInt(data.color[color]) > 255){
-                data.color[color] = 255;                
-            }         
+            this.board.pinMode(DIGITAL_PINS[pinName], this.board.MODES.PWM);
         }
 
         console.log(data.color);
@@ -263,24 +329,25 @@ class EchidnaBoard {
         this.board.analogWrite(DIGITAL_PINS[RGB["blue"]], data.color["blue"]);
     }
 
-    greenIntensity(data){
-        console.log(data);        
+    /**
+     * Ajusta la intensidad del LED verde en la placa.
+     * @param {object} data - Datos que contienen la intensidad deseada.
+     */
+    greenIntensity(data) {
+        console.log(data);
+        if (!this.board.isReady) return;
 
-        if(parseInt(data.intensity) > this.board.RESOLUTION.PWM){
-            data.intensity = 255;
-        }
+        let pinName = LEDS['green'];
+        this.board.pinMode(DIGITAL_PINS[pinName], this.board.MODES.PWM);
 
-        console.log(`intensity = ${data.intensity}`);
-
-        const greenLEDPin = 'd11'
-        this.configurePin(greenLEDPin, this.board.MODES.PWM);
-        this.board.analogWrite(DIGITAL_PINS[greenLEDPin], data.intensity);
-
+        this.board.analogWrite(DIGITAL_PINS[pinName], data.intensity);
     }
 
+    /**
+     * Controla el ángulo de un servo conectado a la placa.
+     * @param {object} data - Datos que contienen el pin y el ángulo del servo.
+     */
     servo(data) {
-        console.log(data)
-
         if (!this.board.isReady) return;
 
         // No sé lo que pasa, pero en el momento en que se crean los
@@ -297,12 +364,14 @@ class EchidnaBoard {
         this.board.servoWrite(DIGITAL_PINS[pin], angle);
     }
 
+    /**
+     * Controla el estado de un zumbador piezoeléctrico en la placa.
+     * @param {object} data - Datos que contienen la acción ('on' o 'off').
+     */
     piezoOnOff(data) {
-        console.log(data);
-
         if (!this.board.isReady) return;
 
-        this.configurePin(PIEZO, this.board.MODES.PWM);
+        this.board.pinMode(DIGITAL_PINS[PIEZO], this.board.MODES.PWM);
 
         if (data['action'] == 'on') {
             this.board.analogWrite(DIGITAL_PINS[PIEZO], 100);
@@ -314,53 +383,26 @@ class EchidnaBoard {
 
     }
 
-    piezo(data) {
-        console.log(data);
-
-        if (!this.board.isReady) return;
-
-        if (data['action'] == 'playsound') {
-            this.configurePin(PIEZO, this.board.MODES.PWM);
-            let intensity = 100;
-            if ('intensity' in data) {
-                intensity = parseFloat(data['intensity']);
-            }
-            console.log(`Intensity: ${intensity}`)
-            this.board.analogWrite(DIGITAL_PINS[PIEZO], intensity);
-            setTimeout(() => { this.board.analogWrite(DIGITAL_PINS[PIEZO], 0); }, data.duration)
-        }
-
-
-    }
-
+    /**
+     * Establece el estado de un pin digital como salida en la placa.
+     * @param {object} data - Datos que contienen el pin y el valor a escribir.
+     */
     digitalOutput(data) {
-        console.log(data);
-
         if (!this.board.isReady) return;
 
-        this.configurePin(data.id, this.board.MODES.OUTPUT);
+        this.board.pinMode(DIGITAL_PINS[data.id], this.board.MODES.OUTPUT);
 
         this.board.digitalWrite(DIGITAL_PINS[data.id], data.value);
     }
 
-    digitalInput(data) {
-        console.log(`function 'digitalInput with data: ${JSON.stringify(data)}`);
+    //
+    // FIN Funciones para controlar los actuadores
+    //
 
-        if (!this.board.isReady) return;
-        console.log(`board is ready in function digitalInput`);
-
-        this.configurePin(data.id, this.board.MODES.INPUT);
-
-    }
-
-    analogInput(data, io) {
-        console.log(data);
-
-        if (!this.board.isReady) return;
-
-        this.configurePin(data.id, this.board.MODES.ANALOG);
-    }
-
+    /**
+     * Define los eventos de entrada y salida para la comunicación con el cliente.
+     * @param {object} client - La instancia del cliente conectado.
+     */
     define_events(client) {
 
         /**
@@ -396,8 +438,8 @@ class EchidnaBoard {
         client.on('green-intensity', data => {
             console.log("green-intensity event fired");
             this.greenIntensity(data);
-        });
-        
+        })
+
         client.on('servo', data => {
             console.log("servo event fired")
             this.servo(data);
@@ -408,57 +450,45 @@ class EchidnaBoard {
             this.piezoOnOff(data);
         });
 
-        client.on('piezo', data => {
-            console.log("piezo event fired");
-            this.piezo(data);
-        });
-
-        client.on('piezo-analog', data => {
-            console.log("piezo-analog event fired");
-            this.piezo(data);
-        });
-
         client.on('digitalOutput', data => {
             console.log("digitalOutput event fired")
             this.digitalOutput(data);
         })
 
-        client.on('digitalInput', data => {
-            console.log("digitalInput event fired");
-            this.digitalInput(data);
-        })
+        // Inputs
 
-        client.on('analogInput', data => {
-            console.log("analogInput event fired")
-            this.analogInput(data);
-        })
-
-        client.on('read-button', (msg) => {
+        client.on('digital-input', (msg) => {
             console.log(msg);
-            const pin = msg.button === 'sr' ? '2' : '3';
-            this.configureAndRead(pin, this.board.MODES.INPUT, 'digital', `button-${msg.button}`);
+            const pin = DIGITAL_PINS[msg.pin];
+            this.configurePinAndRead(pin, this.board.MODES.INPUT, 'digital', `digital-input-${msg.pin}`);
         });
 
-        client.on('read-accelerometer', (msg) => {
-            console.log(msg);
-            const pin = msg.pos === 'x' ? '2' : '3';
-            this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', `accelerometer-${msg.pos}`);
+        client.on('read-button', (msg) => {
+            //console.log(msg);
+            const pin = msg.button === 'sr' ? '2' : '3';
+            this.configurePinAndRead(pin, this.board.MODES.INPUT, 'digital', `button-${msg.button}`);
+        });
+
+        client.on('analog-input', (msg) => {
+            //console.log(msg);
+            const pin = ANALOG_PINS[msg.pin];
+            this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `analog-input-${msg.pin}`);
         });
 
         client.on('read-joystick', (msg) => {
-            console.log(msg);
+            //console.log(msg);
             const pin = msg.pos === 'x' ? '0' : '1';
-            this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', `joystick-${msg.pos}`);
+            this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `joystick-${msg.pos}`);
         });
 
         client.on('read-light', () => {
-            const pin = '5';
-            this.configureAndRead(pin, this.board.MODES.ANALOG, 'analog', `light`);
+            const pin = this.isI2C ? '3' : '5';
+            this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `light`);
         });
 
         client.on('read-temperature', () => {
             const pin = '6';
-            this.configureAndRead(
+            this.configurePinAndRead(
                 pin,
                 this.board.MODES.ANALOG,
                 'analog',
@@ -469,45 +499,86 @@ class EchidnaBoard {
 
         client.on('read-microphone', () => {
             const pin = '7';
-            this.configureAndRead(pin, this, this.board.MODES.ANALOG, 'analog', 'microphone');
+            this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', 'microphone');
         })
 
+        client.on('read-mkmk', msg => {
+            console.log(msg)
+            let pins = {
+                'i0': '0',
+                'i1': '1',
+                'i2': '2',
+                'i3': '3',
+                'i4': '4',
+                'i5': '5',
+                'i6': '2',
+                'i7': '3'
+            }
 
-        client.on('activate-i2c', (message, callback) => {
-            //this.board.systemReset();
-            //client.emit('new-board-connected');
-            // Dirección I2C del LIS3DH (puede ser 0x18 o 0x19 dependiendo de tu modelo)
-            const LIS3DH_ADDRESS = 0x18;
+            if (this.isI2C) {
+                pins['i4'] = '6';
+                pins['i5'] = '7';
+            }
 
-            // Registros del LIS3DH
-            const LIS3DH_REG_CTRL1 = 0x20; // Registro de configuración del control
-            const LIS3DH_REG_OUT_X_L = 0x28; // Registro de salida del eje X (byte bajo)
+            let pin = pins[msg.pin]
 
-            // Configuración para el LIS3DH
-            const LIS3DH_POWER_ON = 0x07; // Habilita el eje X, Y, Z y modo normal
-            const LIS3DH_1HZ = 0x10; // Configura el rango de datos a 1 Hz
-
-
-            // Inicializa el I2C
-            this.board.i2cConfig();
-
-            // Configura el LIS3DH
-            this.board.i2cWrite(LIS3DH_ADDRESS, LIS3DH_REG_CTRL1, LIS3DH_POWER_ON | LIS3DH_1HZ);
-
-            console.log("LIS3DH configurado. Leyendo datos...");
-
-            callback("OK");
-
+            console.log(['i6', 'i7'].indexOf(msg.pin) > -1);
+            console.log(this.isI2C);
+            if (['i6', 'i7'].includes(msg.pin)) {
+                this.configurePinAndRead(
+                    pin,
+                    this.board.MODES.INPUT,
+                    'digital',
+                    `mkmk-input-${msg.pin}`,
+                    v => v == 1
+                );
+            } else {
+                this.configurePinAndRead(
+                    pin,
+                    this.board.MODES.ANALOG,
+                    'analog',
+                    `mkmk-input-${msg.pin}`,
+                    v => v > 100
+                );
+            }
         })
 
-        client.on('deactivate-i2c', () => {
-            this.board.systemReset();
-            client.emit('new-board-connected');
-        })
+        client.on('read-accelerometer', (msg) => {
+            //console.log(msg);
+            if (this.isI2C) {
+                // Solicita lectura de 6 bytes: X_L, X_H, Y_L, Y_H, Z_L, Z_H
+                // El operador | 0x80 activa el modo "auto increment" para permitir la
+                // lectura secuencial de múltiples registros.
+
+                this.board.i2cRead(LIS3DH_ADDRESS, LIS3DH_REG_OUT_X_L | 0x80, 6, (data) => {
+                    //console.log(data);
+                    const x = getI2CAccelerometerValue(data.slice(0, 2)); // Combina bytes y ajusta el formato
+                    const y = getI2CAccelerometerValue(data.slice(2, 4));
+                    const z = getI2CAccelerometerValue(data.slice(4, 6));
+
+                    // Convierte los valores a G (depende del rango configurado, aquí asumimos ±2G)
+                    const scale = 0.001; // Escala para ±2G
+                    this.io.emit('accelerometer-x', (x * scale).toFixed(3));
+                    this.io.emit('accelerometer-y', (y * scale).toFixed(3));
+                    this.io.emit('accelerometer-z', (z * scale).toFixed(3));
+
+                    //console.log(`X: ${(x * scale).toFixed(3)} G, Y: ${(y * scale).toFixed(3)} G, Z: ${(z * scale).toFixed(3)} G`);
+                })
+
+
+            } else {
+                const pin = msg.pos === 'x' ? '2' : '3';
+                this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `accelerometer-${msg.pos}`);
+            }
+
+        });
 
     }
     // Función para cerrar el puero serie a voluntad. Se usa justo antes de
     // cambiar de puerto.
+    /**
+     * Cierra el puerto serie de la placa de forma controlada.
+     */
     closeBoard() {
         this.serialport.close((err) => {
             if (err) {
