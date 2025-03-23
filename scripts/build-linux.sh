@@ -14,6 +14,12 @@ fi
 
 echo "🚀 Versión detectada: $VERSION"
 
+if [ -d "dist" ]; then
+    echo "🗑️ Borrando el directorio dist..."
+    rm -rf "dist"
+    echo "✅ Directorio borrado."
+fi
+
 # Ejecutar el comando de construcción
 echo "🔨 Ejecutando npm run dist..."
 npm run dist
