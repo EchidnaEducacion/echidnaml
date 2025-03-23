@@ -118,8 +118,9 @@ class EchidnaBoard {
      * @param {string} portPath - El path del puerto serie.
      * @param {number} baudRate - La velocidad de baudios para la conexión serie.
      */
-    init(io, portPath, baudRate = 57600) {
+    init(io, win, portPath, baudRate = 57600) {
         this.io = io;
+        this.window = win;
 
         /**
          * Si `this.boardBlockedDueToLowLevelInA5` es true es porque la placa es `black` y hay poca luz (A5 es low)
@@ -244,9 +245,11 @@ class EchidnaBoard {
 
                 console.log("LIS3DH configurado. Leyendo datos...");
                 this.isI2C = true;
+                this.window.webContents.send('echidna-board-type', 'black-i2c');
             } else {
                 console.log("No se detectó el LIS3DH en la dirección I2C:", LIS3DH_ADDRESS);
                 this.isI2C = false;
+                this.window.webContents.send('echidna-board-type', 'black');
                 this.board.systemReset();
             }
         });

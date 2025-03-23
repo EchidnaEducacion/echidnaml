@@ -13,7 +13,7 @@ const path = require('path');
 const { startWebServer } = require('./startWebServer');
 
 const PORT = 12653;
-const OPEN_DEV_TOOLS = false;
+const OPEN_DEV_TOOLS = true;
 let webServerRunning = false;
 let echidnalinkOn = {};
 let activePort = '';
@@ -46,7 +46,7 @@ function startEchidnaLink(w, io, portPath = null) {
 
       _board_ = b.board;
 
-      _board_.init(io, b.portPath);
+      _board_.init(io, homeWindow, b.portPath);
 
       // `_board_ es un singleton, y solo necesitamos registrar los manejadores de
       // eventos una sola vez. Pero `startEchidnaLink()` se llama cada vez que cambiamos
