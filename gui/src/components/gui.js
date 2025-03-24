@@ -31,6 +31,7 @@ export class EchidnaMLGUI extends LitElement {
         this.notificationEchidnaConnectingVisible = 1;
         this.scratchVisible = true;
         this.locale = 'en';
+        this.echidnaBoardType = 'black-i2c';
         updateWhenLocaleChanges(this);
     }
 
@@ -82,6 +83,12 @@ export class EchidnaMLGUI extends LitElement {
             }
 
             this.notificationEchidnaConnectingVisible = 0;
+        });
+
+        window.electron.receive('echidna-board-type', (value) => {
+            console.log(`Echidna board type ${value}`)
+            this.echidnaBoardType = value;
+            this.requestUpdate();
         });
 
     }
@@ -153,8 +160,9 @@ export class EchidnaMLGUI extends LitElement {
     `
     }
 
-    appTemplate() {
+    appTemplate() {        
         return html`
+        <h1>placa: ${this.echidnaBoardType}</h1>
 <div class="container is-fluid">
 
     <echidnaml-connection-progress visible=${this.notificationEchidnaConnectingVisible}></echidnaml-connection-progress>
@@ -170,7 +178,7 @@ export class EchidnaMLGUI extends LitElement {
     </div>
     
     <div id="blockApp" style="height: ${this.windowHeight};" class="block">
-        <iframe title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch/?locale=${this.locale}"
+        <iframe title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch/?locale=${this.locale}&echidnaboardtype=${this.echidnaBoardType}"
             style="width:100%; height:100%; border: none; float: left;"
             class="${classMap({ "hidden-iframe": !this.scratchVisible })}"></iframe>
         <iframe title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor/?locale=${this.locale}"
