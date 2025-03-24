@@ -567,9 +567,9 @@ class EchidnaBoard {
 
                     // Convierte los valores a G (depende del rango configurado, aquí asumimos ±2G)
                     const scale = 0.001; // Escala para ±2G
-                    this.io.emit('accelerometer-x', (x * scale).toFixed(3));
-                    this.io.emit('accelerometer-y', (y * scale).toFixed(3));
-                    this.io.emit('accelerometer-z', (z * scale).toFixed(3));
+                    this.io.emit('accelerometer-x', (x * scale).toFixed(2));
+                    this.io.emit('accelerometer-y', (y * scale).toFixed(2));
+                    this.io.emit('accelerometer-z', (z * scale).toFixed(2));
 
                     //console.log(`X: ${(x * scale).toFixed(3)} G, Y: ${(y * scale).toFixed(3)} G, Z: ${(z * scale).toFixed(3)} G`);
                 })
@@ -577,7 +577,14 @@ class EchidnaBoard {
 
             } else {
                 const pin = msg.pos === 'x' ? '2' : '3';
-                this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `accelerometer-${msg.pos}`);
+                /**
+                 * Ajuste para que los valores del acelerómetro vayan entre -1 y 1 cuando se giran en reposo.
+                 */
+                let a = 0.013;
+                let b = -4.941;
+
+                let v = x => (a*x + b).toFixed(2);
+                this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `accelerometer-${msg.pos}`, v);
             }
 
         });
