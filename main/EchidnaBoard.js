@@ -115,11 +115,14 @@ class EchidnaBoard {
     /**
      * Inicializa la placa Echidna con el puerto y la velocidad de baudios especificados.
      * @param {object} io - La instancia del servidor WebSocket.
+     * @param {object} win - La BrowserWindow que representa al proceso renderer de electron. Se requiere para enviar
+     *                       mensajes desde la placa al proceso renderer.
      * @param {string} portPath - El path del puerto serie.
      * @param {number} baudRate - La velocidad de baudios para la conexión serie.
      */
-    init(io, portPath, baudRate = 57600) {
+    init(io, win, portPath, baudRate = 57600) {
         this.io = io;
+        this.win = win;
 
         /**
          * Si `this.boardBlockedDueToLowLevelInA5` es true es porque la placa es `black` y hay poca luz (A5 es low)
@@ -168,7 +171,10 @@ class EchidnaBoard {
                      * Ver la explicación sobre este extraño fenómeno en el apartado:
                      * `# El problema del sensor de luz A5 y la detección del tipo de placa` del README.md
                      */
-                    if (!this.isI2C) return;
+                    if (!this.isI2C){
+                        this.win.webContents.send('echidna-board-type', 'black');
+                        return;
+                    } 
                     this.initI2C(portPath);
                 });
 
@@ -244,9 +250,11 @@ class EchidnaBoard {
 
                 console.log("LIS3DH configurado. Leyendo datos...");
                 this.isI2C = true;
+                this.win.webContents.send('echidna-board-type', 'black-i2c');
             } else {
                 console.log("No se detectó el LIS3DH en la dirección I2C:", LIS3DH_ADDRESS);
                 this.isI2C = false;
+                this.win.webContents.send('echidna-board-type', 'black');
                 this.board.systemReset();
             }
         });
@@ -559,9 +567,9 @@ class EchidnaBoard {
 
                     // Convierte los valores a G (depende del rango configurado, aquí asumimos ±2G)
                     const scale = 0.001; // Escala para ±2G
-                    this.io.emit('accelerometer-x', (x * scale).toFixed(3));
-                    this.io.emit('accelerometer-y', (y * scale).toFixed(3));
-                    this.io.emit('accelerometer-z', (z * scale).toFixed(3));
+                    this.io.emit('accelerometer-x', (x * scale).toFixed(2));
+                    this.io.emit('accelerometer-y', (y * scale).toFixed(2));
+                    this.io.emit('accelerometer-z', (z * scale).toFixed(2));
 
                     //console.log(`X: ${(x * scale).toFixed(3)} G, Y: ${(y * scale).toFixed(3)} G, Z: ${(z * scale).toFixed(3)} G`);
                 })
@@ -569,7 +577,14 @@ class EchidnaBoard {
 
             } else {
                 const pin = msg.pos === 'x' ? '2' : '3';
-                this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `accelerometer-${msg.pos}`);
+                /**
+                 * Ajuste para que los valores del acelerómetro vayan entre -1 y 1 cuando se giran en reposo.
+                 */
+                let a = 0.013;
+                let b = -4.941;
+
+                let v = x => (a*x + b).toFixed(2);
+                this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `accelerometer-${msg.pos}`, v);
             }
 
         });
