@@ -4,8 +4,8 @@ import { allLocales } from '../generated/locale-codes.js';
 import { updateWhenLocaleChanges } from '@lit/localize';
 
 const localeNames = {
-  en: 'English',
   'es': 'Español',
+  'en': 'English',
   'ca': 'Catalá',
   'gl': 'Galego',
   'eu': 'Euskara',
@@ -19,7 +19,7 @@ const localeNames = {
 export class LanguageMenu extends LitElement {
 
   constructor() {
-    super();
+    super();    
     updateWhenLocaleChanges(this);
   }
 

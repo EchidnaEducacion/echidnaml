@@ -1,5 +1,6 @@
 import { LitElement, html } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
+import { setLocale } from './localization';
 import pjson from '../../../package.json';
 import "./buttons";
 import "./footer";
@@ -18,7 +19,7 @@ export class EchidnaMLGUI extends LitElement {
         echidnaNotFoundVisible: { type: Number },
         notificationEchidnaConnectingVisible: { type: Number },
         scratchVisible: { type: Boolean },
-        locale: { type: Boolean }
+        locale: { type: String }
     }
 
     constructor() {
@@ -30,12 +31,14 @@ export class EchidnaMLGUI extends LitElement {
         this.echidnaNotFoundVisible = 0;
         this.notificationEchidnaConnectingVisible = 1;
         this.scratchVisible = true;
-        this.locale = 'en';
+        this.locale = 'es';
         updateWhenLocaleChanges(this);
     }
 
     connectedCallback() {
         super.connectedCallback();
+        
+        setLocale('es');
 
         // Se toma la medida de la pantalla solo cuando el DOM está completamente cargado
         window.electron.receive('ready-to-measure', () => {
