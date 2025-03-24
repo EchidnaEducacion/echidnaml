@@ -74,13 +74,13 @@
   <source>Attention!</source>
   <target>Achtung!</target>
 </trans-unit>
-<trans-unit id="sc0cbb95788042338">
-  <source>Attention! You haven't connected an Echidna board to the USB port. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board you must connect it and restart the app.</source>
-  <target>Achtung! Du hast kein Echidna-Board an den USB-Anschluss angeschlossen. Du kannst weiterhin LearningML und Scratch verwenden, aber die Echidna-Blöcke funktionieren nicht. Um das Board zu verwenden, musst du es anschließen und die App neu starten.</target>
+<trans-unit id="s0f27333712e89f45">
+  <source>Attention! You haven't connected an Echidna board to the USB port. However, you can continue to use LearningML and Scratch. To use a board you must connect it and choose it in the board selector.</source>
+  <target>Achtung! Du hast kein Echidna-Board mit dem USB-Anschluss verbunden. Du kannst jedoch weiterhin LearningML und Scratch verwenden. Um ein Board zu verwenden, musst du es verbinden und im Board-Auswahlmenü auswählen.</target>
 </trans-unit>
-<trans-unit id="s8abb00054c5b4954">
-  <source>Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board again you must reconnect it and restart the app.</source>
-  <target>Achtung! Das Board wurde getrennt. Du kannst weiterhin LearningML und Scratch verwenden, aber die Echidna-Blöcke funktionieren nicht. Um das Board erneut zu verwenden, musst du es wieder anschließen und die App neu starten.</target>
+<trans-unit id="sf5240d43576c4794">
+  <source>Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board again you must reconnect it and choose it in the board selector.</source>
+  <target>Achtung! Das Board wurde getrennt. Du kannst weiterhin LearningML und Scratch verwenden, aber die Echidna-Blöcke funktionieren nicht. Um das Board erneut zu verwenden, musst du es wieder verbinden und im Board-Auswahlmenü auswählen.</target>
 </trans-unit>
 </body>
 </file>

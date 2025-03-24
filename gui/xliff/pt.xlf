@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
-  <file target-language="pt" source-language="en" original="lit-localize-inputs"
-    datatype="plaintext">
+  <file target-language="pt" source-language="en" original="lit-localize-inputs" datatype="plaintext">
     <body>
       <trans-unit id="sfb149537c1cb624a">
         <source>Summary text</source>
@@ -52,10 +51,7 @@
         <target>EchidnaScratch e LearningML no seu computador</target>
       </trans-unit>
       <trans-unit id="sb51e5a2f0b58272e">
-        <source>Program an app with EchidnaScratch. You can use all the Scratch blocks and, In
-        addition the special blocks to control the Echidna board and the LearningML blocks to use
-        the Artificial Intelligence models built with the Machine Learning editor.
-        </source>
+        <source>Program an app with EchidnaScratch. You can use all the Scratch blocks and, In addition the special blocks to control the Echidna board and the LearningML blocks to use the Artificial Intelligence models built with the Machine Learning editor.</source>
         <target>Programe um aplicativo com EchidnaScratch. Você pode usar todos os blocos do Scratch
           e, além disso, os blocos especiais para controlar a placa Echidna e os blocos LearningML
           para usar os modelos de Inteligência Artificial construídos com o editor de Machine
@@ -70,9 +66,7 @@
         <target>Modelos de Machine Learning</target>
       </trans-unit>
       <trans-unit id="sb6164b67593248b7">
-        <source>Build machine learning models capable of recognizing text, images, and assemblies
-          Numerical. In addition, with EchidnaScratch, you can program an application that uses the
-          AI that you have built. You can even combine it to control the Echidna plaque.</source>
+        <source>Build machine learning models capable of recognizing text, images, and assemblies Numerical. In addition, with EchidnaScratch, you can program an application that uses the AI that you have built. You can even combine it to control the Echidna plaque.</source>
         <target>Construa modelos de aprendizado de máquina capazes de reconhecer texto, imagens e
           montagens numéricas. Além disso, com o EchidnaScratch, você pode programar um aplicativo
           que usa a IA que você construiu. Você pode até combiná-lo para controlar a placa Echidna.</target>
@@ -85,22 +79,14 @@
         <source>Attention!</source>
         <target>Atenção!</target>
       </trans-unit>
-      <trans-unit id="sc0cbb95788042338">
-        <source>Attention! You haven't connected an Echidna board to the USB port. You can continue
-          to use LearningML and Scratch, but Echidna blocks won't work. To use the board you must
-          connect it and restart the app.</source>
-        <target>Atenção! Você não conectou uma placa Echidna na porta USB. Você pode continuar a
-          usar LearningML e Scratch, mas os blocos Echidna não funcionarão. Para usar a placa, você
-          deve conectá-la e reiniciar o aplicativo.</target>
-      </trans-unit>
-      <trans-unit id="s8abb00054c5b4954">
-        <source>Attention! The board has been disconnected. You can continue to use LearningML and
-          Scratch, but Echidna blocks won't work. To use the board again you must reconnect it and
-          restart the app.</source>
-        <target>Atenção! A placa foi desconectada. Você pode continuar a usar LearningML e Scratch,
-          mas os blocos Echidna não funcionarão. Para usar a placa novamente, você deve reconectá-la
-          e reiniciar o aplicativo.</target>
-      </trans-unit>
+<trans-unit id="s0f27333712e89f45">
+  <source>Attention! You haven't connected an Echidna board to the USB port. However, you can continue to use LearningML and Scratch. To use a board you must connect it and choose it in the board selector.</source>
+  <target>Atenção! Você não conectou uma placa Echidna à porta USB. No entanto, você pode continuar a usar o LearningML e o Scratch. Para usar uma placa, você deve conectá-la e selecioná-la no seletor de placas.</target>
+</trans-unit>
+<trans-unit id="sf5240d43576c4794">
+  <source>Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board again you must reconnect it and choose it in the board selector.</source>
+  <target>Atenção! A placa foi desconectada. Você pode continuar a usar o LearningML e o Scratch, mas os blocos Echidna não funcionarão. Para usar novamente a placa, você deve reconectá-la e selecioná-la no seletor de placas.</target>
+</trans-unit>
     </body>
   </file>
 </xliff>

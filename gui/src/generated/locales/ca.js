@@ -11,12 +11,12 @@
     export const templates = {
       's0b858f421b8a2f85': `Benvingut a EchidnaML`,
 's0d2ed075a6af1f60': `Placa Echidna connectada`,
+'s0f27333712e89f45': `Atenció! No has connectat una placa Echidna al port USB. Tot i així, pots continuar utilitzant LearningML i Scratch. Per utilitzar una placa, has de connectar-la i seleccionar-la al selector de plaques.`,
 's122c4e6c8ff0ed45': `Surt`,
 's34cc50d4fc10b726': `Models de Machine Learning`,
 's4ddad532bd732b3a': `Placa Echidna desconnectada`,
 's4eb0f83d4f9b049c': `EchidnaScratch i LearningML en el teu ordinador`,
 's848ccd308b21ef25': `Obre EchidnaScratch`,
-'s8abb00054c5b4954': `Atenció! La placa s'ha desconnectat. Pots continuar utilitzant LearningML i Scratch, però els blocs d'Echidna no funcionaran. Per utilitzar la placa de nou, has de reconnectar-la i reiniciar l'aplicació.`,
 'sa4813e49fcbbb268': `Atenció!`,
 'sad232adbc983f521': `Com estàs?`,
 'sb2a256842ef0e708': `Obre LearningML`,
@@ -24,10 +24,10 @@
 'sb6164b67593248b7': `Construeix models de machine learning capaços de reconèixer text, imatges i muntatges numèrics. A més, amb EchidnaScratch, pots programar una aplicació que utilitzi la IA que has creat. Fins i tot pots combinar-ho per controlar la placa Echidna.`,
 'sb9f5454d67a0d8fe': `HOLA!`,
 'sbba25f7b32fdf484': `Text del botó`,
-'sc0cbb95788042338': `Atenció! No has connectat una placa Echidna al port USB. Pots continuar utilitzant LearningML i Scratch, però els blocs d'Echidna no funcionaran. Per utilitzar la placa, has de connectar-la i reiniciar l'aplicació.`,
 'sc21c6f2cee6c4dcd': `Connectant amb la placa Echidna`,
 'sdcc209984f6a313c': `Text de descripció`,
 'se588b8a657c5bff2': `Programa amb EchidnaScratch`,
+'sf5240d43576c4794': `Atenció! La placa s'ha desconnectat. Pots continuar utilitzant LearningML i Scratch, però els blocs d'Echidna no funcionaran. Per tornar a utilitzar la placa, has de reconnectar-la i seleccionar-la al selector de plaques.`,
 'sfb149537c1cb624a': `Text de resum`,
     };
   

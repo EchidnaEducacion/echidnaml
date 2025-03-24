@@ -187,7 +187,7 @@ Que genera la carpeta `gui/xliff` con los archivos de traducción. Se editan est
 A continuación se generán los archivos javascript que usa la aplicación para traducir lanzando el comando:
 
 ```bash
-./node_modules/.bin/lit-localize build 
+../node_modules/.bin/lit-localize build 
 ```
 
 Referencia: https://lit.dev/docs/localization/overview/

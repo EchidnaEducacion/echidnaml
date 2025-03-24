@@ -47,7 +47,7 @@
   <target>Ongietorri EchidnaML-ra</target>
 </trans-unit>
 <trans-unit id="s4eb0f83d4f9b049c">
-  <source>EchidaScratch and LearningML in your computer</source>
+  <source>EchidaScracth and LearningML in your computer</source>
   <target>EchidaScratch eta LearningML zure ordenagailuan</target>
 </trans-unit>
 <trans-unit id="sb51e5a2f0b58272e">
@@ -74,13 +74,13 @@
   <source>Attention!</source>
   <target>Adi!</target>
 </trans-unit>
-<trans-unit id="sc0cbb95788042338">
-  <source>Attention! You haven't connected an Echidna board to the USB port. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board you must connect it and restart the app.</source>
-  <target>Adi! Ez duzu Echidna plaka USB atakara konektatu. LearningML eta Scratch erabiltzen jarraitu dezakezu, baina Echidna blokeak ez dira funtzionatuko. Plaka erabiltzeko, konektatu behar duzu eta aplikazioa berrabiarazi.</target>
+<trans-unit id="s0f27333712e89f45">
+  <source>Attention! You haven't connected an Echidna board to the USB port. However, you can continue to use LearningML and Scratch. To use a board you must connect it and choose it in the board selector.</source>
+  <target>Arreta! Ez duzu Echidna plaka USB portura konektatu. Hala ere, LearningML eta Scratch erabiltzen jarraitu dezakezu. Plaka bat erabiltzeko, konektatu eta plakaren hautatzailean aukeratu behar duzu.</target>
 </trans-unit>
-<trans-unit id="s8abb00054c5b4954">
-  <source>Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board again you must reconnect it and restart the app.</source>
-  <target>Adi! Plaka deskonektatu da. LearningML eta Scratch erabiltzen jarraitu dezakezu, baina Echidna blokeak ez dira funtzionatuko. Plaka berriro erabiltzeko, berriro konektatu eta aplikazioa berrabiarazi behar duzu.</target>
+<trans-unit id="sf5240d43576c4794">
+  <source>Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board again you must reconnect it and choose it in the board selector.</source>
+  <target>Arreta! Plaka deskonektatu egin da. LearningML eta Scratch erabiltzen jarraitu dezakezu, baina Echidna blokeak ez dira ibiliko. Plaka berriro erabiltzeko, berriro konektatu eta plakaren hautatzailean aukeratu behar duzu.</target>
 </trans-unit>
 </body>
 </file>
