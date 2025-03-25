@@ -95,6 +95,7 @@ const ANALOG_PINS = {
 class EchidnaBoard {
 
     static instance = null;
+    static rgb_activated = false;
 
     constructor() {
         this.eventEmitter = new EventEmitter();
@@ -171,10 +172,10 @@ class EchidnaBoard {
                      * Ver la explicación sobre este extraño fenómeno en el apartado:
                      * `# El problema del sensor de luz A5 y la detección del tipo de placa` del README.md
                      */
-                    if (!this.isI2C){
+                    if (!this.isI2C) {
                         this.win.webContents.send('echidna-board-type', 'black');
                         return;
-                    } 
+                    }
                     this.initI2C(portPath);
                 });
 
@@ -228,7 +229,7 @@ class EchidnaBoard {
          * 
          * Ver la explicación sobre este extraño fenómeno en el apartado:
          * `# El problema del sensor de luz A5 y la detección del tipo de placa` del README.md
-         */    
+         */
         const timeoutId = setTimeout(() => {
             if (!isResponseReceived) {
                 console.error("Timeout: No se recibió respuesta del dispositivo I2C.");
@@ -325,10 +326,14 @@ class EchidnaBoard {
     rgb(data) {
         if (!this.board.isReady) return;
 
-        for (let color in RGB) {
-            let pinName = RGB[color];
-            this.board.pinMode(DIGITAL_PINS[pinName], this.board.MODES.PWM);
+        if (!EchidnaBoard.rgb_activated) {
+            for (let color in RGB) {
+                let pinName = RGB[color];
+                this.board.pinMode(DIGITAL_PINS[pinName], this.board.MODES.PWM);
+            }
+            EchidnaBoard.rgb_activated = true;
         }
+
 
         console.log(data.color);
 
@@ -396,7 +401,7 @@ class EchidnaBoard {
      * @param {object} data - Datos que contienen el pin y el valor a escribir.
      */
     digitalOutput(data) {
-        if (!this.board.isReady) return;
+        if (!this.board.isReady) return;        
 
         this.board.pinMode(DIGITAL_PINS[data.id], this.board.MODES.OUTPUT);
 
@@ -496,7 +501,7 @@ class EchidnaBoard {
 
         client.on('read-temperature', () => {
             const pin = '6';
-            const tempCoef = this.isI2C ? 0.1268 : 0.4884;            
+            const tempCoef = this.isI2C ? 0.1268 : 0.4884;
             this.configurePinAndRead(
                 pin,
                 this.board.MODES.ANALOG,
@@ -583,7 +588,7 @@ class EchidnaBoard {
                 let a = 0.013;
                 let b = -4.941;
 
-                let v = x => (a*x + b).toFixed(2);
+                let v = x => (a * x + b).toFixed(2);
                 this.configurePinAndRead(pin, this.board.MODES.ANALOG, 'analog', `accelerometer-${msg.pos}`, v);
             }
 
