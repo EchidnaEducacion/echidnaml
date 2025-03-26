@@ -82,6 +82,8 @@ export class EchidnaMLGUI extends LitElement {
                 this.echidnaHasBeenDisconnectedModalVisible = 1;
             } else if (value == 0) {
                 this.echidnaNotFoundVisible = 1;
+            } else if( value == -2){
+                this.searchingBoard = true;
             }
 
             this.notificationEchidnaConnectingVisible = 0;
@@ -90,13 +92,9 @@ export class EchidnaMLGUI extends LitElement {
         window.electron.receive('echidna-board-type', (value) => {
             console.log(`Echidna board type ${value}`)
             this.echidnaBoardType = value;
+            this.searchingBoard = false;
             this.requestUpdate();
-        });
-
-        window.electron.receive('searching-board', (value) => {
-            this.searchingBoard = value == 1;
-            this.requestUpdate();
-        })
+        });       
 
     }
 
@@ -196,7 +194,7 @@ export class EchidnaMLGUI extends LitElement {
             </iframe>
             `
             :
-            html`searching ...`
+            html`searching board ...`
         }
         
         <iframe title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor/?locale=${this.locale}"

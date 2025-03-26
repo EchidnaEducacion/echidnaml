@@ -164,8 +164,6 @@ function createWindow() {
         // and load the index.html of the app.
         webServerRunning = true
         homeWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=home`);
-        //homeWindow.loadFile(path.join(__dirname, '../renderer/app.html'));
-
         homeWindow.webContents.on('will-prevent-unload', (e) => {
           console.log(e);
           e.preventDefault();

@@ -124,7 +124,10 @@ class EchidnaBoard {
         this.io = io;
         this.win = win;
 
-        this.win.webContents.send('searching-board', 1);
+        /**
+         * status = -2 => buscando placa
+         */
+        this.win.webContents.send('echidnalink-status', -2);
 
         /**
          * Si `this.boardBlockedDueToLowLevelInA5` es true es porque la placa es `black` y hay poca luz (A5 es low)
@@ -173,8 +176,7 @@ class EchidnaBoard {
                      * Ver la explicación sobre este extraño fenómeno en el apartado:
                      * `# El problema del sensor de luz A5 y la detección del tipo de placa` del README.md
                      */
-                    if (!this.isI2C){
-                        this.win.webContents.send('searching-board', 0);
+                    if (!this.isI2C){                        
                         this.win.webContents.send('echidna-board-type', 'black');
                         return;
                     } 
@@ -234,8 +236,7 @@ class EchidnaBoard {
          */    
         const timeoutId = setTimeout(() => {
             if (!isResponseReceived) {
-                console.error("Timeout: No se recibió respuesta del dispositivo I2C.");
-                this.win.webContents.send('searching-board', 1);
+                console.error("Timeout: No se recibió respuesta del dispositivo I2C.");                
                 this.isI2C = false;
                 this.boardBlockedDueToLowLevelInA5 = true;
                 this.eventEmitter.emit('change-port', portPath);
@@ -253,13 +254,11 @@ class EchidnaBoard {
                 this.board.i2cWrite(LIS3DH_ADDRESS, LIS3DH_REG_CTRL1, LIS3DH_POWER_ON | LIS3DH_100HZ);
 
                 console.log("LIS3DH configurado. Leyendo datos...");
-                this.isI2C = true;
-                this.win.webContents.send('searching-board', 0);
+                this.isI2C = true;                
                 this.win.webContents.send('echidna-board-type', 'black-i2c');
             } else {
                 console.log("No se detectó el LIS3DH en la dirección I2C:", LIS3DH_ADDRESS);
-                this.isI2C = false;
-                this.win.webContents.send('searching-board', 0);
+                this.isI2C = false;                
                 this.win.webContents.send('echidna-board-type', 'black');
                 this.board.systemReset();
             }
