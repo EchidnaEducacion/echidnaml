@@ -213,19 +213,7 @@ function createWindow() {
         ipcMain.on('change-port', (event, portPath) => {
           console.log(`changing port to ${portPath}`);
           changePort(homeWindow, io, portPath);
-        });
-
-        /**
-         * Este evento se puede borrar. REVISAR
-         */
-        ipcMain.on('connect-echidna', () => {
-          console.log("event connect-echidna");
-          startEchidnaLink(homeWindow);
-        });
-
-        ipcMain.on('ask-echidnalink-status', (event, portPath) => {
-          homeWindow.webContents.send('echidnalink-status', echidnalinkOn[portPath] ? 1 : 0);
-        });
+        });       
       });
   }
 
