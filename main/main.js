@@ -41,11 +41,9 @@ function startEchidnaLink(w, io, portPath = null) {
   echidnalink.startBoard(portPath).then(b => {
     if (b.board == null) {
       console.log("Connection error");
-      showConnectionError();
+      w.webContents.send('echidnalink-status', 0);
     } else {
-
       _board_ = b.board;
-
       _board_.init(io, homeWindow, b.portPath);
 
       // `_board_ es un singleton, y solo necesitamos registrar los manejadores de
@@ -111,10 +109,6 @@ function startEchidnaLink(w, io, portPath = null) {
 
   });
 
-  function showConnectionError() {
-    //echidnalinkOn[portPath] = false;
-    w.webContents.send('echidnalink-status', 0);
-  }
 }
 
 const isMac = process.platform === 'darwin';
