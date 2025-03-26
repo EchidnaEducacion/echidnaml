@@ -118,6 +118,7 @@ export class EchidnaMLGUI extends LitElement {
                 <echidnaml-app-card
                     ?showEchidnaStatus=${true},
                     echidnaStatus=${this.echidnaStatus}
+                    echidnaBoardType=${this.echidnaBoardType}
                     icon="./images/Icono_Echidna_sc.png"
                     screen="scratch"
                     summary=${msg("Code with EchidnaScratch")}
@@ -161,15 +162,17 @@ export class EchidnaMLGUI extends LitElement {
     }
 
     appTemplate() {        
-        return html`
-        <h1>placa: ${this.echidnaBoardType}</h1>
+        return html`        
 <div class="container is-fluid">
 
     <echidnaml-connection-progress visible=${this.notificationEchidnaConnectingVisible}></echidnaml-connection-progress>
     <div class="block mt-2 is-flex-direction-column is-justify-content-center">   
         <div class="columns">
             <div class="column is-one-fifth">
-                <echidnaml-status echidnaStatus=${this.echidnaStatus}></echidnaml-status>
+                <echidnaml-status 
+                    echidnaStatus=${this.echidnaStatus}
+                    echidnaBoardType=${this.echidnaBoardType}>
+                </echidnaml-status>
             </div>
             <div class="column">
                 <echidnaml-buttons ?showLaunchButtons=${true}></echidnaml-buttons>

@@ -5,12 +5,14 @@ import { classMap } from 'lit/directives/class-map.js';
 export class EchidnaMLStatus extends LitElement {
 
     static properties = {
-        echidnaStatus: { type: Number }
+        echidnaStatus: { type: Number },
+        echidnaBoardType: { type: String}
     }
 
     constructor() {
         super();
         this.echidnaStatus = 0;
+        this.echidnaBoardType = "black-i2c"
         updateWhenLocaleChanges(this);
     }
 
@@ -20,8 +22,8 @@ export class EchidnaMLStatus extends LitElement {
     id="labelConexion"
     class=${classMap({ "tag": true, "is-medium": true, "is-danger": (this.echidnaStatus == 0 || this.echidnaStatus == -1), "is-success": this.echidnaStatus })}>
         ${(this.echidnaStatus == 0 || this.echidnaStatus == -1)
-        ? msg('Echidna board disconnected')
-        : msg('Echidna board connected')
+        ? `${msg('disconnected')}`
+        : `${this.echidnaBoardType} ${msg('connected')}`
 }
 </span>
     `
