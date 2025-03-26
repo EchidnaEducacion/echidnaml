@@ -82,6 +82,7 @@ export class EchidnaMLGUI extends LitElement {
                 this.echidnaHasBeenDisconnectedModalVisible = 1;
             } else if (value == 0) {
                 this.echidnaNotFoundVisible = 1;
+                this.searchingBoard = false;
             } else if( value == -2){
                 this.searchingBoard = true;
             }
