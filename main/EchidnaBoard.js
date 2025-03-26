@@ -124,6 +124,8 @@ class EchidnaBoard {
         this.io = io;
         this.win = win;
 
+        this.win.webContents.send('searching-board', 1);
+
         /**
          * Si `this.boardBlockedDueToLowLevelInA5` es true es porque la placa es `black` y hay poca luz (A5 es low)
          * y el código asociado al temporizador se ejecutó al realizar la consulta I2C para detectar el LIS3DH.
@@ -172,6 +174,7 @@ class EchidnaBoard {
                      * `# El problema del sensor de luz A5 y la detección del tipo de placa` del README.md
                      */
                     if (!this.isI2C){
+                        this.win.webContents.send('searching-board', 0);
                         this.win.webContents.send('echidna-board-type', 'black');
                         return;
                     } 
@@ -232,6 +235,7 @@ class EchidnaBoard {
         const timeoutId = setTimeout(() => {
             if (!isResponseReceived) {
                 console.error("Timeout: No se recibió respuesta del dispositivo I2C.");
+                this.win.webContents.send('searching-board', 1);
                 this.isI2C = false;
                 this.boardBlockedDueToLowLevelInA5 = true;
                 this.eventEmitter.emit('change-port', portPath);
@@ -250,10 +254,12 @@ class EchidnaBoard {
 
                 console.log("LIS3DH configurado. Leyendo datos...");
                 this.isI2C = true;
+                this.win.webContents.send('searching-board', 0);
                 this.win.webContents.send('echidna-board-type', 'black-i2c');
             } else {
                 console.log("No se detectó el LIS3DH en la dirección I2C:", LIS3DH_ADDRESS);
                 this.isI2C = false;
+                this.win.webContents.send('searching-board', 0);
                 this.win.webContents.send('echidna-board-type', 'black');
                 this.board.systemReset();
             }

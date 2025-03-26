@@ -18,7 +18,8 @@ export class EchidnaMLGUI extends LitElement {
         echidnaNotFoundVisible: { type: Number },
         notificationEchidnaConnectingVisible: { type: Number },
         scratchVisible: { type: Boolean },
-        locale: { type: Boolean }
+        locale: { type: Boolean },
+        searchingBoard: { type: Boolean }
     }
 
     constructor() {
@@ -32,6 +33,7 @@ export class EchidnaMLGUI extends LitElement {
         this.scratchVisible = true;
         this.locale = 'en';
         this.echidnaBoardType = 'black-i2c';
+        this.searchingBoard = true;
         updateWhenLocaleChanges(this);
     }
 
@@ -90,6 +92,11 @@ export class EchidnaMLGUI extends LitElement {
             this.echidnaBoardType = value;
             this.requestUpdate();
         });
+
+        window.electron.receive('searching-board', (value) => {
+            this.searchingBoard = value == 1;
+            this.requestUpdate();
+        })
 
     }
 
@@ -161,7 +168,7 @@ export class EchidnaMLGUI extends LitElement {
     `
     }
 
-    appTemplate() {        
+    appTemplate() {
         return html`        
 <div class="container is-fluid">
 
@@ -181,12 +188,21 @@ export class EchidnaMLGUI extends LitElement {
     </div>
     
     <div id="blockApp" style="height: ${this.windowHeight};" class="block">
-        <iframe title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch/?locale=${this.locale}&echidnaboardtype=${this.echidnaBoardType}"
-            style="width:100%; height:100%; border: none; float: left;"
-            class="${classMap({ "hidden-iframe": !this.scratchVisible })}"></iframe>
+        ${!this.searchingBoard? 
+            html`
+            <iframe title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch/?locale=${this.locale}&echidnaboardtype=${this.echidnaBoardType}"
+                style="width:100%; height:100%; border: none; float: left;"
+                class="${classMap({ "hidden-iframe": !this.scratchVisible })}">
+            </iframe>
+            `
+            :
+            html`searching ...`
+        }
+        
         <iframe title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor/?locale=${this.locale}"
             style="width:100%; height:100%; border: none; float: left;"
-            class="${classMap({ "hidden-iframe": this.scratchVisible })}"></iframe>
+            class="${classMap({ "hidden-iframe": this.scratchVisible })}">
+        </iframe>
     </div>
 
     <echidnaml-modal-message
