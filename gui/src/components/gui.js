@@ -83,19 +83,20 @@ export class EchidnaMLGUI extends LitElement {
             } else if (value == 0) {
                 this.echidnaNotFoundVisible = 1;
                 this.searchingBoard = false;
-            } else if( value == -2){
+            } else if (value == -2) {
                 this.searchingBoard = true;
+            } else if (value == 1){
+                this.searchingBoard = false;
             }
 
-            this.notificationEchidnaConnectingVisible = 0;
+                this.notificationEchidnaConnectingVisible = 0;
         });
 
         window.electron.receive('echidna-board-type', (value) => {
             console.log(`Echidna board type ${value}`)
-            this.echidnaBoardType = value;
-            this.searchingBoard = false;
+            this.echidnaBoardType = value;            
             this.requestUpdate();
-        });       
+        });
 
     }
 
@@ -187,16 +188,16 @@ export class EchidnaMLGUI extends LitElement {
     </div>
     
     <div id="blockApp" style="height: ${this.windowHeight};" class="block">
-        ${!this.searchingBoard? 
-            html`
+        ${!this.searchingBoard ?
+                html`
             <iframe title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch/?locale=${this.locale}&echidnaboardtype=${this.echidnaBoardType}"
                 style="width:100%; height:100%; border: none; float: left;"
                 class="${classMap({ "hidden-iframe": !this.scratchVisible })}">
             </iframe>
             `
-            :
-            html`searching board ...`
-        }
+                :
+                html`searching board ...`
+            }
         
         <iframe title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor/?locale=${this.locale}"
             style="width:100%; height:100%; border: none; float: left;"
