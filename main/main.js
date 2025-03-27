@@ -88,6 +88,10 @@ function startEchidnaLink(w, io, portPath = null) {
 
         });
 
+        _board_.eventEmitter.on('echidnalink-status', value => {
+          w.webContents.send('echidnalink-status', value);
+        });
+
         _board_.eventEmitter.on('board-ready', () => {
           let portPath = _board_.board.transport.settings.path;
           echidnalinkOn[portPath] = true;
@@ -205,7 +209,7 @@ function createWindow() {
         ipcMain.on('change-port', (event, portPath) => {
           console.log(`changing port to ${portPath}`);
           changePort(homeWindow, io, portPath);
-        });       
+        });
       });
   }
 

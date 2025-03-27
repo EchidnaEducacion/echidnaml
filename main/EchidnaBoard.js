@@ -127,7 +127,7 @@ class EchidnaBoard {
         /**
          * status = -2 => buscando placa
          */
-        this.win.webContents.send('echidnalink-status', -2);
+        this.eventEmitter.emit('echidnalink-status', -2)        
 
         /**
          * Si `this.boardBlockedDueToLowLevelInA5` es true es porque la placa es `black` y hay poca luz (A5 es low)
@@ -191,11 +191,6 @@ class EchidnaBoard {
                     console.log("echidnaboard: conexion lost");
                     this.eventEmitter.emit('board-closed');
                 });
-
-                // this.board.on('ready', () => {
-                //     console.log("echidnaboard: board is ready");
-                //     this.eventEmitter.emit('board-ready');
-                // })
 
                 io.on("connection", client => {
                     console.log(`client connected with id ${client.id}`);
