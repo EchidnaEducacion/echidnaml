@@ -92,12 +92,12 @@ function startEchidnaLink(w, io, portPath = null) {
           w.webContents.send('echidnalink-status', value);
         });
 
-        _board_.eventEmitter.on('board-ready', (value) => {
+        _board_.eventEmitter.on('board-ready', boardType => {
           let portPath = _board_.board.transport.settings.path;
           echidnalinkOn[portPath] = true;
           activePort = portPath;
           console.log(`board-ready even received, echidnalinkOn: ${JSON.stringify(echidnalinkOn)}, activePort: ${activePort}`);
-          w.webContents.send('echidna-board-type', value);
+          w.webContents.send('echidna-board-type', boardType);
           w.webContents.send('echidnalink-active-port', portPath)
           w.webContents.send('echidnalink-status', 1);
         });
