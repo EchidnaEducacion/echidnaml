@@ -1,4 +1,6 @@
-// Modules to control application life and create native browser window
+/**
+ * Módulos para controlar el ciclo de vida de la aplicación y crear ventanas nativas del navegador.
+ */
 const { app,
   BrowserWindow,
   screen,
@@ -26,6 +28,12 @@ protocol.registerSchemesAsPrivileged([
   { scheme: 'http', privileges: { standard: true, secure: true } }
 ]);
 
+/**
+ * Cambia el puerto activo de la placa Echidna.
+ * @param {BrowserWindow} homeWindow - La ventana principal de la aplicación.
+ * @param {Server} io - La instancia del servidor WebSocket.
+ * @param {string} portPath - El nuevo path del puerto serie.
+ */
 function changePort(homeWindow, io, portPath) {
   changingPort = true;
   // si no había ningún puerto abierto no lo cierres
@@ -37,6 +45,12 @@ function changePort(homeWindow, io, portPath) {
   startEchidnaLink(homeWindow, io, portPath);
 }
 
+/**
+ * Inicia la conexión con la placa Echidna en el puerto especificado.
+ * @param {BrowserWindow} w - La ventana principal de la aplicación.
+ * @param {Server} io - La instancia del servidor WebSocket.
+ * @param {string|null} portPath - El path del puerto serie o null para selección automática.
+ */
 function startEchidnaLink(w, io, portPath = null) {
 
   console.log(`startEchidnaLink function called with port: ${portPath}`);
@@ -121,6 +135,9 @@ function startEchidnaLink(w, io, portPath = null) {
 
 }
 
+/**
+ * Crea la ventana principal de la aplicación y configura el servidor web.
+ */
 function createWindow() {
 
   const primaryDisplay = screen.getPrimaryDisplay();
@@ -233,6 +250,11 @@ function createWindow() {
 app.whenReady().then(() => {
   createWindow();
 
+  /**
+   * Evento que se dispara cuando la aplicación es activada.
+   * En macOS es común recrear una ventana cuando el icono del dock es clicado
+   * y no hay otras ventanas abiertas.
+   */
   app.on('activate', function () {
     console.log("activate");
     // On macOS it's common to re-create a window in the app when the
@@ -247,6 +269,11 @@ app.whenReady().then(() => {
   // Quit when all windows are closed, except on macOS. There, it's common
   // for applications and their menu bar to stay active until the user quits
   // explicitly with Cmd + Q.
+  /**
+   * Evento que se dispara cuando todas las ventanas están cerradas.
+   * En macOS, es común que las aplicaciones y su barra de menú permanezcan activas
+   * hasta que el usuario salga explícitamente con Cmd + Q.
+   */
   app.on('window-all-closed', function () {
     console.log("window all closed");
     app.quit();
