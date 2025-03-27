@@ -7,6 +7,12 @@ import "./status";
 import "./connetion-progress";
 import "./app-card";
 import "./modal-message";
+import "./crt/crt-static";
+import "./crt/crt-caleido";
+import "./crt/crt-waves";
+import "./crt/crt-hypno";
+import "./crt/crt-lissajous";
+import "./crt/crt-echidnamola";
 import { classMap } from 'lit/directives/class-map.js';
 
 export class EchidnaMLGUI extends LitElement {
@@ -196,7 +202,12 @@ export class EchidnaMLGUI extends LitElement {
             </iframe>
             `
                 :
-                html`searching board ...`
+                //html`<echidnaml-crt-static></echidnaml-crt-static>`
+                //html`<echidnaml-crt-caleido></echidnaml-crt-caleido>`
+                //html`<echidnaml-crt-wave></echidnaml-crt-wave>`
+                //html`<echidnaml-crt-hypno></echidnaml-crt-hypno>`
+                html`<echidnaml-crt-lissajous></echidnaml-crt-lissajous>`
+                //html`<echidnaml-crt-echidnamola></echidnaml-crt-echidnamola>`
             }
         
         <iframe title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor/?locale=${this.locale}"

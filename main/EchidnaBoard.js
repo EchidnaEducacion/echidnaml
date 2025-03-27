@@ -236,7 +236,7 @@ class EchidnaBoard {
                 this.boardBlockedDueToLowLevelInA5 = true;
                 this.eventEmitter.emit('change-port', portPath);
             }
-        }, 3000);
+        }, 2000);
 
         this.board.i2cReadOnce(LIS3DH_ADDRESS, 0x0F, 1, (data) => {
             console.log(`data ${data}`);
