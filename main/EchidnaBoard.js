@@ -176,7 +176,11 @@ class EchidnaBoard {
                      * Ver la explicación sobre este extraño fenómeno en el apartado:
                      * `# El problema del sensor de luz A5 y la detección del tipo de placa` del README.md
                      */
-                    if (!this.isI2C){                        
+                    if (!this.isI2C){ 
+                        /**
+                         * La placa está lista, ya se sabe que es black
+                         */
+                        this.eventEmitter.emit('board-ready');                       
                         this.win.webContents.send('echidna-board-type', 'black');
                         return;
                     } 
@@ -188,10 +192,10 @@ class EchidnaBoard {
                     this.eventEmitter.emit('board-closed');
                 });
 
-                this.board.on('ready', () => {
-                    console.log("echidnaboard: board is ready");
-                    this.eventEmitter.emit('board-ready');
-                })
+                // this.board.on('ready', () => {
+                //     console.log("echidnaboard: board is ready");
+                //     this.eventEmitter.emit('board-ready');
+                // })
 
                 io.on("connection", client => {
                     console.log(`client connected with id ${client.id}`);
@@ -262,6 +266,10 @@ class EchidnaBoard {
                 this.win.webContents.send('echidna-board-type', 'black');
                 this.board.systemReset();
             }
+            /**
+             * La placa está lista, ya se sabe qué tipo de placa se ha conectado: black o black-i2c
+             */
+            this.eventEmitter.emit('board-ready');
         });
     }
 
