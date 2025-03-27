@@ -19,7 +19,12 @@ let echidnalinkOn = {};
 let activePort = '';
 let _board_;
 let changingPort = false;
-let echidnalinHaveBeenDisconnected = false;
+
+const isMac = process.platform === 'darwin';
+
+protocol.registerSchemesAsPrivileged([
+  { scheme: 'http', privileges: { standard: true, secure: true } }
+]);
 
 function changePort(homeWindow, io, portPath) {
   changingPort = true;
@@ -115,13 +120,6 @@ function startEchidnaLink(w, io, portPath = null) {
   });
 
 }
-
-const isMac = process.platform === 'darwin';
-
-protocol.registerSchemesAsPrivileged([
-  { scheme: 'http', privileges: { standard: true, secure: true } }
-]);
-
 
 function createWindow() {
 
