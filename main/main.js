@@ -92,7 +92,6 @@ function startEchidnaLink(w, io, portPath = null) {
           }
           echidnalinkOn[_board_.board.transport.settings.path] = false;
           console.log(echidnalinkOn);
-          echidnalinHaveBeenDisconnected = true;
           w.webContents.send('echidnalink-status', -1);
           let n = new Notification({
             title: "Atención",
