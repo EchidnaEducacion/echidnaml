@@ -44,7 +44,7 @@ function startEchidnaLink(w, io, portPath = null) {
       w.webContents.send('echidnalink-status', 0);
     } else {
       _board_ = b.board;
-      _board_.init(io, homeWindow, b.portPath);
+      _board_.init(io, b.portPath);
 
       // `_board_ es un singleton, y solo necesitamos registrar los manejadores de
       // eventos una sola vez. Pero `startEchidnaLink()` se llama cada vez que cambiamos
@@ -92,11 +92,12 @@ function startEchidnaLink(w, io, portPath = null) {
           w.webContents.send('echidnalink-status', value);
         });
 
-        _board_.eventEmitter.on('board-ready', () => {
+        _board_.eventEmitter.on('board-ready', (value) => {
           let portPath = _board_.board.transport.settings.path;
           echidnalinkOn[portPath] = true;
           activePort = portPath;
           console.log(`board-ready even received, echidnalinkOn: ${JSON.stringify(echidnalinkOn)}, activePort: ${activePort}`);
+          w.webContents.send('echidna-board-type', value);
           w.webContents.send('echidnalink-active-port', portPath)
           w.webContents.send('echidnalink-status', 1);
         });

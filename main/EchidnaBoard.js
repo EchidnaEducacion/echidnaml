@@ -115,15 +115,12 @@ class EchidnaBoard {
     /**
      * Inicializa la placa Echidna con el puerto y la velocidad de baudios especificados.
      * @param {object} io - La instancia del servidor WebSocket.
-     * @param {object} win - La BrowserWindow que representa al proceso renderer de electron. Se requiere para enviar
-     *                       mensajes desde la placa al proceso renderer.
      * @param {string} portPath - El path del puerto serie.
      * @param {number} baudRate - La velocidad de baudios para la conexión serie.
      */
-    init(io, win, portPath, baudRate = 57600) {
+    init(io, portPath, baudRate = 57600) {
         this.io = io;
-        this.win = win;
-
+       
         /**
          * status = -2 => buscando placa
          */
@@ -180,8 +177,7 @@ class EchidnaBoard {
                         /**
                          * La placa está lista, ya se sabe que es black
                          */
-                        this.eventEmitter.emit('board-ready');                       
-                        this.win.webContents.send('echidna-board-type', 'black');
+                        this.eventEmitter.emit('board-ready', 'black');                       
                         return;
                     } 
                     this.initI2C(portPath);
@@ -253,18 +249,14 @@ class EchidnaBoard {
                 this.board.i2cWrite(LIS3DH_ADDRESS, LIS3DH_REG_CTRL1, LIS3DH_POWER_ON | LIS3DH_100HZ);
 
                 console.log("LIS3DH configurado. Leyendo datos...");
-                this.isI2C = true;                
-                this.win.webContents.send('echidna-board-type', 'black-i2c');
+                this.isI2C = true;   
+                this.eventEmitter.emit('board-ready', 'black-i2c');             
             } else {
                 console.log("No se detectó el LIS3DH en la dirección I2C:", LIS3DH_ADDRESS);
-                this.isI2C = false;                
-                this.win.webContents.send('echidna-board-type', 'black');
+                this.isI2C = false;        
+                this.eventEmitter.emit('board-ready', 'black');    
                 this.board.systemReset();
-            }
-            /**
-             * La placa está lista, ya se sabe qué tipo de placa se ha conectado: black o black-i2c
-             */
-            this.eventEmitter.emit('board-ready');
+            }           ;
         });
     }
 
