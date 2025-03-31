@@ -1,4 +1,6 @@
-// Modules to control application life and create native browser window
+/**
+ * Módulos para controlar el ciclo de vida de la aplicación y crear ventanas nativas del navegador.
+ */
 const { app,
   BrowserWindow,
   screen,
@@ -19,8 +21,19 @@ let echidnalinkOn = {};
 let activePort = '';
 let _board_;
 let changingPort = false;
-let echidnalinHaveBeenDisconnected = false;
 
+const isMac = process.platform === 'darwin';
+
+protocol.registerSchemesAsPrivileged([
+  { scheme: 'http', privileges: { standard: true, secure: true } }
+]);
+
+/**
+ * Cambia el puerto activo de la placa Echidna.
+ * @param {BrowserWindow} homeWindow - La ventana principal de la aplicación.
+ * @param {Server} io - La instancia del servidor WebSocket.
+ * @param {string} portPath - El nuevo path del puerto serie.
+ */
 function changePort(homeWindow, io, portPath) {
   changingPort = true;
   // si no había ningún puerto abierto no lo cierres
@@ -32,6 +45,12 @@ function changePort(homeWindow, io, portPath) {
   startEchidnaLink(homeWindow, io, portPath);
 }
 
+/**
+ * Inicia la conexión con la placa Echidna en el puerto especificado.
+ * @param {BrowserWindow} w - La ventana principal de la aplicación.
+ * @param {Server} io - La instancia del servidor WebSocket.
+ * @param {string|null} portPath - El path del puerto serie o null para selección automática.
+ */
 function startEchidnaLink(w, io, portPath = null) {
 
   console.log(`startEchidnaLink function called with port: ${portPath}`);
@@ -41,12 +60,10 @@ function startEchidnaLink(w, io, portPath = null) {
   echidnalink.startBoard(portPath).then(b => {
     if (b.board == null) {
       console.log("Connection error");
-      showConnectionError();
+      w.webContents.send('echidnalink-status', 0);
     } else {
-
       _board_ = b.board;
-
-      _board_.init(io, homeWindow, b.portPath);
+      _board_.init(io, b.portPath);
 
       // `_board_ es un singleton, y solo necesitamos registrar los manejadores de
       // eventos una sola vez. Pero `startEchidnaLink()` se llama cada vez que cambiamos
@@ -75,7 +92,6 @@ function startEchidnaLink(w, io, portPath = null) {
           }
           echidnalinkOn[_board_.board.transport.settings.path] = false;
           console.log(echidnalinkOn);
-          echidnalinHaveBeenDisconnected = true;
           w.webContents.send('echidnalink-status', -1);
           let n = new Notification({
             title: "Atención",
@@ -90,11 +106,16 @@ function startEchidnaLink(w, io, portPath = null) {
 
         });
 
-        _board_.eventEmitter.on('board-ready', () => {
+        _board_.eventEmitter.on('echidnalink-status', value => {
+          w.webContents.send('echidnalink-status', value);
+        });
+
+        _board_.eventEmitter.on('board-ready', boardType => {
           let portPath = _board_.board.transport.settings.path;
           echidnalinkOn[portPath] = true;
           activePort = portPath;
           console.log(`board-ready even received, echidnalinkOn: ${JSON.stringify(echidnalinkOn)}, activePort: ${activePort}`);
+          w.webContents.send('echidna-board-type', boardType);
           w.webContents.send('echidnalink-active-port', portPath)
           w.webContents.send('echidnalink-status', 1);
         });
@@ -111,19 +132,11 @@ function startEchidnaLink(w, io, portPath = null) {
 
   });
 
-  function showConnectionError() {
-    //echidnalinkOn[portPath] = false;
-    w.webContents.send('echidnalink-status', 0);
-  }
 }
 
-const isMac = process.platform === 'darwin';
-
-protocol.registerSchemesAsPrivileged([
-  { scheme: 'http', privileges: { standard: true, secure: true } }
-]);
-
-
+/**
+ * Crea la ventana principal de la aplicación y configura el servidor web.
+ */
 function createWindow() {
 
   const primaryDisplay = screen.getPrimaryDisplay();
@@ -170,8 +183,6 @@ function createWindow() {
         // and load the index.html of the app.
         webServerRunning = true
         homeWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=home`);
-        //homeWindow.loadFile(path.join(__dirname, '../renderer/app.html'));
-
         homeWindow.webContents.on('will-prevent-unload', (e) => {
           console.log(e);
           e.preventDefault();
@@ -214,18 +225,6 @@ function createWindow() {
           console.log(`changing port to ${portPath}`);
           changePort(homeWindow, io, portPath);
         });
-
-        /**
-         * Este evento se puede borrar. REVISAR
-         */
-        ipcMain.on('connect-echidna', () => {
-          console.log("event connect-echidna");
-          startEchidnaLink(homeWindow);
-        });
-
-        ipcMain.on('ask-echidnalink-status', (event, portPath) => {
-          homeWindow.webContents.send('echidnalink-status', echidnalinkOn[portPath] ? 1 : 0);
-        });
       });
   }
 
@@ -250,6 +249,11 @@ function createWindow() {
 app.whenReady().then(() => {
   createWindow();
 
+  /**
+   * Evento que se dispara cuando la aplicación es activada.
+   * En macOS es común recrear una ventana cuando el icono del dock es clicado
+   * y no hay otras ventanas abiertas.
+   */
   app.on('activate', function () {
     console.log("activate");
     // On macOS it's common to re-create a window in the app when the
@@ -264,6 +268,11 @@ app.whenReady().then(() => {
   // Quit when all windows are closed, except on macOS. There, it's common
   // for applications and their menu bar to stay active until the user quits
   // explicitly with Cmd + Q.
+  /**
+   * Evento que se dispara cuando todas las ventanas están cerradas.
+   * En macOS, es común que las aplicaciones y su barra de menú permanezcan activas
+   * hasta que el usuario salga explícitamente con Cmd + Q.
+   */
   app.on('window-all-closed', function () {
     console.log("window all closed");
     app.quit();

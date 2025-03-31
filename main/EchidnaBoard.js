@@ -116,14 +116,16 @@ class EchidnaBoard {
     /**
      * Inicializa la placa Echidna con el puerto y la velocidad de baudios especificados.
      * @param {object} io - La instancia del servidor WebSocket.
-     * @param {object} win - La BrowserWindow que representa al proceso renderer de electron. Se requiere para enviar
-     *                       mensajes desde la placa al proceso renderer.
      * @param {string} portPath - El path del puerto serie.
      * @param {number} baudRate - La velocidad de baudios para la conexión serie.
      */
-    init(io, win, portPath, baudRate = 57600) {
+    init(io, portPath, baudRate = 57600) {
         this.io = io;
-        this.win = win;
+       
+        /**
+         * status = -2 => buscando placa
+         */
+        this.eventEmitter.emit('echidnalink-status', -2)        
 
         /**
          * Si `this.boardBlockedDueToLowLevelInA5` es true es porque la placa es `black` y hay poca luz (A5 es low)
@@ -172,8 +174,12 @@ class EchidnaBoard {
                      * Ver la explicación sobre este extraño fenómeno en el apartado:
                      * `# El problema del sensor de luz A5 y la detección del tipo de placa` del README.md
                      */
-                    if (!this.isI2C) {
-                        this.win.webContents.send('echidna-board-type', 'black');
+
+                    if (!this.isI2C){ 
+                        /**
+                         * La placa está lista, ya se sabe que es black
+                         */
+                        this.eventEmitter.emit('board-ready', 'black');                       
                         return;
                     }
                     this.initI2C(portPath);
@@ -183,11 +189,6 @@ class EchidnaBoard {
                     console.log("echidnaboard: conexion lost");
                     this.eventEmitter.emit('board-closed');
                 });
-
-                this.board.on('ready', () => {
-                    console.log("echidnaboard: board is ready");
-                    this.eventEmitter.emit('board-ready');
-                })
 
                 io.on("connection", client => {
                     console.log(`client connected with id ${client.id}`);
@@ -232,12 +233,12 @@ class EchidnaBoard {
          */
         const timeoutId = setTimeout(() => {
             if (!isResponseReceived) {
-                console.error("Timeout: No se recibió respuesta del dispositivo I2C.");
+                console.error("Timeout: No se recibió respuesta del dispositivo I2C.");                
                 this.isI2C = false;
                 this.boardBlockedDueToLowLevelInA5 = true;
                 this.eventEmitter.emit('change-port', portPath);
             }
-        }, 3000);
+        }, 2000);
 
         this.board.i2cReadOnce(LIS3DH_ADDRESS, 0x0F, 1, (data) => {
             console.log(`data ${data}`);
@@ -250,14 +251,14 @@ class EchidnaBoard {
                 this.board.i2cWrite(LIS3DH_ADDRESS, LIS3DH_REG_CTRL1, LIS3DH_POWER_ON | LIS3DH_100HZ);
 
                 console.log("LIS3DH configurado. Leyendo datos...");
-                this.isI2C = true;
-                this.win.webContents.send('echidna-board-type', 'black-i2c');
+                this.isI2C = true;   
+                this.eventEmitter.emit('board-ready', 'black-i2c');             
             } else {
                 console.log("No se detectó el LIS3DH en la dirección I2C:", LIS3DH_ADDRESS);
-                this.isI2C = false;
-                this.win.webContents.send('echidna-board-type', 'black');
+                this.isI2C = false;        
+                this.eventEmitter.emit('board-ready', 'black');    
                 this.board.systemReset();
-            }
+            }           ;
         });
     }
 

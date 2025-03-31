@@ -7,6 +7,12 @@ import "./status";
 import "./connetion-progress";
 import "./app-card";
 import "./modal-message";
+import "./crt/crt-static";
+import "./crt/crt-caleido";
+import "./crt/crt-waves";
+import "./crt/crt-hypno";
+import "./crt/crt-lissajous";
+import "./crt/crt-echidnamola";
 import { classMap } from 'lit/directives/class-map.js';
 
 export class EchidnaMLGUI extends LitElement {
@@ -18,7 +24,8 @@ export class EchidnaMLGUI extends LitElement {
         echidnaNotFoundVisible: { type: Number },
         notificationEchidnaConnectingVisible: { type: Number },
         scratchVisible: { type: Boolean },
-        locale: { type: Boolean }
+        locale: { type: Boolean },
+        searchingBoard: { type: Boolean }
     }
 
     constructor() {
@@ -32,6 +39,7 @@ export class EchidnaMLGUI extends LitElement {
         this.scratchVisible = true;
         this.locale = 'en';
         this.echidnaBoardType = 'black-i2c';
+        this.searchingBoard = true;
         updateWhenLocaleChanges(this);
     }
 
@@ -80,14 +88,19 @@ export class EchidnaMLGUI extends LitElement {
                 this.echidnaHasBeenDisconnectedModalVisible = 1;
             } else if (value == 0) {
                 this.echidnaNotFoundVisible = 1;
+                this.searchingBoard = false;
+            } else if (value == -2) {
+                this.searchingBoard = true;
+            } else if (value == 1){
+                this.searchingBoard = false;
             }
 
-            this.notificationEchidnaConnectingVisible = 0;
+                this.notificationEchidnaConnectingVisible = 0;
         });
 
         window.electron.receive('echidna-board-type', (value) => {
             console.log(`Echidna board type ${value}`)
-            this.echidnaBoardType = value;
+            this.echidnaBoardType = value;            
             this.requestUpdate();
         });
 
@@ -118,6 +131,7 @@ export class EchidnaMLGUI extends LitElement {
                 <echidnaml-app-card
                     ?showEchidnaStatus=${true},
                     echidnaStatus=${this.echidnaStatus}
+                    echidnaBoardType=${this.echidnaBoardType}
                     icon="./images/Icono_Echidna_sc.png"
                     screen="scratch"
                     summary=${msg("Code with EchidnaScratch")}
@@ -160,16 +174,18 @@ export class EchidnaMLGUI extends LitElement {
     `
     }
 
-    appTemplate() {        
-        return html`
-        <h1>placa: ${this.echidnaBoardType}</h1>
+    appTemplate() {
+        return html`        
 <div class="container is-fluid">
 
     <echidnaml-connection-progress visible=${this.notificationEchidnaConnectingVisible}></echidnaml-connection-progress>
     <div class="block mt-2 is-flex-direction-column is-justify-content-center">   
         <div class="columns">
             <div class="column is-one-fifth">
-                <echidnaml-status echidnaStatus=${this.echidnaStatus}></echidnaml-status>
+                <echidnaml-status 
+                    echidnaStatus=${this.echidnaStatus}
+                    echidnaBoardType=${this.echidnaBoardType}>
+                </echidnaml-status>
             </div>
             <div class="column">
                 <echidnaml-buttons ?showLaunchButtons=${true}></echidnaml-buttons>
@@ -178,12 +194,26 @@ export class EchidnaMLGUI extends LitElement {
     </div>
     
     <div id="blockApp" style="height: ${this.windowHeight};" class="block">
-        <iframe title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch/?locale=${this.locale}&echidnaboardtype=${this.echidnaBoardType}"
-            style="width:100%; height:100%; border: none; float: left;"
-            class="${classMap({ "hidden-iframe": !this.scratchVisible })}"></iframe>
+        ${!this.searchingBoard ?
+                html`
+            <iframe title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch/?locale=${this.locale}&echidnaboardtype=${this.echidnaBoardType}"
+                style="width:100%; height:100%; border: none; float: left;"
+                class="${classMap({ "hidden-iframe": !this.scratchVisible })}">
+            </iframe>
+            `
+                :
+                //html`<echidnaml-crt-static></echidnaml-crt-static>`
+                //html`<echidnaml-crt-caleido></echidnaml-crt-caleido>`
+                //html`<echidnaml-crt-wave></echidnaml-crt-wave>`
+                //html`<echidnaml-crt-hypno></echidnaml-crt-hypno>`
+                html`<echidnaml-crt-lissajous></echidnaml-crt-lissajous>`
+                //html`<echidnaml-crt-echidnamola></echidnaml-crt-echidnamola>`
+            }
+        
         <iframe title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor/?locale=${this.locale}"
             style="width:100%; height:100%; border: none; float: left;"
-            class="${classMap({ "hidden-iframe": this.scratchVisible })}"></iframe>
+            class="${classMap({ "hidden-iframe": this.scratchVisible })}">
+        </iframe>
     </div>
 
     <echidnaml-modal-message

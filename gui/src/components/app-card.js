@@ -6,6 +6,7 @@ export class EchidnaMLAppCard extends LitElement {
     static properties = {
         showEchidnaStatus: { type: Boolean },
         echidnaStatus: { type: Number },
+        echidnaBoardType: { type: String },
         icon: { type: String },
         screen: { type: String },
         summary: { type: String },
@@ -17,6 +18,7 @@ export class EchidnaMLAppCard extends LitElement {
         super();
         this.showEchidnaStatus = false;
         this.echidnaStatus = 0;
+        this.echidnaBoardType = 'black-i2c'
         this.icon = null;
         this.screen = null;
         this.summary = msg("Summary text")
@@ -39,7 +41,11 @@ export class EchidnaMLAppCard extends LitElement {
     <header class="card-header is-primary bg-color-echidna">
         <p class="card-header-title is-centered">
             <span class="color-blanco m-3">${this.summary}</span>
-            <echidnaml-status ?hidden=${!this.showEchidnaStatus} echidnaStatus=${this.echidnaStatus}></echidnaml-status>            
+            <echidnaml-status 
+            ?hidden=${!this.showEchidnaStatus} 
+            echidnaStatus=${this.echidnaStatus} 
+            echidnaBoardType=${this.echidnaBoardType}
+            ></echidnaml-status>            
         </p>
         
     </header>
