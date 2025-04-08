@@ -36,9 +36,9 @@ protocol.registerSchemesAsPrivileged([
  */
 function changePort(homeWindow, io, portPath) {
   changingPort = true;
-  // si no había ningún puerto abierto no lo cierres
+  // Cierra el puerto siempre, que es sano.
   console.log(`closing board`);
-  if (activePort != '') _board_.closeBoard();
+  _board_.closeBoard();
   setTimeout(() => { changingPort = false; }, 100);
   echidnalinkOn[activePort] = false;
   console.log(`creating new board in port ${portPath} ('change-port' event)`);

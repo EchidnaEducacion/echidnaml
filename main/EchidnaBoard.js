@@ -604,6 +604,9 @@ class EchidnaBoard {
      * Cierra el puerto serie de la placa de forma controlada.
      */
     closeBoard() {
+        if(this.serialport !=null && !this.serialport.isOpen){
+            return;
+        }
         this.serialport.close((err) => {
             if (err) {
                 console.error('Error al cerrar el puerto serie:', err.message);
