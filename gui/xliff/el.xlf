@@ -74,13 +74,14 @@
   <source>Attention!</source>
   <target>Προσοχή!</target>
 </trans-unit>
-<trans-unit id="sc0cbb95788042338">
-  <source>Attention! You haven't connected an Echidna board to the USB port. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board you must connect it and restart the app.</source>
-  <target>Προσοχή! Δεν έχετε συνδέσει το Echidna board στη θύρα USB. Μπορείτε να συνεχίσετε να χρησιμοποιείτε το LearningML και το Scratch, αλλά τα μπλοκ Echidna δεν θα λειτουργούν. Για να χρησιμοποιήσετε το board, πρέπει να το συνδέσετε και να επανεκκινήσετε την εφαρμογή.</target>
+<trans-unit id="s0f27333712e89f45">
+  <source>Attention! You haven't connected an Echidna board to the USB port. However, you can continue to use LearningML and Scratch. To use a board you must connect it and choose it in the board selector.</source>
+  <target>Προσοχή! Δεν έχετε συνδέσει μια πλακέτα Echidna στη θύρα USB. Ωστόσο, μπορείτε να συνεχίσετε να χρησιμοποιείτε το LearningML και το Scratch. Για να χρησιμοποιήσετε μια πλακέτα, πρέπει να τη συνδέσετε και να την επιλέξετε στον επιλογέα πλακετών.</target>
 </trans-unit>
-<trans-unit id="s8abb00054c5b4954">
-  <source>Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board again you must reconnect it and restart the app.</source>
-  <target>Προσοχή! Το board έχει αποσυνδεθεί. Μπορείτε να συνεχίσετε να χρησιμοποιείτε το LearningML και το Scratch, αλλά τα μπλοκ Echidna δεν θα λειτουργούν. Για να χρησιμοποιήσετε ξανά το board, πρέπει να το επανασυνδέσετε και να επανεκκινήσετε την εφαρμογή.</target>
+<trans-unit id="sf5240d43576c4794">
+  <source>Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board again you must reconnect it and choose it in the board selector.</source>
+  <target>Προσοχή! Η πλακέτα αποσυνδέθηκε. Μπορείτε να συνεχίσετε να χρησιμοποιείτε το LearningML και το Scratch, αλλά τα μπλοκ Echidna δεν θα λειτουργούν. Για να χρησιμοποιήσετε ξανά την πλακέτα, πρέπει να την επανασυνδέσετε και να την επιλέξετε στον επιλογέα πλακετών.
+</target>
 </trans-unit>
 </body>
 </file>

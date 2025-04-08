@@ -38,7 +38,7 @@ function changePort(homeWindow, io, portPath) {
   changingPort = true;
   // Cierra el puerto siempre, que es sano.
   console.log(`closing board`);
-  _board_.closeBoard();
+  if(_board_ != null ) _board_.closeBoard();
   setTimeout(() => { changingPort = false; }, 100);
   echidnalinkOn[activePort] = false;
   console.log(`creating new board in port ${portPath} ('change-port' event)`);

@@ -1,5 +1,6 @@
 import { LitElement, html } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
+import { setLocale } from './localization';
 import pjson from '../../../package.json';
 import "./buttons";
 import "./footer";
@@ -23,9 +24,9 @@ export class EchidnaMLGUI extends LitElement {
         echidnaHasBeenDisconnectedModalVisible: { type: Number },
         echidnaNotFoundVisible: { type: Number },
         notificationEchidnaConnectingVisible: { type: Number },
-        scratchVisible: { type: Boolean },
-        locale: { type: Boolean },
-        searchingBoard: { type: Boolean }
+        scratchVisible: { type: Boolean },        
+        searchingBoard: { type: Boolean },
+        locale: { type: String }
     }
 
     constructor() {
@@ -36,15 +37,17 @@ export class EchidnaMLGUI extends LitElement {
         this.echidnaHasBeenDisconnectedModalVisible = 0;
         this.echidnaNotFoundVisible = 0;
         this.notificationEchidnaConnectingVisible = 1;
-        this.scratchVisible = true;
-        this.locale = 'en';
+        this.scratchVisible = true;        
         this.echidnaBoardType = 'black-i2c';
         this.searchingBoard = true;
+        this.locale = 'es';
         updateWhenLocaleChanges(this);
     }
 
     connectedCallback() {
         super.connectedCallback();
+        
+        setLocale('es');
 
         // Se toma la medida de la pantalla solo cuando el DOM está completamente cargado
         window.electron.receive('ready-to-measure', () => {
@@ -160,7 +163,7 @@ export class EchidnaMLGUI extends LitElement {
         name="echidnaNotFound"
         visible=${this.echidnaNotFoundVisible}
         summary="${msg('Attention!')}",
-        description="${msg('Attention! You haven\'t connected an Echidna board to the USB port. You can continue to use LearningML and Scratch, but Echidna blocks won\'t work. To use the board you must connect it and restart the app.')}"
+        description="${msg('Attention! You haven\'t connected an Echidna board to the USB port. However, you can continue to use LearningML and Scratch. To use a board you must connect it and choose it in the board selector.')}"
     >
     </echidnaml-modal-message>
 
@@ -168,7 +171,7 @@ export class EchidnaMLGUI extends LitElement {
         name="echidnaHasBeenDisconnected"
         visible=${this.echidnaHasBeenDisconnectedModalVisible}
         summary="${msg('Attention!')}",
-        description="${msg('Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won\'t work. To use the board again you must reconnect it and restart the app.')}"
+        description="${msg('Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won\'t work. To use the board again you must reconnect it and choose it in the board selector.')}"
     >
     </echidnaml-modal-message>
     `
@@ -220,7 +223,7 @@ export class EchidnaMLGUI extends LitElement {
         name="echidnaNotFound"
         visible=${this.echidnaNotFoundVisible}
         summary="${msg('Attention!')}",
-        description="${msg('Attention! You haven\'t connected an Echidna board to the USB port. You can continue to use LearningML and Scratch, but Echidna blocks won\'t work. To use the board you must connect it and restart the app.')}"
+        description="${msg('Attention! You haven\'t connected an Echidna board to the USB port. However, you can continue to use LearningML and Scratch. To use a board you must connect it and choose it in the board selector.')}"
     >
     </echidnaml-modal-message>
 
@@ -228,7 +231,8 @@ export class EchidnaMLGUI extends LitElement {
         name="echidnaHasBeenDisconnected"
         visible=${this.echidnaHasBeenDisconnectedModalVisible}
         summary="${msg('Attention!')}",
-        description="${msg('Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won\'t work. To use the board again you must reconnect it and restart the app.')}"
+        description="${msg('Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won\'t work. To use the board again you must reconnect it and choose it in the board selector.')}"
+    >
     >
     </echidnaml-modal-message>
     

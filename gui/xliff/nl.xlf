@@ -74,14 +74,15 @@
   <source>Attention!</source>
   <target>Let op!</target>
 </trans-unit>
-<trans-unit id="sc0cbb95788042338">
-  <source>Attention! You haven't connected an Echidna board to the USB port. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board you must connect it and restart the app.</source>
-  <target>Let op! Je hebt geen Echidna-bord op de USB-poort aangesloten. Je kunt LearningML en Scratch blijven gebruiken, maar Echidna-blokken werken niet. Om het bord te gebruiken, moet je het aansluiten en de app opnieuw starten.</target>
+<trans-unit id="s0f27333712e89f45">
+  <source>Attention! You haven't connected an Echidna board to the USB port. However, you can continue to use LearningML and Scratch. To use a board you must connect it and choose it in the board selector.</source>
+  <target>Let op! Je hebt geen Echidna-bord aangesloten op de USB-poort. Je kunt echter wel doorgaan met het gebruik van LearningML en Scratch. Om een bord te gebruiken, moet je het aansluiten en selecteren in de bordenkiezer.</target>
 </trans-unit>
-<trans-unit id="s8abb00054c5b4954">
-  <source>Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board again you must reconnect it and restart the app.</source>
-  <target>Let op! Het bord is losgekoppeld. Je kunt LearningML en Scratch blijven gebruiken, maar Echidna-blokken werken niet. Om het bord opnieuw te gebruiken, moet je het opnieuw aansluiten en de app opnieuw starten.</target>
+<trans-unit id="sf5240d43576c4794">
+  <source>Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board again you must reconnect it and choose it in the board selector.</source>
+  <target>Let op! Het bord is losgekoppeld. Je kunt LearningML en Scratch blijven gebruiken, maar de Echidna-blokken zullen niet werken. Om het bord opnieuw te gebruiken, moet je het opnieuw aansluiten en selecteren in de bordenkiezer.</target>
 </trans-unit>
+
 </body>
 </file>
 </xliff>
