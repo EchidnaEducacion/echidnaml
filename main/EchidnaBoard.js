@@ -258,7 +258,7 @@ class EchidnaBoard {
                 this.isI2C = false;        
                 this.eventEmitter.emit('board-ready', 'black');    
                 this.board.systemReset();
-            }           ;
+            }
         });
     }
 
