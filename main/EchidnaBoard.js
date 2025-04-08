@@ -103,6 +103,7 @@ class EchidnaBoard {
         this.board = null;
         this.isI2C = null;
         this.boardBlockedDueToLowLevelInA5 = false;
+        this.greenPWM = false;
         EchidnaBoard.instance = this;
     }
 
@@ -311,6 +312,16 @@ class EchidnaBoard {
         let pinName = LEDS[data.name];
 
         this.board.pinMode(DIGITAL_PINS[pinName], this.board.MODES.OUTPUT);
+        
+        console.log(`data.id = ${pinName}`)
+        /**
+         * Si el pinName es d11, se coloca this.greenPWM = false; 
+         * para que cuando vuelva a actuar como PWM, no tenga que realizarse
+         * el cambio de modo a PWM que provoca parpadeo.
+         */
+        if(pinName == 'd11'){
+            this.greenPWM = false;
+        }
 
         if (data.action == 'on') {
             this.board.digitalWrite(DIGITAL_PINS[pinName], this.board.HIGH);
@@ -354,7 +365,16 @@ class EchidnaBoard {
         if (!this.board.isReady) return;
 
         let pinName = LEDS['green'];
-        this.board.pinMode(DIGITAL_PINS[pinName], this.board.MODES.PWM);
+        /**
+         * Si el pinName es d11, se coloca this.greenPWM = true; 
+         * para que cuando vuelva a actuar como PWM, no tenga que realizarse
+         * el cambio de modo a PWM que provoca parpadeo.
+         */
+        if (!this.greenPWM) {            
+            this.board.pinMode(DIGITAL_PINS[pinName], this.board.MODES.PWM);
+            this.greenPWM = true;
+        }
+
 
         this.board.analogWrite(DIGITAL_PINS[pinName], data.intensity);
     }
@@ -404,9 +424,18 @@ class EchidnaBoard {
      * @param {object} data - Datos que contienen el pin y el valor a escribir.
      */
     digitalOutput(data) {
-        if (!this.board.isReady) return;        
+        if (!this.board.isReady) return;
 
         this.board.pinMode(DIGITAL_PINS[data.id], this.board.MODES.OUTPUT);
+
+        /**
+         * Si el pinName es d11, se coloca this.greenPWM = false; 
+         * para que cuando vuelva a actuar como PWM, no tenga que realizarse
+         * el cambio de modo a PWM que provoca parpadeo.
+         */
+        if(data.id == 'd11'){
+            this.greenPWM = false;
+        }
 
         this.board.digitalWrite(DIGITAL_PINS[data.id], data.value);
     }
