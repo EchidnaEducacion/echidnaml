@@ -120,6 +120,8 @@ class EchidnaBoard {
      * @param {number} baudRate - La velocidad de baudios para la conexión serie.
      */
     init(io, portPath, baudRate = 57600) {
+
+        console.log("EchidnaBoard is being initializing ...");
         this.io = io;
        
         /**
