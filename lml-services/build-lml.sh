@@ -4,7 +4,7 @@
 # Importante, usar node v14.21.3
 ##
 
-VERSION_EDITOR=dev
+VERSION_EDITOR=develop
 
 rm -rf build-lml editor
 mkdir build-lml
@@ -14,8 +14,8 @@ cd build-lml
 # LearningML editor build
 #########################
 
-git clone git@gitlab.com:lml-corp/lml-editor.git
-cd lml-editor
+git clone git@gitlab.com:lml-corp/echidna/echidna-lml-editor.git
+cd echidna-lml-editor
 git checkout $VERSION_EDITOR
 npm install
 cp ../../.browserslistrc .
