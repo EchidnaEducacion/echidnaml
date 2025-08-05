@@ -12,9 +12,9 @@ La estrategia para convertir LML en una aplicación de escritorio es la siguient
 
 # Instalación para el desarrollo
 
-Usar node v20.11.0
+Usar node v20.11.0 o superior (se ha probado hasta v22.17.0)
 
-Se requiere un compilador de C/C++ para construir serialport para cada plataforma, y python para usar node-gyp. En linux:
+Se requiere un compilador de C/C++ para construir serialport para cada plataforma, y python para usar node-gyp. En linux se hace así:
 
 ```bash
 sudo apt update
@@ -22,15 +22,17 @@ sudo apt install build-essential
 sudo apt install python3
 ```
 
+En MacOS hay que instalar XCode y python.
+
+En Windows hay que instalar un compilador de C++ y python.
+
 Clonar el proyecto:
 ```
-# git clone git@gitlab.com:lml-corp/echidnaml.git
+# git clone git@gitlab.com:lml-corp/echidna/echidnaml.git
 # cd echidnaml
 # npm install
 # npm rebuild
 ```
-
-El comando `npm install` arrojará errores relacionados con `serialport` y `electron`. El comando `npm rebuild` los resuelve.
 
 Y para ejecutar la aplicación:
 
@@ -50,19 +52,19 @@ Una vez añadido hay que reiniciar el sistema.
 
 ## Borrado de cache de electron
 
-Si se vuelve a hacer una construcción de los servicios, es importante eliminar la cache de la aplicación borrando el directorio Cache de la aplicación electron.
+Si se vuelve a hacer una construcción de los servicios (`lml-services`), es importante eliminar la cache de la aplicación borrando el directorio Cache de la aplicación electron.
 
 En Windows:
 
-C:\Users\<user>\AppData\Roaming\<yourAppName>\Cache
+`C:\Users\<user>\AppData\Roaming\<yourAppName>\Cache`
 
 En Linux:
 
-/home/<user>/.config/<yourAppName>/Cache
+`/home/<user>/.config/<yourAppName>/Cache`
 
 En OS X:
 
-/Users/<user>/Library/Application Support/<yourAppName>/Cache
+`/Users/<user>/Library/Application Support/<yourAppName>/Cache`
 
 ## Construcción de `lml-editor` y `lml-scracth`
 
@@ -96,12 +98,11 @@ cada plataforma. Es decir, para construir los ejecutables de Linux, hay que lanz
 npm run dist
 ```
 
-Para construir el paquete deb en Linux hay que instalar `binutils` y para construir el paquete rpm hay que instalar `rpm`.
+Para construir el paquete `deb` en Linux hay que instalar `binutils` y para construir el paquete rpm hay que instalar `rpm`.
 
 En Linux se crea un directorio `dist` en cuyo interior se encuentra:
 
 - Una aplicación autocontendida de tipo AppImage. Es muy útil para distribuirla, pues se trata de un solo archivo que puede ejecutarse directamente desde el navegador de archivos o desde una terminal.
-
 - Un paquete debian
 - Un directorio con el ejecutable y todas las dependencias necesarias para la ejecución de echidnalink.
 
