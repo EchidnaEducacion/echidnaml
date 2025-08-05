@@ -14,6 +14,15 @@ La estrategia para convertir LML en una aplicación de escritorio es la siguient
 
 Usar node v20.11.0
 
+Se requiere un compilador de C/C++ para construir serialport para cada plataforma, y python para usar node-gyp. En linux:
+
+```bash
+sudo apt update
+sudo apt install build-essential
+sudo apt install python3
+```
+
+Clonar el proyecto:
 ```
 # git clone git@gitlab.com:lml-corp/echidnaml.git
 # cd echidnaml
@@ -29,7 +38,19 @@ Y para ejecutar la aplicación:
 # npm start
 ```
 
-Nota importante!: Si se vuelve a hacer una construcción de los servicios, es importante eliminar la cache de la aplicación borrando el directorio Cache de la aplicación electron.
+## Permisos de dialout en linux
+
+Para que el software pueda acceder al puerto USB en linux, es necesario que el usuario que lo usa pertenezca al grupo `dialout`
+
+```bash
+sudo usermod -aG dialout $USER
+```
+
+Una vez añadido hay que reiniciar el sistema.
+
+## Borrado de cache de electron
+
+Si se vuelve a hacer una construcción de los servicios, es importante eliminar la cache de la aplicación borrando el directorio Cache de la aplicación electron.
 
 En Windows:
 
