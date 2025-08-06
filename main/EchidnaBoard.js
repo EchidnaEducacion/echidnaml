@@ -124,11 +124,11 @@ class EchidnaBoard {
 
         console.log("EchidnaBoard is being initializing ...");
         this.io = io;
-       
+
         /**
          * status = -2 => buscando placa
          */
-        this.eventEmitter.emit('echidnalink-status', -2)        
+        this.eventEmitter.emit('echidnalink-status', -2)
 
         /**
          * Si `this.boardBlockedDueToLowLevelInA5` es true es porque la placa es `black` y hay poca luz (A5 es low)
@@ -178,11 +178,11 @@ class EchidnaBoard {
                      * `# El problema del sensor de luz A5 y la detección del tipo de placa` del README.md
                      */
 
-                    if (!this.isI2C){ 
+                    if (!this.isI2C) {
                         /**
                          * La placa está lista, ya se sabe que es black
                          */
-                        this.eventEmitter.emit('board-ready', 'black');                       
+                        this.eventEmitter.emit('board-ready', 'black');
                         return;
                     }
                     this.initI2C(portPath);
@@ -236,7 +236,7 @@ class EchidnaBoard {
          */
         const timeoutId = setTimeout(() => {
             if (!isResponseReceived) {
-                console.error("Timeout: No se recibió respuesta del dispositivo I2C.");                
+                console.error("Timeout: No se recibió respuesta del dispositivo I2C.");
                 this.isI2C = false;
                 this.boardBlockedDueToLowLevelInA5 = true;
                 this.eventEmitter.emit('change-port', portPath);
@@ -254,12 +254,12 @@ class EchidnaBoard {
                 this.board.i2cWrite(LIS3DH_ADDRESS, LIS3DH_REG_CTRL1, LIS3DH_POWER_ON | LIS3DH_100HZ);
 
                 console.log("LIS3DH configurado. Leyendo datos...");
-                this.isI2C = true;   
-                this.eventEmitter.emit('board-ready', 'black-i2c');             
+                this.isI2C = true;
+                this.eventEmitter.emit('board-ready', 'black-i2c');
             } else {
                 console.log("No se detectó el LIS3DH en la dirección I2C:", LIS3DH_ADDRESS);
-                this.isI2C = false;        
-                this.eventEmitter.emit('board-ready', 'black');    
+                this.isI2C = false;
+                this.eventEmitter.emit('board-ready', 'black');
                 this.board.systemReset();
             }
         });
@@ -312,14 +312,14 @@ class EchidnaBoard {
         let pinName = LEDS[data.name];
 
         this.board.pinMode(DIGITAL_PINS[pinName], this.board.MODES.OUTPUT);
-        
+
         console.log(`data.id = ${pinName}`)
         /**
          * Si el pinName es d11, se coloca this.greenPWM = false; 
          * para que cuando vuelva a actuar como PWM, no tenga que realizarse
          * el cambio de modo a PWM que provoca parpadeo.
          */
-        if(pinName == 'd11'){
+        if (pinName == 'd11') {
             this.greenPWM = false;
         }
 
@@ -370,7 +370,7 @@ class EchidnaBoard {
          * para que cuando vuelva a actuar como PWM, no tenga que realizarse
          * el cambio de modo a PWM que provoca parpadeo.
          */
-        if (!this.greenPWM) {            
+        if (!this.greenPWM) {
             this.board.pinMode(DIGITAL_PINS[pinName], this.board.MODES.PWM);
             this.greenPWM = true;
         }
@@ -433,7 +433,7 @@ class EchidnaBoard {
          * para que cuando vuelva a actuar como PWM, no tenga que realizarse
          * el cambio de modo a PWM que provoca parpadeo.
          */
-        if(data.id == 'd11'){
+        if (data.id == 'd11') {
             this.greenPWM = false;
         }
 
@@ -532,14 +532,21 @@ class EchidnaBoard {
         });
 
         client.on('read-temperature', () => {
-            const pin = '6';
-            const tempCoef = this.isI2C ? 0.1268 : 0.4884;
+            const pin = '6';            
             this.configurePinAndRead(
                 pin,
                 this.board.MODES.ANALOG,
                 'analog',
                 `temperature`,
-                (value) => parseFloat(tempCoef * value).toFixed(1)
+                (value) => {
+                    const temp = parseFloat(0.4887 * value).toFixed(1)
+                    if (this.isI2C) {
+                        return temp - 50.0;
+                        //lecturaADC * 0.1075 - 50;
+                    } else {
+                        return temp;
+                    }
+                }
             );
         });
 
@@ -633,7 +640,7 @@ class EchidnaBoard {
      * Cierra el puerto serie de la placa de forma controlada.
      */
     closeBoard() {
-        if(this.serialport !=null && !this.serialport.isOpen){
+        if (this.serialport != null && !this.serialport.isOpen) {
             return;
         }
         this.serialport.close((err) => {
