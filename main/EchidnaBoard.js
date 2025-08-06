@@ -539,12 +539,12 @@ class EchidnaBoard {
                 'analog',
                 `temperature`,
                 (value) => {
-                    const temp = parseFloat(0.4887 * value).toFixed(1)
+                    const temp = 0.4658 * value
                     if (this.isI2C) {
-                        return temp - 50.0;
+                        return (temp - 50.0).toFixed(2);
                         //lecturaADC * 0.1075 - 50;
                     } else {
-                        return temp;
+                        return temp.toFixed(2);
                     }
                 }
             );
