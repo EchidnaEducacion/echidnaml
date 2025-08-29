@@ -1,6 +1,6 @@
 {
   "name": "echidnaml",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "LearningML in the desktop with echidna and internet independent",
   "main": "main/main.js",
   "scripts": {
