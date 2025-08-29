@@ -4,8 +4,8 @@
 # Importante, usar node v14.21.3
 ##
 
-VERSION_SCRATCH_GUI=dev
-VERSION_SCRATCH_VM=dev
+VERSION_SCRATCH_GUI=develop
+VERSION_SCRATCH_VM=develop
 
 rm -rf build-scratch scratch
 mkdir build-scratch scratch
@@ -15,20 +15,20 @@ cd build-scratch
 # Scratch build
 ###############
 
-git clone git@gitlab.com:lml-corp/lml-scratch-l10n.git
-git clone git@gitlab.com:lml-corp/lml-scratch-vm.git
-git clone git@gitlab.com:lml-corp/lml-scratch-gui.git
+git clone git@gitlab.com:lml-corp/echidna/echidna-scratch-l10n.git
+git clone git@gitlab.com:lml-corp/echidna/echidna-scratch-vm.git
+git clone git@gitlab.com:lml-corp/echidna/echidna-scratch-gui.git
 
-cd lml-scratch-l10n
+cd echidna-scratch-l10n
 npm install
 npm run build
 npm link
-cd ../lml-scratch-vm
+cd ../echidna-scratch-vm
 git checkout $VERSION_SCRATCH_VM
 npm install
 npm link
 npm link scratch-l10n
-cd ../lml-scratch-gui
+cd ../echidna-scratch-gui
 git checkout $VERSION_SCRATCH_GUI
 npm install
 npm link scratch-vm scratch-l10n
