@@ -77,8 +77,8 @@ function startEchidnaLink(w, io, portPath = null) {
           console.log("Serialport error");
           w.webContents.send('echidnalink-status', -1);
           let n = new Notification({
-            title: "Atención",
-            body: "No he podido conectar con la placa.¿La has desconectado mi amor?"
+            title: "Attention",
+            body: "Can't connect to the board. Possible causes:\n- The board is not connected properly.\n- Another application is using the serial port.\n- The selected port is not correct."
           });
           n.show();
         })
@@ -94,8 +94,8 @@ function startEchidnaLink(w, io, portPath = null) {
           console.log(echidnalinkOn);
           w.webContents.send('echidnalink-status', -1);
           let n = new Notification({
-            title: "Atención",
-            body: "Se ha desconectado la placa. Debes cerrar la aplicación EchidnaML y volver a iniciarla para reconectarla"
+            title: "Attention",
+            body: "Board disconnected."
           });
           n.show();
 
