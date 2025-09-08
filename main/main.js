@@ -1,7 +1,11 @@
+'use strict';
+
 /**
- * Módulos para controlar el ciclo de vida de la aplicación y crear ventanas nativas del navegador.
+ * Módulo principal de Electron: gestiona ciclo de vida, ventanas y la conexión Echidna.
  */
-const { app,
+
+const {
+  app,
   BrowserWindow,
   screen,
   protocol,
@@ -10,149 +14,224 @@ const { app,
   ipcMain,
   globalShortcut
 } = require('electron');
-const { echidnalink } = require('./EchidnaLink');
+
 const path = require('path');
+const { echidnalink } = require('./EchidnaLink');
 const { startWebServer } = require('./startWebServer');
 
+/** =========================
+ *  Constantes de configuración
+ *  ========================= */
 const PORT = 12653;
 const OPEN_DEV_TOOLS = false;
-let webServerRunning = false;
-let echidnalinkOn = {};
-let activePort = '';
-let _board_;
-let changingPort = false;
+const PORT_SCAN_MS = 3000; // frecuencia de refresco de puertos
+const IS_MAC = process.platform === 'darwin';
 
-const isMac = process.platform === 'darwin';
-
+// Registrar esquemas privilegiados (mantengo tu configuración original)
 protocol.registerSchemesAsPrivileged([
   { scheme: 'http', privileges: { standard: true, secure: true } }
 ]);
 
+/** =========================
+ *  Estado interno (encapsulado)
+ *  ========================= */
+const state = {
+  webServerRunning: false,
+  activePort: '',
+  echidnaLinkOnByPort: /** @type {Record<string, boolean>} */ ({}),
+  board: /** @type {any|null} */ (null),
+  changingPort: false,
+  mainWindow: /** @type {BrowserWindow|null} */ (null),
+  errorWindow: /** @type {BrowserWindow|null} */ (null),
+  wsServer: /** @type {any|null} */ (null),
+  portScanInterval: /** @type {NodeJS.Timeout|null} */ (null),
+  zoomFactor: 1.0,
+};
+
+/** =========================
+ *  Utilidades
+ *  ========================= */
+
+/**
+ * Envía a la ventana principal si existe.
+ * @param {string} channel
+ * @param {any} payload
+ */
+function sendToRenderer(channel, payload) {
+  if (state.mainWindow && !state.mainWindow.isDestroyed()) {
+    state.mainWindow.webContents.send(channel, payload);
+  }
+}
+
+/**
+ * Marca y gestiona la bandera de cambio de puerto con un pequeño debounce.
+ * @param {boolean} value
+ */
+function setChangingPort(value) {
+  state.changingPort = value;
+  if (value) {
+    // Vuelve a false en breve para no bloquear eventos prolongadamente
+    setTimeout(() => { state.changingPort = false; }, 100);
+  }
+}
+
+/** =========================
+ *  Gestión de la placa Echidna
+ *  ========================= */
+
+/**
+ * Cierra la placa actual si existe.
+ */
+function closeCurrentBoard() {
+  if (state.board && typeof state.board.closeBoard === 'function') {
+    try { state.board.closeBoard(); } catch (_) { /* no-op */ }
+  }
+}
+
 /**
  * Cambia el puerto activo de la placa Echidna.
- * @param {BrowserWindow} homeWindow - La ventana principal de la aplicación.
- * @param {Server} io - La instancia del servidor WebSocket.
- * @param {string} portPath - El nuevo path del puerto serie.
+ * @param {string} portPath - Nuevo path del puerto serie.
  */
-function changePort(homeWindow, io, portPath) {
-  changingPort = true;
-  // Cierra el puerto siempre, que es sano.
-  console.log(`closing board`);
-  if(_board_ != null ) _board_.closeBoard();
-  setTimeout(() => { changingPort = false; }, 100);
-  echidnalinkOn[activePort] = false;
+function changePort(portPath) {
+  setChangingPort(true);
+  console.log('closing board');
+  closeCurrentBoard();
+
+  if (state.activePort) state.echidnaLinkOnByPort[state.activePort] = false;
+
   console.log(`creating new board in port ${portPath} ('change-port' event)`);
-  startEchidnaLink(homeWindow, io, portPath);
+  startEchidnaLink(portPath);
+}
+
+/**
+ * Registra los manejadores de eventos del board una sola vez.
+ * Coloca una marca `eventsRegistered = true` en la instancia.
+ * @param {any} board
+ */
+function registerBoardEvents(board) {
+  if (board.eventsRegistered) return;
+
+  const w = state.mainWindow;
+
+  board.eventEmitter.on('serialport-error', () => {
+    console.log('Serialport error');
+    sendToRenderer('echidnalink-status', -1);
+    new Notification({
+      title: 'Attention',
+      body:
+        "Can't connect to the board. Possible causes:\n" +
+        '- The board is not connected properly.\n' +
+        '- Another application is using the serial port.\n' +
+        '- The selected port is not correct.'
+    }).show();
+  });
+
+  board.eventEmitter.on('board-closed', () => {
+    console.log(`changingPort is ${state.changingPort}`);
+    if (state.changingPort) {
+      // Desconexión voluntaria por cambio de placa
+      console.log('skip notify (intentional change)');
+      return;
+    }
+
+    try {
+      const portPath = board.board?.transport?.settings?.path;
+      if (portPath) state.echidnaLinkOnByPort[portPath] = false;
+    } catch (_) { /* no-op */ }
+
+    console.log(state.echidnaLinkOnByPort);
+    sendToRenderer('echidnalink-status', -1);
+
+    new Notification({
+      title: 'Attention',
+      body: 'Board disconnected.'
+    }).show();
+
+    // Re-obtener puertos disponibles
+    echidnalink.getPorts().then(ports => {
+      sendToRenderer('echidnalink-ports', ports);
+    }).catch(() => {/* no-op */});
+  });
+
+  board.eventEmitter.on('echidnalink-status', value => {
+    sendToRenderer('echidnalink-status', value);
+  });
+
+  board.eventEmitter.on('board-ready', boardType => {
+    const portPath = board.board?.transport?.settings?.path ?? '';
+    state.echidnaLinkOnByPort[portPath] = true;
+    state.activePort = portPath;
+
+    console.log(
+      `board-ready event received, echidnalinkOn: ${JSON.stringify(state.echidnaLinkOnByPort)}, activePort: ${state.activePort}`
+    );
+
+    sendToRenderer('echidna-board-type', boardType);
+    sendToRenderer('echidnalink-active-port', portPath);
+    sendToRenderer('echidnalink-status', 1);
+  });
+
+  board.eventEmitter.on('change-port', (portPath) => {
+    console.log(`Board is not I2C and A5 level is low. Resetting port to ${portPath}`);
+    changePort(portPath);
+  });
+
+  board.eventsRegistered = true;
 }
 
 /**
  * Inicia la conexión con la placa Echidna en el puerto especificado.
- * @param {BrowserWindow} w - La ventana principal de la aplicación.
- * @param {Server} io - La instancia del servidor WebSocket.
- * @param {string|null} portPath - El path del puerto serie o null para selección automática.
+ * @param {string|null} portPath
  */
-function startEchidnaLink(w, io, portPath = null) {
+async function startEchidnaLink(portPath = null) {
+  console.log(`startEchidnaLink called with port: ${portPath}`);
 
-  console.log(`startEchidnaLink function called with port: ${portPath}`);
+  try {
+    const result = await echidnalink.startBoard(portPath);
 
-  let homeWindow = w;
-
-  echidnalink.startBoard(portPath).then(b => {
-    if (b.board == null) {
-      console.log("Connection error");
-      w.webContents.send('echidnalink-status', 0);
-    } else {
-      _board_ = b.board;
-      _board_.init(io, b.portPath);
-
-      // `_board_ es un singleton, y solo necesitamos registrar los manejadores de
-      // eventos una sola vez. Pero `startEchidnaLink()` se llama cada vez que cambiamos
-      // de puerto. Por ello debemos asegurarnos de que el registro de los manejadores de 
-      // eventos se realice una sola vez para evitar que se ejecute el código de los 
-      // manejadores varias veces. Esta es la función del atributo `eventsRegistered`, 
-      // el cual se pone a `true` la primera vez que se registran los manejadores.
-      if (!_board_.eventsRegistered) {
-
-        _board_.eventEmitter.on('serialport-error', () => {
-          console.log("Serialport error");
-          w.webContents.send('echidnalink-status', -1);
-          let n = new Notification({
-            title: "Attention",
-            body: "Can't connect to the board. Possible causes:\n- The board is not connected properly.\n- Another application is using the serial port.\n- The selected port is not correct."
-          });
-          n.show();
-        })
-
-
-        _board_.eventEmitter.on('board-closed', () => {
-          console.log(`changingPort is ${changingPort}`)
-          if (changingPort) { // la desconexión se ha producido voluntariamente por un cambio de placa
-            console.log("paso de avisar");
-            return;
-          }
-          echidnalinkOn[_board_.board.transport.settings.path] = false;
-          console.log(echidnalinkOn);
-          w.webContents.send('echidnalink-status', -1);
-          let n = new Notification({
-            title: "Attention",
-            body: "Board disconnected."
-          });
-          n.show();
-
-          // volvemos a obtener los puertos con placas
-          echidnalink.getPorts().then(ports => {
-            w.webContents.send('echidnalink-ports', ports);
-          })
-
-        });
-
-        _board_.eventEmitter.on('echidnalink-status', value => {
-          w.webContents.send('echidnalink-status', value);
-        });
-
-        _board_.eventEmitter.on('board-ready', boardType => {
-          let portPath = _board_.board.transport.settings.path;
-          echidnalinkOn[portPath] = true;
-          activePort = portPath;
-          console.log(`board-ready even received, echidnalinkOn: ${JSON.stringify(echidnalinkOn)}, activePort: ${activePort}`);
-          w.webContents.send('echidna-board-type', boardType);
-          w.webContents.send('echidnalink-active-port', portPath)
-          w.webContents.send('echidnalink-status', 1);
-        });
-
-        _board_.eventEmitter.on('change-port', portPath => {
-          console.log(`Board is not I2C and A5 level is low. Reseting port to ${portPath}`);
-          changePort(homeWindow, io, portPath);
-        })
-
-        _board_.eventsRegistered = true;
-      }
-
+    if (!result || !result.board) {
+      console.log('Connection error');
+      sendToRenderer('echidnalink-status', 0);
+      return;
     }
 
-  });
+    state.board = result.board;
+    state.board.init(state.wsServer, result.portPath);
+    registerBoardEvents(state.board);
 
+  } catch (err) {
+    console.error('startEchidnaLink error:', err);
+    sendToRenderer('echidnalink-status', -1);
+  }
 }
 
+/** =========================
+ *  Ventanas
+ *  ========================= */
+
 /**
- * Crea la ventana principal de la aplicación y configura el servidor web.
+ * Crea la ventana principal.
+ * @returns {BrowserWindow}
  */
-function createWindow() {
+function createMainWindow() {
+  const { width: scrW, height: scrH } = screen.getPrimaryDisplay().size;
 
-  const primaryDisplay = screen.getPrimaryDisplay();
-  const { width, height } = primaryDisplay.size;
-
-  if (isMac) {
-    systemPreferences.askForMediaAccess('camera').then(() => { console.log("OK camera") });
+  if (IS_MAC) {
+    // No bloquear: pedir permisos de cámara si aplica (no esperamos el resultado)
+    systemPreferences.askForMediaAccess('camera')
+      .then(() => console.log('OK camera'))
+      .catch(() => {/* no-op */});
   }
 
-  let _height = 0.9 * height;
-  let _width = 1.78 * _height;
-  console.log(`width: ${width}, height: ${height}`);
-  console.log(`_width: ${_width}, _height: ${_height}`);
-  const homeWindow = new BrowserWindow({
-    width: parseInt(_width),
-    height: parseInt(_height),
+  const targetHeight = Math.floor(scrH * 0.9);
+  const targetWidth = Math.floor(targetHeight * 1.78);
+
+  console.log(`screen width: ${scrW}, height: ${scrH}`);
+  console.log(`window width: ${targetWidth}, height: ${targetHeight}`);
+
+  const win = new BrowserWindow({
+    width: targetWidth,
+    height: targetHeight,
     minWidth: 1068,
     minHeight: 600,
     show: false,
@@ -161,124 +240,174 @@ function createWindow() {
       nodeIntegration: true,
       contextIsolation: true,
     }
-  })
+  });
 
-  homeWindow.setMenu(null);
+  win.setMenu(null);
 
-  const errorWindow = new BrowserWindow({
+  // Evita perder cambios al recargar (mantengo tu comportamiento)
+  win.webContents.on('will-prevent-unload', (e) => {
+    console.log(e);
+    e.preventDefault();
+  });
+
+  // Notifica a renderer que ya puede medir el DOM (mitiga innerHeight=0)
+  win.webContents.on('did-finish-load', () => {
+    sendToRenderer('ready-to-measure', null);
+  });
+
+  win.on('closed', () => {
+    console.log('window closed');
+    app.quit();
+  });
+
+  win.on('ready-to-show', async () => {
+    win.show();
+
+    // Refresco periódico de puertos
+    if (!state.portScanInterval) {
+      state.portScanInterval = setInterval(async () => {
+        try {
+          const ports = await echidnalink.getPorts();
+          sendToRenderer('echidnalink-ports', ports);
+        } catch (_) { /* no-op */ }
+      }, PORT_SCAN_MS);
+    }
+
+    console.log('starting websocket');
+    state.wsServer = echidnalink.startWebSocket();
+
+    console.log("creating new board in a port found automatically ('ready-to-show' event)");
+    await startEchidnaLink(null);
+  });
+
+  if (OPEN_DEV_TOOLS) {
+    win.webContents.openDevTools();
+  }
+
+  return win;
+}
+
+/**
+ * Crea una ventana de error simple (perezosa).
+ * @returns {BrowserWindow}
+ */
+function ensureErrorWindow() {
+  if (state.errorWindow && !state.errorWindow.isDestroyed()) return state.errorWindow;
+
+  state.errorWindow = new BrowserWindow({
     width: 1100,
     height: 200,
     show: false,
-  })
+  });
+  return state.errorWindow;
+}
 
-  if (!webServerRunning) {
-    startWebServer.startWebServer(PORT)
-      .on('error', err => {
-        errorWindow.loadFile(path.join(__dirname, '../renderer/error_init.html'));
-        errorWindow.show();
-        setTimeout(() => { app.quit() }, 5000)
-      })
-      .on('listening', () => {
-        let io;
-        // and load the index.html of the app.
-        webServerRunning = true
-        homeWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=home`);
-        homeWindow.webContents.on('will-prevent-unload', (e) => {
-          console.log(e);
-          e.preventDefault();
-        })
+/** =========================
+ *  Web server embebido
+ *  ========================= */
 
-        // Este evento garantiza que el DOM ha sido cargado completamente, 
-        // entonces se notifica al proceso renderer (lit) para que pueda tomar
-        // con seguridad la medida de la pantalla. Si no se hace esto, en muchas ocasiones,
-        // de manera aleatoria, `window.innerHeight` es 0px y los iframes de Scratch y LearningML
-        // no se pintan.
-        homeWindow.webContents.on('did-finish-load', () => {
-          homeWindow.webContents.send('ready-to-measure');
-        });
+function bootWebServerAndLoadUI() {
+  if (state.webServerRunning) return;
 
-        homeWindow.on('closed', function () {
-          console.log("window closed");
-          app.quit();
-        })
+  startWebServer
+    .startWebServer(PORT)
+    .on('error', (err) => {
+      console.error('Web server error:', err);
+      const ew = ensureErrorWindow();
+      ew.loadFile(path.join(__dirname, '../renderer/error_init.html'));
+      ew.show();
+      setTimeout(() => { app.quit(); }, 5000);
+    })
+    .on('listening', () => {
+      state.webServerRunning = true;
 
-        homeWindow.on('ready-to-show', () => {
-          homeWindow.show();
-          // Comprobamos cada 3 segundos si hay alguna placa nueva conectada
-          setInterval(() => {
-            echidnalink.getPorts().then(ports => {
-              homeWindow.webContents.send('echidnalink-ports', ports);
-            })
-          }, 3000)
-          console.log(`starting websocket`);
-          io = echidnalink.startWebSocket();
-          console.log(`creating new board in a port found automatically ('ready-to-show' event)`);
-          startEchidnaLink(homeWindow, io);
-        })
+      // Carga UI local (mantengo tu file:// hacia dist)
+      if (state.mainWindow && !state.mainWindow.isDestroyed()) {
+        state.mainWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=home`);
+      }
 
+      // IPC principal
+      wireIpcHandlers();
 
-        ipcMain.on('exit', () => {
-          app.quit();
-        });
+      // Atajos de zoom
+      registerShortcuts();
+    });
+}
 
-        ipcMain.on('change-port', (event, portPath) => {
-          console.log(`changing port to ${portPath}`);
-          changePort(homeWindow, io, portPath);
-        });
-      });
-  }
+/** =========================
+ *  IPC y atajos
+ *  ========================= */
 
-  let zoomFactor = 1.0;
+function wireIpcHandlers() {
+  // Evitar dobles registro si se re-creara la ventana (defensivo)
+  ipcMain.removeAllListeners('exit');
+  ipcMain.removeAllListeners('change-port');
+
+  ipcMain.on('exit', () => app.quit());
+
+  ipcMain.on('change-port', (_event, portPath) => {
+    console.log(`changing port to ${portPath}`);
+    changePort(portPath);
+  });
+}
+
+function registerShortcuts() {
+  // Limpia antes por si re-entrara
+  globalShortcut.unregisterAll();
+
   globalShortcut.register('CommandOrControl+Up', () => {
-    zoomFactor += 0.1;
-    homeWindow.webContents.setZoomFactor(zoomFactor);
+    state.zoomFactor = Math.min(5, state.zoomFactor + 0.1);
+    if (state.mainWindow) state.mainWindow.webContents.setZoomFactor(state.zoomFactor);
   });
 
   globalShortcut.register('CommandOrControl+Down', () => {
-    zoomFactor -= 0.1;
-    homeWindow.webContents.setZoomFactor(zoomFactor);
+    state.zoomFactor = Math.max(0.25, state.zoomFactor - 0.1);
+    if (state.mainWindow) state.mainWindow.webContents.setZoomFactor(state.zoomFactor);
   });
-
-  // Open the DevTools.
-  if (OPEN_DEV_TOOLS) homeWindow.webContents.openDevTools();
 }
 
-// This method will be called when Electron has finished
-// initialization and is ready to create browser windows.
-// Some APIs can only be used after this event occurs.
+/** =========================
+ *  Ciclo de vida de la app
+ *  ========================= */
+
 app.whenReady().then(() => {
-  createWindow();
+  // Ventana principal
+  state.mainWindow = createMainWindow();
 
-  /**
-   * Evento que se dispara cuando la aplicación es activada.
-   * En macOS es común recrear una ventana cuando el icono del dock es clicado
-   * y no hay otras ventanas abiertas.
-   */
-  app.on('activate', function () {
-    console.log("activate");
-    // On macOS it's common to re-create a window in the app when the
-    // dock icon is clicked and there are no other windows open.
-    if (BrowserWindow.getAllWindows().length === 0) createWindow()
-  })
+  // Arranca servidor embebido y UI
+  bootWebServerAndLoadUI();
 
-  app.on('before-quit', function () {
-    console.log("will quit");
-  })
+  // Activación (macOS)
+  app.on('activate', () => {
+    console.log('activate');
+    if (BrowserWindow.getAllWindows().length === 0) {
+      state.mainWindow = createMainWindow();
+      bootWebServerAndLoadUI();
+    }
+  });
 
-  // Quit when all windows are closed, except on macOS. There, it's common
-  // for applications and their menu bar to stay active until the user quits
-  // explicitly with Cmd + Q.
-  /**
-   * Evento que se dispara cuando todas las ventanas están cerradas.
-   * En macOS, es común que las aplicaciones y su barra de menú permanezcan activas
-   * hasta que el usuario salga explícitamente con Cmd + Q.
-   */
-  app.on('window-all-closed', function () {
-    console.log("window all closed");
+  app.on('before-quit', () => {
+    console.log('will quit');
+  });
+
+  // Cierre de todas las ventanas: en tu código original siempre quit, lo mantengo
+  app.on('window-all-closed', () => {
+    console.log('window all closed');
     app.quit();
-  })
-})
+  });
+});
 
+// Limpieza en salida
+app.on('will-quit', () => {
+  // Atajos
+  globalShortcut.unregisterAll();
 
-// In this file you can include the rest of your app's specific main process
-// code. You can also put them in separate files and require them here.
+  // Intervalos
+  if (state.portScanInterval) {
+    clearInterval(state.portScanInterval);
+    state.portScanInterval = null;
+  }
+
+  // Board
+  closeCurrentBoard();
+});
