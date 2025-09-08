@@ -108,6 +108,7 @@ class EchidnaBoard {
     }
 
     static getInstance() {
+        this.rgb_activated = false; // Reinicia la configuración del RGB al obtener la instancia
         if (!EchidnaBoard.instance) {
             EchidnaBoard.instance = new EchidnaBoard(); // Crea una nueva instancia si no existe
         }
