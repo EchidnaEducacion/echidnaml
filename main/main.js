@@ -12,7 +12,8 @@ const {
   systemPreferences,
   Notification,
   ipcMain,
-  globalShortcut
+  globalShortcut,
+  dialog
 } = require('electron');
 
 const path = require('path');
@@ -150,7 +151,7 @@ function registerBoardEvents(board) {
     // Re-obtener puertos disponibles
     echidnalink.getPorts().then(ports => {
       sendToRenderer('echidnalink-ports', ports);
-    }).catch(() => {/* no-op */});
+    }).catch(() => {/* no-op */ });
   });
 
   board.eventEmitter.on('echidnalink-status', value => {
@@ -220,7 +221,7 @@ function createMainWindow() {
     // No bloquear: pedir permisos de cámara si aplica (no esperamos el resultado)
     systemPreferences.askForMediaAccess('camera')
       .then(() => console.log('OK camera'))
-      .catch(() => {/* no-op */});
+      .catch(() => {/* no-op */ });
   }
 
   const targetHeight = Math.floor(scrH * 0.9);
@@ -343,7 +344,23 @@ function wireIpcHandlers() {
   ipcMain.removeAllListeners('exit');
   ipcMain.removeAllListeners('change-port');
 
-  ipcMain.on('exit', () => app.quit());
+  ipcMain.on('exit', async (event) => {
+    const parent = BrowserWindow.fromWebContents(event.sender) || null;
+
+    const { response } = await dialog.showMessageBox(parent, {
+      type: 'question',
+      buttons: ['Cancelar', 'Salir'],
+      defaultId: 0,     // Por defecto, NO salir
+      cancelId: 0,      // Esc / cerrar = Cancelar
+      title: 'Confirmar salida',
+      message: '¿Quieres cerrar la aplicación?',
+      detail: 'Se perderán los cambios no guardados.'
+    });
+
+    if (response === 1) {
+      app.quit();
+    }
+  });
 
   ipcMain.on('change-port', (_event, portPath) => {
     console.log(`changing port to ${portPath}`);
