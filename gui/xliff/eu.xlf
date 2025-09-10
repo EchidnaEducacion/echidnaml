@@ -26,14 +26,6 @@
   <source>Connecting with echidna board</source>
   <target>Echidna plaka konektatzen</target>
 </trans-unit>
-<trans-unit id="s4ddad532bd732b3a">
-  <source>Echidna board disconnected</source>
-  <target>Echidna plaka deskonektatu da</target>
-</trans-unit>
-<trans-unit id="s0d2ed075a6af1f60">
-  <source>Echidna board connected</source>
-  <target>Echidna plaka konektatu da</target>
-</trans-unit>
 <trans-unit id="sb9f5454d67a0d8fe">
   <source>HELLO!</source>
   <target>KAIXO!</target>
@@ -82,6 +74,35 @@
   <source>Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board again you must reconnect it and choose it in the board selector.</source>
   <target>Arreta! Plaka deskonektatu egin da. LearningML eta Scratch erabiltzen jarraitu dezakezu, baina Echidna blokeak ez dira ibiliko. Plaka berriro erabiltzeko, berriro konektatu eta plakaren hautatzailean aukeratu behar duzu.</target>
 </trans-unit>
+<trans-unit id="s7a162e975a54c47d">
+  <source>Confirm exit</source>
+  <target>Irteera berretsi</target>
+</trans-unit>
+<trans-unit id="sd03689eb8e80de32">
+  <source>Do you want to close the application?</source>
+  <target>Aplikazioa itxi nahi duzu?</target>
+</trans-unit>
+<trans-unit id="s9fe95b657e581c95">
+  <source>Unsaved changes will be lost.</source>
+  <target>Gorde gabeko aldaketak galduko dira.</target>
+</trans-unit>
+<trans-unit id="s1353a168f7aee389">
+  <source>searching ...</source>
+  <target>bilatzen ...</target>
+</trans-unit>
+<trans-unit id="sf3f7a37269eb20aa">
+  <source>disconnected</source>
+  <target>deskonektatuta</target>
+</trans-unit>
+<trans-unit id="s08565cf8a3e3ee3a">
+  <source>not found</source>
+  <target>ez da aurkitu</target>
+</trans-unit>
+<trans-unit id="s304f38944119e310">
+  <source>connected</source>
+  <target>konektatuta</target>
+</trans-unit>
+
 </body>
 </file>
 </xliff>

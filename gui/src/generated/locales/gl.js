@@ -9,14 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
-      's0b858f421b8a2f85': `Benvido a EchidnaML`,
-'s0d2ed075a6af1f60': `A placa echidna foi conectada`,
+      's08565cf8a3e3ee3a': `non atopado`,
+'s0b858f421b8a2f85': `Benvido a EchidnaML`,
 's0f27333712e89f45': `Atención! Non conectaches unha placa Echidna ao porto USB. Con todo, podes continuar usando LearningML e Scratch. Para usar unha placa, debes conectala e escollela no selector de placas.`,
 's122c4e6c8ff0ed45': `Saír`,
+'s1353a168f7aee389': `buscando ...`,
+'s304f38944119e310': `conectado`,
 's34cc50d4fc10b726': `Modelos de Machine Learning`,
-'s4ddad532bd732b3a': `A placa echidna foi desconectada`,
 's4eb0f83d4f9b049c': `EchidaScratch e LearningML no teu ordenador`,
+'s7a162e975a54c47d': `Confirmar saída`,
 's848ccd308b21ef25': `Abrir EchidnaScratch`,
+'s9fe95b657e581c95': `Perderanse os cambios non gardados.`,
 'sa4813e49fcbbb268': `Atención!`,
 'sad232adbc983f521': `Como estás?`,
 'sb2a256842ef0e708': `Abrir LearningML`,
@@ -25,8 +28,10 @@
 'sb9f5454d67a0d8fe': `OLA!`,
 'sbba25f7b32fdf484': `Texto do botón`,
 'sc21c6f2cee6c4dcd': `Conectando coa placa echidna`,
+'sd03689eb8e80de32': `Queres pechar a aplicación?`,
 'sdcc209984f6a313c': `Texto de descrición`,
 'se588b8a657c5bff2': `Codificar con EchidnaScratch`,
+'sf3f7a37269eb20aa': `desconectado`,
 'sf5240d43576c4794': `Atención! A placa foi desconectada. Podes continuar usando LearningML e Scratch, pero os bloques de Echidna non funcionarán. Para volver usar a placa, debes reconectala e escollela no selector de placas.`,
 'sfb149537c1cb624a': `Texto resumido`,
     };

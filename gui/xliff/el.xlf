@@ -26,14 +26,6 @@
   <source>Connecting with echidna board</source>
   <target>Σύνδεση με το Echidna board</target>
 </trans-unit>
-<trans-unit id="s4ddad532bd732b3a">
-  <source>Echidna board disconnected</source>
-  <target>Το Echidna board αποσυνδέθηκε</target>
-</trans-unit>
-<trans-unit id="s0d2ed075a6af1f60">
-  <source>Echidna board connected</source>
-  <target>Το Echidna board συνδέθηκε</target>
-</trans-unit>
 <trans-unit id="sb9f5454d67a0d8fe">
   <source>HELLO!</source>
   <target>ΓΕΙΑ ΣΟΥ!</target>
@@ -83,6 +75,35 @@
   <target>Προσοχή! Η πλακέτα αποσυνδέθηκε. Μπορείτε να συνεχίσετε να χρησιμοποιείτε το LearningML και το Scratch, αλλά τα μπλοκ Echidna δεν θα λειτουργούν. Για να χρησιμοποιήσετε ξανά την πλακέτα, πρέπει να την επανασυνδέσετε και να την επιλέξετε στον επιλογέα πλακετών.
 </target>
 </trans-unit>
+<trans-unit id="s7a162e975a54c47d">
+  <source>Confirm exit</source>
+  <target>Επιβεβαίωση εξόδου</target>
+</trans-unit>
+<trans-unit id="sd03689eb8e80de32">
+  <source>Do you want to close the application?</source>
+  <target>Θέλετε να κλείσετε την εφαρμογή;</target>
+</trans-unit>
+<trans-unit id="s9fe95b657e581c95">
+  <source>Unsaved changes will be lost.</source>
+  <target>Οι μη αποθηκευμένες αλλαγές θα χαθούν.</target>
+</trans-unit>
+<trans-unit id="s1353a168f7aee389">
+  <source>searching ...</source>
+  <target>αναζήτηση ...</target>
+</trans-unit>
+<trans-unit id="sf3f7a37269eb20aa">
+  <source>disconnected</source>
+  <target>αποσυνδεδεμένο</target>
+</trans-unit>
+<trans-unit id="s08565cf8a3e3ee3a">
+  <source>not found</source>
+  <target>δεν βρέθηκε</target>
+</trans-unit>
+<trans-unit id="s304f38944119e310">
+  <source>connected</source>
+  <target>συνδεδεμένο</target>
+</trans-unit>
+
 </body>
 </file>
 </xliff>

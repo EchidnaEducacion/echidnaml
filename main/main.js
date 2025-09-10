@@ -344,7 +344,7 @@ function wireIpcHandlers() {
   ipcMain.removeAllListeners('exit');
   ipcMain.removeAllListeners('change-port');
 
-  ipcMain.on('exit', async (event) => {
+  ipcMain.on('exit', async (event, message) => {
     const parent = BrowserWindow.fromWebContents(event.sender) || null;
 
     const { response } = await dialog.showMessageBox(parent, {
@@ -352,9 +352,9 @@ function wireIpcHandlers() {
       buttons: ['Cancelar', 'Salir'],
       defaultId: 0,     // Por defecto, NO salir
       cancelId: 0,      // Esc / cerrar = Cancelar
-      title: 'Confirmar salida',
-      message: '¿Quieres cerrar la aplicación?',
-      detail: 'Se perderán los cambios no guardados.'
+      title: message.title,
+      message: message.message,
+      detail: message.detail
     });
 
     if (response === 1) {

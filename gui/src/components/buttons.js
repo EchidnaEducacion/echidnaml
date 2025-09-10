@@ -7,8 +7,8 @@ import "./ports-menu";
 export class EchidnaMLButtons extends LitElement {
 
     static properties = {
-        showLaunchButtons: { type: Boolean},
-        connectingEchidna: { type: Boolean},
+        showLaunchButtons: { type: Boolean },
+        connectingEchidna: { type: Boolean },
         activePort: { type: String }
     }
 
@@ -16,27 +16,27 @@ export class EchidnaMLButtons extends LitElement {
         super();
         this.showLaunchButtons = false;
         this.connectingEchidna = false;
-        this.activePort = localStorage.getItem('activePort','');
+        this.activePort = localStorage.getItem('activePort', '');
         updateWhenLocaleChanges(this);
     }
 
     connectedCallback() {
         super.connectedCallback();
-    
+
         window.electron.receive('echidnalink-active-port', port => {
-          console.log("active port received");
-          console.log(port);
-          this.activePort = port ;
-          localStorage.setItem('activePort', port);
+            console.log("active port received");
+            console.log(port);
+            this.activePort = port;
+            localStorage.setItem('activePort', port);
         });
 
-        window.electron.receive('echidnalink-status', (value) => {            
+        window.electron.receive('echidnalink-status', (value) => {
             console.log("status received");
-            if(value == -1 || value == 0) {
+            if (value == -1 || value == 0) {
                 this.activePort = '';
                 localStorage.setItem('activePort', '');
             }
-            if(value == 1){
+            if (value == 1) {
                 this.connectingEchidna = false;
             }
         });
@@ -44,15 +44,19 @@ export class EchidnaMLButtons extends LitElement {
         this.addEventListener('connectingEchidna', () => {
             this.connectingEchidna = true;
         })
-        
-      }
+
+    }
 
     exit() {
         localStorage.setItem('activePort', '');
-        window.electron.send('exit');
+        window.electron.send('exit', {
+            title: msg('Confirm exit'),
+            message: msg('Do you want to close the application?'),
+            detail: msg('Unsaved changes will be lost.')
+        });
     }
 
-    openFrame(frame) {        
+    openFrame(frame) {
         const event = new CustomEvent('show-app', {
             bubbles: true,
             composed: true,
@@ -66,26 +70,26 @@ export class EchidnaMLButtons extends LitElement {
         return html`
 <div class="buttons">
 ${this.showLaunchButtons
-    ? html`
-    <button @click=${() => { this.openFrame('scratch')}} id="buttonScratch" class="button bg-color-echidna card-footer-item">
+                ? html`
+    <button @click=${() => { this.openFrame('scratch') }} id="buttonScratch" class="button bg-color-echidna card-footer-item">
         <span class="icon">
             <i class="fa-solid fa-right-to-bracket"></i>
         </span>
         <span>EchidnaScratch</span>
     </button>
-    <button @click=${() => { this.openFrame('learningml')}} id="buttonLML" class="button bg-color-lml card-footer-item">
+    <button @click=${() => { this.openFrame('learningml') }} id="buttonLML" class="button bg-color-lml card-footer-item">
         <span class="icon">
             <i class="fa-solid fa-right-to-bracket"></i>
         </span>
         <span>LearningML</span>
     </button> 
     `
-    : html``
-}           
+                : html``
+            }           
 
     <div class="field is-grouped">
         <p class="control">
-            <button class="${classMap({ "button": true , "is-rounded": true, "is-loading": this.connectingEchidna })}" >
+            <button class="${classMap({ "button": true, "is-rounded": true, "is-loading": this.connectingEchidna })}" >
              ${this.activePort}<ports-menu></ports-menu>
             </button>
         </p>

@@ -26,14 +26,6 @@
   <source>Connecting with echidna board</source>
   <target>Connessione con la scheda echidna</target>
 </trans-unit>
-<trans-unit id="s4ddad532bd732b3a">
-  <source>Echidna board disconnected</source>
-  <target>Scheda echidna disconnessa</target>
-</trans-unit>
-<trans-unit id="s0d2ed075a6af1f60">
-  <source>Echidna board connected</source>
-  <target>Scheda echidna connessa</target>
-</trans-unit>
 <trans-unit id="sb9f5454d67a0d8fe">
   <source>HELLO!</source>
   <target>CIAO!</target>
@@ -82,6 +74,35 @@
   <source>Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board again you must reconnect it and choose it in the board selector.</source>
   <target>Attenzione! La scheda è stata scollegata. Puoi continuare a utilizzare LearningML e Scratch, ma i blocchi di Echidna non funzioneranno. Per utilizzare di nuovo la scheda, devi ricollegarla e selezionarla nel selettore di schede.</target>
 </trans-unit>
+<trans-unit id="s7a162e975a54c47d">
+  <source>Confirm exit</source>
+  <target>Conferma uscita</target>
+</trans-unit>
+<trans-unit id="sd03689eb8e80de32">
+  <source>Do you want to close the application?</source>
+  <target>Vuoi chiudere l'applicazione?</target>
+</trans-unit>
+<trans-unit id="s9fe95b657e581c95">
+  <source>Unsaved changes will be lost.</source>
+  <target>Le modifiche non salvate andranno perse.</target>
+</trans-unit>
+<trans-unit id="s1353a168f7aee389">
+  <source>searching ...</source>
+  <target>ricerca ...</target>
+</trans-unit>
+<trans-unit id="sf3f7a37269eb20aa">
+  <source>disconnected</source>
+  <target>disconnesso</target>
+</trans-unit>
+<trans-unit id="s08565cf8a3e3ee3a">
+  <source>not found</source>
+  <target>non trovato</target>
+</trans-unit>
+<trans-unit id="s304f38944119e310">
+  <source>connected</source>
+  <target>connesso</target>
+</trans-unit>
+
 </body>
 </file>
 </xliff>

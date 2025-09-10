@@ -26,14 +26,6 @@
   <source>Connecting with echidna board</source>
   <target>Verbinden met echidna-bord</target>
 </trans-unit>
-<trans-unit id="s4ddad532bd732b3a">
-  <source>Echidna board disconnected</source>
-  <target>Echidna-bord losgekoppeld</target>
-</trans-unit>
-<trans-unit id="s0d2ed075a6af1f60">
-  <source>Echidna board connected</source>
-  <target>Echidna-bord verbonden</target>
-</trans-unit>
 <trans-unit id="sb9f5454d67a0d8fe">
   <source>HELLO!</source>
   <target>HALLO!</target>
@@ -82,6 +74,35 @@
   <source>Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board again you must reconnect it and choose it in the board selector.</source>
   <target>Let op! Het bord is losgekoppeld. Je kunt LearningML en Scratch blijven gebruiken, maar de Echidna-blokken zullen niet werken. Om het bord opnieuw te gebruiken, moet je het opnieuw aansluiten en selecteren in de bordenkiezer.</target>
 </trans-unit>
+<trans-unit id="s7a162e975a54c47d">
+  <source>Confirm exit</source>
+  <target>Afsluiten bevestigen</target>
+</trans-unit>
+<trans-unit id="sd03689eb8e80de32">
+  <source>Do you want to close the application?</source>
+  <target>Wilt u de toepassing sluiten?</target>
+</trans-unit>
+<trans-unit id="s9fe95b657e581c95">
+  <source>Unsaved changes will be lost.</source>
+  <target>Niet-opgeslagen wijzigingen gaan verloren.</target>
+</trans-unit>
+<trans-unit id="s1353a168f7aee389">
+  <source>searching ...</source>
+  <target>bezig met zoeken ...</target>
+</trans-unit>
+<trans-unit id="sf3f7a37269eb20aa">
+  <source>disconnected</source>
+  <target>verbinding verbroken</target>
+</trans-unit>
+<trans-unit id="s08565cf8a3e3ee3a">
+  <source>not found</source>
+  <target>niet gevonden</target>
+</trans-unit>
+<trans-unit id="s304f38944119e310">
+  <source>connected</source>
+  <target>verbonden</target>
+</trans-unit>
+
 
 </body>
 </file>

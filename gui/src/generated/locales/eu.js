@@ -9,14 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
-      's0b858f421b8a2f85': `Ongietorri EchidnaML-ra`,
-'s0d2ed075a6af1f60': `Echidna plaka konektatu da`,
+      's08565cf8a3e3ee3a': `ez da aurkitu`,
+'s0b858f421b8a2f85': `Ongietorri EchidnaML-ra`,
 's0f27333712e89f45': `Arreta! Ez duzu Echidna plaka USB portura konektatu. Hala ere, LearningML eta Scratch erabiltzen jarraitu dezakezu. Plaka bat erabiltzeko, konektatu eta plakaren hautatzailean aukeratu behar duzu.`,
 's122c4e6c8ff0ed45': `Irten`,
+'s1353a168f7aee389': `bilatzen ...`,
+'s304f38944119e310': `konektatuta`,
 's34cc50d4fc10b726': `Makina Ikasketa Ereduak`,
-'s4ddad532bd732b3a': `Echidna plaka deskonektatu da`,
 's4eb0f83d4f9b049c': `EchidaScratch eta LearningML zure ordenagailuan`,
+'s7a162e975a54c47d': `Irteera berretsi`,
 's848ccd308b21ef25': `Ireki EchidnaScratch`,
+'s9fe95b657e581c95': `Gorde gabeko aldaketak galduko dira.`,
 'sa4813e49fcbbb268': `Adi!`,
 'sad232adbc983f521': `Nola zaude?`,
 'sb2a256842ef0e708': `Ireki LearningML`,
@@ -25,8 +28,10 @@
 'sb9f5454d67a0d8fe': `KAIXO!`,
 'sbba25f7b32fdf484': `Botoiaren testua`,
 'sc21c6f2cee6c4dcd': `Echidna plaka konektatzen`,
+'sd03689eb8e80de32': `Aplikazioa itxi nahi duzu?`,
 'sdcc209984f6a313c': `Deskribapen testua`,
 'se588b8a657c5bff2': `Kodeatu EchidnaScratch-ekin`,
+'sf3f7a37269eb20aa': `deskonektatuta`,
 'sf5240d43576c4794': `Arreta! Plaka deskonektatu egin da. LearningML eta Scratch erabiltzen jarraitu dezakezu, baina Echidna blokeak ez dira ibiliko. Plaka berriro erabiltzeko, berriro konektatu eta plakaren hautatzailean aukeratu behar duzu.`,
 'sfb149537c1cb624a': `Laburpen testua`,
     };
