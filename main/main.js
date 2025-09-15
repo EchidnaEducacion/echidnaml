@@ -64,6 +64,23 @@ function sendToRenderer(channel, payload) {
   }
 }
 
+async function confirmAndQuit(win) {
+  const { response } = await dialog.showMessageBox(win, {
+    type: 'question',
+    buttons: ['Cancelar', 'Salir'],
+    defaultId: 0,
+    cancelId: 0,
+    title: 'Salir de la aplicación',
+    message: '¿Estás seguro de que quieres salir?',
+    detail: 'Se cerrará la conexión con la placa Echidna y la aplicación se cerrará.'
+  });
+
+  if (response === 1) {
+    win.removeAllListeners('close');
+    app.quit();
+  }
+}
+
 /**
  * Marca y gestiona la bandera de cambio de puerto con un pequeño debounce.
  * @param {boolean} value
@@ -256,6 +273,12 @@ function createMainWindow() {
     sendToRenderer('ready-to-measure', null);
   });
 
+  win.on('close', async (event) => {
+    console.log('window close');
+    event.preventDefault();
+    await confirmAndQuit(win);
+  });
+
   win.on('closed', () => {
     console.log('window closed');
     app.quit();
@@ -345,21 +368,8 @@ function wireIpcHandlers() {
   ipcMain.removeAllListeners('change-port');
 
   ipcMain.on('exit', async (event, message) => {
-    const parent = BrowserWindow.fromWebContents(event.sender) || null;
-
-    const { response } = await dialog.showMessageBox(parent, {
-      type: 'question',
-      buttons: ['Cancelar', 'Salir'],
-      defaultId: 0,     // Por defecto, NO salir
-      cancelId: 0,      // Esc / cerrar = Cancelar
-      title: message.title,
-      message: message.message,
-      detail: message.detail
-    });
-
-    if (response === 1) {
-      app.quit();
-    }
+    const win = BrowserWindow.fromWebContents(event.sender);
+    if (win) await confirmAndQuit(win);
   });
 
   ipcMain.on('change-port', (_event, portPath) => {
