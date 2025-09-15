@@ -397,6 +397,10 @@ function registerShortcuts() {
  *  Ciclo de vida de la app
  *  ========================= */
 
+// Datos de usuario por versión para evitar problemas de caché en nuevas actualizaciones
+const version = app.getVersion();
+app.setPath('userData', `${app.getPath('appData')}/${app.getName()}/${version}`);
+
 app.whenReady().then(() => {
   // Ventana principal
   state.mainWindow = createMainWindow();
