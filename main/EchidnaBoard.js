@@ -592,7 +592,7 @@ class EchidnaBoard {
                     this.board.MODES.ANALOG,
                     'analog',
                     `mkmk-input-${msg.pin}`,
-                    v => v > 100
+                    v => v > 350
                 );
             }
         })
