@@ -252,11 +252,13 @@ function createMainWindow() {
     height: targetHeight,
     minWidth: 1068,
     minHeight: 600,
-    show: false,
+    show: false,    
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       nodeIntegration: true,
       contextIsolation: true,
+      webviewTag: false, 
+      sandbox: true,
     }
   });
 

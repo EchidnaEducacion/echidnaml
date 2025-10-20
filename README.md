@@ -30,14 +30,13 @@ Clonar el proyecto:
 ```
 # git clone git@gitlab.com:lml-corp/echidna/echidnaml.git
 # cd echidnaml
-# npm install
-# npm rebuild
+# yarn
 ```
 
 Y para ejecutar la aplicación:
 
 ```
-# npm start
+# yarn start
 ```
 
 ## Permisos de dialout en linux
