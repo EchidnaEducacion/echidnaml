@@ -94,7 +94,7 @@ Para construir ejecutables/instalables, hay que ejecutar los siguientes comandos
 cada plataforma. Es decir, para construir los ejecutables de Linux, hay que lanzarlos desde una plataforma Linux, y lo mismo para los demás.
 
 ```bash
-npm run dist
+yarn dist
 ```
 
 Para construir el paquete `deb` en Linux hay que instalar `binutils` y para construir el paquete rpm hay que instalar `rpm`.
@@ -129,7 +129,7 @@ Por eso hemos tenido que hacer un cambio en las tareas de construcción de la ap
 La aplicación web que constituye la GUI se aloja en el directorio `gui` y tiene la estructura propia de una aplicación `lit-dev`. Por eso, si queremos trabajar en el desarrollo de la GUI lanzaremos el servidor de desarrollo de `lit` (en realidad de `vite`):
 
 ```bash
-npm run dev-gui
+yarn run dev-gui
 ```
 Esta instrucción inicia el servidor de desarrollo de `vite`. 
 
@@ -138,7 +138,7 @@ Hemos añadido el fichero `vite.config.js` con el código necesario para que la 
 Por otro lado, cuando vayamos a trabajar en el proyecto principal lanzaremos la aplicación como siempre, es decir:
 
 ```bash
-npm start
+yarn start
 ```
 
 Esto realiza una construcción previa de la GUI y, acto seguido, lanzará la aplicación de escritorio cargando la GUI compilada (transpilada) en el directorio `gui/dist`.
@@ -146,7 +146,7 @@ Esto realiza una construcción previa de la GUI y, acto seguido, lanzará la apl
 Finalmente para construir la aplicación, desde el directorio raíz se hace:
 
 ```bash
-npm run dist
+yarn dist
 ```
 
 # El problema del sensor de luz A5 y la detección del tipo de placa

@@ -22,7 +22,7 @@ fi
 
 # Ejecutar el comando de construcción
 echo "🔨 Ejecutando npm run dist..."
-npm run dist
+yarn dist
 
 # Verificar que los archivos generados existen
 DEB_FILE="dist/echidnaml_${VERSION}_amd64.deb"
