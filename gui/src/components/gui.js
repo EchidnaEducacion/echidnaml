@@ -5,6 +5,7 @@ import pjson from '../../../package.json';
 import "./buttons";
 import "./footer";
 import "./status";
+import "./ports-menu";
 import "./connetion-progress";
 import "./app-card";
 import "./modal-message";
@@ -24,9 +25,11 @@ export class EchidnaMLGUI extends LitElement {
         echidnaHasBeenDisconnectedModalVisible: { type: Number },
         echidnaNotFoundVisible: { type: Number },
         notificationEchidnaConnectingVisible: { type: Number },
-        scratchVisible: { type: Boolean },        
+        scratchVisible: { type: Boolean },
         searchingBoard: { type: Boolean },
-        locale: { type: String }
+        locale: { type: String },
+        activePort: { type: String },
+        connectingEchidna: { type: Boolean }
     }
 
     constructor() {
@@ -37,10 +40,14 @@ export class EchidnaMLGUI extends LitElement {
         this.echidnaHasBeenDisconnectedModalVisible = 0;
         this.echidnaNotFoundVisible = 0;
         this.notificationEchidnaConnectingVisible = 1;
-        this.scratchVisible = true;        
+        this.scratchVisible = true;
         this.echidnaBoardType = 'black-i2c';
         this.searchingBoard = true;
         this.locale = 'es';
+        this.activePort = (typeof window !== 'undefined' && window.localStorage)
+            ? window.localStorage.getItem('activePort') || ''
+            : '';
+        this.connectingEchidna = false;
         updateWhenLocaleChanges(this);
     }
 
@@ -84,21 +91,37 @@ export class EchidnaMLGUI extends LitElement {
             this.requestUpdate();
         });
 
+        this.addEventListener('connectingEchidna', () => {
+            this.connectingEchidna = true;
+        });
+
         window.electron.receive('echidnalink-status', (value) => {
             console.log("status received");
             this.echidnaStatus = value;
             if (value == -1) {
                 this.echidnaHasBeenDisconnectedModalVisible = 1;
+                this.activePort = '';
+                window.localStorage.setItem('activePort', '');
             } else if (value == 0) {
                 this.echidnaNotFoundVisible = 1;
                 this.searchingBoard = false;
+                this.activePort = '';
+                window.localStorage.setItem('activePort', '');
             } else if (value == -2) {
                 this.searchingBoard = true;
             } else if (value == 1){
                 this.searchingBoard = false;
+                this.connectingEchidna = false;
             }
 
                 this.notificationEchidnaConnectingVisible = 0;
+        });
+
+        window.electron.receive('echidnalink-active-port', (port) => {
+            console.log("active port received");
+            const normalizedPort = port || '';
+            this.activePort = normalizedPort;
+            window.localStorage.setItem('activePort', normalizedPort);
         });
 
         window.electron.receive('echidna-board-type', (value) => {
@@ -184,11 +207,20 @@ export class EchidnaMLGUI extends LitElement {
     <echidnaml-connection-progress visible=${this.notificationEchidnaConnectingVisible}></echidnaml-connection-progress>
     <div class="block mt-2 is-flex-direction-column is-justify-content-center">   
         <div class="columns">
-            <div class="column is-one-fifth">
-                <echidnaml-status 
-                    echidnaStatus=${this.echidnaStatus}
-                    echidnaBoardType=${this.echidnaBoardType}>
-                </echidnaml-status>
+            <div class="column is-one-third">
+                <div class="field is-grouped is-align-items-center">
+                    <p class="control">
+                        <echidnaml-status 
+                            echidnaStatus=${this.echidnaStatus}
+                            echidnaBoardType=${this.echidnaBoardType}>
+                        </echidnaml-status>
+                    </p>
+                    <p class="control">
+                        <button class="${classMap({ "button": true, "is-rounded": true, "is-loading": this.connectingEchidna })}">
+                            ${this.activePort || msg('Select a port')}<ports-menu></ports-menu>
+                        </button>
+                    </p>
+                </div>
             </div>
             <div class="column">
                 <echidnaml-buttons ?showLaunchButtons=${true}></echidnaml-buttons>
