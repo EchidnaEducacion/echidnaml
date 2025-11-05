@@ -389,7 +389,7 @@ class EchidnaBoard {
 
         // No sé lo que pasa, pero en el momento en que se crean los
         // servos, el pin 9 PWM (rgb rojo) deja de funcionar.
-        // Así que en el momento en que se use el servo, el pin 9 se jod
+        // Así que en el momento en que se use el servo, el pin 9 se jode
         let pin = data['pin'];
         if (pin != 'd4' && pin != 'd7' && pin != 'd8') {
             console.log("pin no válido para servo")
@@ -399,6 +399,31 @@ class EchidnaBoard {
         this.board.servoConfig(DIGITAL_PINS[pin], 0, 180);
         let angle = data["angle"];
         this.board.servoWrite(DIGITAL_PINS[pin], angle);
+    }
+
+    /**
+     * Controla la dirección y velocidad de un servo conectado a la placa.
+     * @param {object} data - Datos que contienen el pin, la dirección y la velodidad del servo.
+     */
+    servorun(data) {
+        if (!this.board.isReady) return;
+
+
+        let pin = data['pin'];
+        if (pin != 'd4' && pin != 'd7' && pin != 'd8') {
+            console.log("pin no válido para servo")
+            return;
+        }
+
+        this.board.servoConfig(DIGITAL_PINS[pin], 0, 180);
+        let direction = data["direction"];
+        let speed = data["speed"];
+        let deltaAngle = speed * 5;
+        let angle = (direction == "clockwise") ? 1500 + deltaAngle : 1500 - deltaAngle;
+
+        this.board.servoWrite(DIGITAL_PINS[pin], angle);
+
+        console.log(`servo run ${pin}, ${direction}, ${speed}, ${angle}`)
     }
 
     /**
@@ -491,6 +516,11 @@ class EchidnaBoard {
             this.servo(data);
         });
 
+        client.on('servorun', data => {
+            console.log("servorun event fired")
+            this.servorun(data);
+        });
+
         client.on('piezo-on-off', data => {
             console.log("piezo-on-off event fired")
             this.piezoOnOff(data);
@@ -533,7 +563,7 @@ class EchidnaBoard {
         });
 
         client.on('read-temperature', () => {
-            const pin = '6';            
+            const pin = '6';
             this.configurePinAndRead(
                 pin,
                 this.board.MODES.ANALOG,
