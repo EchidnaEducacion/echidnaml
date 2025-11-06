@@ -11,7 +11,6 @@
     export const templates = {
       's08565cf8a3e3ee3a': `nicht gefunden`,
 's0b858f421b8a2f85': `Willkommen bei EchidnaML`,
-'s0f27333712e89f45': `Achtung! Du hast kein Echidna-Board mit dem USB-Anschluss verbunden. Du kannst jedoch weiterhin LearningML und Scratch verwenden. Um ein Board zu verwenden, musst du es verbinden und im Board-Auswahlmenü auswählen.`,
 's122c4e6c8ff0ed45': `Beenden`,
 's1353a168f7aee389': `suche ...`,
 's304f38944119e310': `verbunden`,
@@ -31,8 +30,10 @@
 'sd03689eb8e80de32': `Möchten Sie die Anwendung schließen?`,
 'sdcc209984f6a313c': `Beschreibungstext`,
 'se588b8a657c5bff2': `Code mit EchidnaScratch`,
+'seaa633a8831ad8cf': `Achtung! Du hast kein Echidna-Board an den USB-Anschluss angeschlossen, oder es ist belegt. Du kannst jedoch LearningML und Scratch weiterhin verwenden. Um ein Board zu benutzen, musst du es anschließen und im Board-Auswahlmenü auswählen.`,
 'sf3f7a37269eb20aa': `getrennt`,
 'sf5240d43576c4794': `Achtung! Das Board wurde getrennt. Du kannst weiterhin LearningML und Scratch verwenden, aber die Echidna-Blöcke funktionieren nicht. Um das Board erneut zu verwenden, musst du es wieder verbinden und im Board-Auswahlmenü auswählen.`,
 'sfb149537c1cb624a': `Zusammenfassungstext`,
+'s431ab01e3ccd9bf1': `Select a port`,
     };
   

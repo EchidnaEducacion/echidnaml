@@ -11,7 +11,6 @@
     export const templates = {
       's08565cf8a3e3ee3a': `no encontrado`,
 's0b858f421b8a2f85': `Bienvenido a EchidnaML`,
-'s0f27333712e89f45': `¡Atención! No has conectado una placa Echidna al puerto USB. Sin embargo, puedes seguir usando LearningML y Scratch. Para usar una placa, debes conectarla y seleccionarla en el selector de placas.`,
 's122c4e6c8ff0ed45': `Salir`,
 's1353a168f7aee389': `buscando ...`,
 's304f38944119e310': `conectado`,
@@ -31,8 +30,10 @@
 'sd03689eb8e80de32': `¿Quieres cerrar la aplicación?`,
 'sdcc209984f6a313c': `Texto de descripción`,
 'se588b8a657c5bff2': `Codifica con EchidnaScratch`,
+'seaa633a8831ad8cf': `¡Atención! No has conectado una placa Echidna al puerto USB o está ocupado. Sin embargo, puedes seguir usando LearningML y Scratch. Para usar una placa, debes conectarla y seleccionarla en el selector de placas.`,
 'sf3f7a37269eb20aa': `desconectado`,
 'sf5240d43576c4794': `¡Atención! La placa se ha desconectado. Puedes seguir usando LearningML y Scratch, pero los bloques de Echidna no funcionarán. Para volver a usar la placa, debes volver a conectarla y seleccionarla en el selector de placas.`,
 'sfb149537c1cb624a': `Texto de resumen`,
+'s431ab01e3ccd9bf1': `Select a port`,
     };
   

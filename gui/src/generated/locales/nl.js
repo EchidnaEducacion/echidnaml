@@ -11,7 +11,6 @@
     export const templates = {
       's08565cf8a3e3ee3a': `niet gevonden`,
 's0b858f421b8a2f85': `Welkom bij EchidnaML`,
-'s0f27333712e89f45': `Let op! Je hebt geen Echidna-bord aangesloten op de USB-poort. Je kunt echter wel doorgaan met het gebruik van LearningML en Scratch. Om een bord te gebruiken, moet je het aansluiten en selecteren in de bordenkiezer.`,
 's122c4e6c8ff0ed45': `Afsluiten`,
 's1353a168f7aee389': `bezig met zoeken ...`,
 's304f38944119e310': `verbonden`,
@@ -31,8 +30,10 @@
 'sd03689eb8e80de32': `Wilt u de toepassing sluiten?`,
 'sdcc209984f6a313c': `Beschrijving tekst`,
 'se588b8a657c5bff2': `Codeer met EchidnaScratch`,
+'seaa633a8831ad8cf': `Let op! Je hebt geen Echidna-bord aangesloten op de USB-poort, of de poort is bezet. Je kunt echter LearningML en Scratch blijven gebruiken. Om een bord te gebruiken, moet je het aansluiten en selecteren in de bordkiezer.`,
 'sf3f7a37269eb20aa': `verbinding verbroken`,
 'sf5240d43576c4794': `Let op! Het bord is losgekoppeld. Je kunt LearningML en Scratch blijven gebruiken, maar de Echidna-blokken zullen niet werken. Om het bord opnieuw te gebruiken, moet je het opnieuw aansluiten en selecteren in de bordenkiezer.`,
 'sfb149537c1cb624a': `Samenvattende tekst`,
+'s431ab01e3ccd9bf1': `Select a port`,
     };
   

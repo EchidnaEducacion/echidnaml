@@ -11,7 +11,6 @@
     export const templates = {
       's08565cf8a3e3ee3a': `ez da aurkitu`,
 's0b858f421b8a2f85': `Ongietorri EchidnaML-ra`,
-'s0f27333712e89f45': `Arreta! Ez duzu Echidna plaka USB portura konektatu. Hala ere, LearningML eta Scratch erabiltzen jarraitu dezakezu. Plaka bat erabiltzeko, konektatu eta plakaren hautatzailean aukeratu behar duzu.`,
 's122c4e6c8ff0ed45': `Irten`,
 's1353a168f7aee389': `bilatzen ...`,
 's304f38944119e310': `konektatuta`,
@@ -31,8 +30,10 @@
 'sd03689eb8e80de32': `Aplikazioa itxi nahi duzu?`,
 'sdcc209984f6a313c': `Deskribapen testua`,
 'se588b8a657c5bff2': `Kodeatu EchidnaScratch-ekin`,
+'seaa633a8831ad8cf': `Kontuz! Ez duzu Echidna plakarik konektatu USB atakara, edo ataka okupatuta dago. Hala ere, LearningML eta Scratch erabiltzen jarrai dezakezu. Plaka bat erabiltzeko, konektatu eta hautatu behar duzu plaken hautatzailean.`,
 'sf3f7a37269eb20aa': `deskonektatuta`,
 'sf5240d43576c4794': `Arreta! Plaka deskonektatu egin da. LearningML eta Scratch erabiltzen jarraitu dezakezu, baina Echidna blokeak ez dira ibiliko. Plaka berriro erabiltzeko, berriro konektatu eta plakaren hautatzailean aukeratu behar duzu.`,
 'sfb149537c1cb624a': `Laburpen testua`,
+'s431ab01e3ccd9bf1': `Select a port`,
     };
   

@@ -195,7 +195,7 @@ export class EchidnaMLGUI extends LitElement {
         name="echidnaNotFound"
         visible=${this.echidnaNotFoundVisible}
         summary="${msg('Attention!')}",
-        description="${msg('Attention! You haven\'t connected an Echidna board to the USB port. However, you can continue to use LearningML and Scratch. To use a board you must connect it and choose it in the board selector.')}"
+        description="${msg('Attention! You haven\'t connected an Echidna board to the USB port, or it is currently in use. However, you can continue to use LearningML and Scratch. To use a board you must connect it and choose it in the board selector.')}"
     >
     </echidnaml-modal-message>
 
@@ -264,7 +264,7 @@ export class EchidnaMLGUI extends LitElement {
         name="echidnaNotFound"
         visible=${this.echidnaNotFoundVisible}
         summary="${msg('Attention!')}",
-        description="${msg('Attention! You haven\'t connected an Echidna board to the USB port. However, you can continue to use LearningML and Scratch. To use a board you must connect it and choose it in the board selector.')}"
+        description="${msg('Attention! You haven\'t connected an Echidna board to the USB port, or it is currently in use. However, you can continue to use LearningML and Scratch. To use a board you must connect it and choose it in the board selector.')}"
     >
     </echidnaml-modal-message>
 
