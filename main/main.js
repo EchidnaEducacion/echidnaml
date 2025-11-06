@@ -133,7 +133,7 @@ function registerBoardEvents(board) {
 
   board.eventEmitter.on('serialport-error', () => {
     console.log('Serialport error');
-    sendToRenderer('echidnalink-status', -1);
+    sendToRenderer('echidnalink-status', 0);
     new Notification({
       title: 'Attention',
       body:
