@@ -53,7 +53,7 @@ export class EchidnaMLGUI extends LitElement {
 
     connectedCallback() {
         super.connectedCallback();
-        
+
         setLocale('es');
 
         // Se toma la medida de la pantalla solo cuando el DOM está completamente cargado
@@ -96,25 +96,34 @@ export class EchidnaMLGUI extends LitElement {
         });
 
         window.electron.receive('echidnalink-status', (value) => {
+            /**
+             * interpretación de los estados recibidos:
+             * -2 -> Se está en proceso de buscar la placa 
+             * -1 -> había una placa conectada y ha sido desconectada
+             *  0  -> No se encuentra una placa, puede que no haya o que la esté usando otra aplicación
+             *  1 -> Se ha encontrado una placa
+             */
             console.log("status received");
             this.echidnaStatus = value;
             if (value == -1) {
                 this.echidnaHasBeenDisconnectedModalVisible = 1;
                 this.activePort = '';
+                this.searchingBoard = false;
                 window.localStorage.setItem('activePort', '');
             } else if (value == 0) {
                 this.echidnaNotFoundVisible = 1;
                 this.searchingBoard = false;
                 this.activePort = '';
+                this.connectingEchidna = false;
                 window.localStorage.setItem('activePort', '');
             } else if (value == -2) {
                 this.searchingBoard = true;
-            } else if (value == 1){
+            } else if (value == 1) {
                 this.searchingBoard = false;
                 this.connectingEchidna = false;
             }
 
-                this.notificationEchidnaConnectingVisible = 0;
+            this.notificationEchidnaConnectingVisible = 0;
         });
 
         window.electron.receive('echidnalink-active-port', (port) => {
@@ -126,7 +135,7 @@ export class EchidnaMLGUI extends LitElement {
 
         window.electron.receive('echidna-board-type', (value) => {
             console.log(`Echidna board type ${value}`)
-            this.echidnaBoardType = value;            
+            this.echidnaBoardType = value;
             this.requestUpdate();
         });
 
@@ -242,7 +251,7 @@ export class EchidnaMLGUI extends LitElement {
                 //html`<echidnaml-crt-wave></echidnaml-crt-wave>`
                 //html`<echidnaml-crt-hypno></echidnaml-crt-hypno>`
                 html`<echidnaml-crt-lissajous></echidnaml-crt-lissajous>`
-                //html`<echidnaml-crt-echidnamola></echidnaml-crt-echidnamola>`
+            //html`<echidnaml-crt-echidnamola></echidnaml-crt-echidnamola>`
             }
         
         <iframe title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor/?locale=${this.locale}"
