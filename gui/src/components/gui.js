@@ -29,7 +29,9 @@ export class EchidnaMLGUI extends LitElement {
         searchingBoard: { type: Boolean },
         locale: { type: String },
         activePort: { type: String },
-        connectingEchidna: { type: Boolean }
+        connectingEchidna: { type: Boolean },
+        changePortModalVisible: { type: Boolean },
+        pendingPort: { type: String }
     }
 
     constructor() {
@@ -48,6 +50,8 @@ export class EchidnaMLGUI extends LitElement {
             ? window.localStorage.getItem('activePort') || ''
             : '';
         this.connectingEchidna = false;
+        this.changePortModalVisible = false;
+        this.pendingPort = '';
         updateWhenLocaleChanges(this);
     }
 
@@ -89,6 +93,14 @@ export class EchidnaMLGUI extends LitElement {
         this.addEventListener("locale-changed", event => {
             this.locale = event.detail;
             this.requestUpdate();
+        });
+
+        this.addEventListener('port-change-requested', event => {
+            if (!event.detail || !event.detail.port) {
+                return;
+            }
+            this.pendingPort = event.detail.port;
+            this.changePortModalVisible = true;
         });
 
         this.addEventListener('connectingEchidna', () => {
@@ -141,6 +153,49 @@ export class EchidnaMLGUI extends LitElement {
 
     }
 
+    cancelPortChange() {
+        this.changePortModalVisible = false;
+        this.pendingPort = '';
+    }
+
+    confirmPortChange() {
+        if (!this.pendingPort) {
+            this.changePortModalVisible = false;
+            this.pendingPort = '';
+            return;
+        }
+        this.connectingEchidna = true;
+        this.notificationEchidnaConnectingVisible = 1;
+        window.electron.send('change-port', this.pendingPort);
+        this.changePortModalVisible = false;
+        this.pendingPort = '';
+    }
+
+    renderChangePortModal() {
+        return html`
+<div class="${classMap({ "modal": true, "is-active": this.changePortModalVisible })}">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">${msg('Vas a cambiar de placa')}</p>
+            <button class="delete" aria-label="close" @click=${this.cancelPortChange}></button>
+        </header>
+        <section class="modal-card-body">
+            ${msg('Conectar otra placa cerrará Scratch y perderás el programa que tengas abierto. Guarda el proyecto antes de continuar.')}
+        </section>
+        <footer class="modal-card-foot is-justify-content-flex-end">
+            <button class="button is-danger" @click=${this.confirmPortChange}>
+                ${msg('adelante, conecta la placa')}
+            </button>
+            <button class="button" @click=${this.cancelPortChange}>
+                ${msg('cancelar')}
+            </button>
+        </footer>
+    </div>
+</div>
+        `
+    }
+
     homeTemplate() {
         return html`        
 <div class="container is-fluid">
@@ -190,6 +245,8 @@ export class EchidnaMLGUI extends LitElement {
         </div>
         <echidnaml-footer></echidnaml-footer>
     </div>
+
+    ${this.renderChangePortModal()}
 
     <echidnaml-modal-message
         name="echidnaNotFound"
@@ -259,6 +316,8 @@ export class EchidnaMLGUI extends LitElement {
             class="${classMap({ "hidden-iframe": this.scratchVisible })}">
         </iframe>
     </div>
+
+    ${this.renderChangePortModal()}
 
     <echidnaml-modal-message
         name="echidnaNotFound"
