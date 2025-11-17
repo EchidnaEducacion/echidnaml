@@ -385,20 +385,28 @@ class EchidnaBoard {
      * @param {object} data - Datos que contienen el pin y el ángulo del servo.
      */
     servo(data) {
+        console.log(data);
         if (!this.board.isReady) return;
 
         // No sé lo que pasa, pero en el momento en que se crean los
         // servos, el pin 9 PWM (rgb rojo) deja de funcionar.
         // Así que en el momento en que se use el servo, el pin 9 se jode
         let pin = data['pin'];
-        if (pin != 'd4' && pin != 'd7' && pin != 'd8') {
+        if (pin != 'a2' && pin != 'd4' && pin != 'd7' && pin != 'd8') {
             console.log("pin no válido para servo")
             return;
         }
 
-        this.board.servoConfig(DIGITAL_PINS[pin], 0, 180);
-        let angle = data["angle"];
-        this.board.servoWrite(DIGITAL_PINS[pin], angle);
+        let angle = data["angle"];      
+        if(this.isI2C && pin == 'a2'){
+            this.board.pinMode(16, this.board.MODES.SERVO);                   
+        }
+
+        let servoPin = (this.isI2C && pin == 'a2')? 16 : DIGITAL_PINS[pin];
+
+        this.board.servoConfig(servoPin, 0, 180);
+        this.board.servoWrite(servoPin, angle);
+
     }
 
     /**
@@ -410,7 +418,7 @@ class EchidnaBoard {
 
 
         let pin = data['pin'];
-        if (pin != 'd4' && pin != 'd7' && pin != 'd8') {
+        if (pin != 'a2' && pin != 'd4' && pin != 'd7' && pin != 'd8') {
             console.log("pin no válido para servo")
             return;
         }
