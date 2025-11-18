@@ -4,6 +4,46 @@ Todas las modificaciones importantes de este proyecto se documentarán en este a
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.5.0-alpha1] - 2025-11-18
+
+- acción para copiar los instalables en repo público (5c2e3a8) — Juan David Rodríguez García, 2025-11-18
+- internacionalización de los mensajes de las ventanas modales de cambio de puerto y cambio de lenguaje (cc55a83) — Juan David Rodríguez García, 2025-11-18
+- se añade ventana modal para que en el cambio de lenguaje no se pierda el programa de scratchç (5afd4d6) — Juan David Rodríguez García, 2025-11-18
+- se añade A2 al servo en I2C y se modifican y refactorizan las funciones que controlan al servo y al servo continuo (aa5bfe7) — Juan David Rodríguez García, 2025-11-18
+- se añade el pin a2 al servo de i2c (d9f2009) — Juan David Rodríguez García, 2025-11-17
+- Añadida ventana modal de confirmación para el cambio de puerto (dab7dc5) — Juan David Rodríguez García, 2025-11-14
+- creación de release cuando se etiqueta (c6458c7) — Juan David Rodríguez García, 2025-11-11
+- se guardan como artefacto en github solo los paquetes deb, msi y dmg (c8b9203) — Juan David Rodríguez García, 2025-11-11
+- construcción automática de los instalables (c97c1fc) — Juan David Rodríguez García, 2025-11-10
+
+## [1.4.6] - 2025-11-06
+
+- detección de cuando el puerto está ocupado (25177e4) — Juan David Rodríguez García, 2025-11-06
+- cambio traducción (f572f70) — Juan David Rodríguez García, 2025-11-06
+- se tiene en cuenta que el puerto esté ocupado 2 (82a22a4) — Juan David Rodríguez García, 2025-11-06
+- se tiene en cuenta que el puerto esté ocupado (cbb4893) — Juan David Rodríguez García, 2025-11-06
+
+## [v1.4.5] - 2025-11-05
+
+- bloque servo continuo (21be0b7) — Juan David Rodríguez García, 2025-11-05
+
+## [v1.4.4] - 2025-11-05
+
+- cambio gato por echidna (b7c43c4) — Juan David Rodríguez García, 2025-11-05
+
+## [v1.4.3] - 2025-11-04
+
+- cambio texto botón MKMK (6c025ae) — Juan David Rodríguez García, 2025-11-04
+
+## [v1.4.2] - 2025-11-04
+
+- reorganización de los bloques según https://gitlab.com/lml-corp/echidna/echidnaml/-/issues/60 (fb74597) — Juan David Rodríguez García, 2025-11-04
+
+## [1.4.1] - 2025-11-03
+
+- feat(gui): ubicar selector de puertos junto al estado (330338d) — Juan David Rodríguez García, 2025-11-03
+- Reemplaza comandos `npm` por `yarn` en documentación y script de build: (4d0ef6a) — Juanda Rodríguez, 2025-10-20
+
 ## [1.4.0] - 2025-10-20
 ### Actualizaciones de librerías
 
