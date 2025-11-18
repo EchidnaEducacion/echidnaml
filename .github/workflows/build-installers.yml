@@ -97,7 +97,7 @@ jobs:
 
       - name: Mirror assets to public releases repository
         env:
-          GH_TOKEN: ${{ secrets.PUBLIC_RELEASES_TOKEN }}
+          GH_TOKEN: ${{ secrets.PACKAGE_TOKEN }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
