@@ -94,3 +94,15 @@ jobs:
           files: release/*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Mirror assets to public releases repository
+        env:
+          GH_TOKEN: ${{ secrets.PUBLIC_RELEASES_TOKEN }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          REPO="EchidnaEducacion/echidnaml-releases"
+          if ! gh release view "$RELEASE_TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --repo "$REPO" --notes "Mirrored release for $RELEASE_TAG" --title "$RELEASE_TAG"
+          fi
+          gh release upload "$RELEASE_TAG" release/* --repo "$REPO" --clobber
