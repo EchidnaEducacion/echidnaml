@@ -1,5 +1,5 @@
 import { LitElement, html } from 'lit';
-import { getLocale, setLocaleFromUrl } from './localization.js';
+import { getLocale } from './localization.js';
 import { allLocales } from '../generated/locale-codes.js';
 import { updateWhenLocaleChanges } from '@lit/localize';
 
@@ -26,12 +26,7 @@ export class LanguageMenu extends LitElement {
   localeChanged(event) {
     const newLocale = event.target.getAttribute('locale');
     if (newLocale !== getLocale()) {
-        const url = new URL(window.location.href);
-        url.searchParams.set('locale', newLocale);
-        window.history.pushState(null, '', url.toString());
-        setLocaleFromUrl();
-
-        this.dispatchEvent(new CustomEvent('locale-changed', {
+        this.dispatchEvent(new CustomEvent('locale-change-requested', {
           bubbles: true,
           detail: newLocale
       }));

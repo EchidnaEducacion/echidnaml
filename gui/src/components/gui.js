@@ -1,6 +1,6 @@
 import { LitElement, html } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
-import { setLocale } from './localization';
+import { setLocale, setLocaleFromUrl } from './localization';
 import pjson from '../../../package.json';
 import "./buttons";
 import "./footer";
@@ -31,7 +31,9 @@ export class EchidnaMLGUI extends LitElement {
         activePort: { type: String },
         connectingEchidna: { type: Boolean },
         changePortModalVisible: { type: Boolean },
-        pendingPort: { type: String }
+        pendingPort: { type: String },
+        changeLocaleModalVisible: { type: Boolean },
+        pendingLocale: { type: String }
     }
 
     constructor() {
@@ -52,6 +54,8 @@ export class EchidnaMLGUI extends LitElement {
         this.connectingEchidna = false;
         this.changePortModalVisible = false;
         this.pendingPort = '';
+        this.changeLocaleModalVisible = false;
+        this.pendingLocale = '';
         updateWhenLocaleChanges(this);
     }
 
@@ -101,6 +105,14 @@ export class EchidnaMLGUI extends LitElement {
             }
             this.pendingPort = event.detail.port;
             this.changePortModalVisible = true;
+        });
+
+        this.addEventListener('locale-change-requested', event => {
+            if (!event.detail) {
+                return;
+            }
+            this.pendingLocale = event.detail;
+            this.changeLocaleModalVisible = true;
         });
 
         this.addEventListener('connectingEchidna', () => {
@@ -171,6 +183,28 @@ export class EchidnaMLGUI extends LitElement {
         this.pendingPort = '';
     }
 
+    cancelLocaleChange() {
+        this.changeLocaleModalVisible = false;
+        this.pendingLocale = '';
+    }
+
+    confirmLocaleChange() {
+        if (!this.pendingLocale) {
+            this.changeLocaleModalVisible = false;
+            this.pendingLocale = '';
+            return;
+        }
+        const url = new URL(window.location.href);
+        url.searchParams.set('locale', this.pendingLocale);
+        window.history.pushState(null, '', url.toString());
+        setLocaleFromUrl();
+        this.dispatchEvent(new CustomEvent('locale-changed', {
+            detail: this.pendingLocale
+        }));
+        this.changeLocaleModalVisible = false;
+        this.pendingLocale = '';
+    }
+
     renderChangePortModal() {
         return html`
 <div class="${classMap({ "modal": true, "is-active": this.changePortModalVisible })}">
@@ -188,6 +222,31 @@ export class EchidnaMLGUI extends LitElement {
                 ${msg('adelante, conecta la placa')}
             </button>
             <button class="button" @click=${this.cancelPortChange}>
+                ${msg('cancelar')}
+            </button>
+        </footer>
+    </div>
+</div>
+        `
+    }
+
+    renderChangeLocaleModal() {
+        return html`
+<div class="${classMap({ "modal": true, "is-active": this.changeLocaleModalVisible })}">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">${msg('Vas a cambiar de idioma')}</p>
+            <button class="delete" aria-label="close" @click=${this.cancelLocaleChange}></button>
+        </header>
+        <section class="modal-card-body">
+            ${msg('Cambiar de idioma cerrará Scratch y perderás el programa que tengas abierto. Guarda el proyecto antes de continuar.')}
+        </section>
+        <footer class="modal-card-foot is-justify-content-flex-end">
+            <button class="button is-danger" @click=${this.confirmLocaleChange}>
+                ${msg('adelante, cambia el idioma')}
+            </button>
+            <button class="button" @click=${this.cancelLocaleChange}>
                 ${msg('cancelar')}
             </button>
         </footer>
@@ -247,6 +306,7 @@ export class EchidnaMLGUI extends LitElement {
     </div>
 
     ${this.renderChangePortModal()}
+    ${this.renderChangeLocaleModal()}
 
     <echidnaml-modal-message
         name="echidnaNotFound"
@@ -318,6 +378,7 @@ export class EchidnaMLGUI extends LitElement {
     </div>
 
     ${this.renderChangePortModal()}
+    ${this.renderChangeLocaleModal()}
 
     <echidnaml-modal-message
         name="echidnaNotFound"
