@@ -211,18 +211,18 @@ export class EchidnaMLGUI extends LitElement {
     <div class="modal-background"></div>
     <div class="modal-card">
         <header class="modal-card-head">
-            <p class="modal-card-title">${msg('Vas a cambiar de placa')}</p>
+            <p class="modal-card-title">${msg('You are about to change boards')}</p>
             <button class="delete" aria-label="close" @click=${this.cancelPortChange}></button>
         </header>
         <section class="modal-card-body">
-            ${msg('Conectar otra placa cerrará Scratch y perderás el programa que tengas abierto. Guarda el proyecto antes de continuar.')}
+            ${msg('Connecting another board will close Scratch and you will lose the program you currently have open. Save the project before continuing.')}
         </section>
         <footer class="modal-card-foot is-justify-content-flex-end">
             <button class="button is-danger" @click=${this.confirmPortChange}>
-                ${msg('adelante, conecta la placa')}
+                ${msg('Go ahead, connect the board')}
             </button>
             <button class="button" @click=${this.cancelPortChange}>
-                ${msg('cancelar')}
+                ${msg('cancel')}
             </button>
         </footer>
     </div>
@@ -236,18 +236,18 @@ export class EchidnaMLGUI extends LitElement {
     <div class="modal-background"></div>
     <div class="modal-card">
         <header class="modal-card-head">
-            <p class="modal-card-title">${msg('Vas a cambiar de idioma')}</p>
+            <p class="modal-card-title">${msg('You are about to change the language')}</p>
             <button class="delete" aria-label="close" @click=${this.cancelLocaleChange}></button>
         </header>
         <section class="modal-card-body">
-            ${msg('Cambiar de idioma cerrará Scratch y perderás el programa que tengas abierto. Guarda el proyecto antes de continuar.')}
+            ${msg('Changing the language will close Scratch and you will lose the program you currently have open. Save the project before continuing.')}
         </section>
         <footer class="modal-card-foot is-justify-content-flex-end">
             <button class="button is-danger" @click=${this.confirmLocaleChange}>
-                ${msg('adelante, cambia el idioma')}
+                ${msg('Go ahead, change the language')}
             </button>
             <button class="button" @click=${this.cancelLocaleChange}>
-                ${msg('cancelar')}
+                ${msg('cancel')}
             </button>
         </footer>
     </div>

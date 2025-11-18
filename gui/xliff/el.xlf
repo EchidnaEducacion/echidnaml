@@ -105,6 +105,35 @@
 </trans-unit>
 <trans-unit id="s431ab01e3ccd9bf1">
   <source>Select a port</source>
+  <target>Επίλεξε μια θύρα</target>
+</trans-unit>
+<trans-unit id="s9dd755789adee431">
+  <source>You are about to change boards</source>
+  <target>Ετοιμάζεσαι να αλλάξεις πλακέτα</target>
+</trans-unit>
+<trans-unit id="s24a3b6256db9b7e7">
+  <source>Connecting another board will close Scratch and you will lose the program you currently have open. Save the project before continuing.</source>
+  <target>Η σύνδεση μιας άλλης πλακέτας θα κλείσει το Scratch και θα χάσεις το πρόγραμμα που έχεις ανοιχτό. Αποθήκευσε το έργο πριν συνεχίσεις.</target>
+</trans-unit>
+<trans-unit id="se4ba46ad6d88ac4b">
+  <source>Go ahead, connect the board</source>
+  <target>Συνέχισε, σύνδεσε την πλακέτα</target>
+</trans-unit>
+<trans-unit id="s47e83eaa4b387e3b">
+  <source>cancel</source>
+  <target>ακύρωση</target>
+</trans-unit>
+<trans-unit id="sa0bf2f0a97828bbf">
+  <source>You are about to change the language</source>
+  <target>Ετοιμάζεσαι να αλλάξεις γλώσσα</target>
+</trans-unit>
+<trans-unit id="s53c33ba958d9c41e">
+  <source>Changing the language will close Scratch and you will lose the program you currently have open. Save the project before continuing.</source>
+  <target>Η αλλαγή γλώσσας θα κλείσει το Scratch και θα χάσεις το πρόγραμμα που έχεις ανοιχτό. Αποθήκευσε το έργο πριν συνεχίσεις.</target>
+</trans-unit>
+<trans-unit id="s93ff5e15095a6371">
+  <source>Go ahead, change the language</source>
+  <target>Συνέχισε, άλλαξε τη γλώσσα</target>
 </trans-unit>
 
 </body>

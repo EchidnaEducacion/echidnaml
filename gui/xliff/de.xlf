@@ -104,6 +104,35 @@
 </trans-unit>
 <trans-unit id="s431ab01e3ccd9bf1">
   <source>Select a port</source>
+  <target>Wähle einen Port</target>
+</trans-unit>
+<trans-unit id="s9dd755789adee431">
+  <source>You are about to change boards</source>
+  <target>Du bist dabei, das Board zu wechseln</target>
+</trans-unit>
+<trans-unit id="s24a3b6256db9b7e7">
+  <source>Connecting another board will close Scratch and you will lose the program you currently have open. Save the project before continuing.</source>
+  <target>Wenn du ein anderes Board verbindest, wird Scratch geschlossen und das aktuell geöffnete Programm geht verloren. Speichere dein Projekt, bevor du fortfährst.</target>
+</trans-unit>
+<trans-unit id="se4ba46ad6d88ac4b">
+  <source>Go ahead, connect the board</source>
+  <target>Mach weiter, verbinde das Board</target>
+</trans-unit>
+<trans-unit id="s47e83eaa4b387e3b">
+  <source>cancel</source>
+  <target>abbrechen</target>
+</trans-unit>
+<trans-unit id="sa0bf2f0a97828bbf">
+  <source>You are about to change the language</source>
+  <target>Du bist dabei, die Sprache zu ändern</target>
+</trans-unit>
+<trans-unit id="s53c33ba958d9c41e">
+  <source>Changing the language will close Scratch and you will lose the program you currently have open. Save the project before continuing.</source>
+  <target>Das Ändern der Sprache schließt Scratch und das aktuell geöffnete Programm geht verloren. Speichere dein Projekt, bevor du fortfährst.</target>
+</trans-unit>
+<trans-unit id="s93ff5e15095a6371">
+  <source>Go ahead, change the language</source>
+  <target>Mach weiter, ändere die Sprache</target>
 </trans-unit>
 
 </body>
