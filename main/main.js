@@ -24,7 +24,7 @@ const { startWebServer } = require('./startWebServer');
  *  Constantes de configuración
  *  ========================= */
 const PORT = 12653;
-const OPEN_DEV_TOOLS = false;
+const OPEN_DEV_TOOLS = true;
 const PORT_SCAN_MS = 3000; // frecuencia de refresco de puertos
 const IS_MAC = process.platform === 'darwin';
 
