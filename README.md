@@ -69,7 +69,11 @@ En OS X:
 
 El repositorio ya viene con una versión compilada de lml-editor y lml-scratch. Pero si fuese necesario se pueden reconstruir de la siguiente manera:
 
-Usar node v14.21.3
+- Construir con node v20.11.10 y definir la variable de entorno:
+
+```
+export NODE_OPTIONS=--openssl-legacy-provider
+```
 
 ```
 # cd lml-services

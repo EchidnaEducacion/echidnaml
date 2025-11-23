@@ -14,7 +14,7 @@ cd build-lml
 # LearningML editor build
 #########################
 
-git clone git@gitlab.com:lml-corp/echidna/echidna-lml-editor.git
+git clone git@github.com:EchidnaEducacion/echidna-lml-editor.git
 cd echidna-lml-editor
 git checkout $VERSION_EDITOR
 npm install
