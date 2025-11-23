@@ -39,6 +39,13 @@ Y para ejecutar la aplicación:
 # yarn start
 ```
 
+Para abrir automáticamente las DevTools de Electron al arrancar, establece la variable de entorno antes de ejecutar:
+
+```bash
+OPEN_DEV_TOOLS=1 yarn start
+```
+Usa `OPEN_DEV_TOOLS=1|true|yes` para activarlo, cualquier otro valor lo desactiva.
+
 ## Permisos de dialout en linux
 
 Para que el software pueda acceder al puerto USB en linux, es necesario que el usuario que lo usa pertenezca al grupo `dialout`
