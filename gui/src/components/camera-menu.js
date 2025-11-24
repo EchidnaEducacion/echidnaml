@@ -5,13 +5,17 @@ export class CameraMenu extends LitElement {
 
     static properties = {
         cameras: { type: Array },
-        loading: { type: Boolean }
+        loading: { type: Boolean },
+        selectedDeviceId: { type: String }
     }
 
     constructor() {
         super();
         this.cameras = [];
         this.loading = false;
+        this.selectedDeviceId = (typeof window !== 'undefined' && window.localStorage)
+            ? window.localStorage.getItem('selectedCameraId') || ''
+            : '';
         this._deviceChangeHandler = null;
         this._requestedPermission = false;
         updateWhenLocaleChanges(this);
@@ -63,12 +67,20 @@ export class CameraMenu extends LitElement {
                     deviceId: device.deviceId,
                     label: device.label || `${msg('Camera')} ${index + 1}`
                 }));
+
+            const hasCurrentSelection = this.selectedDeviceId &&
+                this.cameras.some(cam => cam.deviceId === this.selectedDeviceId);
+
+            if (!hasCurrentSelection && this.cameras.length > 0) {
+                this.selectCamera(this.cameras[0]);
+            }
         } finally {
             this.loading = false;
         }
     }
 
     selectCamera(camera) {
+        this.selectedDeviceId = camera?.deviceId || '';
         const event = new CustomEvent('camera-selected', {
             bubbles: true,
             composed: true,
@@ -96,7 +108,9 @@ export class CameraMenu extends LitElement {
             : this.cameras.length === 0
                 ? html`<div class="navbar-item">${msg('No cameras found')}</div>`
                 : this.cameras.map(
-                    (camera) => html`<a @click=${() => this.selectCamera(camera)} class="navbar-item">
+                    (camera) => html`<a
+              @click=${() => this.selectCamera(camera)}
+              class="navbar-item ${camera.deviceId === this.selectedDeviceId ? 'is-active' : ''}">
               ${camera.label}
               </a>`
                 )

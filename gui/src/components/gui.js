@@ -65,6 +65,9 @@ export class EchidnaMLGUI extends LitElement {
         this.selectedCameraLabel = (typeof window !== 'undefined' && window.localStorage)
             ? window.localStorage.getItem('selectedCameraLabel') || ''
             : '';
+        this.scratchIframeReady = false;
+        this.editorIframeReady = false;
+        this.handleIframeLoad = this.handleIframeLoad.bind(this);
         updateWhenLocaleChanges(this);
     }
 
@@ -248,8 +251,11 @@ export class EchidnaMLGUI extends LitElement {
         };
 
         ['iScratch', 'iEditor'].forEach(id => {
+            console.log("antes de is ready");
             const frame = this.querySelector(`#${id}`);
-            if (frame?.contentWindow) {
+            const isReady = id === 'iScratch' ? this.scratchIframeReady : this.editorIframeReady;
+            if (isReady && frame?.contentWindow) {
+                console.log("is ready");
                 frame.contentWindow.postMessage(message, '*');
             }
         });
@@ -414,7 +420,8 @@ export class EchidnaMLGUI extends LitElement {
                 html`
             <iframe title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch/?locale=${this.locale}&echidnaboardtype=${this.echidnaBoardType}"
                 style="width:100%; height:100%; border: none; float: left;"
-                class="${classMap({ "hidden-iframe": !this.scratchVisible })}">
+                class="${classMap({ "hidden-iframe": !this.scratchVisible })}"
+                @load=${this.handleIframeLoad}>
             </iframe>
             `
                 :
@@ -428,7 +435,8 @@ export class EchidnaMLGUI extends LitElement {
         
         <iframe title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor/?locale=${this.locale}"
             style="width:100%; height:100%; border: none; float: left;"
-            class="${classMap({ "hidden-iframe": this.scratchVisible })}">
+            class="${classMap({ "hidden-iframe": this.scratchVisible })}"
+            @load=${this.handleIframeLoad}>
         </iframe>
     </div>
 
@@ -462,6 +470,18 @@ export class EchidnaMLGUI extends LitElement {
             changedProperties.has('selectedCameraLabel')) {
             this.propagateCameraSelection();
         }
+    }
+
+    handleIframeLoad(event) {
+        const iframeId = event?.target?.id;
+        if (iframeId === 'iScratch') {
+            this.scratchIframeReady = true;
+        } else if (iframeId === 'iEditor') {
+            this.editorIframeReady = true;
+        }
+
+        // Reenvía la selección de cámara cuando el iframe termina de cargar.
+        this.propagateCameraSelection();
     }
 
     render() {
