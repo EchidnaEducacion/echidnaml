@@ -36,7 +36,8 @@ export class EchidnaMLGUI extends LitElement {
         changeLocaleModalVisible: { type: Boolean },
         pendingLocale: { type: String },
         selectedCameraId: { type: String },
-        selectedCameraLabel: { type: String }
+        selectedCameraLabel: { type: String },
+        shouldShowCameraSelector: { type: Boolean }
     }
 
     constructor() {
@@ -65,6 +66,7 @@ export class EchidnaMLGUI extends LitElement {
         this.selectedCameraLabel = (typeof window !== 'undefined' && window.localStorage)
             ? window.localStorage.getItem('selectedCameraLabel') || ''
             : '';
+        this.shouldShowCameraSelector = false;
         this.scratchIframeReady = false;
         this.editorIframeReady = false;
         this.handleIframeLoad = this.handleIframeLoad.bind(this);
@@ -124,6 +126,12 @@ export class EchidnaMLGUI extends LitElement {
                 return;
             }
             this.applyCameraSelection(event.detail);
+        });
+
+        this.addEventListener('camera-selector-visibility-changed', event => {
+            if (event.detail && event.detail.shouldShow !== undefined) {
+                this.shouldShowCameraSelector = event.detail.shouldShow;
+            }
         });
 
         this.addEventListener('locale-change-requested', event => {
@@ -402,11 +410,13 @@ export class EchidnaMLGUI extends LitElement {
                             ${this.activePort || msg('Select a port')}<ports-menu></ports-menu>
                         </button>
                     </p>
+                    ${this.shouldShowCameraSelector ? html`
                     <p class="control">
                         <button class="button is-rounded">
                             ${this.selectedCameraLabel || msg('Select a camera')}<camera-menu></camera-menu>
                         </button>
                     </p>
+                    ` : html`<camera-menu style="display: none;"></camera-menu>`}
                 </div>
             </div>
             <div class="column">

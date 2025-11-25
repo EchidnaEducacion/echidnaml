@@ -6,7 +6,8 @@ export class CameraMenu extends LitElement {
     static properties = {
         cameras: { type: Array },
         loading: { type: Boolean },
-        selectedDeviceId: { type: String }
+        selectedDeviceId: { type: String },
+        shouldShowSelector: { type: Boolean }
     }
 
     constructor() {
@@ -16,6 +17,7 @@ export class CameraMenu extends LitElement {
         this.selectedDeviceId = (typeof window !== 'undefined' && window.localStorage)
             ? window.localStorage.getItem('selectedCameraId') || ''
             : '';
+        this.shouldShowSelector = false;
         this._deviceChangeHandler = null;
         this._requestedPermission = false;
         updateWhenLocaleChanges(this);
@@ -74,6 +76,17 @@ export class CameraMenu extends LitElement {
             if (!hasCurrentSelection && this.cameras.length > 0) {
                 this.selectCamera(this.cameras[0]);
             }
+
+            // Only show selector when there are 2 or more cameras
+            const newShouldShow = this.cameras.length >= 2;
+            if (this.shouldShowSelector !== newShouldShow) {
+                this.shouldShowSelector = newShouldShow;
+                this.dispatchEvent(new CustomEvent('camera-selector-visibility-changed', {
+                    bubbles: true,
+                    composed: true,
+                    detail: { shouldShow: this.shouldShowSelector }
+                }));
+            }
         } finally {
             this.loading = false;
         }
@@ -91,7 +104,12 @@ export class CameraMenu extends LitElement {
 
     render() {
         if (!navigator.mediaDevices?.enumerateDevices) {
-            return html`<span class="navbar-item">${msg('Camera selection not supported')}</span>`;
+            return html``;
+        }
+
+        // Only show the dropdown when there are 2 or more cameras
+        if (!this.loading && this.cameras.length < 2) {
+            return html``;
         }
 
         return html`
@@ -105,9 +123,7 @@ export class CameraMenu extends LitElement {
     <div class="navbar-dropdown">
         ${this.loading
             ? html`<div class="navbar-item">${msg('Loading cameras...')}</div>`
-            : this.cameras.length === 0
-                ? html`<div class="navbar-item">${msg('No cameras found')}</div>`
-                : this.cameras.map(
+            : this.cameras.map(
                     (camera) => html`<a
               @click=${() => this.selectCamera(camera)}
               class="navbar-item ${camera.deviceId === this.selectedDeviceId ? 'is-active' : ''}">
