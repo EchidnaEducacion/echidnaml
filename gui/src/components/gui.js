@@ -16,6 +16,7 @@ import "./crt/crt-hypno";
 import "./crt/crt-lissajous";
 import "./crt/crt-echidnamola";
 import { classMap } from 'lit/directives/class-map.js';
+import "./camera-menu";
 
 export class EchidnaMLGUI extends LitElement {
 
@@ -33,7 +34,9 @@ export class EchidnaMLGUI extends LitElement {
         changePortModalVisible: { type: Boolean },
         pendingPort: { type: String },
         changeLocaleModalVisible: { type: Boolean },
-        pendingLocale: { type: String }
+        pendingLocale: { type: String },
+        selectedCameraId: { type: String },
+        selectedCameraLabel: { type: String }
     }
 
     constructor() {
@@ -56,6 +59,15 @@ export class EchidnaMLGUI extends LitElement {
         this.pendingPort = '';
         this.changeLocaleModalVisible = false;
         this.pendingLocale = '';
+        this.selectedCameraId = (typeof window !== 'undefined' && window.localStorage)
+            ? window.localStorage.getItem('selectedCameraId') || ''
+            : '';
+        this.selectedCameraLabel = (typeof window !== 'undefined' && window.localStorage)
+            ? window.localStorage.getItem('selectedCameraLabel') || ''
+            : '';
+        this.scratchIframeReady = false;
+        this.editorIframeReady = false;
+        this.handleIframeLoad = this.handleIframeLoad.bind(this);
         updateWhenLocaleChanges(this);
     }
 
@@ -105,6 +117,13 @@ export class EchidnaMLGUI extends LitElement {
             }
             this.pendingPort = event.detail.port;
             this.changePortModalVisible = true;
+        });
+
+        this.addEventListener('camera-selected', event => {
+            if (!event.detail) {
+                return;
+            }
+            this.applyCameraSelection(event.detail);
         });
 
         this.addEventListener('locale-change-requested', event => {
@@ -203,6 +222,43 @@ export class EchidnaMLGUI extends LitElement {
         }));
         this.changeLocaleModalVisible = false;
         this.pendingLocale = '';
+    }
+
+    applyCameraSelection(camera) {
+        const deviceId = camera?.deviceId || '';
+        const label = camera?.label || '';
+        this.selectedCameraId = deviceId;
+        this.selectedCameraLabel = label;
+
+        if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem('selectedCameraId', deviceId);
+            window.localStorage.setItem('selectedCameraLabel', label);
+        }
+
+        if (window.electron?.send) {
+            window.electron.send('camera-selected', { deviceId, label });
+        }
+
+        this.propagateCameraSelection();
+    }
+
+    propagateCameraSelection() {
+        // Notifica a las apps embebidas para que usen la cámara seleccionada.
+        const message = {
+            type: 'echidna-camera-selected',
+            deviceId: this.selectedCameraId,
+            label: this.selectedCameraLabel
+        };
+
+        ['iScratch', 'iEditor'].forEach(id => {
+            console.log("antes de is ready");
+            const frame = this.querySelector(`#${id}`);
+            const isReady = id === 'iScratch' ? this.scratchIframeReady : this.editorIframeReady;
+            if (isReady && frame?.contentWindow) {
+                console.log("is ready");
+                frame.contentWindow.postMessage(message, '*');
+            }
+        });
     }
 
     renderChangePortModal() {
@@ -333,7 +389,7 @@ export class EchidnaMLGUI extends LitElement {
     <echidnaml-connection-progress visible=${this.notificationEchidnaConnectingVisible}></echidnaml-connection-progress>
     <div class="block mt-2 is-flex-direction-column is-justify-content-center">   
         <div class="columns">
-            <div class="column is-one-third">
+            <div class="column">
                 <div class="field is-grouped is-align-items-center">
                     <p class="control">
                         <echidnaml-status 
@@ -344,6 +400,11 @@ export class EchidnaMLGUI extends LitElement {
                     <p class="control">
                         <button class="${classMap({ "button": true, "is-rounded": true, "is-loading": this.connectingEchidna })}">
                             ${this.activePort || msg('Select a port')}<ports-menu></ports-menu>
+                        </button>
+                    </p>
+                    <p class="control">
+                        <button class="button is-rounded">
+                            ${this.selectedCameraLabel || msg('Select a camera')}<camera-menu></camera-menu>
                         </button>
                     </p>
                 </div>
@@ -359,7 +420,8 @@ export class EchidnaMLGUI extends LitElement {
                 html`
             <iframe title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch/?locale=${this.locale}&echidnaboardtype=${this.echidnaBoardType}"
                 style="width:100%; height:100%; border: none; float: left;"
-                class="${classMap({ "hidden-iframe": !this.scratchVisible })}">
+                class="${classMap({ "hidden-iframe": !this.scratchVisible })}"
+                @load=${this.handleIframeLoad}>
             </iframe>
             `
                 :
@@ -373,7 +435,8 @@ export class EchidnaMLGUI extends LitElement {
         
         <iframe title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor/?locale=${this.locale}"
             style="width:100%; height:100%; border: none; float: left;"
-            class="${classMap({ "hidden-iframe": this.scratchVisible })}">
+            class="${classMap({ "hidden-iframe": this.scratchVisible })}"
+            @load=${this.handleIframeLoad}>
         </iframe>
     </div>
 
@@ -399,6 +462,26 @@ export class EchidnaMLGUI extends LitElement {
     
 </div>        
         `
+    }
+
+    updated(changedProperties) {
+        if ((changedProperties.has('screen') && this.screen === 'app') ||
+            changedProperties.has('selectedCameraId') ||
+            changedProperties.has('selectedCameraLabel')) {
+            this.propagateCameraSelection();
+        }
+    }
+
+    handleIframeLoad(event) {
+        const iframeId = event?.target?.id;
+        if (iframeId === 'iScratch') {
+            this.scratchIframeReady = true;
+        } else if (iframeId === 'iEditor') {
+            this.editorIframeReady = true;
+        }
+
+        // Reenvía la selección de cámara cuando el iframe termina de cargar.
+        this.propagateCameraSelection();
     }
 
     render() {

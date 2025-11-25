@@ -39,6 +39,13 @@ Y para ejecutar la aplicación:
 # yarn start
 ```
 
+Para abrir automáticamente las DevTools de Electron al arrancar, establece la variable de entorno antes de ejecutar:
+
+```bash
+OPEN_DEV_TOOLS=1 yarn start
+```
+Usa `OPEN_DEV_TOOLS=1|true|yes` para activarlo, cualquier otro valor lo desactiva.
+
 ## Permisos de dialout en linux
 
 Para que el software pueda acceder al puerto USB en linux, es necesario que el usuario que lo usa pertenezca al grupo `dialout`
@@ -69,7 +76,11 @@ En OS X:
 
 El repositorio ya viene con una versión compilada de lml-editor y lml-scratch. Pero si fuese necesario se pueden reconstruir de la siguiente manera:
 
-Usar node v14.21.3
+- Construir con node v20.11.10 y definir la variable de entorno:
+
+```
+export NODE_OPTIONS=--openssl-legacy-provider
+```
 
 ```
 # cd lml-services

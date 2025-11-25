@@ -15,12 +15,13 @@ cd build-scratch
 # Scratch build
 ###############
 
-git clone git@gitlab.com:lml-corp/echidna/echidna-scratch-l10n.git
-git clone git@gitlab.com:lml-corp/echidna/echidna-scratch-vm.git
-git clone git@gitlab.com:lml-corp/echidna/echidna-scratch-gui.git
+git clone git@github.com:EchidnaEducacion/echidna-scratch-l10n.git
+git clone git@github.com:EchidnaEducacion/echidna-scratch-vm.git
+git clone git@github.com:EchidnaEducacion/echidna-scratch-gui.git
 
 cd echidna-scratch-l10n
 npm install
+NODE_OPTIONS=--openssl-legacy-provider
 npm run build
 npm link
 cd ../echidna-scratch-vm
