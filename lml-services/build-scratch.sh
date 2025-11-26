@@ -21,7 +21,7 @@ git clone git@github.com:EchidnaEducacion/echidna-scratch-gui.git
 
 cd echidna-scratch-l10n
 npm install
-NODE_OPTIONS=--openssl-legacy-provider
+export NODE_OPTIONS=--openssl-legacy-provider
 npm run build
 npm link
 cd ../echidna-scratch-vm
