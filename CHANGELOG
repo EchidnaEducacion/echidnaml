@@ -4,6 +4,21 @@ Todas las modificaciones importantes de este proyecto se documentarán en este a
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.5.0-alpha2] - 2025-11-26
+
+- traducciones MkMk (ccfea3f) — Juan David Rodríguez García, 2025-11-26
+- Update LearningML confidence blocks to display percentages (630b1b7) — Juan David Rodríguez García, 2025-11-26
+- v1.5.0-alpha2 en package.json (68984a0) — Juan David Rodríguez García, 2025-11-25
+- Merge branch '54-añadir-selector-de-cámara' into develop (e9e631d) — Juan David Rodríguez García, 2025-11-25
+- el selector de cámara solo se muestra cuando hay 2 o más cámaras disponibles (8023ccc) — Juan David Rodríguez García, 2025-11-25
+- Merge pull request #78 from EchidnaEducacion/54-añadir-selector-de-cámara (e058966) — Juan David Rodríguez, 2025-11-25
+- se añade documentación CLAUDE.md para asistencia de Claude Code (f17c79f) — Juan David Rodríguez García, 2025-11-25
+- se envía mensaje a los iframes para que almacenen la primera cámara que se detecte (40a4bcd) — Juan David Rodríguez García, 2025-11-24
+- se abren las devtools a través de variable de entorno (5b3824a) — Juan David Rodríguez García, 2025-11-23
+- soporte para seleccionar distintas cámaras desde learningml funcionando (0341948) — Juan David Rodríguez García, 2025-11-23
+- soporte para seleccionar distintas cámaras desde scratch funcionando (9a96c35) — Juan David Rodríguez García, 2025-11-23
+- se añade selector de cámara en la interfaz de la appTemplate, envía un evento con información sobre la cámara seleccionada, este debe ser recogido por Scratch y LearningML para que hagan uso de esa cámara (554bd79) — Juanda Rodríguez, 2025-11-20
+
 ## [1.5.0-alpha1] - 2025-11-18
 
 - acción para copiar los instalables en repo público (5c2e3a8) — Juan David Rodríguez García, 2025-11-18
