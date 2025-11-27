@@ -1,136 +1,18 @@
-name: Build Installers
+name: Trigger Public Build
 on:
   push:
     tags:
       - "*"
-  workflow_dispatch:
 
 jobs:
-  dist:
-    name: Build ${{ matrix.os }} installers
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        include:
-          - os: ubuntu-latest
-            artifact_glob: dist/*.deb
-          - os: macos-latest
-            artifact_glob: dist/*.dmg
-          - os: windows-latest
-            artifact_glob: dist/*.msi
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20.11.0
-          cache: yarn
-          
-      - name: Enable Corepack
-        run: corepack enable
-        
-      - name: Install Linux build dependencies
-        if: matrix.os == 'ubuntu-latest'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y rpm binutils
-          
-      - name: Install Windows build dependencies
-        if: matrix.os == 'windows-latest'
-        shell: pwsh
-        run: |
-          npm install -g node-gyp
-          
-      # ✅ OPTIMIZACIÓN: Cache de node_modules
-      - name: Cache node_modules
-        uses: actions/cache@v4
-        with:
-          path: |
-            node_modules
-            ~/.cache/yarn
-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-yarn-
-          
-      - name: Install project dependencies
-        run: yarn install --frozen-lockfile
-        
-      - name: Build installers with electron-builder
-        run: yarn dist
-        
-      # ✅ OPTIMIZACIÓN: Retención reducida a 7 días
-      - name: Upload distributables
-        uses: actions/upload-artifact@v4
-        with:
-          name: echidnaml-${{ matrix.os }}
-          path: ${{ matrix.artifact_glob }}
-          retention-days: 7  # ⬅️ AÑADIDO: En lugar de 90 días
-          compression-level: 9  # ⬅️ AÑADIDO: Máxima compresión
-
-  release:
-    name: Publish GitHub release
+  trigger-public-build:
     runs-on: ubuntu-latest
-    needs: dist
-    if: startsWith(github.ref, 'refs/tags/')
-    permissions:
-      contents: write
     steps:
-      - name: Download installers
-        uses: actions/download-artifact@v4
-        with:
-          path: artifacts
-          
-      - name: Prepare release assets
+      - name: Trigger build in public repo
         run: |
-          set -euo pipefail
-          RELEASE_NAME="${GITHUB_REF##*/}"
-          mkdir -p release
-          while IFS= read -r -d '' file; do
-            base="$(basename "$file")"
-            extension="${base##*.}"
-            if [[ "$extension" == "$base" ]]; then
-              new_name="${base}-${RELEASE_NAME}"
-            else
-              name_without_extension="${base%.*}"
-              new_name="${name_without_extension}-${RELEASE_NAME}.${extension}"
-            fi
-            cp "$file" "release/${new_name}"
-          done < <(find artifacts -type f -print0)
-          
-      - name: Create release and upload assets
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.ref_name }}
-          name: ${{ github.ref_name }}
-          files: release/*
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          
-      - name: Mirror assets to public releases repository
-        env:
-          GH_TOKEN: ${{ secrets.PACKAGE_TOKEN }}
-          RELEASE_TAG: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          REPO="EchidnaEducacion/echidnaml-releases"
-          if ! gh release view "$RELEASE_TAG" --repo "$REPO" >/dev/null 2>&1; then
-            gh release create "$RELEASE_TAG" --repo "$REPO" --notes "Mirrored release for $RELEASE_TAG" --title "$RELEASE_TAG"
-          fi
-          gh release upload "$RELEASE_TAG" release/* --repo "$REPO" --clobber
-
-  # ✅ NUEVO JOB: Limpieza automática de artifacts antiguos
-  cleanup:
-    name: Cleanup old artifacts
-    runs-on: ubuntu-latest
-    if: always()
-    permissions:
-      actions: write
-      contents: read
-    steps:
-      - name: Delete artifacts older than 7 days
-        uses: c-hive/gha-remove-artifacts@v1
-        with:
-          age: '7 days'
-          skip-recent: 3  # Mantiene los 3 más recientes
+          curl -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.PACKAGE_TOKEN }}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/EchidnaEducacion/echidnaml-releases/dispatches \
+            -d '{"event_type":"build-release","client_payload":{"tag":"${{ github.ref_name }}"}}'
