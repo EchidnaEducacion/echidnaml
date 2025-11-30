@@ -450,9 +450,20 @@ class EchidnaBoard {
         }
 
         const direction = data["direction"];
+
+        // Validar que direction solo sea uno de los valores permitidos
+        const validDirections = ["clockwise", "horario", "anticlockwise", "antihorario"];
+        if (!validDirections.includes(direction)) {
+            console.error(`servorun: dirección inválida "${direction}". Solo se permiten los valores: ${validDirections.join(", ")}`);
+            return;
+        }
+
         const speed = data["speed"];
         const deltaAngle = speed * 5;
-        const angle = (direction == "clockwise") ? 1500 + deltaAngle : 1500 - deltaAngle;
+        // clockwise y horario son equivalentes (giro en sentido horario)
+        // anticlockwise y antihorario son equivalentes (giro en sentido antihorario)
+        const isClockwise = (direction === "clockwise" || direction === "horario");
+        const angle = isClockwise ? 1500 + deltaAngle : 1500 - deltaAngle;
 
         this.board.servoWrite(servoPin, angle);
 
