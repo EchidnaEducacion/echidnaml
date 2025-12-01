@@ -44,6 +44,7 @@ const state = {
   changingPort: false,
   mainWindow: /** @type {BrowserWindow|null} */ (null),
   errorWindow: /** @type {BrowserWindow|null} */ (null),
+  helpWindow: /** @type {BrowserWindow|null} */ (null),
   wsServer: /** @type {any|null} */ (null),
   portScanInterval: /** @type {NodeJS.Timeout|null} */ (null),
   zoomFactor: 1.0,
@@ -328,6 +329,51 @@ function ensureErrorWindow() {
   return state.errorWindow;
 }
 
+/**
+ * Crea o muestra la ventana de ayuda.
+ * @returns {BrowserWindow}
+ */
+function createHelpWindow() {
+  // Si ya existe y no está destruida, la enfocamos
+  if (state.helpWindow && !state.helpWindow.isDestroyed()) {
+    state.helpWindow.focus();
+    return state.helpWindow;
+  }
+
+  const { width: scrW, height: scrH } = screen.getPrimaryDisplay().size;
+  const targetHeight = Math.floor(scrH * 0.8);
+  const targetWidth = Math.floor(scrW * 0.7);
+
+  state.helpWindow = new BrowserWindow({
+    width: targetWidth,
+    height: targetHeight,
+    minWidth: 800,
+    minHeight: 600,
+    show: false,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      nodeIntegration: true,
+      contextIsolation: true,
+      webviewTag: false,
+      sandbox: true,
+    }
+  });
+
+  state.helpWindow.setMenu(null);
+
+  state.helpWindow.on('closed', () => {
+    state.helpWindow = null;
+  });
+
+  state.helpWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=help`);
+
+  state.helpWindow.once('ready-to-show', () => {
+    state.helpWindow.show();
+  });
+
+  return state.helpWindow;
+}
+
 /** =========================
  *  Web server embebido
  *  ========================= */
@@ -368,6 +414,8 @@ function wireIpcHandlers() {
   // Evitar dobles registro si se re-creara la ventana (defensivo)
   ipcMain.removeAllListeners('exit');
   ipcMain.removeAllListeners('change-port');
+  ipcMain.removeAllListeners('open-help');
+  ipcMain.removeAllListeners('close-help');
 
   ipcMain.on('exit', async (event, message) => {
     const win = BrowserWindow.fromWebContents(event.sender);
@@ -377,6 +425,18 @@ function wireIpcHandlers() {
   ipcMain.on('change-port', (_event, portPath) => {
     console.log(`changing port to ${portPath}`);
     changePort(portPath);
+  });
+
+  ipcMain.on('open-help', () => {
+    console.log('opening help window');
+    createHelpWindow();
+  });
+
+  ipcMain.on('close-help', (event) => {
+    const win = BrowserWindow.fromWebContents(event.sender);
+    if (win && win === state.helpWindow) {
+      win.close();
+    }
   });
 }
 

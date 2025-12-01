@@ -27,13 +27,8 @@ export class EchidnaMLHelpScreen extends LitElement {
         }
     }
 
-    goBack() {
-        const event = new CustomEvent('close-help', {
-            bubbles: true,
-            composed: true
-        });
-
-        this.dispatchEvent(event);
+    closeHelp() {
+        window.electron.send('close-help');
     }
 
     render() {
@@ -45,11 +40,11 @@ export class EchidnaMLHelpScreen extends LitElement {
                 <h1 class="title color-blanco">${msg("Help")}</h1>
             </div>
             <div class="column is-narrow">
-                <button @click="${this.goBack}" class="button is-rounded is-info">
+                <button @click="${this.closeHelp}" class="button is-rounded is-danger">
                     <span class="icon">
-                        <i class="fa-solid fa-arrow-left"></i>
+                        <i class="fa-solid fa-xmark"></i>
                     </span>
-                    <span>${msg("Back")}</span>
+                    <span>${msg("Close")}</span>
                 </button>
             </div>
         </div>

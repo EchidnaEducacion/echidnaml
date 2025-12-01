@@ -34,12 +34,7 @@ export class EchidnaMLButtons extends LitElement {
     }
 
     showHelp() {
-        const event = new CustomEvent('show-help', {
-            bubbles: true,
-            composed: true
-        });
-
-        this.dispatchEvent(event);
+        window.electron.send('open-help');
     }
 
     render() {

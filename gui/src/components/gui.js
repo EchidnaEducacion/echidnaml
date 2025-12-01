@@ -23,7 +23,6 @@ export class EchidnaMLGUI extends LitElement {
 
     static properties = {
         screen: { type: String },
-        previousScreen: { type: String },
         echidnaStatus: { type: Number },
         echidnaHasBeenDisconnectedModalVisible: { type: Number },
         echidnaNotFoundVisible: { type: Number },
@@ -45,7 +44,6 @@ export class EchidnaMLGUI extends LitElement {
     constructor() {
         super();
         this.screen = 'home';
-        this.previousScreen = 'home';
         this.version = pjson.version;
         this.echidnaStatus = null;
         this.echidnaHasBeenDisconnectedModalVisible = 0;
@@ -81,16 +79,19 @@ export class EchidnaMLGUI extends LitElement {
 
         setLocale('es');
 
+        // Leer el parámetro screen de la URL inmediatamente
+        const url = new URL(window.location.href);
+        const params = new URLSearchParams(url.search);
+        const screenParam = params.get('screen');
+        if (screenParam) {
+            this.screen = screenParam;
+        }
+
         // Se toma la medida de la pantalla solo cuando el DOM está completamente cargado
         window.electron.receive('ready-to-measure', () => {
             this.windowHeight = `${parseInt(0.90 * window.innerHeight)}px`;
 
             console.log(this.windowHeight);
-
-            const url = new URL(window.location.href);
-            const params = new URLSearchParams(url.search);
-            const screen = params.get('screen');
-            this.screen = screen;
 
         })
 
@@ -99,15 +100,6 @@ export class EchidnaMLGUI extends LitElement {
         this.addEventListener("show-app", event => {
             this.screen = 'app';
             this.scratchVisible = event.detail == 'scratch';
-        });
-
-        this.addEventListener("show-help", () => {
-            this.previousScreen = this.screen;
-            this.screen = 'help';
-        });
-
-        this.addEventListener("close-help", () => {
-            this.screen = this.previousScreen || 'home';
         });
 
         this.addEventListener("modal-closed", event => {
@@ -506,19 +498,13 @@ export class EchidnaMLGUI extends LitElement {
         this.propagateCameraSelection();
     }
 
-    helpTemplate() {
-        return html`
-            <echidnaml-help-screen></echidnaml-help-screen>
-        `;
-    }
-
     render() {
         if (this.screen == 'app') {
             return this.appTemplate();
         }
 
         if (this.screen == 'help') {
-            return this.helpTemplate();
+            return html`<echidnaml-help-screen></echidnaml-help-screen>`;
         }
 
         return this.homeTemplate();
