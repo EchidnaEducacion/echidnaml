@@ -135,6 +135,26 @@
   <source>Go ahead, change the language</source>
   <target>Συνέχισε, άλλαξε τη γλώσσα</target>
 </trans-unit>
+<trans-unit id="s352719d86112de9a">
+  <source>Help</source>
+  <target>Βοήθεια</target>
+</trans-unit>
+<trans-unit id="s54d1b2a64667e32e">
+  <source>Camera</source>
+  <target>Κάμερα</target>
+</trans-unit>
+<trans-unit id="s1bd41867086a03b3">
+  <source>Loading cameras...</source>
+  <target>Φόρτωση καμερών...</target>
+</trans-unit>
+<trans-unit id="s5e8250fb85d64c23">
+  <source>Close</source>
+  <target>Κλείσιμο</target>
+</trans-unit>
+<trans-unit id="s2a464f907c3e65e5">
+  <source>Select a camera</source>
+  <target>Επίλεξε μια κάμερα</target>
+</trans-unit>
 
 </body>
 </file>

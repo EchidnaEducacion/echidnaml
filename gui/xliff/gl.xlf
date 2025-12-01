@@ -134,6 +134,26 @@
   <source>Go ahead, change the language</source>
   <target>Adiante, cambia o idioma</target>
 </trans-unit>
+<trans-unit id="s352719d86112de9a">
+  <source>Help</source>
+  <target>Axuda</target>
+</trans-unit>
+<trans-unit id="s54d1b2a64667e32e">
+  <source>Camera</source>
+  <target>Cámara</target>
+</trans-unit>
+<trans-unit id="s1bd41867086a03b3">
+  <source>Loading cameras...</source>
+  <target>Cargando cámaras...</target>
+</trans-unit>
+<trans-unit id="s5e8250fb85d64c23">
+  <source>Close</source>
+  <target>Pechar</target>
+</trans-unit>
+<trans-unit id="s2a464f907c3e65e5">
+  <source>Select a camera</source>
+  <target>Selecciona unha cámara</target>
+</trans-unit>
 
 </body>
 </file>
