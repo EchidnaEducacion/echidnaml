@@ -372,6 +372,10 @@ function createHelpWindow() {
     state.helpWindow.show();
   });
 
+  if (OPEN_DEV_TOOLS) {
+    state.helpWindow.webContents.openDevTools();
+  }
+
   return state.helpWindow;
 }
 
