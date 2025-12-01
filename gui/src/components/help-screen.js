@@ -1,5 +1,6 @@
 import { LitElement, html } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
+import { getLocale } from './localization';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { marked } from 'marked';
 
@@ -18,9 +19,30 @@ export class EchidnaMLHelpScreen extends LitElement {
 
     async loadHelpContent() {
         try {
-            const response = await fetch('./doc/help.md');
-            const markdown = await response.text();
-            this.helpContent = await marked.parse(markdown);
+            // Obtener el locale actual
+            const locale = getLocale();
+
+            // Intentar cargar el archivo específico del idioma
+            let response = await fetch(`./doc/help.${locale}.md`);
+
+            // Si no existe, intentar con inglés por defecto
+            if (!response.ok) {
+                console.warn(`Help file for locale '${locale}' not found, falling back to English`);
+                response = await fetch('./doc/help.en.md');
+            }
+
+            // Si tampoco existe inglés, usar español
+            if (!response.ok) {
+                console.warn('English help file not found, falling back to Spanish');
+                response = await fetch('./doc/help.es.md');
+            }
+
+            if (response.ok) {
+                const markdown = await response.text();
+                this.helpContent = await marked.parse(markdown);
+            } else {
+                throw new Error('No help file found');
+            }
         } catch (error) {
             console.error('Error loading help content:', error);
             this.helpContent = '<h1>Error</h1><p>No se pudo cargar el contenido de ayuda.</p>';
