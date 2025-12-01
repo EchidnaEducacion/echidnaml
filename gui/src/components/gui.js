@@ -17,6 +17,7 @@ import "./crt/crt-lissajous";
 import "./crt/crt-echidnamola";
 import { classMap } from 'lit/directives/class-map.js';
 import "./camera-menu";
+import "./help-screen";
 
 export class EchidnaMLGUI extends LitElement {
 
@@ -96,6 +97,14 @@ export class EchidnaMLGUI extends LitElement {
         this.addEventListener("show-app", event => {
             this.screen = 'app';
             this.scratchVisible = event.detail == 'scratch';
+        });
+
+        this.addEventListener("show-help", () => {
+            this.screen = 'help';
+        });
+
+        this.addEventListener("close-help", () => {
+            this.screen = 'home';
         });
 
         this.addEventListener("modal-closed", event => {
@@ -494,9 +503,19 @@ export class EchidnaMLGUI extends LitElement {
         this.propagateCameraSelection();
     }
 
+    helpTemplate() {
+        return html`
+            <echidnaml-help-screen></echidnaml-help-screen>
+        `;
+    }
+
     render() {
         if (this.screen == 'app') {
             return this.appTemplate();
+        }
+
+        if (this.screen == 'help') {
+            return this.helpTemplate();
         }
 
         return this.homeTemplate();

@@ -33,6 +33,15 @@ export class EchidnaMLButtons extends LitElement {
         this.dispatchEvent(event);
     }
 
+    showHelp() {
+        const event = new CustomEvent('show-help', {
+            bubbles: true,
+            composed: true
+        });
+
+        this.dispatchEvent(event);
+    }
+
     render() {
         return html`
 <div class="buttons">
@@ -59,7 +68,16 @@ ${this.showLaunchButtons
             <button  class="button is-rounded" >
                 <language-menu></language-menu>
             </button>
-        </p> 
+        </p>
+
+        <p class="control">
+            <button @click="${this.showHelp}" id="buttonHelp" class="button is-rounded is-info">
+                <span class="icon">
+                    <i class="fa-solid fa-circle-question"></i>
+                </span>
+                <span class="color-blanco">${msg("Help")}</span>
+            </button>
+        </p>
 
         <p class="control">
             <button @click="${this.exit}" id="buttonSalir" class="button is-rounded is-danger">
