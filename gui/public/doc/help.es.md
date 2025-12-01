@@ -20,6 +20,7 @@ Para más información sobre el proyecto Echidna, visita la [web oficial de Echi
 
 ## Conexión de la placa
 
+[Enlace a uso](#enlaces)
 Para conectar tu placa Echidna:
 
 1. Conecta la placa a un puerto USB de tu ordenador
@@ -55,7 +56,7 @@ Si tienes problemas para conectar la placa:
 - Prueba con otro puerto USB
 - Reinicia la aplicación
 
-## Enlaces útiles
+<h2 id="enlaces">Enlaces útiles</h2>
 
 - [Documentación de Scratch](https://scratch.mit.edu/help)
 - [Tutoriales de LearningML](https://learningml.org)
