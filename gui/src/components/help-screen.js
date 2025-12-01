@@ -7,14 +7,26 @@ import { marked } from 'marked';
 export class EchidnaMLHelpScreen extends LitElement {
 
     static properties = {
-        helpContent: { type: String }
+        helpContent: { type: String },
+        currentLocale: { type: String }
     }
 
     constructor() {
         super();
         this.helpContent = '';
+        this.currentLocale = getLocale();
         updateWhenLocaleChanges(this);
         this.loadHelpContent();
+    }
+
+    updated(changedProperties) {
+        // Detectar cambio de locale
+        const newLocale = getLocale();
+        if (this.currentLocale !== newLocale) {
+            console.log(`Locale changed from ${this.currentLocale} to ${newLocale}, reloading help content`);
+            this.currentLocale = newLocale;
+            this.loadHelpContent();
+        }
     }
 
     async loadHelpContent() {
