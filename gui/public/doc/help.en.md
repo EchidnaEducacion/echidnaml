@@ -7,8 +7,8 @@ Welcome to EchidnaML help, the application to program your Echidna board using S
 EchidnaML is a desktop application that allows you to program the Echidna educational board in two different ways:
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="../images/Icono_Echidna_sc.png" alt="EchidnaScratch" width="150" style="display: inline-block; margin: 0 20px;">
-  <img src="../images/Icono_Echidna_ML.png" alt="LearningML" width="150" style="display: inline-block; margin: 0 20px;">
+  <img src="images/Icono_Echidna_sc.png" alt="EchidnaScratch" width="150" style="display: inline-block; margin: 0 20px;">
+  <img src="images/Icono_Echidna_ML.png" alt="LearningML" width="150" style="display: inline-block; margin: 0 20px;">
 </div>
 
 - **Scratch**: Visual programming with blocks

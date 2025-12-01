@@ -7,8 +7,8 @@ Bienvenido a la ayuda de EchidnaML, la aplicación para programar tu placa Echid
 EchidnaML es una aplicación de escritorio que te permite programar la placa educativa Echidna de dos formas diferentes:
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="../images/Icono_Echidna_sc.png" alt="EchidnaScratch" width="150" style="display: inline-block; margin: 0 20px;">
-  <img src="../images/Icono_Echidna_ML.png" alt="LearningML" width="150" style="display: inline-block; margin: 0 20px;">
+  <img src="images/Icono_Echidna_sc.png" alt="EchidnaScratch" width="150" style="display: inline-block; margin: 0 20px;">
+  <img src="images/Icono_Echidna_ML.png" alt="LearningML" width="150" style="display: inline-block; margin: 0 20px;">
 </div>
 
 - **Scratch**: Programación visual con bloques
