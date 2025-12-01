@@ -77,15 +77,20 @@ export class EchidnaMLGUI extends LitElement {
     connectedCallback() {
         super.connectedCallback();
 
-        setLocale('es');
-
-        // Leer el parámetro screen de la URL inmediatamente
+        // Leer el parámetro screen y locale de la URL inmediatamente
         const url = new URL(window.location.href);
         const params = new URLSearchParams(url.search);
         const screenParam = params.get('screen');
+        const localeParam = params.get('locale');
+
         if (screenParam) {
             this.screen = screenParam;
         }
+
+        // Establecer el locale desde la URL o usar 'es' por defecto
+        const localeToUse = localeParam || 'es';
+        setLocale(localeToUse);
+        this.locale = localeToUse;
 
         // Se toma la medida de la pantalla solo cuando el DOM está completamente cargado
         window.electron.receive('ready-to-measure', () => {
@@ -232,6 +237,12 @@ export class EchidnaMLGUI extends LitElement {
         this.dispatchEvent(new CustomEvent('locale-changed', {
             detail: this.pendingLocale
         }));
+
+        // Notificar al proceso principal del cambio de idioma
+        if (window.electron?.send) {
+            window.electron.send('locale-changed', this.pendingLocale);
+        }
+
         this.changeLocaleModalVisible = false;
         this.pendingLocale = '';
     }

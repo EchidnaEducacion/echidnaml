@@ -48,6 +48,7 @@ const state = {
   wsServer: /** @type {any|null} */ (null),
   portScanInterval: /** @type {NodeJS.Timeout|null} */ (null),
   zoomFactor: 1.0,
+  currentLocale: 'es',
 };
 
 /** =========================
@@ -365,7 +366,7 @@ function createHelpWindow() {
     state.helpWindow = null;
   });
 
-  state.helpWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=help`);
+  state.helpWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=help&locale=${state.currentLocale}`);
 
   state.helpWindow.once('ready-to-show', () => {
     state.helpWindow.show();
@@ -416,6 +417,7 @@ function wireIpcHandlers() {
   ipcMain.removeAllListeners('change-port');
   ipcMain.removeAllListeners('open-help');
   ipcMain.removeAllListeners('close-help');
+  ipcMain.removeAllListeners('locale-changed');
 
   ipcMain.on('exit', async (event, message) => {
     const win = BrowserWindow.fromWebContents(event.sender);
@@ -437,6 +439,11 @@ function wireIpcHandlers() {
     if (win && win === state.helpWindow) {
       win.close();
     }
+  });
+
+  ipcMain.on('locale-changed', (_event, locale) => {
+    console.log(`locale changed to ${locale}`);
+    state.currentLocale = locale;
   });
 }
 
