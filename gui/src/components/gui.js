@@ -23,6 +23,7 @@ export class EchidnaMLGUI extends LitElement {
 
     static properties = {
         screen: { type: String },
+        previousScreen: { type: String },
         echidnaStatus: { type: Number },
         echidnaHasBeenDisconnectedModalVisible: { type: Number },
         echidnaNotFoundVisible: { type: Number },
@@ -44,6 +45,7 @@ export class EchidnaMLGUI extends LitElement {
     constructor() {
         super();
         this.screen = 'home';
+        this.previousScreen = 'home';
         this.version = pjson.version;
         this.echidnaStatus = null;
         this.echidnaHasBeenDisconnectedModalVisible = 0;
@@ -100,11 +102,12 @@ export class EchidnaMLGUI extends LitElement {
         });
 
         this.addEventListener("show-help", () => {
+            this.previousScreen = this.screen;
             this.screen = 'help';
         });
 
         this.addEventListener("close-help", () => {
-            this.screen = 'home';
+            this.screen = this.previousScreen || 'home';
         });
 
         this.addEventListener("modal-closed", event => {
