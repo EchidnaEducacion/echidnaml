@@ -63,7 +63,7 @@ ${this.showLaunchButtons
         </p>
 
         <p class="control">
-            <button class="button is-rounded is-info">
+            <button class="button is-rounded">
                 <help-menu></help-menu>
             </button>
         </p>
