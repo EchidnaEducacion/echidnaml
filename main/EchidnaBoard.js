@@ -458,12 +458,27 @@ class EchidnaBoard {
             return;
         }
 
-        const speed = data["speed"];
-        const deltaAngle = speed * 5;
+        const speed = parseInt(data["speed"]);
+
+        // Validar que speed esté entre 0 y 100
+        if (isNaN(speed) || speed < 0 || speed > 100) {
+            console.error(`servorun: velocidad inválida "${data["speed"]}". Solo se permiten valores entre 0 y 100`);
+            return;
+        }
+
         // clockwise y horario son equivalentes (giro en sentido horario)
         // anticlockwise y antihorario son equivalentes (giro en sentido antihorario)
         const isClockwise = (direction === "clockwise" || direction === "horario");
-        const angle = isClockwise ? 1500 + deltaAngle : 1500 - deltaAngle;
+
+        // Calcular angle basado en la dirección:
+        // - clockwise: angle va de 90 (speed=0) a 180 (speed=100)
+        // - anticlockwise: angle va de 90 (speed=0) a 0 (speed=100)
+        let angle;
+        if (isClockwise) {
+            angle = 90 + (speed * 90 / 100);  // Rango: 90 a 180
+        } else {
+            angle = 90 - (speed * 90 / 100);  // Rango: 90 a 0
+        }
 
         this.board.servoWrite(servoPin, angle);
 
