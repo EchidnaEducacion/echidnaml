@@ -28,6 +28,7 @@
 's7a162e975a54c47d': `Beenden bestätigen`,
 's848ccd308b21ef25': `EchidnaScratch öffnen`,
 's93ff5e15095a6371': `Mach weiter, ändere die Sprache`,
+'s956c5a9fb7ee0b23': `Handbuch`,
 's9dd755789adee431': `Du bist dabei, das Board zu wechseln`,
 's9fe95b657e581c95': `Nicht gespeicherte Änderungen gehen verloren.`,
 'sa0bf2f0a97828bbf': `Du bist dabei, die Sprache zu ändern`,

@@ -155,6 +155,10 @@
   <source>Select a camera</source>
   <target>Επίλεξε μια κάμερα</target>
 </trans-unit>
+<trans-unit id="s956c5a9fb7ee0b23">
+  <source>Manual</source>
+  <target>Εγχειρίδιο</target>
+</trans-unit>
 
 </body>
 </file>

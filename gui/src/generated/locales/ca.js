@@ -28,6 +28,7 @@
 's7a162e975a54c47d': `Confirma la sortida`,
 's848ccd308b21ef25': `Obre EchidnaScratch`,
 's93ff5e15095a6371': `Endavant, canvia l'idioma`,
+'s956c5a9fb7ee0b23': `Manual`,
 's9dd755789adee431': `Estàs a punt de canviar de placa`,
 's9fe95b657e581c95': `Es perdran els canvis no desats.`,
 'sa0bf2f0a97828bbf': `Estàs a punt de canviar l'idioma`,

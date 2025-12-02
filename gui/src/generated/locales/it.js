@@ -28,6 +28,7 @@
 's7a162e975a54c47d': `Conferma uscita`,
 's848ccd308b21ef25': `Apri EchidnaScratch`,
 's93ff5e15095a6371': `Vai avanti, cambia lingua`,
+'s956c5a9fb7ee0b23': `Manuale`,
 's9dd755789adee431': `Stai per cambiare scheda`,
 's9fe95b657e581c95': `Le modifiche non salvate andranno perse.`,
 'sa0bf2f0a97828bbf': `Stai per cambiare lingua`,

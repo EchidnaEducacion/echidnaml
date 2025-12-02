@@ -28,6 +28,7 @@
 's7a162e975a54c47d': `Afsluiten bevestigen`,
 's848ccd308b21ef25': `Open EchidnaScratch`,
 's93ff5e15095a6371': `Ga door, wijzig de taal`,
+'s956c5a9fb7ee0b23': `Handleiding`,
 's9dd755789adee431': `Je staat op het punt van bord te wisselen`,
 's9fe95b657e581c95': `Niet-opgeslagen wijzigingen gaan verloren.`,
 'sa0bf2f0a97828bbf': `Je staat op het punt de taal te wijzigen`,

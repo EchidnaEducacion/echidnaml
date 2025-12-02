@@ -332,12 +332,18 @@ function ensureErrorWindow() {
 
 /**
  * Crea o muestra la ventana de ayuda.
+ * @param {string} mode - 'help' para ayuda local o 'manual' para la URL del manual
  * @returns {BrowserWindow}
  */
-function createHelpWindow() {
-  // Si ya existe y no está destruida, la enfocamos
+function createHelpWindow(mode = 'help') {
+  // Si ya existe y no está destruida, la enfocamos y actualizamos el contenido
   if (state.helpWindow && !state.helpWindow.isDestroyed()) {
     state.helpWindow.focus();
+    if (mode === 'manual') {
+      state.helpWindow.loadURL('https://echidna.es/manual');
+    } else {
+      state.helpWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=help&locale=${state.currentLocale}`);
+    }
     return state.helpWindow;
   }
 
@@ -366,7 +372,12 @@ function createHelpWindow() {
     state.helpWindow = null;
   });
 
-  state.helpWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=help&locale=${state.currentLocale}`);
+  // Cargar el contenido según el modo
+  if (mode === 'manual') {
+    state.helpWindow.loadURL('https://echidna.es/manual');
+  } else {
+    state.helpWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=help&locale=${state.currentLocale}`);
+  }
 
   state.helpWindow.once('ready-to-show', () => {
     state.helpWindow.show();
@@ -433,9 +444,9 @@ function wireIpcHandlers() {
     changePort(portPath);
   });
 
-  ipcMain.on('open-help', () => {
-    console.log('opening help window');
-    createHelpWindow();
+  ipcMain.on('open-help', (_event, mode = 'help') => {
+    console.log(`opening help window in mode: ${mode}`);
+    createHelpWindow(mode);
   });
 
   ipcMain.on('close-help', (event) => {

@@ -1,6 +1,7 @@
 import { LitElement, html } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import "./language-menu";
+import "./help-menu";
 
 export class EchidnaMLButtons extends LitElement {
 
@@ -33,10 +34,6 @@ export class EchidnaMLButtons extends LitElement {
         this.dispatchEvent(event);
     }
 
-    showHelp() {
-        window.electron.send('open-help');
-    }
-
     render() {
         return html`
 <div class="buttons">
@@ -66,11 +63,8 @@ ${this.showLaunchButtons
         </p>
 
         <p class="control">
-            <button @click="${this.showHelp}" id="buttonHelp" class="button is-rounded is-info">
-                <span class="icon">
-                    <i class="fa-solid fa-circle-question"></i>
-                </span>
-                <span class="color-blanco">${msg("Help")}</span>
+            <button class="button is-rounded is-info">
+                <help-menu></help-menu>
             </button>
         </p>
 

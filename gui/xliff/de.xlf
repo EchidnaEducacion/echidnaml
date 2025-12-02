@@ -154,6 +154,10 @@
   <source>Select a camera</source>
   <target>Wähle eine Kamera</target>
 </trans-unit>
+<trans-unit id="s956c5a9fb7ee0b23">
+  <source>Manual</source>
+  <target>Handbuch</target>
+</trans-unit>
 
 </body>
 </file>

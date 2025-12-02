@@ -28,6 +28,7 @@
 's7a162e975a54c47d': `Irteera berretsi`,
 's848ccd308b21ef25': `Ireki EchidnaScratch`,
 's93ff5e15095a6371': `Aurrera, aldatu hizkuntza`,
+'s956c5a9fb7ee0b23': `Eskuliburua`,
 's9dd755789adee431': `Plaka aldatzear zaude`,
 's9fe95b657e581c95': `Gorde gabeko aldaketak galduko dira.`,
 'sa0bf2f0a97828bbf': `Hizkuntza aldatzear zaude`,
