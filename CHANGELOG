@@ -4,78 +4,104 @@ Todas las modificaciones importantes de este proyecto se documentarán en este a
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.5.0-alpha3] - 2025-12-02
+
+### Mejoras en servo continuo
+- corrección anti-horario y conversión lineal entre velocidad de servo y ángulo (c3026f1) — 2025-12-02
+- Valida parámetro direction en función servorun (85c7c61) — 2025-11-30
+
+### Sistema de ayuda multiidioma
+- cómo hacer enlaces internos en los markdown de ayuda (cd65a14) — 2025-12-01
+- las rutas de las imágenes deben ser respectos del directorio images (74683db) — 2025-12-01
+- se añade modo depuración a la ventana de ayuda (c5c67e4) — 2025-12-01
+- Agrega ejemplos de hiperenlaces e imágenes en archivos de ayuda (8c0e673) — 2025-12-01
+- Recarga contenido de ayuda cuando cambia el idioma (fc645f7) — 2025-12-01
+- Implementa ayuda multiidioma con archivos help.<locale>.md (42578ad) — 2025-12-01
+- La ventana de ayuda respeta el idioma seleccionado (fa6d293) — 2025-12-01
+- Agrega traducciones completas para interfaz de ayuda y cámara (8370346) — 2025-12-01
+- Abre ayuda en ventana separada de Electron con botón Close (4c84226) — 2025-12-01
+- El botón Back de ayuda vuelve a la pantalla de origen (c3a3a24) — 2025-12-01
+- Añade botón de ayuda y pantalla con documentación desde markdown (a355d55) — 2025-12-01
+
+### Correcciones y mejoras
+- evita colapsos de firmata en bucles por siempre (51cb68c) — 2025-12-01
+
+### Infraestructura y CI/CD
+- estrategia de construcción de instalables (6cfd81a) — 2025-11-27
+- modificación del action para que dispare un trigger sobre el repo público (2efa0ac) — 2025-11-27
+
 ## [1.5.0-alpha2] - 2025-11-26
 
-- traducciones MkMk (ccfea3f) — Juan David Rodríguez García, 2025-11-26
-- Update LearningML confidence blocks to display percentages (630b1b7) — Juan David Rodríguez García, 2025-11-26
-- v1.5.0-alpha2 en package.json (68984a0) — Juan David Rodríguez García, 2025-11-25
-- Merge branch '54-añadir-selector-de-cámara' into develop (e9e631d) — Juan David Rodríguez García, 2025-11-25
-- el selector de cámara solo se muestra cuando hay 2 o más cámaras disponibles (8023ccc) — Juan David Rodríguez García, 2025-11-25
-- Merge pull request #78 from EchidnaEducacion/54-añadir-selector-de-cámara (e058966) — Juan David Rodríguez, 2025-11-25
-- se añade documentación CLAUDE.md para asistencia de Claude Code (f17c79f) — Juan David Rodríguez García, 2025-11-25
-- se envía mensaje a los iframes para que almacenen la primera cámara que se detecte (40a4bcd) — Juan David Rodríguez García, 2025-11-24
-- se abren las devtools a través de variable de entorno (5b3824a) — Juan David Rodríguez García, 2025-11-23
-- soporte para seleccionar distintas cámaras desde learningml funcionando (0341948) — Juan David Rodríguez García, 2025-11-23
-- soporte para seleccionar distintas cámaras desde scratch funcionando (9a96c35) — Juan David Rodríguez García, 2025-11-23
-- se añade selector de cámara en la interfaz de la appTemplate, envía un evento con información sobre la cámara seleccionada, este debe ser recogido por Scratch y LearningML para que hagan uso de esa cámara (554bd79) — Juanda Rodríguez, 2025-11-20
+- traducciones MkMk (ccfea3f) — 2025-11-26
+- Update LearningML confidence blocks to display percentages (630b1b7) — 2025-11-26
+- v1.5.0-alpha2 en package.json (68984a0) — 2025-11-25
+- Merge branch '54-añadir-selector-de-cámara' into develop (e9e631d) — 2025-11-25
+- el selector de cámara solo se muestra cuando hay 2 o más cámaras disponibles (8023ccc) — 2025-11-25
+- Merge pull request #78 from EchidnaEducacion/54-añadir-selector-de-cámara (e058966) — 2025-11-25
+- se añade documentación CLAUDE.md para asistencia de Claude Code (f17c79f) — 2025-11-25
+- se envía mensaje a los iframes para que almacenen la primera cámara que se detecte (40a4bcd) — 2025-11-24
+- se abren las devtools a través de variable de entorno (5b3824a) — 2025-11-23
+- soporte para seleccionar distintas cámaras desde learningml funcionando (0341948) — 2025-11-23
+- soporte para seleccionar distintas cámaras desde scratch funcionando (9a96c35) — 2025-11-23
+- se añade selector de cámara en la interfaz de la appTemplate, envía un evento con información sobre la cámara seleccionada, este debe ser recogido por Scratch y LearningML para que hagan uso de esa cámara (554bd79) — 2025-11-20
 
 ## [1.5.0-alpha1] - 2025-11-18
 
-- acción para copiar los instalables en repo público (5c2e3a8) — Juan David Rodríguez García, 2025-11-18
-- internacionalización de los mensajes de las ventanas modales de cambio de puerto y cambio de lenguaje (cc55a83) — Juan David Rodríguez García, 2025-11-18
-- se añade ventana modal para que en el cambio de lenguaje no se pierda el programa de scratchç (5afd4d6) — Juan David Rodríguez García, 2025-11-18
-- se añade A2 al servo en I2C y se modifican y refactorizan las funciones que controlan al servo y al servo continuo (aa5bfe7) — Juan David Rodríguez García, 2025-11-18
-- se añade el pin a2 al servo de i2c (d9f2009) — Juan David Rodríguez García, 2025-11-17
-- Añadida ventana modal de confirmación para el cambio de puerto (dab7dc5) — Juan David Rodríguez García, 2025-11-14
-- creación de release cuando se etiqueta (c6458c7) — Juan David Rodríguez García, 2025-11-11
-- se guardan como artefacto en github solo los paquetes deb, msi y dmg (c8b9203) — Juan David Rodríguez García, 2025-11-11
-- construcción automática de los instalables (c97c1fc) — Juan David Rodríguez García, 2025-11-10
+- acción para copiar los instalables en repo público (5c2e3a8) — 2025-11-18
+- internacionalización de los mensajes de las ventanas modales de cambio de puerto y cambio de lenguaje (cc55a83) — 2025-11-18
+- se añade ventana modal para que en el cambio de lenguaje no se pierda el programa de scratchç (5afd4d6) — 2025-11-18
+- se añade A2 al servo en I2C y se modifican y refactorizan las funciones que controlan al servo y al servo continuo (aa5bfe7) — 2025-11-18
+- se añade el pin a2 al servo de i2c (d9f2009) — 2025-11-17
+- Añadida ventana modal de confirmación para el cambio de puerto (dab7dc5) — 2025-11-14
+- creación de release cuando se etiqueta (c6458c7) — 2025-11-11
+- se guardan como artefacto en github solo los paquetes deb, msi y dmg (c8b9203) — 2025-11-11
+- construcción automática de los instalables (c97c1fc) — 2025-11-10
 
 ## [1.4.6] - 2025-11-06
 
-- detección de cuando el puerto está ocupado (25177e4) — Juan David Rodríguez García, 2025-11-06
-- cambio traducción (f572f70) — Juan David Rodríguez García, 2025-11-06
-- se tiene en cuenta que el puerto esté ocupado 2 (82a22a4) — Juan David Rodríguez García, 2025-11-06
-- se tiene en cuenta que el puerto esté ocupado (cbb4893) — Juan David Rodríguez García, 2025-11-06
+- detección de cuando el puerto está ocupado (25177e4) — 2025-11-06
+- cambio traducción (f572f70) — 2025-11-06
+- se tiene en cuenta que el puerto esté ocupado 2 (82a22a4) — 2025-11-06
+- se tiene en cuenta que el puerto esté ocupado (cbb4893) — 2025-11-06
 
 ## [v1.4.5] - 2025-11-05
 
-- bloque servo continuo (21be0b7) — Juan David Rodríguez García, 2025-11-05
+- bloque servo continuo (21be0b7) — 2025-11-05
 
 ## [v1.4.4] - 2025-11-05
 
-- cambio gato por echidna (b7c43c4) — Juan David Rodríguez García, 2025-11-05
+- cambio gato por echidna (b7c43c4) — 2025-11-05
 
 ## [v1.4.3] - 2025-11-04
 
-- cambio texto botón MKMK (6c025ae) — Juan David Rodríguez García, 2025-11-04
+- cambio texto botón MKMK (6c025ae) — 2025-11-04
 
 ## [v1.4.2] - 2025-11-04
 
-- reorganización de los bloques según https://gitlab.com/lml-corp/echidna/echidnaml/-/issues/60 (fb74597) — Juan David Rodríguez García, 2025-11-04
+- reorganización de los bloques según https://gitlab.com/lml-corp/echidna/echidnaml/-/issues/60 (fb74597) — 2025-11-04
 
 ## [1.4.1] - 2025-11-03
 
-- feat(gui): ubicar selector de puertos junto al estado (330338d) — Juan David Rodríguez García, 2025-11-03
-- Reemplaza comandos `npm` por `yarn` en documentación y script de build: (4d0ef6a) — Juanda Rodríguez, 2025-10-20
+- feat(gui): ubicar selector de puertos junto al estado (330338d) — 2025-11-03
+- Reemplaza comandos `npm` por `yarn` en documentación y script de build: (4d0ef6a) — 2025-10-20
 
 ## [1.4.0] - 2025-10-20
 ### Actualizaciones de librerías
 
-- se actualiza serialport a 13.0.0 (f9d20e6) — Juanda Rodríguez, 2025-10-20
-- quito express, no es necesaria esta librería (132e9ac) — Juanda Rodríguez, 2025-10-20
-- Actualiza dependencia de Express a versión mayor: (839811f) — Juanda Rodríguez, 2025-10-20
-- Actualiza versión del proyecto y varias dependencias: (a1e48bf) — Juanda Rodríguez, 2025-10-20
-- Actualiza dependencias y configuración del proyecto: (aba4099) — Juanda Rodríguez, 2025-10-20
+- se actualiza serialport a 13.0.0 (f9d20e6) — 2025-10-20
+- quito express, no es necesaria esta librería (132e9ac) — 2025-10-20
+- Actualiza dependencia de Express a versión mayor: (839811f) — 2025-10-20
+- Actualiza versión del proyecto y varias dependencias: (a1e48bf) — 2025-10-20
+- Actualiza dependencias y configuración del proyecto: (aba4099) — 2025-10-20
 
 ## [1.3.1] - 2025-09-26
 ### Arreglo de saturación y sensibilidad del MKMK
-- se añade el comando make changelog script para generar los changelogs (7f28ee0) — Juanda Rodríguez, 2025-09-26
-- versión de scratch con los console.logs deshabilitados para evitar el colapso de la interfaz de usuario (e0cbbfd) — Juanda Rodríguez, 2025-09-26
-- se sube a 350 el valor de umbral de los pines analógicos del MKMK (5858c16) — Juanda Rodríguez, 2025-09-26
-- Configura la ruta de `userData` incluyendo la versión de la app para evitar conflictos de caché en actualizaciones (9f7caac) — Juanda Rodríguez, 2025-09-15
-- package 1.3.1 (c4dc31d) — Juanda Rodríguez, 2025-09-15
-- Refactoriza la lógica de salida con confirmación y añade manejo al evento de cierre de ventana (7d4630b) — Juanda Rodríguez, 2025-09-15
+- se añade el comando make changelog script para generar los changelogs (7f28ee0) — 2025-09-26
+- versión de scratch con los console.logs deshabilitados para evitar el colapso de la interfaz de usuario (e0cbbfd) — 2025-09-26
+- se sube a 350 el valor de umbral de los pines analógicos del MKMK (5858c16) — 2025-09-26
+- Configura la ruta de `userData` incluyendo la versión de la app para evitar conflictos de caché en actualizaciones (9f7caac) — 2025-09-15
+- package 1.3.1 (c4dc31d) — 2025-09-15
+- Refactoriza la lógica de salida con confirmación y añade manejo al evento de cierre de ventana (7d4630b) — 2025-09-15
 
 ## [1.3.0] - 2025-09-10
 ### Traducciones de los mensajes de salida
