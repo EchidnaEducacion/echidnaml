@@ -431,7 +431,6 @@ function wireIpcHandlers() {
   ipcMain.removeAllListeners('exit');
   ipcMain.removeAllListeners('change-port');
   ipcMain.removeAllListeners('open-help');
-  ipcMain.removeAllListeners('close-help');
   ipcMain.removeAllListeners('locale-changed');
 
   ipcMain.on('exit', async (event, message) => {
@@ -447,13 +446,6 @@ function wireIpcHandlers() {
   ipcMain.on('open-help', (_event, mode = 'help') => {
     console.log(`opening help window in mode: ${mode}`);
     createHelpWindow(mode);
-  });
-
-  ipcMain.on('close-help', (event) => {
-    const win = BrowserWindow.fromWebContents(event.sender);
-    if (win && win === state.helpWindow) {
-      win.close();
-    }
   });
 
   ipcMain.on('locale-changed', (_event, locale) => {

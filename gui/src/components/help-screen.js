@@ -1,5 +1,5 @@
 import { LitElement, html } from 'lit';
-import { msg, updateWhenLocaleChanges } from '@lit/localize';
+import { updateWhenLocaleChanges } from '@lit/localize';
 import { getLocale } from './localization';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { marked } from 'marked';
@@ -61,30 +61,10 @@ export class EchidnaMLHelpScreen extends LitElement {
         }
     }
 
-    closeHelp() {
-        window.electron.send('close-help');
-    }
-
     render() {
         return html`
 <div class="container is-fluid" style="height: 100vh; display: flex; flex-direction: column;">
-    <div class="box bg-color-gris" style="flex-shrink: 0;">
-        <div class="columns is-vcentered">
-            <div class="column">
-                <h1 class="title color-blanco">${msg("Help")}</h1>
-            </div>
-            <div class="column is-narrow">
-                <button @click="${this.closeHelp}" class="button is-rounded is-danger">
-                    <span class="icon">
-                        <i class="fa-solid fa-xmark"></i>
-                    </span>
-                    <span>${msg("Close")}</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <div class="box" style="flex: 1; overflow-y: auto; margin-top: 1rem;">
+    <div class="box" style="flex: 1; overflow-y: auto;">
         <div class="content">
             ${unsafeHTML(this.helpContent)}
         </div>
