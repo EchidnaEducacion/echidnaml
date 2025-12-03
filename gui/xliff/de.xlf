@@ -14,10 +14,6 @@
   <source>Button text</source>
   <target>Schaltflächentext</target>
 </trans-unit>
-<trans-unit id="se588b8a657c5bff2">
-  <source>Code with EchidnaScratch</source>
-  <target>Code mit EchidnaScratch</target>
-</trans-unit>
 <trans-unit id="s122c4e6c8ff0ed45">
   <source>Exit</source>
   <target>Beenden</target>
@@ -38,25 +34,9 @@
   <source>Welcome to EchidnaML</source>
   <target>Willkommen bei EchidnaML</target>
 </trans-unit>
-<trans-unit id="s4eb0f83d4f9b049c">
-  <source>EchidaScracth and LearningML in your computer</source>
-  <target>EchidnaScratch und LearningML auf deinem Computer</target>
-</trans-unit>
-<trans-unit id="sb51e5a2f0b58272e">
-  <source>Program an app with EchidnaScratch. You can use all the Scratch blocks and, In addition the special blocks to control the Echidna board and the LearningML blocks to use the Artificial Intelligence models built with the Machine Learning editor.</source>
-  <target>Programmiere eine App mit EchidnaScratch. Du kannst alle Scratch-Blöcke verwenden und zusätzlich die speziellen Blöcke zur Steuerung des Echidna-Boards sowie die LearningML-Blöcke zur Nutzung der mit dem Machine Learning-Editor erstellten KI-Modelle.</target>
-</trans-unit>
-<trans-unit id="s848ccd308b21ef25">
-  <source>Open EchidnaScratch</source>
-  <target>EchidnaScratch öffnen</target>
-</trans-unit>
 <trans-unit id="s34cc50d4fc10b726">
   <source>Machine Learning Models</source>
   <target>Machine-Learning-Modelle</target>
-</trans-unit>
-<trans-unit id="sb6164b67593248b7">
-  <source>Build machine learning models capable of recognizing text, images, and assemblies Numerical. In addition, with EchidnaScratch, you can program an application that uses the AI that you have built. You can even combine it to control the Echidna plaque.</source>
-  <target>Erstelle Machine-Learning-Modelle, die Text, Bilder und numerische Assemblierungen erkennen können. Mit EchidnaScratch kannst du zudem eine Anwendung programmieren, die die erstellte KI nutzt. Du kannst sie sogar kombinieren, um das Echidna-Board zu steuern.</target>
 </trans-unit>
 <trans-unit id="sb2a256842ef0e708">
   <source>Open LearningML</source>
@@ -65,10 +45,6 @@
 <trans-unit id="sa4813e49fcbbb268">
   <source>Attention!</source>
   <target>Achtung!</target>
-</trans-unit>
-<trans-unit id="sf5240d43576c4794">
-  <source>Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won't work. To use the board again you must reconnect it and choose it in the board selector.</source>
-  <target>Achtung! Das Board wurde getrennt. Du kannst weiterhin LearningML und Scratch verwenden, aber die Echidna-Blöcke funktionieren nicht. Um das Board erneut zu verwenden, musst du es wieder verbinden und im Board-Auswahlmenü auswählen.</target>
 </trans-unit>
 <trans-unit id="s7a162e975a54c47d">
   <source>Confirm exit</source>
@@ -98,10 +74,6 @@
   <source>connected</source>
   <target>verbunden</target>
 </trans-unit>
-<trans-unit id="seaa633a8831ad8cf">
-  <source>Attention! You haven't connected an Echidna board to the USB port, or it is currently in use. However, you can continue to use LearningML and Scratch. To use a board you must connect it and choose it in the board selector.</source>
-  <target>Achtung! Du hast kein Echidna-Board an den USB-Anschluss angeschlossen, oder es ist belegt. Du kannst jedoch LearningML und Scratch weiterhin verwenden. Um ein Board zu benutzen, musst du es anschließen und im Board-Auswahlmenü auswählen.</target>
-</trans-unit>
 <trans-unit id="s431ab01e3ccd9bf1">
   <source>Select a port</source>
   <target>Wähle einen Port</target>
@@ -109,10 +81,6 @@
 <trans-unit id="s9dd755789adee431">
   <source>You are about to change boards</source>
   <target>Du bist dabei, das Board zu wechseln</target>
-</trans-unit>
-<trans-unit id="s24a3b6256db9b7e7">
-  <source>Connecting another board will close Scratch and you will lose the program you currently have open. Save the project before continuing.</source>
-  <target>Wenn du ein anderes Board verbindest, wird Scratch geschlossen und das aktuell geöffnete Programm geht verloren. Speichere dein Projekt, bevor du fortfährst.</target>
 </trans-unit>
 <trans-unit id="se4ba46ad6d88ac4b">
   <source>Go ahead, connect the board</source>
@@ -125,10 +93,6 @@
 <trans-unit id="sa0bf2f0a97828bbf">
   <source>You are about to change the language</source>
   <target>Du bist dabei, die Sprache zu ändern</target>
-</trans-unit>
-<trans-unit id="s53c33ba958d9c41e">
-  <source>Changing the language will close Scratch and you will lose the program you currently have open. Save the project before continuing.</source>
-  <target>Das Ändern der Sprache schließt Scratch und das aktuell geöffnete Programm geht verloren. Speichere dein Projekt, bevor du fortfährst.</target>
 </trans-unit>
 <trans-unit id="s93ff5e15095a6371">
   <source>Go ahead, change the language</source>
@@ -146,10 +110,6 @@
   <source>Loading cameras...</source>
   <target>Kameras werden geladen...</target>
 </trans-unit>
-<trans-unit id="s5e8250fb85d64c23">
-  <source>Close</source>
-  <target>Schließen</target>
-</trans-unit>
 <trans-unit id="s2a464f907c3e65e5">
   <source>Select a camera</source>
   <target>Wähle eine Kamera</target>
@@ -157,6 +117,42 @@
 <trans-unit id="s956c5a9fb7ee0b23">
   <source>Manual</source>
   <target>Handbuch</target>
+</trans-unit>
+<trans-unit id="s44ed7d16808610ce">
+  <source>Code with EchidnaBlocks</source>
+  <target>Programmieren mit EchidnaBlocks</target>
+</trans-unit>
+<trans-unit id="s64ac706d2167305f">
+  <source>Connecting another board will close EchidnaBlocks and you will lose the program you currently have open. Save the project before continuing.</source>
+  <target>Das Verbinden eines anderen Boards schließt EchidnaBlocks und du verlierst das aktuell geöffnete Programm. Speichere das Projekt vor dem Fortfahren.</target>
+</trans-unit>
+<trans-unit id="s2380db83cfc9f416">
+  <source>Changing the language will close EchidnaBlocks and you will lose the program you currently have open. Save the project before continuing.</source>
+  <target>Das Ändern der Sprache schließt EchidnaBlocks und du verlierst das aktuell geöffnete Programm. Speichere das Projekt vor dem Fortfahren.</target>
+</trans-unit>
+<trans-unit id="s0bb57777f6e8f2da">
+  <source>EchidnaBlocks and LearningML in your computer</source>
+  <target>EchidnaBlocks und LearningML auf deinem Computer</target>
+</trans-unit>
+<trans-unit id="s5fbf4be4f4226c40">
+  <source>Program an app with EchidnaBlocks. You can use all the EchidnaBlocks blocks and, In addition the special blocks to control the Echidna board and the LearningML blocks to use the Artificial Intelligence models built with the Machine Learning editor.</source>
+  <target>Programmiere eine App mit EchidnaBlocks. Du kannst alle EchidnaBlocks-Blöcke verwenden und zusätzlich die speziellen Blöcke zur Steuerung des Echidna-Boards und die LearningML-Blöcke zur Verwendung der mit dem Machine-Learning-Editor erstellten Künstlichen-Intelligenz-Modelle.</target>
+</trans-unit>
+<trans-unit id="s03ed63340d39aff3">
+  <source>Open EchidnaBlocks</source>
+  <target>EchidnaBlocks öffnen</target>
+</trans-unit>
+<trans-unit id="s4018e03bdc6a7875">
+  <source>Build machine learning models capable of recognizing text, images, and assemblies Numerical. In addition, with EchidnaBlocks, you can program an application that uses the AI that you have built. You can even combine it to control the Echidna plaque.</source>
+  <target>Erstelle Machine-Learning-Modelle, die Text, Bilder und numerische Anordnungen erkennen können. Zusätzlich kannst du mit EchidnaBlocks eine Anwendung programmieren, die die von dir erstellte KI verwendet. Du kannst sie sogar kombinieren, um das Echidna-Board zu steuern.</target>
+</trans-unit>
+<trans-unit id="sba4240ad11d21537">
+  <source>Attention! You haven't connected an Echidna board to the USB port, or it is currently in use. However, you can continue to use LearningML and EchidnaBlocks. To use a board you must connect it and choose it in the board selector.</source>
+  <target>Achtung! Du hast kein Echidna-Board an den USB-Port angeschlossen oder es wird gerade verwendet. Du kannst jedoch weiterhin LearningML und EchidnaBlocks verwenden. Um ein Board zu verwenden, musst du es anschließen und im Board-Selektor auswählen.</target>
+</trans-unit>
+<trans-unit id="sb28c3fcd7ac4dd50">
+  <source>Attention! The board has been disconnected. You can continue to use LearningML and EchidnaBlocks, but Echidna blocks won't work. To use the board again you must reconnect it and choose it in the board selector.</source>
+  <target>Achtung! Das Board wurde getrennt. Du kannst weiterhin LearningML und EchidnaBlocks verwenden, aber die Echidna-Blöcke funktionieren nicht. Um das Board wieder zu verwenden, musst du es erneut anschließen und im Board-Selektor auswählen.</target>
 </trans-unit>
 
 </body>

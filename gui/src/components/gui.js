@@ -273,10 +273,10 @@ export class EchidnaMLGUI extends LitElement {
             label: this.selectedCameraLabel
         };
 
-        ['iScratch', 'iEditor'].forEach(id => {
+        ['iEchidnaBlocks', 'iEditor'].forEach(id => {
             console.log("antes de is ready");
             const frame = this.querySelector(`#${id}`);
-            const isReady = id === 'iScratch' ? this.scratchIframeReady : this.editorIframeReady;
+            const isReady = id === 'iEchidnaBlocks' ? this.scratchIframeReady : this.editorIframeReady;
             if (isReady && frame?.contentWindow) {
                 console.log("is ready");
                 frame.contentWindow.postMessage(message, '*');
@@ -294,7 +294,7 @@ export class EchidnaMLGUI extends LitElement {
             <button class="delete" aria-label="close" @click=${this.cancelPortChange}></button>
         </header>
         <section class="modal-card-body">
-            ${msg('Connecting another board will close Scratch and you will lose the program you currently have open. Save the project before continuing.')}
+            ${msg('Connecting another board will close EchidnaBlocks and you will lose the program you currently have open. Save the project before continuing.')}
         </section>
         <footer class="modal-card-foot is-justify-content-flex-end">
             <button class="button is-danger" @click=${this.confirmPortChange}>
@@ -319,7 +319,7 @@ export class EchidnaMLGUI extends LitElement {
             <button class="delete" aria-label="close" @click=${this.cancelLocaleChange}></button>
         </header>
         <section class="modal-card-body">
-            ${msg('Changing the language will close Scratch and you will lose the program you currently have open. Save the project before continuing.')}
+            ${msg('Changing the language will close EchidnaBlocks and you will lose the program you currently have open. Save the project before continuing.')}
         </section>
         <footer class="modal-card-foot is-justify-content-flex-end">
             <button class="button is-danger" @click=${this.confirmLocaleChange}>
@@ -341,7 +341,7 @@ export class EchidnaMLGUI extends LitElement {
             <div class="columns">
                 <div class="column is-two-fifths">
                     <h1 class="title is-centered color-blanco">${msg("Welcome to EchidnaML")} (<span id="version">${this.version}</span>)</h1>
-                    <h2 class="subtitle is-centered color-blanco">${msg("EchidaScracth and LearningML in your computer")}</h2>
+                    <h2 class="subtitle is-centered color-blanco">${msg("EchidnaBlocks and LearningML in your computer")}</h2>
                 </div>
                               
                 <div class="column">                    
@@ -362,9 +362,9 @@ export class EchidnaMLGUI extends LitElement {
                     echidnaBoardType=${this.echidnaBoardType}
                     icon="./images/Icono_Echidna_sc.png"
                     screen="scratch"
-                    summary=${msg("Code with EchidnaScratch")}
-                    description=${msg("Program an app with EchidnaScratch. You can use all the Scratch blocks and, In addition the special blocks to control the Echidna board and the LearningML blocks to use the Artificial Intelligence models built with the Machine Learning editor.")}
-                    buttonText=${msg("Open EchidnaScratch")}
+                    summary=${msg("Code with EchidnaBlocks")}
+                    description=${msg("Program an app with EchidnaBlocks. You can use all the EchidnaBlocks blocks and, In addition the special blocks to control the Echidna board and the LearningML blocks to use the Artificial Intelligence models built with the Machine Learning editor.")}
+                    buttonText=${msg("Open EchidnaBlocks")}
                     >
                 </echidnaml-app-card>               
             </div>
@@ -373,7 +373,7 @@ export class EchidnaMLGUI extends LitElement {
                     icon="./images/Icono_Echidna_ML.png"
                     screen="lml"
                     summary=${msg("Machine Learning Models")}
-                    description=${msg("Build machine learning models capable of recognizing text, images, and assemblies Numerical. In addition, with EchidnaScratch, you can program an application that uses the AI that you have built. You can even combine it to control the Echidna plaque.")}
+                    description=${msg("Build machine learning models capable of recognizing text, images, and assemblies Numerical. In addition, with EchidnaBlocks, you can program an application that uses the AI that you have built. You can even combine it to control the Echidna plaque.")}
                     buttonText=${msg("Open LearningML")}
                     >
                 </echidnaml-app-card>
@@ -391,7 +391,7 @@ export class EchidnaMLGUI extends LitElement {
         name="echidnaNotFound"
         visible=${this.echidnaNotFoundVisible}
         summary="${msg('Attention!')}",
-        description="${msg('Attention! You haven\'t connected an Echidna board to the USB port, or it is currently in use. However, you can continue to use LearningML and Scratch. To use a board you must connect it and choose it in the board selector.')}"
+        description="${msg('Attention! You haven\'t connected an Echidna board to the USB port, or it is currently in use. However, you can continue to use LearningML and EchidnaBlocks. To use a board you must connect it and choose it in the board selector.')}"
     >
     </echidnaml-modal-message>
 
@@ -399,7 +399,7 @@ export class EchidnaMLGUI extends LitElement {
         name="echidnaHasBeenDisconnected"
         visible=${this.echidnaHasBeenDisconnectedModalVisible}
         summary="${msg('Attention!')}",
-        description="${msg('Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won\'t work. To use the board again you must reconnect it and choose it in the board selector.')}"
+        description="${msg('Attention! The board has been disconnected. You can continue to use LearningML and EchidnaBlocks, but Echidna blocks won\'t work. To use the board again you must reconnect it and choose it in the board selector.')}"
     >
     </echidnaml-modal-message>
     `
@@ -443,7 +443,7 @@ export class EchidnaMLGUI extends LitElement {
     <div id="blockApp" style="height: ${this.windowHeight};" class="block">
         ${!this.searchingBoard ?
                 html`
-            <iframe title="scratch" id="iScratch" allow="camera" src="http://localhost:12653/scratch/?locale=${this.locale}&echidnaboardtype=${this.echidnaBoardType}"
+            <iframe title="scratch" id="iEchidnaBlocks" allow="camera" src="http://localhost:12653/scratch/?locale=${this.locale}&echidnaboardtype=${this.echidnaBoardType}"
                 style="width:100%; height:100%; border: none; float: left;"
                 class="${classMap({ "hidden-iframe": !this.scratchVisible })}"
                 @load=${this.handleIframeLoad}>
@@ -472,7 +472,7 @@ export class EchidnaMLGUI extends LitElement {
         name="echidnaNotFound"
         visible=${this.echidnaNotFoundVisible}
         summary="${msg('Attention!')}",
-        description="${msg('Attention! You haven\'t connected an Echidna board to the USB port, or it is currently in use. However, you can continue to use LearningML and Scratch. To use a board you must connect it and choose it in the board selector.')}"
+        description="${msg('Attention! You haven\'t connected an Echidna board to the USB port, or it is currently in use. However, you can continue to use LearningML and EchidnaBlocks. To use a board you must connect it and choose it in the board selector.')}"
     >
     </echidnaml-modal-message>
 
@@ -480,7 +480,7 @@ export class EchidnaMLGUI extends LitElement {
         name="echidnaHasBeenDisconnected"
         visible=${this.echidnaHasBeenDisconnectedModalVisible}
         summary="${msg('Attention!')}",
-        description="${msg('Attention! The board has been disconnected. You can continue to use LearningML and Scratch, but Echidna blocks won\'t work. To use the board again you must reconnect it and choose it in the board selector.')}"
+        description="${msg('Attention! The board has been disconnected. You can continue to use LearningML and EchidnaBlocks, but Echidna blocks won\'t work. To use the board again you must reconnect it and choose it in the board selector.')}"
     >
     >
     </echidnaml-modal-message>
@@ -499,7 +499,7 @@ export class EchidnaMLGUI extends LitElement {
 
     handleIframeLoad(event) {
         const iframeId = event?.target?.id;
-        if (iframeId === 'iScratch') {
+        if (iframeId === 'iEchidnaBlocks') {
             this.scratchIframeReady = true;
         } else if (iframeId === 'iEditor') {
             this.editorIframeReady = true;

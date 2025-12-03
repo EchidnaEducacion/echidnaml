@@ -39,11 +39,11 @@ export class EchidnaMLButtons extends LitElement {
 <div class="buttons">
 ${this.showLaunchButtons
                 ? html`
-    <button @click=${() => { this.openFrame('scratch') }} id="buttonScratch" class="button bg-color-echidna card-footer-item">
+    <button @click=${() => { this.openFrame('scratch') }} id="buttonEchidnaBlocks" class="button bg-color-echidna card-footer-item">
         <span class="icon">
             <i class="fa-solid fa-right-to-bracket"></i>
         </span>
-        <span>EchidnaScratch</span>
+        <span>EchidnaBlocks</span>
     </button>
     <button @click=${() => { this.openFrame('learningml') }} id="buttonLML" class="button bg-color-lml card-footer-item">
         <span class="icon">

@@ -51,7 +51,7 @@ export class EchidnaMLAppCard extends LitElement {
     </header>
     <div @click="${() => { this.changeScreen(this.screen) }}" class="cursor-pointer card-image">                        
         <img width= "350" class="center" src="${this.icon}"
-                alt="${msg('Code with EchidnaScratch')}">                        
+                alt="${msg('Code with EchidnaBlocks')}">                        
     </div>
     <div class="card-content">
         <div class="content">
