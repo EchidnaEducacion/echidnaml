@@ -18,28 +18,28 @@ export class EchidnaMLStatus extends LitElement {
 
     render() {
         return html`
-<span 
+<span
     id="labelConexion"
-    class=${classMap({ "tag": true, "is-medium": true, "is-danger": (this.echidnaStatus == 0 || this.echidnaStatus == -1), "is-success": this.echidnaStatus })}>
+    class=${classMap({ "tag": true, "is-medium": true, "is-rounded": true, "is-danger": (this.echidnaStatus == 0 || this.echidnaStatus == -1), "is-success": this.echidnaStatus })}>
         ${(this.echidnaStatus == -2)
             ? `${msg('searching ...')}`
             : ``
-        }   
-        
+        }
+
         ${(this.echidnaStatus == -1)
             ? `${msg('disconnected')}`
             : ``
-        }  
-        
+        }
+
         ${(this.echidnaStatus == 0)
             ? `${msg('not found')}`
             : ``
-        }  
+        }
 
          ${(this.echidnaStatus == 1)
             ? `${this.echidnaBoardType} ${msg('connected')}`
             : ``
-        }  
+        }
 </span>
     `
     }
