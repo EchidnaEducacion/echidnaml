@@ -4,6 +4,47 @@ Todas las modificaciones importantes de este proyecto se documentarán en este a
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.5.0-alpha4] - 2025-12-05
+
+### Mejoras en la interfaz de usuario
+- Unificar botones de navegación y ajustar altura del indicador de estado (4ad5c5e) — 2025-12-05
+  * Reemplaza dos botones separados (EchidnaBlocks y LearningML) por un solo botón que cambia dinámicamente
+  * Ajusta la altura del indicador de estado de conexión para que coincida con los botones
+- Corregir inicialización de scratchVisible en botón de navegación (a6d8df1) — 2025-12-05
+  * Soluciona el problema donde al iniciar desde LearningML, el botón mostraba texto incorrecto
+- Reemplazar componentes CRT por spinner de carga profesional (5214c8c) — 2025-12-05
+  * Nuevo componente de carga con spinner circular, logo de Echidna y animaciones modernas
+  * Elimina componentes CRT antiguos (static, caleido, waves, hypno, lissajous, echidnamola)
+- unificar border-radius en elementos de la interfaz (5b24a65) — 2025-12-04
+
+### Cambios en contenido y recursos
+- se cambian los programas de ejemplos para que usen como objeto el Echidna y se traduce a todos los idiomas de Scrath (EchidnaBlocks) la cadena Ejemplos (4f6990a) — 2025-12-04
+- faltaba subir los disfraces svg y wav (6e2fed4) — 2025-12-04
+- objeto Echidna añadido a EchidnaBlocks y a galería de objetos. Icono de inicio Echidna añadido a EchidnaBlocks (e674656) — 2025-12-04
+- cambio la imagen del gato (394e35a) — 2025-12-03
+
+### Rebranding EchidnaScratch → EchidnaBlocks
+- cambio de EchidnaScratch a EchidnaBlocks (5f136c1) — 2025-12-03
+- cambio el nº de versión en package (5d37351) — 2025-12-04
+
+### Sistema de ayuda
+- Elimina header y botón cerrar de la ventana de ayuda (45fd15e) — 2025-12-03
+- Ajusta estilo del botón de ayuda para que coincida con el de idioma (df422ab) — 2025-12-03
+- Añade menú desplegable de ayuda con opciones Ayuda y Manual (62a70fa) — 2025-12-03
+
+### Internacionalización
+- Añadir traducción faltante en descripción de EchidnaBlocks (707d947) — 2025-12-05
+  * Traducciones completadas en 9 idiomas: es, ca, gl, eu, it, de, el, pt, nl
+
+### Limpieza de extensiones
+- se elimina la extensión microbit (863388d) — 2025-12-03
+
+### Gestión de repositorio
+- meto de nuevo yarn.lock (8c8dfe1) — 2025-12-02
+- saco locks del repo (312fb20) — 2025-12-02
+- borro los lock (4e2a178) — 2025-12-02
+- quito autor de CHANGELOG (8aa6818) — 2025-12-02
+
 ## [1.5.0-alpha3] - 2025-12-02
 
 ### Mejoras en servo continuo
