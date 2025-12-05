@@ -134,10 +134,6 @@
   <source>EchidnaBlocks and LearningML in your computer</source>
   <target>EchidnaBlocks e LearningML nel tuo computer</target>
 </trans-unit>
-<trans-unit id="s5fbf4be4f4226c40">
-  <source>Program an app with EchidnaBlocks. You can use all the EchidnaBlocks blocks and, In addition the special blocks to control the Echidna board and the LearningML blocks to use the Artificial Intelligence models built with the Machine Learning editor.</source>
-  <target>Programma un'app con EchidnaBlocks. Puoi usare tutti i blocchi di EchidnaBlocks e, inoltre, i blocchi speciali per controllare la scheda Echidna e i blocchi di LearningML per usare i modelli di Intelligenza Artificiale costruiti con l'editor di Machine Learning.</target>
-</trans-unit>
 <trans-unit id="s03ed63340d39aff3">
   <source>Open EchidnaBlocks</source>
   <target>Apri EchidnaBlocks</target>
@@ -161,6 +157,10 @@
 <trans-unit id="s54fdad0926d294e2">
   <source>Go to EchidnaBlocks</source>
   <target>Vai a EchidnaBlocks</target>
+</trans-unit>
+<trans-unit id="s97aa9de441b509c2">
+  <source>Program an application with EchidnaBlocks. You can use all the programming blocks, as well as the special blocks to control the Echidna board and the LearningML blocks to use the Artificial Intelligence models built with the Machine Learning editor.</source>
+  <target>Programma un'applicazione con EchidnaBlocks. Puoi usare tutti i blocchi di programmazione, così come i blocchi speciali per controllare la scheda Echidna e i blocchi di LearningML per usare i modelli di Intelligenza Artificiale costruiti con l'editor di Machine Learning.</target>
 </trans-unit>
 
 </body>
