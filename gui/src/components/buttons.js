@@ -13,7 +13,6 @@ export class EchidnaMLButtons extends LitElement {
     constructor() {
         super();
         this.showLaunchButtons = false;
-        this.scratchVisible = true;
         updateWhenLocaleChanges(this);
     }
 
