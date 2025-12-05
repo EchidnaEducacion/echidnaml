@@ -9,12 +9,7 @@ import "./ports-menu";
 import "./connetion-progress";
 import "./app-card";
 import "./modal-message";
-import "./crt/crt-static";
-import "./crt/crt-caleido";
-import "./crt/crt-waves";
-import "./crt/crt-hypno";
-import "./crt/crt-lissajous";
-import "./crt/crt-echidnamola";
+import "./loading-spinner";
 import { classMap } from 'lit/directives/class-map.js';
 import "./camera-menu";
 import "./help-screen";
@@ -450,12 +445,7 @@ export class EchidnaMLGUI extends LitElement {
             </iframe>
             `
                 :
-                //html`<echidnaml-crt-static></echidnaml-crt-static>`
-                //html`<echidnaml-crt-caleido></echidnaml-crt-caleido>`
-                //html`<echidnaml-crt-wave></echidnaml-crt-wave>`
-                //html`<echidnaml-crt-hypno></echidnaml-crt-hypno>`
-                html`<echidnaml-crt-lissajous></echidnaml-crt-lissajous>`
-            //html`<echidnaml-crt-echidnamola></echidnaml-crt-echidnamola>`
+                html`<echidnaml-loading-spinner></echidnaml-loading-spinner>`
             }
         
         <iframe title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor/?locale=${this.locale}"
