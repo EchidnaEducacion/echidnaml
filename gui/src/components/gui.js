@@ -435,7 +435,7 @@ export class EchidnaMLGUI extends LitElement {
                 </div>
             </div>
             <div class="column">
-                <echidnaml-buttons ?showLaunchButtons=${true}></echidnaml-buttons>
+                <echidnaml-buttons ?showLaunchButtons=${true} ?scratchVisible=${this.scratchVisible}></echidnaml-buttons>
             </div>
         </div>     
     </div>

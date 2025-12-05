@@ -154,6 +154,14 @@
   <source>Attention! The board has been disconnected. You can continue to use LearningML and EchidnaBlocks, but Echidna blocks won't work. To use the board again you must reconnect it and choose it in the board selector.</source>
   <target>Adi! Plaka deskonektatu egin da. LearningML eta EchidnaBlocks erabiltzen jarrai dezakezu, baina Echidna blokeak ez dira funtzionatuko. Plaka berriro erabiltzeko, berriro konektatu eta plaka hautatzailean hautatu behar duzu.</target>
 </trans-unit>
+<trans-unit id="s28d855b53e94d41b">
+  <source>Go to LearningML</source>
+  <target>LearningML-ra joan</target>
+</trans-unit>
+<trans-unit id="s54fdad0926d294e2">
+  <source>Go to EchidnaBlocks</source>
+  <target>EchidnaBlocks-era joan</target>
+</trans-unit>
 
 </body>
 </file>

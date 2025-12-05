@@ -154,6 +154,14 @@
   <source>Attention! The board has been disconnected. You can continue to use LearningML and EchidnaBlocks, but Echidna blocks won't work. To use the board again you must reconnect it and choose it in the board selector.</source>
   <target>Προσοχή! Η πλακέτα αποσυνδέθηκε. Μπορείς να συνεχίσεις να χρησιμοποιείς το LearningML και το EchidnaBlocks, αλλά τα μπλοκ Echidna δεν θα λειτουργούν. Για να χρησιμοποιήσεις ξανά την πλακέτα πρέπει να τη συνδέσεις ξανά και να την επιλέξεις στον επιλογέα πλακετών.</target>
 </trans-unit>
+<trans-unit id="s28d855b53e94d41b">
+  <source>Go to LearningML</source>
+  <target>Πήγαινε στο LearningML</target>
+</trans-unit>
+<trans-unit id="s54fdad0926d294e2">
+  <source>Go to EchidnaBlocks</source>
+  <target>Πήγαινε στο EchidnaBlocks</target>
+</trans-unit>
 
 </body>
 </file>

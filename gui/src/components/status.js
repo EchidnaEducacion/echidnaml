@@ -18,9 +18,43 @@ export class EchidnaMLStatus extends LitElement {
 
     render() {
         return html`
+<style>
+    .status-tag {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 2.5em;
+        padding: 0 1em;
+        font-size: 1rem;
+        line-height: 1.5;
+        border-radius: 9999px;
+        font-weight: 400;
+        white-space: nowrap;
+    }
+
+    .status-tag.is-danger {
+        background-color: #f14668;
+        color: #fff;
+    }
+
+    .status-tag.is-success {
+        background-color: #48c78e;
+        color: #fff;
+    }
+
+    .status-tag.is-warning {
+        background-color: #ffe08a;
+        color: rgba(0, 0, 0, 0.7);
+    }
+</style>
 <span
     id="labelConexion"
-    class=${classMap({ "tag": true, "is-medium": true, "is-rounded": true, "is-danger": (this.echidnaStatus == 0 || this.echidnaStatus == -1), "is-success": this.echidnaStatus })}>
+    class=${classMap({
+        "status-tag": true,
+        "is-danger": (this.echidnaStatus == 0 || this.echidnaStatus == -1),
+        "is-success": this.echidnaStatus == 1,
+        "is-warning": this.echidnaStatus == -2
+    })}>
         ${(this.echidnaStatus == -2)
             ? `${msg('searching ...')}`
             : ``
