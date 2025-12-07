@@ -172,8 +172,25 @@ class EchidnaBoard {
             this.serialport.on('open', () => {
                 console.log(`connected to port ${portPath} with baudRate ${baudRate}`);
 
+                let firmataReady = false;
+
+                // Timeout para detectar si Firmata no está instalado (10 segundos)
+                const firmataTimeout = setTimeout(() => {
+                    if (!firmataReady) {
+                        console.error('Timeout: Firmata no responde. Es posible que no esté instalado en la placa.');
+                        this.eventEmitter.emit('firmata-not-detected');
+                        // Cerrar el puerto para evitar que quede bloqueado
+                        if (this.serialport && this.serialport.isOpen) {
+                            this.serialport.close();
+                        }
+                    }
+                }, 10000);
+
                 this.board = new Firmata(this.serialport, () => {
-                    /** 
+                    firmataReady = true;
+                    clearTimeout(firmataTimeout);
+
+                    /**
                      * Si la placa no es I2C no hacemos la inicialización de I2C.
                      * Ver la explicación sobre este extraño fenómeno en el apartado:
                      * `# El problema del sensor de luz A5 y la detección del tipo de placa` del README.md

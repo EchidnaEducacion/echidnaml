@@ -196,6 +196,17 @@ function registerBoardEvents(board) {
     changePort(portPath);
   });
 
+  board.eventEmitter.on('firmata-not-detected', () => {
+    console.log('Firmata not detected on connected board');
+    sendToRenderer('echidnalink-status', 0);
+    new Notification({
+      title: 'Firmata Not Installed',
+      body:
+        'The connected board does not have Firmata firmware installed.\n' +
+        'Please upload Firmata using the "Upload Firmata" button or Arduino IDE.'
+    }).show();
+  });
+
   board.eventsRegistered = true;
 }
 
