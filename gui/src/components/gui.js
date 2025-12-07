@@ -340,23 +340,21 @@ export class EchidnaMLGUI extends LitElement {
                 </div>
 
                 <div class="column">
-                    <div class="is-flex is-justify-content-space-between is-align-items-center">
-                        <div class="field is-grouped is-align-items-center">
-                            <p class="control">
-                                <echidnaml-status
-                                    echidnaStatus=${this.echidnaStatus}
-                                    echidnaBoardType=${this.echidnaBoardType}>
-                                </echidnaml-status>
-                            </p>
-                            <p class="control">
-                                <button class="${classMap({ "button": true, "is-rounded": true, "is-loading": this.connectingEchidna })}">
-                                    ${this.activePort || msg('Select a port')}<ports-menu></ports-menu>
-                                </button>
-                            </p>
-                        </div>
-                        <div class="block">
+                    <div class="field is-grouped is-grouped-multiline is-justify-content-flex-end is-align-items-center">
+                        <p class="control">
+                            <echidnaml-status
+                                echidnaStatus=${this.echidnaStatus}
+                                echidnaBoardType=${this.echidnaBoardType}>
+                            </echidnaml-status>
+                        </p>
+                        <p class="control">
+                            <button class="${classMap({ "button": true, "is-rounded": true, "is-loading": this.connectingEchidna })}">
+                                ${this.activePort || msg('Select a port')}<ports-menu></ports-menu>
+                            </button>
+                        </p>
+                        <p class="control">
                             <echidnaml-buttons ?connectingEchidna="${this.notificationEchidnaConnectingVisible}"></echidnaml-buttons>
-                        </div>
+                        </p>
                     </div>
                 </div>
             </div>
