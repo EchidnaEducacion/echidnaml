@@ -195,10 +195,33 @@ export class EchidnaMLGUI extends LitElement {
             this.requestUpdate();
         });
 
+        // Caso 1: No se encuentra ninguna placa conectada
+        window.electron.receive('board-not-found', () => {
+            console.log('No board found in any port');
+            this.echidnaNotFoundVisible = 1;
+            this.searchingBoard = false;
+            this.activePort = '';
+            this.connectingEchidna = false;
+            window.localStorage.setItem('activePort', '');
+        });
+
+        // Caso 2: Placa encontrada pero sin Firmata instalado
         window.electron.receive('firmata-not-found', () => {
             console.log('Firmata not found on board');
             this.firmataNotFoundVisible = 1;
             this.searchingBoard = false;
+            this.activePort = '';
+            this.connectingEchidna = false;
+            window.localStorage.setItem('activePort', '');
+        });
+
+        // Caso 3: Placa desconectada (estaba funcionando y se desconectó)
+        window.electron.receive('board-disconnected', () => {
+            console.log('Board has been disconnected');
+            this.echidnaHasBeenDisconnectedModalVisible = 1;
+            this.activePort = '';
+            this.searchingBoard = false;
+            window.localStorage.setItem('activePort', '');
         });
 
     }
@@ -399,8 +422,8 @@ export class EchidnaMLGUI extends LitElement {
     <echidnaml-modal-message
         name="echidnaNotFound"
         visible=${this.echidnaNotFoundVisible}
-        summary="${msg('Attention!')}",
-        description="${msg('Attention! You haven\'t connected an Echidna board to the USB port, or it is currently in use. However, you can continue to use LearningML and EchidnaBlocks. To use a board you must connect it and choose it in the board selector.')}"
+        summary="${msg('Board Not Found')}",
+        description="${msg('No Echidna board detected on any USB port. Please connect an Echidna board and it will be detected automatically. You can continue using LearningML and EchidnaBlocks, but Echidna blocks will not work until a board is connected.')}"
     >
     </echidnaml-modal-message>
 
@@ -482,16 +505,16 @@ export class EchidnaMLGUI extends LitElement {
     <echidnaml-modal-message
         name="echidnaNotFound"
         visible=${this.echidnaNotFoundVisible}
-        summary="${msg('Attention!')}",
-        description="${msg('Attention! You haven\'t connected an Echidna board to the USB port, or it is currently in use. However, you can continue to use LearningML and EchidnaBlocks. To use a board you must connect it and choose it in the board selector.')}"
+        summary="${msg('Board Not Found')}",
+        description="${msg('No Echidna board detected on any USB port. Please connect an Echidna board and it will be detected automatically. You can continue using LearningML and EchidnaBlocks, but Echidna blocks will not work until a board is connected.')}"
     >
     </echidnaml-modal-message>
 
     <echidnaml-modal-message
         name="echidnaHasBeenDisconnected"
         visible=${this.echidnaHasBeenDisconnectedModalVisible}
-        summary="${msg('Attention!')}",
-        description="${msg('Attention! The board has been disconnected. You can continue to use LearningML and EchidnaBlocks, but Echidna blocks won\'t work. To use the board again you must reconnect it and choose it in the board selector.')}"
+        summary="${msg('Board Disconnected')}",
+        description="${msg('The Echidna board has been disconnected. You can continue using LearningML and EchidnaBlocks, but Echidna blocks will not work. To use the board again, reconnect it to a USB port and it will be detected automatically.')}"
     >
     >
     </echidnaml-modal-message>

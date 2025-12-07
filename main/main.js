@@ -160,11 +160,13 @@ function registerBoardEvents(board) {
     } catch (_) { /* no-op */ }
 
     console.log(state.echidnaLinkOnByPort);
-    sendToRenderer('echidnalink-status', -1);
+
+    // Caso 3: Placa que estaba conectada se ha desconectado
+    sendToRenderer('board-disconnected');
 
     new Notification({
-      title: 'Attention',
-      body: 'Board disconnected.'
+      title: 'Board Disconnected',
+      body: 'The Echidna board has been disconnected.'
     }).show();
 
     // Re-obtener puertos disponibles
@@ -198,7 +200,10 @@ function registerBoardEvents(board) {
 
   board.eventEmitter.on('firmata-not-detected', () => {
     console.log('Firmata not detected on connected board');
+
+    // Caso 2: Placa conectada pero sin Firmata instalado
     sendToRenderer('firmata-not-found');
+
     new Notification({
       title: 'Firmata Not Installed',
       body:
@@ -220,9 +225,23 @@ async function startEchidnaLink(portPath = null) {
   try {
     const result = await echidnalink.startBoard(portPath);
 
-    if (!result || !result.board) {
-      console.log('Connection error');
-      sendToRenderer('echidnalink-status', 0);
+    // Caso 1: No se encontró ninguna placa conectada
+    if (!result || !result.portPath) {
+      console.log('No Echidna board found in any port');
+      sendToRenderer('board-not-found');
+      new Notification({
+        title: 'Board Not Found',
+        body:
+          'No Echidna board detected.\n' +
+          'Please connect an Echidna board to a USB port.'
+      }).show();
+      return;
+    }
+
+    // Caso 2: Se encontró puerto pero no se pudo crear la instancia de la placa
+    if (!result.board) {
+      console.log('Port found but board instance could not be created');
+      sendToRenderer('board-not-found');
       return;
     }
 
@@ -232,7 +251,7 @@ async function startEchidnaLink(portPath = null) {
 
   } catch (err) {
     console.error('startEchidnaLink error:', err);
-    sendToRenderer('echidnalink-status', -1);
+    sendToRenderer('board-not-found');
   }
 }
 
