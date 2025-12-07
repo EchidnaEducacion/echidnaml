@@ -6,7 +6,6 @@ import "./buttons";
 import "./footer";
 import "./status";
 import "./ports-menu";
-import "./connetion-progress";
 import "./app-card";
 import "./modal-message";
 import "./loading-spinner";
@@ -408,10 +407,9 @@ export class EchidnaMLGUI extends LitElement {
     }
 
     appTemplate() {
-        return html`        
+        return html`
 <div class="container is-fluid">
 
-    <echidnaml-connection-progress visible=${this.notificationEchidnaConnectingVisible}></echidnaml-connection-progress>
     <div class="block mt-2 is-flex-direction-column is-justify-content-center">   
         <div class="columns">
             <div class="column">
