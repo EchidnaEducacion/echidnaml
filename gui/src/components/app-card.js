@@ -40,12 +40,7 @@ export class EchidnaMLAppCard extends LitElement {
 <div class="card">
     <header class="card-header is-primary bg-color-echidna">
         <p class="card-header-title is-centered">
-            <span class="color-blanco m-3">${this.summary}</span>
-            <echidnaml-status 
-            ?hidden=${!this.showEchidnaStatus} 
-            echidnaStatus=${this.echidnaStatus} 
-            echidnaBoardType=${this.echidnaBoardType}
-            ></echidnaml-status>            
+            <span class="color-blanco m-3">${this.summary}</span>           
         </p>
         
     </header>

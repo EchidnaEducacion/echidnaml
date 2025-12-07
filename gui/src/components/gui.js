@@ -338,12 +338,26 @@ export class EchidnaMLGUI extends LitElement {
                     <h1 class="title is-centered color-blanco">${msg("Welcome to EchidnaML")} (<span id="version">${this.version}</span>)</h1>
                     <h2 class="subtitle is-centered color-blanco">${msg("EchidnaBlocks and LearningML in your computer")}</h2>
                 </div>
-                              
-                <div class="column">                    
-                    <div class="block is-pulled-right">
-                        <echidnaml-buttons ?connectingEchidna="${this.notificationEchidnaConnectingVisible}"></echidnaml-buttons>
+
+                <div class="column">
+                    <div class="is-flex is-justify-content-space-between is-align-items-center">
+                        <div class="field is-grouped is-align-items-center">
+                            <p class="control">
+                                <echidnaml-status
+                                    echidnaStatus=${this.echidnaStatus}
+                                    echidnaBoardType=${this.echidnaBoardType}>
+                                </echidnaml-status>
+                            </p>
+                            <p class="control">
+                                <button class="${classMap({ "button": true, "is-rounded": true, "is-loading": this.connectingEchidna })}">
+                                    ${this.activePort || msg('Select a port')}<ports-menu></ports-menu>
+                                </button>
+                            </p>
+                        </div>
+                        <div class="block">
+                            <echidnaml-buttons ?connectingEchidna="${this.notificationEchidnaConnectingVisible}"></echidnaml-buttons>
+                        </div>
                     </div>
-                                         
                 </div>
             </div>
 
@@ -352,16 +366,13 @@ export class EchidnaMLGUI extends LitElement {
         <div class="columns">
             <div class="column">
                 <echidnaml-app-card
-                    ?showEchidnaStatus=${true},
-                    echidnaStatus=${this.echidnaStatus}
-                    echidnaBoardType=${this.echidnaBoardType}
                     icon="./images/Icono_Echidna_sc.png"
                     screen="scratch"
                     summary=${msg("Code with EchidnaBlocks")}
                     description=${msg("Program an application with EchidnaBlocks. You can use all the programming blocks, as well as the special blocks to control the Echidna board and the LearningML blocks to use the Artificial Intelligence models built with the Machine Learning editor.")}
                     buttonText=${msg("Open EchidnaBlocks")}
                     >
-                </echidnaml-app-card>               
+                </echidnaml-app-card>
             </div>
             <div class="column">
                 <echidnaml-app-card                    
