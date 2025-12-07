@@ -34,6 +34,7 @@ export class LanguageMenu extends LitElement {
 }
 
   render() {
+    const currentLocale = getLocale();
 
     return html`
 <div class="navbar-item has-dropdown is-hoverable">
@@ -41,17 +42,18 @@ export class LanguageMenu extends LitElement {
       <span class="icon">
         <i class="fa-solid fa-globe"></i>
       </span>
+      <span>${localeNames[currentLocale]}</span>
     </a>
 
     <div class="navbar-dropdown">
-       
+
         ${allLocales.map(
             (locale) => html`<a class="navbar-item" @click=${this.localeChanged} locale=${locale}>
               ${localeNames[locale]}
               </a>`
         )}
-      
-        
+
+
     </div>
 </div>
     `
