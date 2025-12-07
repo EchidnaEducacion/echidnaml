@@ -103,6 +103,7 @@ class EchidnaBoard {
         this.board = null;
         this.isI2C = null;
         this.boardBlockedDueToLowLevelInA5 = false;
+        this.firmataNotDetected = false;
         this.greenPWM = false;
         EchidnaBoard.instance = this;
     }
@@ -178,6 +179,8 @@ class EchidnaBoard {
                 const firmataTimeout = setTimeout(() => {
                     if (!firmataReady) {
                         console.error('Timeout: Firmata no responde. Es posible que no esté instalado en la placa.');
+                        // Marcar que fue por falta de Firmata para evitar notificación de desconexión
+                        this.firmataNotDetected = true;
                         this.eventEmitter.emit('firmata-not-detected');
                         // Cerrar el puerto para evitar que quede bloqueado
                         if (this.serialport && this.serialport.isOpen) {
@@ -208,7 +211,14 @@ class EchidnaBoard {
 
                 this.board.on('close', () => {
                     console.log("echidnaboard: conexion lost");
-                    this.eventEmitter.emit('board-closed');
+                    // Solo emitir board-closed si NO fue por falta de Firmata
+                    if (!this.firmataNotDetected) {
+                        this.eventEmitter.emit('board-closed');
+                    } else {
+                        console.log("Close event skipped (caused by Firmata timeout)");
+                        // Resetear el flag para futuras conexiones
+                        this.firmataNotDetected = false;
+                    }
                 });
 
                 io.on("connection", client => {

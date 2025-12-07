@@ -154,27 +154,24 @@ export class EchidnaMLGUI extends LitElement {
         window.electron.receive('echidnalink-status', (value) => {
             /**
              * interpretación de los estados recibidos:
-             * -2 -> Se está en proceso de buscar la placa 
+             * -2 -> Se está en proceso de buscar la placa
              * -1 -> había una placa conectada y ha sido desconectada
              *  0  -> No se encuentra una placa, puede que no haya o que la esté usando otra aplicación
              *  1 -> Se ha encontrado una placa
+             *
+             * NOTA: Este listener solo procesa valores -2 (searching) y 1 (connected).
+             * Los casos -1, 0 y -3 se manejan con eventos semánticos específicos
+             * (board-disconnected, board-not-found, firmata-not-found).
              */
-            console.log("status received");
-            this.echidnaStatus = value;
-            if (value == -1) {
-                this.echidnaHasBeenDisconnectedModalVisible = 1;
-                this.activePort = '';
-                this.searchingBoard = false;
-                window.localStorage.setItem('activePort', '');
-            } else if (value == 0) {
-                this.echidnaNotFoundVisible = 1;
-                this.searchingBoard = false;
-                this.activePort = '';
-                this.connectingEchidna = false;
-                window.localStorage.setItem('activePort', '');
-            } else if (value == -2) {
+            console.log("status received:", value);
+
+            // Solo actualizar estado para searching (-2) y connected (1)
+            // Los demás casos usan eventos semánticos que ya establecen echidnaStatus
+            if (value == -2) {
+                this.echidnaStatus = -2;
                 this.searchingBoard = true;
             } else if (value == 1) {
+                this.echidnaStatus = 1;
                 this.searchingBoard = false;
                 this.connectingEchidna = false;
             }
@@ -198,6 +195,7 @@ export class EchidnaMLGUI extends LitElement {
         // Caso 1: No se encuentra ninguna placa conectada
         window.electron.receive('board-not-found', () => {
             console.log('No board found in any port');
+            this.echidnaStatus = 0; // No hay placa
             this.echidnaNotFoundVisible = 1;
             this.searchingBoard = false;
             this.activePort = '';
@@ -208,6 +206,7 @@ export class EchidnaMLGUI extends LitElement {
         // Caso 2: Placa encontrada pero sin Firmata instalado
         window.electron.receive('firmata-not-found', () => {
             console.log('Firmata not found on board');
+            this.echidnaStatus = -3; // Nuevo estado: placa sin Firmata
             this.firmataNotFoundVisible = 1;
             this.searchingBoard = false;
             this.activePort = '';

@@ -51,7 +51,7 @@ export class EchidnaMLStatus extends LitElement {
     id="labelConexion"
     class=${classMap({
         "status-tag": true,
-        "is-danger": (this.echidnaStatus == 0 || this.echidnaStatus == -1),
+        "is-danger": (this.echidnaStatus == 0 || this.echidnaStatus == -1 || this.echidnaStatus == -3),
         "is-success": this.echidnaStatus == 1,
         "is-warning": this.echidnaStatus == -2
     })}>
@@ -67,6 +67,11 @@ export class EchidnaMLStatus extends LitElement {
 
         ${(this.echidnaStatus == 0)
             ? `${msg('not found')}`
+            : ``
+        }
+
+        ${(this.echidnaStatus == -3)
+            ? `${msg('no Firmata')}`
             : ``
         }
 
