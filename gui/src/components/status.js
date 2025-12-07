@@ -5,13 +5,13 @@ import { classMap } from 'lit/directives/class-map.js';
 export class EchidnaMLStatus extends LitElement {
 
     static properties = {
-        echidnaStatus: { type: Number },
+        echidnaStatus: { type: String },
         echidnaBoardType: { type: String}
     }
 
     constructor() {
         super();
-        this.echidnaStatus = 0;
+        this.echidnaStatus = 'not-found';
         this.echidnaBoardType = "black-i2c"
         updateWhenLocaleChanges(this);
     }
@@ -51,31 +51,31 @@ export class EchidnaMLStatus extends LitElement {
     id="labelConexion"
     class=${classMap({
         "status-tag": true,
-        "is-danger": (this.echidnaStatus == 0 || this.echidnaStatus == -1 || this.echidnaStatus == -3),
-        "is-success": this.echidnaStatus == 1,
-        "is-warning": this.echidnaStatus == -2
+        "is-danger": (this.echidnaStatus === 'not-found' || this.echidnaStatus === 'disconnected' || this.echidnaStatus === 'no-firmata'),
+        "is-success": this.echidnaStatus === 'connected',
+        "is-warning": this.echidnaStatus === 'searching'
     })}>
-        ${(this.echidnaStatus == -2)
+        ${(this.echidnaStatus === 'searching')
             ? `${msg('searching ...')}`
             : ``
         }
 
-        ${(this.echidnaStatus == -1)
+        ${(this.echidnaStatus === 'disconnected')
             ? `${msg('disconnected')}`
             : ``
         }
 
-        ${(this.echidnaStatus == 0)
+        ${(this.echidnaStatus === 'not-found')
             ? `${msg('not found')}`
             : ``
         }
 
-        ${(this.echidnaStatus == -3)
+        ${(this.echidnaStatus === 'no-firmata')
             ? `${msg('no Firmata')}`
             : ``
         }
 
-         ${(this.echidnaStatus == 1)
+         ${(this.echidnaStatus === 'connected')
             ? `${this.echidnaBoardType} ${msg('connected')}`
             : ``
         }

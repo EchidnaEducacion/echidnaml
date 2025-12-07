@@ -128,9 +128,9 @@ class EchidnaBoard {
         this.io = io;
 
         /**
-         * status = -2 => buscando placa
+         * Emitir evento semántico: buscando placa
          */
-        this.eventEmitter.emit('echidnalink-status', -2)
+        this.eventEmitter.emit('board-searching')
 
         /**
          * Si `this.boardBlockedDueToLowLevelInA5` es true es porque la placa es `black` y hay poca luz (A5 es low)

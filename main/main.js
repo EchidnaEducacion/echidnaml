@@ -135,7 +135,7 @@ function registerBoardEvents(board) {
 
   board.eventEmitter.on('serialport-error', () => {
     console.log('Serialport error');
-    sendToRenderer('echidnalink-status', 0);
+    sendToRenderer('board-not-found');
     new Notification({
       title: 'Attention',
       body:
@@ -175,8 +175,8 @@ function registerBoardEvents(board) {
     }).catch(() => {/* no-op */ });
   });
 
-  board.eventEmitter.on('echidnalink-status', value => {
-    sendToRenderer('echidnalink-status', value);
+  board.eventEmitter.on('board-searching', () => {
+    sendToRenderer('board-searching');
   });
 
   board.eventEmitter.on('board-ready', boardType => {
@@ -190,7 +190,7 @@ function registerBoardEvents(board) {
 
     sendToRenderer('echidna-board-type', boardType);
     sendToRenderer('echidnalink-active-port', portPath);
-    sendToRenderer('echidnalink-status', 1);
+    sendToRenderer('board-connected');
   });
 
   board.eventEmitter.on('change-port', (portPath) => {
