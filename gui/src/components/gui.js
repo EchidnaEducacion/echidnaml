@@ -32,7 +32,8 @@ export class EchidnaMLGUI extends LitElement {
         pendingLocale: { type: String },
         selectedCameraId: { type: String },
         selectedCameraLabel: { type: String },
-        shouldShowCameraSelector: { type: Boolean }
+        shouldShowCameraSelector: { type: Boolean },
+        firmataNotFoundVisible: { type: Number }
     }
 
     constructor() {
@@ -42,6 +43,7 @@ export class EchidnaMLGUI extends LitElement {
         this.echidnaStatus = null;
         this.echidnaHasBeenDisconnectedModalVisible = 0;
         this.echidnaNotFoundVisible = 0;
+        this.firmataNotFoundVisible = 0;
         this.notificationEchidnaConnectingVisible = 1;
         this.scratchVisible = true;
         this.echidnaBoardType = 'black-i2c';
@@ -191,6 +193,12 @@ export class EchidnaMLGUI extends LitElement {
             console.log(`Echidna board type ${value}`)
             this.echidnaBoardType = value;
             this.requestUpdate();
+        });
+
+        window.electron.receive('firmata-not-found', () => {
+            console.log('Firmata not found on board');
+            this.firmataNotFoundVisible = 1;
+            this.searchingBoard = false;
         });
 
     }
@@ -403,6 +411,14 @@ export class EchidnaMLGUI extends LitElement {
         description="${msg('Attention! The board has been disconnected. You can continue to use LearningML and EchidnaBlocks, but Echidna blocks won\'t work. To use the board again you must reconnect it and choose it in the board selector.')}"
     >
     </echidnaml-modal-message>
+
+    <echidnaml-modal-message
+        name="firmataNotFound"
+        visible=${this.firmataNotFoundVisible}
+        summary="${msg('Firmata Not Installed')}",
+        description="${msg('The connected board does not have Firmata firmware installed. Firmata is required for the board to communicate with EchidnaML. Please upload Firmata using the Upload Firmata button or Arduino IDE.')}"
+    >
+    </echidnaml-modal-message>
     `
     }
 
@@ -479,7 +495,15 @@ export class EchidnaMLGUI extends LitElement {
     >
     >
     </echidnaml-modal-message>
-    
+
+    <echidnaml-modal-message
+        name="firmataNotFound"
+        visible=${this.firmataNotFoundVisible}
+        summary="${msg('Firmata Not Installed')}",
+        description="${msg('The connected board does not have Firmata firmware installed. Firmata is required for the board to communicate with EchidnaML. Please upload Firmata using the Upload Firmata button or Arduino IDE.')}"
+    >
+    </echidnaml-modal-message>
+
 </div>        
         `
     }

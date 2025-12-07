@@ -198,7 +198,7 @@ function registerBoardEvents(board) {
 
   board.eventEmitter.on('firmata-not-detected', () => {
     console.log('Firmata not detected on connected board');
-    sendToRenderer('echidnalink-status', 0);
+    sendToRenderer('firmata-not-found');
     new Notification({
       title: 'Firmata Not Installed',
       body:
