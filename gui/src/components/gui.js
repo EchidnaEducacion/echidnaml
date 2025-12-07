@@ -368,7 +368,6 @@ export class EchidnaMLGUI extends LitElement {
                     screen="scratch"
                     summary=${msg("Code with EchidnaBlocks")}
                     description=${msg("Program an application with EchidnaBlocks. You can use all the programming blocks, as well as the special blocks to control the Echidna board and the LearningML blocks to use the Artificial Intelligence models built with the Machine Learning editor.")}
-                    buttonText=${msg("Open EchidnaBlocks")}
                     >
                 </echidnaml-app-card>
             </div>
@@ -378,7 +377,6 @@ export class EchidnaMLGUI extends LitElement {
                     screen="lml"
                     summary=${msg("Machine Learning Models")}
                     description=${msg("Build machine learning models capable of recognizing text, images, and assemblies Numerical. In addition, with EchidnaBlocks, you can program an application that uses the AI that you have built. You can even combine it to control the Echidna plaque.")}
-                    buttonText=${msg("Open LearningML")}
                     >
                 </echidnaml-app-card>
                 

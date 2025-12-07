@@ -54,15 +54,6 @@ export class EchidnaMLAppCard extends LitElement {
         </div>
     </div>
 
-
-    <footer class="card-footer">
-        <button @click="${() => { this.changeScreen(this.screen) }}" class="button bg-color-echidna is-rounded card-footer-item">
-            <span class="icon">
-                <i class="fa-solid fa-right-to-bracket"></i>
-            </span>
-            <span class="color-blanco">${this.buttonText}</span>
-        </button>
-    </footer>
 </div>
     `
     }
