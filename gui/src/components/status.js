@@ -46,6 +46,23 @@ export class EchidnaMLStatus extends LitElement {
         background-color: #ffe08a;
         color: rgba(0, 0, 0, 0.7);
     }
+
+    .status-tag.is-searching::before {
+        content: '';
+        display: inline-block;
+        width: 0.9em;
+        height: 0.9em;
+        margin-right: 0.55em;
+        border-radius: 50%;
+        border: 2px solid rgba(0, 0, 0, 0.35);
+        border-top-color: rgba(0, 0, 0, 0.75);
+        animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+    }
 </style>
 <span
     id="labelConexion"
@@ -53,7 +70,8 @@ export class EchidnaMLStatus extends LitElement {
         "status-tag": true,
         "is-danger": (this.echidnaStatus === 'not-found' || this.echidnaStatus === 'disconnected' || this.echidnaStatus === 'no-firmata'),
         "is-success": this.echidnaStatus === 'connected',
-        "is-warning": this.echidnaStatus === 'searching'
+        "is-warning": this.echidnaStatus === 'searching',
+        "is-searching": this.echidnaStatus === 'searching'
     })}>
         ${(this.echidnaStatus === 'searching')
             ? `${msg('searching ...')}`
