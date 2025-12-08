@@ -1,2 +1,7 @@
-*
+# Ignorar arduino-cli (muy grande, ya no se usa)
+arduino-cli
+
+# Incluir avrdude y su configuración (necesarios para flashear Firmata)
+!avrdude
+!avrdude.conf
 !.gitignore

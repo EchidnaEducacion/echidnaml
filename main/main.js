@@ -293,13 +293,22 @@ async function uploadFirmata() {
   const portPath = state.activePort;
   console.log(`Port to flash: ${portPath}`);
 
-  // Ruta al binario de arduino-cli
-  const arduinoCliPath = path.join(__dirname, '..', 'tools', 'arduino-cli');
-  console.log(`Arduino CLI path: ${arduinoCliPath}`);
+  // Rutas a avrdude y su configuración en tools/
+  const avrdudePath = path.join(__dirname, '..', 'tools', 'avrdude');
+  const avrdudeConf = path.join(__dirname, '..', 'tools', 'avrdude.conf');
 
-  if (!fs.existsSync(arduinoCliPath)) {
-    console.error(`ERROR: arduino-cli not found at ${arduinoCliPath}`);
-    sendToRenderer('firmata-upload-error', 'Arduino CLI not found');
+  console.log(`avrdude path: ${avrdudePath}`);
+  console.log(`avrdude.conf path: ${avrdudeConf}`);
+
+  if (!fs.existsSync(avrdudePath)) {
+    console.error(`ERROR: avrdude not found at ${avrdudePath}`);
+    sendToRenderer('firmata-upload-error', 'avrdude not found');
+    return;
+  }
+
+  if (!fs.existsSync(avrdudeConf)) {
+    console.error(`ERROR: avrdude.conf not found at ${avrdudeConf}`);
+    sendToRenderer('firmata-upload-error', 'avrdude.conf not found');
     return;
   }
 
@@ -315,7 +324,7 @@ async function uploadFirmata() {
     // Hacer un reset de la placa para activar el bootloader
     // En Arduino Nano, abrir el puerto a 1200 baud y cerrarlo activa el bootloader
     console.log('Resetting board to enter bootloader...');
-    const SerialPort = require('serialport');
+    const { SerialPort } = require('serialport');
 
     let resetSuccess = false;
     for (let attempt = 1; attempt <= 2; attempt++) {
@@ -380,18 +389,8 @@ async function uploadFirmata() {
     console.log(`Waiting ${bootloaderDelay}ms for bootloader to be ready...`);
     await new Promise(resolve => setTimeout(resolve, bootloaderDelay));
 
-    // Intentar flashear con diferentes configuraciones
-    console.log('Starting flash process with avrdude directly...');
-
-    // Usar avrdude directamente con configuraciones específicas para CH340
-    const avrdudePath = path.join(
-      require('os').homedir(),
-      '.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin/avrdude'
-    );
-    const avrdudeConf = path.join(
-      require('os').homedir(),
-      '.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/etc/avrdude.conf'
-    );
+    // Intentar flashear con diferentes baudrates
+    console.log('Starting flash process with avrdude...');
 
     // Intentar con diferentes baudrates (algunos clones usan 115200)
     const baudrates = [115200, 57600];
