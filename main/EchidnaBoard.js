@@ -128,9 +128,9 @@ class EchidnaBoard {
         this.io = io;
 
         /**
-         * Emitir evento semántico: buscando placa
+         * El evento 'board-searching' se emite desde main.js antes de llamar a startBoard,
+         * para asegurar que el GUI lo recibe después de estar completamente cargado.
          */
-        this.eventEmitter.emit('board-searching')
 
         /**
          * Si `this.boardBlockedDueToLowLevelInA5` es true es porque la placa es `black` y hay poca luz (A5 es low)

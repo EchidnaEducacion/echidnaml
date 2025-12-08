@@ -175,10 +175,6 @@ function registerBoardEvents(board) {
     }).catch(() => {/* no-op */ });
   });
 
-  board.eventEmitter.on('board-searching', () => {
-    sendToRenderer('board-searching');
-  });
-
   board.eventEmitter.on('board-ready', boardType => {
     const portPath = board.board?.transport?.settings?.path ?? '';
     state.echidnaLinkOnByPort[portPath] = true;
@@ -221,6 +217,9 @@ function registerBoardEvents(board) {
  */
 async function startEchidnaLink(portPath = null) {
   console.log(`startEchidnaLink called with port: ${portPath}`);
+
+  // Enviar evento de búsqueda ANTES de iniciar el proceso
+  sendToRenderer('board-searching');
 
   try {
     const result = await echidnalink.startBoard(portPath);
@@ -335,7 +334,10 @@ function createMainWindow() {
     state.wsServer = echidnalink.startWebSocket();
 
     console.log("creating new board in a port found automatically ('ready-to-show' event)");
-    await startEchidnaLink(null);
+    // Pequeño delay para asegurar que el GUI está completamente cargado y los listeners registrados
+    setTimeout(async () => {
+      await startEchidnaLink(null);
+    }, 500);
   });
 
   if (OPEN_DEV_TOOLS) {
