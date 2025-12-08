@@ -293,16 +293,38 @@ async function uploadFirmata() {
   const portPath = state.activePort;
   console.log(`Port to flash: ${portPath}`);
 
+  // Detectar sistema operativo
+  const platform = process.platform; // 'win32', 'darwin', 'linux'
+  let platformDir;
+  let avrdudeExe;
+
+  if (platform === 'win32') {
+    platformDir = 'windows';
+    avrdudeExe = 'avrdude.exe';
+  } else if (platform === 'linux') {
+    platformDir = 'linux';
+    avrdudeExe = 'avrdude';
+  } else if (platform === 'darwin') {
+    console.error('ERROR: macOS not yet supported for Firmata upload');
+    sendToRenderer('firmata-upload-error', 'macOS not yet supported');
+    return;
+  } else {
+    console.error(`ERROR: Unsupported platform: ${platform}`);
+    sendToRenderer('firmata-upload-error', `Unsupported platform: ${platform}`);
+    return;
+  }
+
   // Rutas a avrdude y su configuración en tools/
-  const avrdudePath = path.join(__dirname, '..', 'tools', 'avrdude');
+  const avrdudePath = path.join(__dirname, '..', 'tools', platformDir, avrdudeExe);
   const avrdudeConf = path.join(__dirname, '..', 'tools', 'avrdude.conf');
 
+  console.log(`Platform: ${platform} (${platformDir})`);
   console.log(`avrdude path: ${avrdudePath}`);
   console.log(`avrdude.conf path: ${avrdudeConf}`);
 
   if (!fs.existsSync(avrdudePath)) {
     console.error(`ERROR: avrdude not found at ${avrdudePath}`);
-    sendToRenderer('firmata-upload-error', 'avrdude not found');
+    sendToRenderer('firmata-upload-error', `avrdude not found for ${platform}`);
     return;
   }
 
