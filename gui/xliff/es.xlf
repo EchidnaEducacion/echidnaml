@@ -10,10 +10,6 @@
   <source>Exit</source>
   <target>Salir</target>
 </trans-unit>
-<trans-unit id="sc21c6f2cee6c4dcd">
-  <source>Connecting with echidna board</source>
-  <target>Conectando con la placa Echidna</target>
-</trans-unit>
 <trans-unit id="sa4813e49fcbbb268">
   <source>Attention!</source>
   <target>¡Atención!</target>
@@ -41,10 +37,6 @@
 <trans-unit id="s34cc50d4fc10b726">
   <source>Machine Learning Models</source>
   <target>Modelos de Machine Learning</target>
-</trans-unit>
-<trans-unit id="sb2a256842ef0e708">
-  <source>Open LearningML</source>
-  <target>Abrir LearningML</target>
 </trans-unit>
 <trans-unit id="s7a162e975a54c47d">
   <source>Confirm exit</source>
@@ -134,17 +126,9 @@
   <source>EchidnaBlocks and LearningML in your computer</source>
   <target>EchidnaBlocks y LearningML en tu ordenador</target>
 </trans-unit>
-<trans-unit id="s03ed63340d39aff3">
-  <source>Open EchidnaBlocks</source>
-  <target>Abrir EchidnaBlocks</target>
-</trans-unit>
 <trans-unit id="s4018e03bdc6a7875">
   <source>Build machine learning models capable of recognizing text, images, and assemblies Numerical. In addition, with EchidnaBlocks, you can program an application that uses the AI that you have built. You can even combine it to control the Echidna plaque.</source>
   <target>Construye modelos de machine learning capaces de reconocer texto, imágenes y ensamblajes numéricos. Además, con EchidnaBlocks, puedes programar una aplicación que utilice la IA que has creado. Incluso puedes combinarla para controlar la placa Echidna.</target>
-</trans-unit>
-<trans-unit id="sba4240ad11d21537">
-  <source>Attention! You haven't connected an Echidna board to the USB port, or it is currently in use. However, you can continue to use LearningML and EchidnaBlocks. To use a board you must connect it and choose it in the board selector.</source>
-  <target>¡Atención! No has conectado una placa Echidna al puerto USB o está ocupado. Sin embargo, puedes seguir usando LearningML y EchidnaBlocks. Para usar una placa, debes conectarla y seleccionarla en el selector de placas.</target>
 </trans-unit>
 <trans-unit id="sb28c3fcd7ac4dd50">
   <source>Attention! The board has been disconnected. You can continue to use LearningML and EchidnaBlocks, but Echidna blocks won't work. To use the board again you must reconnect it and choose it in the board selector.</source>
@@ -161,6 +145,38 @@
 <trans-unit id="s97aa9de441b509c2">
   <source>Program an application with EchidnaBlocks. You can use all the programming blocks, as well as the special blocks to control the Echidna board and the LearningML blocks to use the Artificial Intelligence models built with the Machine Learning editor.</source>
   <target>Programa una aplicación con EchidnaBlocks. Puedes usar todos los bloques de programación y, además, los bloques especiales para controlar la placa Echidna y los bloques de LearningML para usar los modelos de Inteligencia Artificial construidos con el editor de Machine Learning.</target>
+</trans-unit>
+<trans-unit id="s78cb57279c16359a">
+  <source>no Firmata</source>
+  <target>sin Firmata</target>
+</trans-unit>
+<trans-unit id="s985255302816fdcc">
+  <source>Upload Firmata</source>
+  <target>Subir Firmata</target>
+</trans-unit>
+<trans-unit id="sfdd4ec03f6ee3e0e">
+  <source>Board Not Found</source>
+  <target>Placa no encontrada</target>
+</trans-unit>
+<trans-unit id="s885eddd61bef532c">
+  <source>No Echidna board detected on any USB port. Please connect an Echidna board and it will be detected automatically. You can continue using LearningML and EchidnaBlocks, but Echidna blocks will not work until a board is connected.</source>
+  <target>No se ha detectado ninguna placa Echidna en ningún puerto USB. Conecta una placa Echidna y se detectará automáticamente. Puedes seguir usando LearningML y EchidnaBlocks, pero los bloques de Echidna no funcionarán hasta que se conecte una placa.</target>
+</trans-unit>
+<trans-unit id="s2a945ae59b813ddc">
+  <source>Firmata Not Installed</source>
+  <target>Firmata no instalado</target>
+</trans-unit>
+<trans-unit id="s9df2c99fdee60e5e">
+  <source>The connected board does not have Firmata firmware installed. Firmata is required for the board to communicate with EchidnaML. Please upload Firmata using the Upload Firmata button or Arduino IDE.</source>
+  <target>La placa conectada no tiene instalado el firmware Firmata. Firmata es necesario para que la placa se comunique con EchidnaML. Sube Firmata con el botón Subir Firmata o con Arduino IDE.</target>
+</trans-unit>
+<trans-unit id="s40a936ecaacaf4c6">
+  <source>Board Disconnected</source>
+  <target>Placa desconectada</target>
+</trans-unit>
+<trans-unit id="s339b71067cb4e950">
+  <source>The Echidna board has been disconnected. You can continue using LearningML and EchidnaBlocks, but Echidna blocks will not work. To use the board again, reconnect it to a USB port and it will be detected automatically.</source>
+  <target>La placa Echidna se ha desconectado. Puedes seguir usando LearningML y EchidnaBlocks, pero los bloques de Echidna no funcionarán. Para usar la placa de nuevo, vuelve a conectarla a un puerto USB y se detectará automáticamente.</target>
 </trans-unit>
 
 </body>
