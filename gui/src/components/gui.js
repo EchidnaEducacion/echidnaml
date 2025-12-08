@@ -33,7 +33,8 @@ export class EchidnaMLGUI extends LitElement {
         selectedCameraId: { type: String },
         selectedCameraLabel: { type: String },
         shouldShowCameraSelector: { type: Boolean },
-        firmataNotFoundVisible: { type: Number }
+        firmataNotFoundVisible: { type: Number },
+        uploadingFirmata: { type: Boolean }
     }
 
     constructor() {
@@ -64,6 +65,7 @@ export class EchidnaMLGUI extends LitElement {
             ? window.localStorage.getItem('selectedCameraLabel') || ''
             : '';
         this.shouldShowCameraSelector = false;
+        this.uploadingFirmata = false;
         this.scratchIframeReady = false;
         this.editorIframeReady = false;
         this.handleIframeLoad = this.handleIframeLoad.bind(this);
@@ -213,6 +215,25 @@ export class EchidnaMLGUI extends LitElement {
             window.localStorage.setItem('activePort', '');
         });
 
+        // Eventos de carga de Firmata
+        window.electron.receive('firmata-upload-success', () => {
+            console.log('Firmata uploaded successfully');
+            this.uploadingFirmata = false;
+            this.firmataNotFoundVisible = 0;
+        });
+
+        window.electron.receive('firmata-upload-error', (error) => {
+            console.error('Firmata upload error:', error);
+            this.uploadingFirmata = false;
+            alert(`Error uploading Firmata: ${error}`);
+        });
+
+    }
+
+    uploadFirmata() {
+        console.log('Uploading Firmata...');
+        this.uploadingFirmata = true;
+        window.electron.send('upload-firmata');
     }
 
     cancelPortChange() {
@@ -366,6 +387,16 @@ export class EchidnaMLGUI extends LitElement {
                                 echidnaBoardType=${this.echidnaBoardType}>
                             </echidnaml-status>
                         </p>
+                        ${this.echidnaStatus === 'no-firmata' ? html`
+                        <p class="control">
+                            <button
+                                class="${classMap({ "button": true, "is-warning": true, "is-rounded": true, "is-loading": this.uploadingFirmata })}"
+                                @click=${this.uploadFirmata}
+                                ?disabled=${this.uploadingFirmata}>
+                                ${msg('Upload Firmata')}
+                            </button>
+                        </p>
+                        ` : ''}
                         <p class="control">
                             <button class="${classMap({ "button": true, "is-rounded": true, "is-loading": this.connectingEchidna })}">
                                 ${this.activePort || msg('Select a port')}<ports-menu></ports-menu>
@@ -448,6 +479,16 @@ export class EchidnaMLGUI extends LitElement {
                             echidnaBoardType=${this.echidnaBoardType}>
                         </echidnaml-status>
                     </p>
+                    ${this.echidnaStatus === 'no-firmata' ? html`
+                    <p class="control">
+                        <button
+                            class="${classMap({ "button": true, "is-warning": true, "is-rounded": true, "is-loading": this.uploadingFirmata })}"
+                            @click=${this.uploadFirmata}
+                            ?disabled=${this.uploadingFirmata}>
+                            ${msg('Upload Firmata')}
+                        </button>
+                    </p>
+                    ` : ''}
                     <p class="control">
                         <button class="${classMap({ "button": true, "is-rounded": true, "is-loading": this.connectingEchidna })}">
                             ${this.activePort || msg('Select a port')}<ports-menu></ports-menu>

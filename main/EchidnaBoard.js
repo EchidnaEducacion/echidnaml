@@ -126,6 +126,7 @@ class EchidnaBoard {
 
         console.log("EchidnaBoard is being initializing ...");
         this.io = io;
+        this.portPath = portPath;  // Guardar el puerto para poder usarlo aunque Firmata no responda
 
         /**
          * El evento 'board-searching' se emite desde main.js antes de llamar a startBoard,
