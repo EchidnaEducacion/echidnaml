@@ -4,6 +4,58 @@ Todas las modificaciones importantes de este proyecto se documentarán en este a
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.5.0-beta1] - 2025-12-10
+
+### Sistema de carga de Firmata
+- Añadir soporte multiplataforma para carga de Firmata (51613ab) — 2025-12-10
+  * Soporte para carga de Firmata en Linux, Windows (falta macOS)
+- Uso de avrdude para carga de Firmata (1dc8002) — 2025-12-10
+  * Mejora la compatibilidad y reduce dependencias externas
+
+### Detección y diagnóstico de placa
+- Detectar y notificar cuando la placa no tiene Firmata instalado (df0d70b) — 2025-12-10
+  * Informa al usuario cuando la placa está conectada pero sin firmware Firmata
+- Refinar detección de placa en tres casos independientes (654c7e9) — 2025-12-10
+  * Diferencia entre: placa no conectada, placa sin Firmata, y placa lista
+- Actualizar indicador de estado para mostrar placa sin Firmata (aa99f7c) — 2025-12-10
+  * Nuevo estado visual para diagnosticar problemas de firmware
+- Diferenciar modal de Firmata no instalado del de placa desconectada (b767ede) — 2025-12-10
+  * Mejora la claridad de los mensajes de error para el usuario
+
+### Mejoras en la interfaz de usuario
+- Mover indicador de placa y selector de puerto a pantalla de inicio (dba2eb0) — 2025-12-10
+  * Reorganización de controles para mejor accesibilidad
+- Añade animación al estado de búsqueda (ca88197) — 2025-12-10
+  * Feedback visual durante la detección de la placa
+- Corregir visualización de indicador 'searching' al inicio de la app (f57173b) — 2025-12-10
+  * Soluciona problema de visualización en el arranque
+- Alinear correctamente controles en pantalla de inicio (6c52475) — 2025-12-10
+  * Mejora la disposición visual de los elementos de control
+- Mostrar idioma seleccionado en el desplegable de idiomas (b722b07) — 2025-12-10
+  * Indica visualmente el idioma activo en el selector
+- Eliminar botones de pie de las tarjetas de aplicación (74a1c6a) — 2025-12-10
+  * Simplificación de la interfaz de las tarjetas
+
+### Arquitectura y componentes
+- Reemplazar estados numéricos con estados semánticos en toda la app (77784d1) — 2025-12-10
+  * Mejora la legibilidad y mantenibilidad del código de gestión de estados
+- Eliminar componente echidnaml-connection-progress (5bf8233) — 2025-12-10
+  * Limpieza de componentes obsoletos
+
+### Internacionalización
+- Completa traducciones de Firmata y placas (d4e06de) — 2025-12-10
+  * Añade traducciones para nuevas funcionalidades de Firmata
+- se construyen las traducciones (a0d2d03) — 2025-12-10
+  * Actualización de archivos de localización
+
+### Testing
+- Añadir batería manual de tests para conexión de placa (f2351f2) — 2025-12-10
+  * Documentación de casos de prueba para verificar la conexión
+
+### Cambios en contenido y recursos
+- nueva versión del ejemplo 02 Encender-apagarLED.sb3 (0041f25) — 2025-12-10
+  * Actualización del programa de ejemplo para encender y apagar LED
+
 ## [1.5.0-alpha4] - 2025-12-05
 
 ### Mejoras en la interfaz de usuario
