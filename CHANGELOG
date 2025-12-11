@@ -4,6 +4,18 @@ Todas las modificaciones importantes de este proyecto se documentarán en este a
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.5.0-beta2] - 2025-12-11
+
+### Actualización de herramientas de programación
+- Actualización a avrdude 7.3 para Linux (bf440e7) — 2025-12-11
+  * Actualiza el binario de avrdude a la versión 7.3 en herramientas Linux
+- Actualización de configuración avrdude.conf para avrdude 7.3 (7b4d735) — 2025-12-11
+  * Actualiza archivo de configuración con soporte para nuevos microcontroladores y mejoras
+
+### Gestión de repositorio
+- Eliminar referencias git+ssh del yarn.lock (3c254df) — 2025-12-10
+  * Limpieza de referencias SSH en el archivo de dependencias para mejor compatibilidad
+
 ## [1.5.0-beta1] - 2025-12-10
 
 ### Sistema de carga de Firmata
