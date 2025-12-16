@@ -621,7 +621,7 @@ function createHelpWindow(mode = 'help') {
   if (state.helpWindow && !state.helpWindow.isDestroyed()) {
     state.helpWindow.focus();
     if (mode === 'manual') {
-      state.helpWindow.loadURL('https://echidna.es/manual');
+      state.helpWindow.loadURL('https://rea.echidna.es/manual');
     } else {
       state.helpWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=help&locale=${state.currentLocale}`);
     }
@@ -655,7 +655,7 @@ function createHelpWindow(mode = 'help') {
 
   // Cargar el contenido según el modo
   if (mode === 'manual') {
-    state.helpWindow.loadURL('https://echidna.es/manual');
+    state.helpWindow.loadURL('https://rea.echidna.es/manual');
   } else {
     state.helpWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=help&locale=${state.currentLocale}`);
   }
