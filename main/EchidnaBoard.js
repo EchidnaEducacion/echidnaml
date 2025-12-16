@@ -488,11 +488,14 @@ class EchidnaBoard {
 
         const speed = parseInt(data["speed"]);
 
-        // Validar que speed esté entre 0 y 100
-        if (isNaN(speed) || speed < 0 || speed > 100) {
-            console.error(`servorun: velocidad inválida "${data["speed"]}". Solo se permiten valores entre 0 y 100`);
+        // Validar que speed sea un número válido
+        if (isNaN(speed)) {
+            console.error(`servorun: velocidad inválida "${data["speed"]}". Debe ser un número`);
             return;
         }
+
+        // Clampear el valor entre 0 y 100
+        const clampedSpeed = Math.max(0, Math.min(100, speed));
 
         // clockwise y horario son equivalentes (giro en sentido horario)
         // anticlockwise y antihorario son equivalentes (giro en sentido antihorario)
@@ -503,14 +506,14 @@ class EchidnaBoard {
         // - anticlockwise: angle va de 90 (speed=0) a 0 (speed=100)
         let angle;
         if (isClockwise) {
-            angle = 90 + (speed * 90 / 100);  // Rango: 90 a 180
+            angle = 90 + (clampedSpeed * 90 / 100);  // Rango: 90 a 180
         } else {
-            angle = 90 - (speed * 90 / 100);  // Rango: 90 a 0
+            angle = 90 - (clampedSpeed * 90 / 100);  // Rango: 90 a 0
         }
 
         this.board.servoWrite(servoPin, angle);
 
-        console.log(`servo run ${data['pin']}, ${direction}, ${speed}, ${angle}`)
+        console.log(`servo run ${data['pin']}, ${direction}, ${clampedSpeed}, ${angle}`)
     }
 
     /**
