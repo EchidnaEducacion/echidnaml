@@ -34,7 +34,8 @@ export class EchidnaMLGUI extends LitElement {
         selectedCameraLabel: { type: String },
         shouldShowCameraSelector: { type: Boolean },
         firmataNotFoundVisible: { type: Number },
-        uploadingFirmata: { type: Boolean }
+        uploadingFirmata: { type: Boolean },
+        showButtonFirmata: { type: Boolean }
     }
 
     constructor() {
@@ -66,6 +67,9 @@ export class EchidnaMLGUI extends LitElement {
             : '';
         this.shouldShowCameraSelector = false;
         this.uploadingFirmata = false;
+        this.showButtonFirmata = (typeof window !== 'undefined' && window.electron && window.electron.env)
+            ? window.electron.env.SHOW_BUTTON_FIRMATA
+            : false;
         this.scratchIframeReady = false;
         this.editorIframeReady = false;
         this.handleIframeLoad = this.handleIframeLoad.bind(this);
@@ -387,7 +391,7 @@ export class EchidnaMLGUI extends LitElement {
                                 echidnaBoardType=${this.echidnaBoardType}>
                             </echidnaml-status>
                         </p>
-                        ${this.echidnaStatus === 'no-firmata' ? html`
+                        ${this.echidnaStatus === 'no-firmata' && this.showButtonFirmata ? html`
                         <p class="control">
                             <button
                                 class="${classMap({ "button": true, "is-warning": true, "is-rounded": true, "is-loading": this.uploadingFirmata })}"
@@ -479,7 +483,7 @@ export class EchidnaMLGUI extends LitElement {
                             echidnaBoardType=${this.echidnaBoardType}>
                         </echidnaml-status>
                     </p>
-                    ${this.echidnaStatus === 'no-firmata' ? html`
+                    ${this.echidnaStatus === 'no-firmata' && this.showButtonFirmata ? html`
                     <p class="control">
                         <button
                             class="${classMap({ "button": true, "is-warning": true, "is-rounded": true, "is-loading": this.uploadingFirmata })}"
