@@ -317,6 +317,8 @@ class EchidnaBoard {
      * @param {function} transform - Función opcional para transformar el valor leído.
      */
     configurePinAndRead(pin, mode, readType, clientEvent, transform = (v) => v) {
+        if (!this.board || !this.board.isReady) return;
+
         this.board.pinMode(pin, mode);
         const readFn = readType === 'digital'
             ? this.board.digitalRead.bind(this.board)
