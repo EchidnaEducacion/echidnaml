@@ -89,8 +89,11 @@ export class EchidnaMLGUI extends LitElement {
             this.screen = screenParam;
         }
 
-        // Establecer el locale desde la URL o usar 'es' por defecto
-        const localeToUse = localeParam || 'es';
+        // Establecer el locale con prioridad: URL > localStorage > 'es' por defecto
+        const savedLocale = (typeof window !== 'undefined' && window.localStorage)
+            ? window.localStorage.getItem('selectedLocale')
+            : null;
+        const localeToUse = localeParam || savedLocale || 'es';
         setLocale(localeToUse);
         this.locale = localeToUse;
 
@@ -280,6 +283,11 @@ export class EchidnaMLGUI extends LitElement {
         // Notificar al proceso principal del cambio de idioma
         if (window.electron?.send) {
             window.electron.send('locale-changed', this.pendingLocale);
+        }
+
+        // Guardar el locale seleccionado en localStorage para persistencia
+        if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem('selectedLocale', this.pendingLocale);
         }
 
         this.changeLocaleModalVisible = false;
