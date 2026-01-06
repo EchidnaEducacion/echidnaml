@@ -1,0 +1,14 @@
+[
+  {
+    "file": "LML 6-2 texto.json",
+    "name": "LML 6-2: Modelo de Texto"
+  },
+  {
+    "file": "LML 6-3 Modelo_Imagen.json",
+    "name": "LML 6-3: Modelo de Imagen"
+  },
+  {
+    "file": "LML 6-4 Derecha izquierda acel numeros.json",
+    "name": "LML 6-4: Modelo de Números (Aceleración)"
+  }
+]

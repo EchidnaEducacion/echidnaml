@@ -115,6 +115,7 @@
     "filemenu.saveascopy": "Eine Kopie in deinem Konto speichern",
     "filemenu.savelocal": "Auf deinem Computer speichern",
     "filemenu.loadlocal": "Von deinem Computer hochladen",
+    "filemenu.examples": "Beispiele",
     "filemenu.title": "Archivieren",
     "filemenu.init_session.message": "Du musst die Sitzung starten, bevor du auf dem Server speichern kannst",
     "filemenu.init_session.title": "Starte Sitzung",

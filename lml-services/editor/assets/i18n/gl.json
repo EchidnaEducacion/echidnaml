@@ -111,6 +111,7 @@
     "filemenu.saveascopy": "Gardar como copia na túa conta",
     "filemenu.savelocal": "Gardar no teu ordenador",
     "filemenu.loadlocal": "Cargar desde o teu ordenador",
+    "filemenu.examples": "Exemplos",
     "filemenu.title": "Ficheiro",
     "filemenu.init_session.message": "Tes que iniciar sesión antes de poder gravar no servidor",
     "filemenu.init_session.title": "Iniciar sesión",

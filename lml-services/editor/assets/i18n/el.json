@@ -112,6 +112,7 @@
     "filemenu.saveascopy": "Αποθήκευση αντιγράφου στον λογαριασμό σου",
     "filemenu.savelocal": "Αποθήκευση στον υπολογιστή σου",
     "filemenu.loadlocal": "Φόρτωση από τον υπολογιστή σου",
+    "filemenu.examples": "Παραδείγματα",
     "filemenu.title": "Αρχείο",
     "filemenu.init_session.message": "Πρέπει να συνδεθείτε για να μπορέσετε να αποθηκεύσετε στον διακομιστή",
     "filemenu.init_session.title": "Συνδεθείτε",

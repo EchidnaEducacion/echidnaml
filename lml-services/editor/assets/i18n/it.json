@@ -111,6 +111,7 @@
     "filemenu.saveascopy": "Salva come copia sul tuo account",
     "filemenu.savelocal": "Salva sul tuo computer",
     "filemenu.loadlocal": "Carica dal tuo computer",
+    "filemenu.examples": "Esempi",
     "filemenu.title": "File",
     "filemenu.init_session.message": "Devi accedere prima di poter salvare sul server",
     "filemenu.init_session.title": "Accedi",

@@ -88,6 +88,7 @@
     "filemenu.saveascopy": "Sla een kopie op in je account",
     "filemenu.savelocal": "Sla op in je computer",
     "filemenu.loadlocal": "Laad op vanuit je computer",
+    "filemenu.examples": "Voorbeelden",
     "filemenu.title": "Archiveer",
     "filemenu.init_session.message": "Je moet de sessie starten vooraleer je kan opslaan op de server",
     "filemenu.init_session.title": "Start sessie",

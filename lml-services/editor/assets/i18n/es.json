@@ -107,6 +107,7 @@
     "filemenu.saveascopy": "Guardar como copia en tu cuenta",
     "filemenu.savelocal": "Guardar en tu ordenador",
     "filemenu.loadlocal": "Cargar desde tu ordenador",
+    "filemenu.examples": "Ejemplos",
     "filemenu.title": "Archivo",
     "filemenu.init_session.message": "Tienes que iniciar sesión antes de poder grabar en el servidor",
     "filemenu.init_session.title": "Iniciar sesión",

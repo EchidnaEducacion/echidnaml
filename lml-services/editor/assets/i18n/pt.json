@@ -209,6 +209,7 @@
 	"filemenu.saveascopy": "Guarde uma cópia na sua conta",
 	"filemenu.savelocal": "Guarde no seu computador",
 	"filemenu.loadlocal": "Carregue a partir do seu computador",
+	"filemenu.examples": "Exemplos",
 	"filemenu.title": "Arquive",
 	"filemenu.init_session.message": "Tem de iniciar a sessão antes de guardar no servidor",
 	"filemenu.init_session.title": "Iniciar Sessão",

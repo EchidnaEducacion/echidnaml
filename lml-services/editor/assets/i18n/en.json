@@ -113,6 +113,7 @@
     "filemenu.saveascopy": "Save a copy to your account",
     "filemenu.savelocal": "Save to your computer",
     "filemenu.loadlocal": "Upload from your computer",
+    "filemenu.examples": "Examples",
     "filemenu.title": "Archive",
     "filemenu.init_session.message": "You have to init session before saving on server",
     "filemenu.init_session.title": "Init session",
