@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mk2jfnxi-5pd8vtlyh">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v3.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>Cómo instalar StandardFirmata</title>
+<meta name="description" content="Manual Echidna ML y EchidnaBlack">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><script src="../libs/exe_lightbox/exe_lightbox.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../libs/exe_lightbox/exe_lightbox.css">
+<script src="../idevices/udl-content/udl-content.js"></script><link rel="stylesheet" href="../idevices/udl-content/udl-content.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/default.js"> </script><link rel="stylesheet" href="../theme/content.css">
+</head>
+<body class="exe-export exe-web-site" lang="es">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node no-ch">Puesta en marcha</a>
+</li>
+<li id="active" class="active"> <a href="../html/como-instalar-standardfirmata.html" class="active no-ch">Cómo instalar StandardFirmata</a>
+</li>
+<li> <a href="../html/caracteristicas-tecnicas-de-la-placa.html" class="no-ch">CARACTERÍSTICAS TÉCNICAS DE LA PLACA</a>
+</li>
+<li> <a href="../html/preguntas-frecuentes.html" class="no-ch">PREGUNTAS FRECUENTES</a>
+</li>
+</ul>
+</nav><main id="page-mk2jfnxi-5pd8vtlyh" class="page"> 
+<header class="package-header package-node"><h1 class="package-title">Ayuda EchidnaML</h1></header>
+<header class="page-header"><h2 class="page-title">Cómo instalar StandardFirmata</h2></header><div id="page-content-page-mk2jfnxi-5pd8vtlyh" class="page-content">
+<article id="block-mk2jfnzu-kq8k3o28d" class="box no-header">
+<div class="box-head"></div>
+<div class="box-content">
+<div id="idevice-mk2jfnzu-5vetcphdr" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
+<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Vamos a ver como instalar StandardFirmata usando el <strong>IDE de Arduino</strong>,, para lo cual debes seguir los siguientes pasos:</p>
+<p><strong>1- Instalar IDE Arduino:</strong></p>
+<p>El primer paso será tener instalado en nuestro ordenador el <a href="https://www.arduino.cc/en/software/" target="_blank" rel="noopener">IDE de Arduino</a>. Está disponible para Linux, MacOs y Windows y te lo puedes descargar desde la propia página de Arduino, donde también tienes una guía para instalarlo.</p>
+<p><strong>2- Conectamos la placa EchidnaBlack</strong> a nuestro ordenador a través del puerto USB.</p>
+<p><strong>3- Abrimos el IDE de Arduino</strong>.</p>
+<p><strong>4- Seleccionamos la placa Arduino</strong> que estemos usando y el <strong>puerto USB</strong> al que se conecta.</p>
+<p><img src="../content/resources/0a93cc3f-7943-eec8-3de9-4058b81d6729/Arduino_placa_y_puerto.png" alt="Arduino placa y puerto" title="Arduino placa y puerto" width="400" height="288" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><strong>Placa Arduino:</strong> si tu placa es EchidnaBlack o EchidnaBlack2, debes escoger Arduino <strong>Nano</strong>.</p>
+<p>En Herramientas → Placa→ Arduino Nano.</p>
+<p><strong>Puerto USB:</strong> tenemos que seleccionar el puerto USB al que se conecta la placa.</p>
+<p>Seguramente aparezca una indicación del puerto USB al que está conectado tu Echidna.</p>
+<p>En función del sistema operativo que tengas te aparecerá un nombre para el puerto:</p>
+<ul>
+<li>GNU Linux: /dev/ttyUSB0</li>
+<li>Windows: COM21</li>
+<li>MACOS: /dev/cu.usbserial-1410 port (USB)</li>
+</ul>
+<p>En el que el número asignado puede variar en función de los dispositivos que tengamos conectados.</p>
+<p><strong>5- Seleccionamos el programa que vamos a cargar, es decir el StandardFirmata.</strong></p>
+<p>Lo hacemos desde el menú Archivo → Ejemplos→ Firmata→ StandardFirmata.&nbsp;</p>
+<p>Atención si no hemos seleccionado la placa en el paso anterior no nos aparece los programas Firmata.</p>
+<p><strong>6- Cargamos el programa en la placa.</strong>&nbsp;</p>
+<p>Para ello clica en el botón “Subir”, que indica al IDE Arduino que cargue el programa en la placa.&nbsp;</p>
+<p>Una vez cargado tu Echidna ya está lista para ser programada con EchidnaML. Aunque desconectes la placa y la guardes, el programa StandardFirmata seguirá instalado en la placa. Cuando la vuelvas a conectar a la computadora, se ejecutará dicho programa y será capaz de comunicarse con EchidnaML. Así que la carga del programa StandardFirmata solo la tendrás que hacer una vez.</p></div></div></section><section class="exe-udlContent-block js-hidden"><header class="exe-udlContent-header exe-udlContent-character-4"><h2>¿Que otros programas puedo usar?</h2></header><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Hemos explicado como usar el IDE de Arduino, pero también puedes usar otros programas como: </p>
+<ul>
+<li><a href="https://platformio.org/install" target="_blank" rel="noopener">PlatformIO</a></li>
+<li><a href="https://www.eclipse.org/community/eclipse_newsletter/2017/april/article4.php">Eclipse Arduino IDE</a></li>
+<li><a href="https://codebender.cc/" target="_blank" rel="noopener">Codebender</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=name.antonsmirnov.android.arduinodroid2&hl=es&gl=US" target="_blank" rel="noopener">ArduinoDroid</a></li>
+<li><a href="https://programino.com/download-programino-ide-for-arduino.html" target="_blank" rel="noopener">Programino</a></li>
+</ul>
+<p>Con</p></div></div></section></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons"> <a href="../index.html" title="Previous" class="nav-button nav-button-left"> <span>Previous</span></a><a href="../html/caracteristicas-tecnicas-de-la-placa.html" title="Next" class="nav-button nav-button-right"> <span>Next</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">creative commons: attribution - share alike 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

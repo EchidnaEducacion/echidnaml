@@ -67,7 +67,6 @@
     "@lit/localize": "^0.12.1",
     "firmata-io": "^2.3.0",
     "lit": "^3.3.1",
-    "marked": "^17.0.1",
     "node-abi": "^3.52.0",
     "node-static": "^0.7.11",
     "serialport": "^13.0.0",

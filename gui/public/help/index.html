@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-index">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v3.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>Ayuda EchidnaML</title>
+<meta name="description" content="Manual Echidna ML y EchidnaBlack">
+<script>document.querySelector("html").classList.add("js");</script><script src="libs/jquery/jquery.min.js"> </script><script src="libs/common_i18n.js"> </script><script src="libs/common.js"> </script><script src="libs/exe_export.js"> </script><script src="libs/bootstrap/bootstrap.bundle.min.js"> </script><script src="libs/exe_lightbox/exe_lightbox.js"> </script><link rel="stylesheet" href="libs/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="libs/exe_lightbox/exe_lightbox.css">
+<script src="idevices/udl-content/udl-content.js"></script><link rel="stylesheet" href="idevices/udl-content/udl-content.css">
+<link rel="stylesheet" href="content/css/base.css"><script src="theme/default.js"> </script><link rel="stylesheet" href="theme/content.css">
+</head>
+<body class="exe-export exe-web-site" lang="es">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"> <nav id="siteNav">
+<ul>
+<li id="active" class="active"> <a href="index.html" class="active main-node no-ch">Puesta en marcha</a>
+</li>
+<li> <a href="html/como-instalar-standardfirmata.html" class="no-ch">Cómo instalar StandardFirmata</a>
+</li>
+<li> <a href="html/caracteristicas-tecnicas-de-la-placa.html" class="no-ch">CARACTERÍSTICAS TÉCNICAS DE LA PLACA</a>
+</li>
+<li> <a href="html/preguntas-frecuentes.html" class="no-ch">PREGUNTAS FRECUENTES</a>
+</li>
+</ul>
+</nav><main id="page-mk2jfnxi-s83bhljvn" class="page"> 
+<header class="package-header package-node"><h1 class="package-title">Ayuda EchidnaML</h1></header>
+<header class="page-header"><h2 class="page-title">Puesta en marcha</h2></header><div id="page-content-page-mk2jfnxi-s83bhljvn" class="page-content">
+<article id="block-mk2jfnyj-78fk1ej7v" class="box no-header">
+<div class="box-head"></div>
+<div class="box-content">
+<div id="idevice-mk2jfnyj-7xjmahvxw" class="idevice_node udl-content" data-idevice-path="idevices/udl-content/" data-idevice-type="udl-content">
+<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Comenzar a trabajar con el entorno Echidna es muy sencillo, ya que la placa cuenta con sensores y actuadores integrados y el software la detecta automáticamente permitiendo que podamos empezar a programar directamente.</p>
+<p>En este gráfico podemos ver los <strong>pasos</strong> para <strong>comenzar</strong> a usar <strong>EchidnaML</strong> y <strong>EchidnaBlack</strong>:</p>
+<p><img src="content/resources/d24927b4-3655-b764-e2bf-6019d1462fd4/Puesta_en_marcha.png" alt="Puesta en marcha" title="Puesta en marcha" width="1001" height="652" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><strong>1- Conecta la placa Echidna al ordenador mediante el cable USB C</strong></p>
+<p>Antes de abrir el programa EchidnaML conecta la placa al ordenador mediante el cable USB C.</p>
+<p>Las placas Echidna tienen cargado de fábrica el programa StandardFirmata, necesario para la comunicación con el ordenador a través del puerto serie (USB).</p>
+<p><strong>2- Abre el programa EchidnaML</strong></p>
+<p>En tu ordenador clica en el icono de EchidnaML para abrir el programa. Previamente debes haber instalado el programa.</p>
+<p><strong>3- Pantalla de inicio: Abrir EchidnaBlocks</strong></p>
+<p>Al iniciar el EchidnaML, este se conecta automáticamente con la placa. Si el programa no detecta la placa, visita el apartado 7.2 de este manual donde explicamos cómo cargar el programa StandardFirmata.</p>
+<p>Para acceder a EchidnaBlocks, haz clic en el icono o en el botón Abrir EchidnaBlocks. Esto llevará al programa, donde encontraremos los bloques habituales de Scratch, y los especiales para programar los dispositivos de la placa Echidna.</p>
+<p><strong>4- ¡Empieza a programar!: Hola Mundo con EchidnaBlocks!</strong></p>
+<p>Al combinar los nuevos bloques específicos de la placa Echidna con los bloques clásicos de Scratch, podemos programar dispositivos físicos de manera sencilla.</p>
+<p><img src="content/resources/d5cc23ce-0554-85b4-ee51-3d176d6e86f2/4-_Empezar_a_programar.png" alt="Empezar a programar" title="Empezar a programar" width="1000" height="570" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p>Como primer ejercicio de iniciación, vamos a crear el "<strong>Hola, Mundo!</strong>" de la robótica: un LED que parpadea de forma intermitente.</p>
+<p><img src="content/resources/71fef906-3dcd-8c54-d623-8fd1053eca6b/HolaMundo.png" alt="Hola Mundo" title="Hola Mundo" width="400" height="444" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><strong>Lógica del Programa:</strong></p>
+<p>Este programa utiliza un bucle continuo para ejecutar la siguiente secuencia lógica, creando un parpadeo constante en el LED Rojo:</p>
+<ol>
+<li>Activación: Se enciende el LED Rojo.</li>
+<li>Espera: Se detiene la ejecución del programa durante un segundo.</li>
+<li>Desactivación: Se apaga el LED Rojo.</li>
+<li>Espera: Se detiene la ejecución del programa durante un segundo antes de volver a empezar el ciclo.</li>
+</ol></div></div></section></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons"> <span class="nav-button nav-button-left" aria-hidden="true"> <span>Previous</span></span><a href="html/como-instalar-standardfirmata.html" title="Next" class="nav-button nav-button-right"> <span>Next</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">creative commons: attribution - share alike 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

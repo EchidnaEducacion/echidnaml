@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ode xmlns="http://www.intef.es/xsd/ode" version="2.0">
+<odeProperties>
+  <pp_title>Ayuda EchidnaML</pp_title>
+  <pp_author>Echidna Educación</pp_author>
+  <pp_lang>es</pp_lang>
+  <pp_description>Manual Echidna ML y EchidnaBlack</pp_description>
+  <pp_license>creative commons: attribution - share alike 4.0</pp_license>
+  <pp_theme>base</pp_theme>
+  <pp_addExeLink>true</pp_addExeLink>
+  <pp_addPagination>false</pp_addPagination>
+  <pp_addSearchBox>false</pp_addSearchBox>
+  <pp_addAccessibilityToolbar>false</pp_addAccessibilityToolbar>
+  <pp_addMathJax>false</pp_addMathJax>
+  <exportSource>true</exportSource>
+</odeProperties>
+<odeNavStructures>
+<odeNavStructure odeNavStructureId="page-mk2jfnxi-s83bhljvn" odePageName="Puesta en marcha" odeNavStructureOrder="6" >
+  <odePagStructure odePagStructureId="block-mk2jfnyj-78fk1ej7v" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2jfnyj-7xjmahvxw" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Comenzar a trabajar con el entorno Echidna es muy sencillo, ya que la placa cuenta con sensores y actuadores integrados y el software la detecta automáticamente permitiendo que podamos empezar a programar directamente.</p>
+<p>En este gráfico podemos ver los <strong>pasos</strong> para <strong>comenzar</strong> a usar <strong>EchidnaML</strong> y <strong>EchidnaBlack</strong>:</p>
+<p><img src="asset://d24927b4-3655-b764-e2bf-6019d1462fd4/Puesta_en_marcha.png" alt="Puesta en marcha" title="Puesta en marcha" width="1001" height="652" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><strong>1- Conecta la placa Echidna al ordenador mediante el cable USB C</strong></p>
+<p>Antes de abrir el programa EchidnaML conecta la placa al ordenador mediante el cable USB C.</p>
+<p>Las placas Echidna tienen cargado de fábrica el programa StandardFirmata, necesario para la comunicación con el ordenador a través del puerto serie (USB).</p>
+<p><strong>2- Abre el programa EchidnaML</strong></p>
+<p>En tu ordenador clica en el icono de EchidnaML para abrir el programa. Previamente debes haber instalado el programa.</p>
+<p><strong>3- Pantalla de inicio: Abrir EchidnaBlocks</strong></p>
+<p>Al iniciar el EchidnaML, este se conecta automáticamente con la placa. Si el programa no detecta la placa, visita el apartado 7.2 de este manual donde explicamos cómo cargar el programa StandardFirmata.</p>
+<p>Para acceder a EchidnaBlocks, haz clic en el icono o en el botón Abrir EchidnaBlocks. Esto llevará al programa, donde encontraremos los bloques habituales de Scratch, y los especiales para programar los dispositivos de la placa Echidna.</p>
+<p><strong>4- ¡Empieza a programar!: Hola Mundo con EchidnaBlocks!</strong></p>
+<p>Al combinar los nuevos bloques específicos de la placa Echidna con los bloques clásicos de Scratch, podemos programar dispositivos físicos de manera sencilla.</p>
+<p><img src="asset://d5cc23ce-0554-85b4-ee51-3d176d6e86f2/4-_Empezar_a_programar.png" alt="Empezar a programar" title="Empezar a programar" width="1000" height="570" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p>Como primer ejercicio de iniciación, vamos a crear el "<strong>Hola, Mundo!</strong>" de la robótica: un LED que parpadea de forma intermitente.</p>
+<p><img src="asset://71fef906-3dcd-8c54-d623-8fd1053eca6b/HolaMundo.png" alt="Hola Mundo" title="Hola Mundo" width="400" height="444" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><strong>Lógica del Programa:</strong></p>
+<p>Este programa utiliza un bucle continuo para ejecutar la siguiente secuencia lógica, creando un parpadeo constante en el LED Rojo:</p>
+<ol>
+<li>Activación: Se enciende el LED Rojo.</li>
+<li>Espera: Se detiene la ejecución del programa durante un segundo.</li>
+<li>Desactivación: Se apaga el LED Rojo.</li>
+<li>Espera: Se detiene la ejecución del programa durante un segundo antes de volver a empezar el ciclo.</li>
+</ol></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2jfnxi-5pd8vtlyh" odePageName="Cómo instalar StandardFirmata" odeNavStructureOrder="7" >
+  <odePagStructure odePagStructureId="block-mk2jfnzu-kq8k3o28d" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2jfnzu-5vetcphdr" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Vamos a ver como instalar StandardFirmata usando el <strong>IDE de Arduino</strong>,, para lo cual debes seguir los siguientes pasos:</p>
+<p><strong>1- Instalar IDE Arduino:</strong></p>
+<p>El primer paso será tener instalado en nuestro ordenador el <a href="https://www.arduino.cc/en/software/" target="_blank" rel="noopener">IDE de Arduino</a>. Está disponible para Linux, MacOs y Windows y te lo puedes descargar desde la propia página de Arduino, donde también tienes una guía para instalarlo.</p>
+<p><strong>2- Conectamos la placa EchidnaBlack</strong> a nuestro ordenador a través del puerto USB.</p>
+<p><strong>3- Abrimos el IDE de Arduino</strong>.</p>
+<p><strong>4- Seleccionamos la placa Arduino</strong> que estemos usando y el <strong>puerto USB</strong> al que se conecta.</p>
+<p><img src="asset://0a93cc3f-7943-eec8-3de9-4058b81d6729/Arduino_placa_y_puerto.png" alt="Arduino placa y puerto" title="Arduino placa y puerto" width="400" height="288" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><strong>Placa Arduino:</strong> si tu placa es EchidnaBlack o EchidnaBlack2, debes escoger Arduino <strong>Nano</strong>.</p>
+<p>En Herramientas → Placa→ Arduino Nano.</p>
+<p><strong>Puerto USB:</strong> tenemos que seleccionar el puerto USB al que se conecta la placa.</p>
+<p>Seguramente aparezca una indicación del puerto USB al que está conectado tu Echidna.</p>
+<p>En función del sistema operativo que tengas te aparecerá un nombre para el puerto:</p>
+<ul>
+<li>GNU Linux: /dev/ttyUSB0</li>
+<li>Windows: COM21</li>
+<li>MACOS: /dev/cu.usbserial-1410 port (USB)</li>
+</ul>
+<p>En el que el número asignado puede variar en función de los dispositivos que tengamos conectados.</p>
+<p><strong>5- Seleccionamos el programa que vamos a cargar, es decir el StandardFirmata.</strong></p>
+<p>Lo hacemos desde el menú Archivo → Ejemplos→ Firmata→ StandardFirmata.&nbsp;</p>
+<p>Atención si no hemos seleccionado la placa en el paso anterior no nos aparece los programas Firmata.</p>
+<p><strong>6- Cargamos el programa en la placa.</strong>&nbsp;</p>
+<p>Para ello clica en el botón “Subir”, que indica al IDE Arduino que cargue el programa en la placa.&nbsp;</p>
+<p>Una vez cargado tu Echidna ya está lista para ser programada con EchidnaML. Aunque desconectes la placa y la guardes, el programa StandardFirmata seguirá instalado en la placa. Cuando la vuelvas a conectar a la computadora, se ejecutará dicho programa y será capaz de comunicarse con EchidnaML. Así que la carga del programa StandardFirmata solo la tendrás que hacer una vez.</p></div></div></section><section class="exe-udlContent-block js-hidden"><header class="exe-udlContent-header exe-udlContent-character-4"><h2>¿Que otros programas puedo usar?</h2></header><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Hemos explicado como usar el IDE de Arduino, pero también puedes usar otros programas como: </p>
+<ul>
+<li><a href="https://platformio.org/install" target="_blank" rel="noopener">PlatformIO</a></li>
+<li><a href="https://www.eclipse.org/community/eclipse_newsletter/2017/april/article4.php">Eclipse Arduino IDE</a></li>
+<li><a href="https://codebender.cc/" target="_blank" rel="noopener">Codebender</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=name.antonsmirnov.android.arduinodroid2&hl=es&gl=US" target="_blank" rel="noopener">ArduinoDroid</a></li>
+<li><a href="https://programino.com/download-programino-ide-for-arduino.html" target="_blank" rel="noopener">Programino</a></li>
+</ul>
+<p>Con</p></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2jfnxi-0goun2frl" odePageName="CARACTERÍSTICAS TÉCNICAS DE LA PLACA" odeNavStructureOrder="8" >
+  <odePagStructure odePagStructureId="block-mk2jfo02-qhmetsik3" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2jfo02-s9g2yttff" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p><strong>Microcontrolador</strong>: AtMega 328P, 16MHz. Compatible con Arduino Nano.</p>
+<p><strong>Sensores incorporados:</strong></p>
+<ul>
+<li>Joystick X,Y lineal</li>
+<li>Sensor de luz LDR sensible 400 - 600LUX a 540nm</li>
+<li>Sensor de temperatura -40°C to +125°C 10mV/ºC</li>
+<li>Acelerómetro X-Y-Z ±2g (I2C “0x18h” )</li>
+<li>Micrófono omnidireccional 100 - 20KHZ.</li>
+<li>Pulsadores 12mm 1.27 - 2.55N</li>
+<li>Entradas MKMK Conductivas</li>
+</ul>
+<p><strong>Actuadores incorporados:</strong></p>
+<ul>
+<li>LEDes 5mm Rojo, naranja y Verde.</li>
+<li>LED RGB 65535 colores
+<ul>
+<li>Rojo (619 - 624nm)</li>
+<li>Verde (520 - 540nm)</li>
+<li>Azul (460 - 480nm</li>
+</ul>
+</li>
+<li>Audio;
+<ul>
+<li>Zumbador 2300Hz, 85dB a 10cm</li>
+<li>Conexión Jack (audio) 3.5mm</li>
+<li>Control de volumen con potenciómetro lineal.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Conectores incorporados:</strong></p>
+<ul>
+<li>USB-C (Programación/comunicación)</li>
+<li>Conector 6 pines para módulo Bluetooth HC-05: K, 5V, GND, RX, TX, NC</li>
+<li>Conector 4 pines I2C: GND, 5V, SCL, SDA</li>
+<li>Conector I/:
+<ul>
+<li>GND, + V, A2</li>
+<li>GND, + V, D4</li>
+<li>GND, + V, D7</li>
+<li>GND, + V, D8</li>
+</ul>
+</li>
+<li>Conexión Jack de alimentación 2.5mm, 6,4mm: (+V), GND</li>
+<li>Conector 6 pines ICSP</li>
+</ul>
+<p><strong>Consumo</strong>: Conexión por USB 0,150W, Alimentación externa 0,160W.</p></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2jfnxi-mhnciv7oi" odePageName="PREGUNTAS FRECUENTES" odeNavStructureOrder="10" >
+  <odePagStructure odePagStructureId="block-mk2jfnzx-3j5i16uys" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2jfnzx-k1m83e5kj" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>En este apartado respondemos algunas preguntas que se dan con cierta frecuencia y que pueden resultar de ayuda.</p>
+<div class="exe-fx exe-accordion">
+<h2>Qué requisitos técnicos necesito</h2>
+<p>Para trabajar con EchidnaML se requiere un ordenador de escritorio o portátil con prestaciones básicas. En algunas distribuciones de software libre educativo viene instalada por defecto. Este software no es compatible con Chromebooks, dispositivos móviles ni tablets.</p>
+<p>Se recomienda disponer, como mínimo, de un ordenador con las siguientes características: procesador x86_64 o ARM64 de 4 núcleos a 2GHz, 8 GB de memoria RAM y 5 GB de espacio libre en disco para la instalación y ejecución del software.</p>
+<p>EchidnaML es compatible con los principales sistemas operativos de escritorio:</p>
+<ul>
+<li>Windows: Windows 10 (64 bits) Windows 11 (64 bits)</li>
+<li>macOS (versiones 14 en adelante)</li>
+<li>Linux (distribuciones basadas en Debian, 64 bits)</li>
+</ul>
+<p>Se recomienda mantener el sistema operativo actualizado y disponer de permisos de instalación para garantizar el correcto funcionamiento del programa y la comunicación con la placa EchidnaBlack.</p>
+<h2>Cómo instalo EchidnaML en mi ordenador</h2>
+<p>Para instalar EchidnaML en tu ordenador debes seguir los siguientes pasos en función del SO que tengas.</p>
+<h4><strong>GNU Linux:</strong></h4>
+<p>Al descargar el programa nos descarga un archivo echidna_1.4.0_amd64.deb (o la versión que corresponda).&nbsp;</p>
+<p>En GNU Linux tienes diversas formas de instalar el SO.</p>
+<p><strong>A- Clicar en el archivo</strong></p>
+<p>Hacer doble clic en el archivo.</p>
+<p><strong>B- Desde el terminal:</strong></p>
+<p>1- Nos debemos mover a la carpeta donde tenemos descargado el archivo</p>
+<p>cd Descargas</p>
+<p>2- Ejecutar la siguiente instrucción:</p>
+<p>sudo dpkg -i echidna_1.4.0_amd64.deb (o la versión que corresponda)</p>
+<h4>macOS:</h4>
+<p>Al descargar el programa nos descarga un archivo tipo: echidnaML-v1.4.dmg</p>
+<p>Debemos dar permiso para que instale un programa externo de una fuente no confiable. Para instalar una aplicación de una fuente no confiable en macOS, tenemos dos opciones:</p>
+<p>Método 1: Permitir la instalación manualmente al abrir el archivo</p>
+<ol>
+<li>Busca la aplicación que deseas instalar en el Finder.</li>
+<li>Haz clic derecho sobre el archivo y selecciona Abrir.</li>
+<li>Verás un mensaje de advertencia. Haz clic en Abrir para confirmar la instalación.&nbsp;</li>
+</ol>
+<p><strong>Método 2: Anular los ajustes de seguridad</strong></p>
+<ol>
+<li>Ve a Ajustes del Sistema (o Preferencias del Sistema en versiones anteriores de macOS) y haz clic en Privacidad y Seguridad.&nbsp;</li>
+<li>Desplázate hacia abajo hasta la sección de seguridad y verás el mensaje sobre la aplicación bloqueada.</li>
+<li>Haz clic en el botón Abrir igualmente.</li>
+</ol>
+<h4>Windows:</h4>
+<p>Después de descargar el programa para Windows “EchidnaML.msi”, hacemos doble “clic” sobre él, daremos permiso para instalar y listo.</p>
+<h2>El programa no detecta la placa</h2>
+<p>Si al abrir EchidnaML el programa no detecta la placa se puede deber a:</p>
+<p><strong>1. EchidnaBlack no tiene instalado el Firmware StandardFirmata:</strong></p>
+<p>Aunque el firmware viene instalado de serie alguien puede haber escrito otro programa. Si es así debemos instalar el programa StandardFirmata tal como se especifica en el apartado 7 de esta guía.</p>
+<p><strong>2. Nuestro ordenador no reconoce el puerto USB al que se conecta EchidnaML:</strong></p>
+<p>Para que EchidnaBlack se pueda comunicar con nuestro PC es necesario que nuestro sistema operativo (SO) le dé permiso de acceso al puerto serie (USB) y que tenga el driver del controlador de comunicación (CH340) instalado.</p>
+<p><strong>2.1 Driver de comunicación:</strong></p>
+<p>Echidna Black utiliza el chip CH340, por lo que dependiendo del SO necesitarás instalar el controlador “<a href="https://www.wch-ic.com/downloads/ch341ser_exe.html" target="_blank" rel="noopener">Driver CH341</a>”</p>
+<ul>
+<li>GNU Linux: En caso de que seas usuario Linux, no debería ser necesario instalar el driver. <a href="https://www.wch-ic.com/download/file?id=177" target="_blank" rel="noopener">Si necesitas el driver para GNU Linux</a>.</li>
+<li>macOS: <a href="https://www.wch-ic.com/download/file?id=178" target="_blank" rel="noopener">Aquí tienes acceso al driver para MAC</a>.</li>
+<li>Windows: <a href="https://www.wch-ic.com/download/file?id=65" target="_blank" rel="noopener">Aquí tienes acceso al driver para Windows</a>.</li>
+</ul>
+<p><strong>2.2 Permiso de acceso al puerto serie:</strong></p>
+<p>Dependiendo del SO es necesario dar o no permisos de acceso al puerto serie. Si ya has instalado el IDE de Arduino, estos permisos deberían estar ya dados.</p>
+<p><strong>GNU Linux:</strong> Si no tuvieras acceso al puerto serie puede que tengas que darle permiso desde una terminal usando el comando: sudo usermod -a -G dialout «usuario». Luego es necesario salir de la sesión y volver a entrar para que los cambios se hagan efectivos.</p>
+<p><strong>macOS</strong>: por defecto ya tenemos acceso al puerto serie.</p>
+<p><strong>Windows</strong>: por defecto ya tenemos acceso al puerto serie.</p>
+<h2>Puedo conectar la placa una vez abierto programa</h2>
+<p>Lo más recomendable es conectar la placa EchidnaBlack2 al ordenador antes de abrir el entorno de programación EchidnaML. Esto asegura una detección rápida y que no perdamos el trabajo realizado.</p>
+<p>Si ya has abierto el programa EchidnaML y quieres conectar la placa posteriormente:</p>
+<ol>
+<li>Conecte la placa al ordenador mediante el cable USB.</li>
+<li>Para iniciar la detección, debe hacer clic en el icono USB (o el icono de conexión) dentro de la interfaz.</li>
+</ol>
+<p>⚠️ <strong>Advertencia: Guardar el Trabajo</strong></p>
+<p>Debe tener en cuenta que el proceso de detección y conexión reinicia el entorno de trabajo, provocando la pérdida de cualquier proyecto no guardado. Por esta razón, guarda siempre tu proyecto en el ordenador antes de iniciar el proceso de detección para evitar la pérdida de trabajo y poder recuperarlo</p>
+<h2>Que diferencias hay entre EchidnaBlack y EchidnaBlack2</h2>
+<p>Si tienes una EchidnaBlack debes saber que casi todo lo que se cuenta en este manual es válido para tu placa.</p>
+<p>El software EchidnaML detecta que versión de placa estamos usando y ajusta los bloques a las características de la misma.</p>
+<p>La principal diferencia entre las placas es la incorporación del acelerómetro por I2C en la nueva placa que ha hecho que algunos pines se reajusten:</p>
+<table style="width: 100%;" border="1">
+<tbody>
+<tr>
+<td style="width: 21.7077%;"></td>
+<td style="width: 37.7667%;"><strong>EchidnaBlack</strong></td>
+<td style="width: 40.5255%;"><strong>EchidnaBlack2</strong></td>
+</tr>
+<tr>
+<td style="width: 21.7077%;">
+<p><strong>Acelerómetro</strong></p>
+</td>
+<td style="width: 37.7667%;">Conectado a A2, A3<br>Eje x, y</td>
+<td style="width: 40.5255%;">Conectado a A4, A5<br>Comunicación I2C<br>Eje x, y, z</td>
+</tr>
+<tr>
+<td style="width: 21.7077%;"><strong>LDR</strong></td>
+<td style="width: 37.7667%;">Conectada a A5</td>
+<td style="width: 40.5255%;">Conectada a A3</td>
+</tr>
+<tr>
+<td style="width: 21.7077%;"><strong>Pines MkMk</strong></td>
+<td style="width: 37.7667%;">A0, A1, A3, A3, A6, A7, D2, D3</td>
+<td style="width: 40.5255%;">A0, A1, A3, A3, A6, A7, D2, D3</td>
+</tr>
+<tr>
+<td style="width: 21.7077%;"><strong>Pines I/O</strong></td>
+<td style="width: 37.7667%;">A4, D4, D7, D8</td>
+<td style="width: 40.5255%;">A2, D4, D7, D8</td>
+</tr>
+<tr>
+<td style="width: 21.7077%;"><strong>Pines I2C</strong></td>
+<td style="width: 37.7667%;">No tiene</td>
+<td style="width: 40.5255%;">A4,A5</td>
+</tr>
+</tbody>
+</table>
+<h2>Qué tensiones soporta la placa</h2>
+<h4>Alimentación por USB-C (Recomendada para la mayoría de usos)</h4>
+<p>Esta es la forma más sencilla, y común de usar la placa, mediante un cable USB-C conectado a un ordenador o a un cargador.</p>
+<p>Características:</p>
+<ul>
+<li>La placa recibe una tensión de 5 V y suficiente energía para las funciones básicas.</li>
+<li>Tensión de uso: Toda la placa recibe una tensión regulada y estable de 5V.</li>
+<li>Límite de energía: Es suficiente para las funciones básicas y la mayoría de sensores pequeños (generalmente con un límite de 500 mA).</li>
+<li>Protección: Cuenta con un fusible rearmable que se desconecta si hay un consumo excesivo.</li>
+</ul>
+<h4>Alimentación por Jack (Recomendada para proyectos grandes o autónomos)</h4>
+<p>La usamos cuando queremos conectar elementos con mucha potencia, como varios servomotores, o para proyectos autónomos.</p>
+<p>Características:</p>
+<ul>
+<li>Tensión de uso: La placa recibe una tensión regulada y estable de 5V.</li>
+<li>Límite de energía: Es suficiente para las funciones básicas y la mayoría de sensores (generalmente con un límite de 1000 mA).</li>
+<li>Protección: Cuenta con un fusible rearmable que se desconecta si hay un consumo excesivo.</li>
+</ul>
+<h4>Selector de Alimentación I/O</h4>
+<p>Este jumper te permite elegir qué tensión quieres enviar a los pines de entrada/salida de la placa (I/O, concretamente A2, D4, D7, D8) que usarán los componentes externos.</p>
+<p><strong>Selector alimentación 5V:</strong></p>
+<p>En el caso de querer alimentar las I/O desde los 5 Volts procedentes del regulador integrado, el selector tiene que estar colocado como indica la imagen de la izquierda. Aconsejado para sensores externos que necesiten una tensión estabilizada.</p>
+<p>⚠️ ¡No utilizar la alimentación 5 Volts cuando los dispositivos conectados consuman más de 500 mA!. De lo contrario sobrepasaríamos la capacidad del regulador.</p>
+<p><strong>Selector alimentación Vin (Alimentación externa):</strong></p>
+<p>Aconsejado para alimentar servos u otros dispositivos conectados a I/O que necesiten una tensión mayor de 5 Volts.</p>
+<p>⚠️ ¡ATENCIÓN!</p>
+<p>Si tu alimentador externo tiene una tensión superior a la que soportan tus componentes conectados a I/O (que a menudo son 5 Volts), ¡puedes quemarlos inmediatamente!</p>
+</div></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+</odeNavStructures>
+</ode>
