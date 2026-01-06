@@ -66,6 +66,26 @@ function sendToRenderer(channel, payload) {
   }
 }
 
+/**
+ * Previene que el usuario recargue la ventana con F5, Ctrl+R o Cmd+R
+ * @param {BrowserWindow} win
+ */
+function preventReload(win) {
+  win.webContents.on('before-input-event', (event, input) => {
+    // Prevenir F5
+    if (input.key === 'F5') {
+      event.preventDefault();
+      return;
+    }
+
+    // Prevenir Ctrl+R (Windows/Linux) o Cmd+R (macOS)
+    if ((input.control || input.meta) && input.key.toLowerCase() === 'r') {
+      event.preventDefault();
+      return;
+    }
+  });
+}
+
 async function confirmAndQuit(win) {
   const { response } = await dialog.showMessageBox(win, {
     type: 'question',
@@ -544,6 +564,9 @@ function createMainWindow() {
 
   win.setMenu(null);
 
+  // Prevenir recarga con F5, Ctrl+R o Cmd+R
+  preventReload(win);
+
   // Evita perder cambios al recargar (mantengo tu comportamiento)
   win.webContents.on('will-prevent-unload', (e) => {
     console.log(e);
@@ -648,6 +671,9 @@ function createHelpWindow(mode = 'help') {
   });
 
   state.helpWindow.setMenu(null);
+
+  // Prevenir recarga con F5, Ctrl+R o Cmd+R
+  preventReload(state.helpWindow);
 
   state.helpWindow.on('closed', () => {
     state.helpWindow = null;
