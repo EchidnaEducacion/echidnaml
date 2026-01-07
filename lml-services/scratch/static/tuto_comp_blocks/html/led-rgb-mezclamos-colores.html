@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mk2xtkaa-8n6vc3nui">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v3.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>LED RGB: Mezclamos colores</title>
+<meta name="description" content="Manual Echidna ML y EchidnaBlack">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><script src="../libs/exe_lightbox/exe_lightbox.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../libs/exe_lightbox/exe_lightbox.css">
+<script src="../idevices/udl-content/udl-content.js"></script><link rel="stylesheet" href="../idevices/udl-content/udl-content.css">
+<script src="../libs/exe_effects/exe_effects.js"> </script>
+<link rel="stylesheet" href="../libs/exe_effects/exe_effects.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/default.js"> </script><link rel="stylesheet" href="../theme/content.css">
+</head>
+<body class="exe-export exe-web-site" lang="es">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"> <nav id="siteNav">
+<ul>
+<li class="current-page-parent"> <a href="../index.html" class="main-node daddy">Componentes de la placa</a>
+<ul class="other-section">
+<li> <a href="../html/ledes-semaforo-e-intensidad-luminosa.html" class="no-ch">Ledes: Semáforo e intensidad luminosa</a>
+</li>
+<li> <a href="../html/pulsadores-encenderapagar-led.html" class="no-ch">Pulsadores: Encender/Apagar Led</a>
+</li>
+<li> <a href="../html/zumbador-pulsador-sonido.html" class="no-ch">Zumbador: Pulsador-sonido</a>
+</li>
+<li> <a href="../html/sensor-de-luz-ldr-interruptor-crepuscular.html" class="no-ch">Sensor de Luz (LDR): Interruptor crepuscular</a>
+</li>
+<li> <a href="../html/joystick-pintamos.html" class="no-ch">Joystick: Pintamos</a>
+</li>
+<li> <a href="../html/acelerometro-movemos-el-echidna.html" class="no-ch">Acelerómetro:  Movemos el echidna</a>
+</li>
+<li> <a href="../html/sensor-de-temperatura-el-erizo-dice-la-temperatura.html" class="no-ch">Sensor de temperatura: El erizo dice la temperatura</a>
+</li>
+<li id="active" class="active"> <a href="../html/led-rgb-mezclamos-colores.html" class="active no-ch">LED RGB: Mezclamos colores</a>
+</li>
+<li> <a href="../html/microfono-vumetro.html" class="no-ch">Micrófono: Vúmetro</a>
+</li>
+<li> <a href="../html/entrada-mkmk-piano.html" class="no-ch">Entrada MKMk: Piano</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/componentes-complementarios.html" class="daddy">Componentes complementarios</a>
+<ul class="other-section">
+<li> <a href="../html/servomotor-de-posicion-control-posicion-servo-con-.html" class="no-ch">Servomotor de posición: Control posición servo con joystick</a>
+</li>
+<li> <a href="../html/servomotor-de-rotacion-continua-control-de-sentido.html" class="no-ch">Servomotor de rotación continua: Control de sentido de giro con pulsadores</a>
+</li>
+<li> <a href="../html/sensor-de-distancia-de-infrarrojos-sistema-de-asis.html" class="no-ch">Sensor de distancia de infrarrojos: Sistema de asistencia al estacionamiento</a>
+</li>
+<li> <a href="../html/sensor-de-humedad-del-suelo-monitorizacion-de-rieg.html" class="no-ch">Sensor de humedad del suelo: Monitorización de riego</a>
+</li>
+</ul>
+</li>
+</ul>
+</nav><main id="page-mk2xtkaa-8n6vc3nui" class="page"> 
+<header class="package-header package-node"><h1 class="package-title">Tutoriales componentes y bloques</h1></header>
+<header class="page-header"><h2 class="page-title">LED RGB: Mezclamos colores</h2></header><div id="page-content-page-mk2xtkaa-8n6vc3nui" class="page-content">
+<article id="block-mk2xtkbl-wnuje3giz" class="box no-header">
+<div class="box-head"></div>
+<div class="box-content">
+<div id="idevice-mk2xtkbl-3gmd9618a" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
+<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<div class="exe-layout-2-cols exe-layout-2-30-70 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="../content/resources/632e6309-c495-0ce7-1917-a45f2405d855/LED_RGB_Componente.png" alt="LED RGB Componente" title="LED RGB Componente" width="200" height="200" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p>El <strong>LED RGB</strong> es un único componente que <strong>integra</strong> <strong>tres</strong> <strong>diodos</strong> emisores de luz (LEDes) independientes <strong>Rojo, Verde y Azul&nbsp;</strong>dentro de la misma cápsula.</p>
+<p>El acrónimo significa Light Emitting Diode (Diodo Emisor de Luz) y Red Green Blue (Rojo, Verde, Azul).</p>
+<p><strong>Control de Luminosidad LED (PWM):</strong>&nbsp;la luminosidad de cada uno de los tres LEDs se puede ajustar individualmente utilizando el control PWM (Modulación por Ancho de Pulso), a menudo denominado "analógico" en este contexto.</p>
+</div>
+</div>
+<p><strong>Generación de Colores:</strong>&nbsp;podemos controlar el brillo de cada color (R, G y B) variando su intensidad desde 0 (apagado) hasta 255 (máxima intensidad).</p>
+<p><strong>Capacidad Cromática:</strong>&nbsp;dado que cada canal ofrece 256 niveles de intensidad, la combinación de los tres colores (Rojo, Verde y Azul) permite generar un total de 256 x 256 x 256 = 16.777.216, más de 16 millones de colores diferentes.</p>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Para controlar la luminosidad y el color del LED RGB tenemos el siguiente <strong>bloque</strong>:</p>
+<p><img src="../content/resources/7385f6ea-a4a1-5283-a4c8-d28f86f4b758/Bloque_LED_RGB.png" alt="Bloque LED RGB" title="Bloque LED RGB" width="311" height="75"></p>
+<p>En bloque podemos ajustar el valor de cada LED entre 0 y 255.</p>
+<p><strong>Por ejemplo:</strong> si queremos reproducir el naranja Echidna debemos establecer los siguientes valores:</p>
+<p><img src="../content/resources/d40a8257-03ed-4f06-b130-4bec33edb284/Bloque_LEDRGB_NaranajaEchidna.png" alt="Bloque LED RGB Naranja" title="Bloque LED RGB Naranja" width="348" height="75"></p>
+<h2>🛠️ EJEMPLO: Indicador de Temperatura RGB</h2>
+<p>Este <strong>ejemplo</strong> utiliza el <strong>sensor de temperatura</strong> como dato de entrada para <strong>controlar</strong> el <strong>color</strong> del <strong>LED RGB</strong> (actuador). El <strong>objetivo</strong> es que el LED cambie de color automáticamente para indicar visualmente si la temperatura ambiente es baja (Azul), media (Verde) o alta (Rojo), funcionando como un termómetro visual.</p>
+<p>El programa evalúa continuamente la temperatura ambiente y asigna un color específico según el umbral que se cumpla.</p>
+<p><img src="../content/resources/10bbc75a-1385-df65-c34f-837d9d29789e/Ejemplo_temp-RGB.png" alt="Ejemplo temperatura RGB" title="Ejemplo temperatura RGB" width="626" height="696"></p>
+<p><strong>Lógica de programación:</strong></p>
+<p><strong>Zona Fría</strong> (Alerta Azul):</p>
+<p>SI la temperatura es inferior a 20°C:</p>
+<p>&nbsp;&nbsp; --> El LED RGB se ilumina en color azul.</p>
+<p><strong>Zona Media</strong> (Temperatura Óptima/Verde):&nbsp;</p>
+<p>SI NO</p>
+<p>&nbsp;&nbsp; SI la temperatura es menor de 30ºC (está entre 20°C y 30°C):</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> El LED RGB se ilumina en color verde.&nbsp;</p>
+<p><strong>Zona Caliente</strong> (Alerta Roja):&nbsp;</p>
+<p>&nbsp;&nbsp; SI NO (es decir, si la temperatura supera los 30°C):</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> El LED RGB se ilumina en color rojo.</p>
+<h2>🛠️ EJEMPLO: Recorremos los 16.7 millones de colores</h2>
+<p>Este programa utiliza tres bucles anidados de repetición para recorrer sistemáticamente la totalidad de las combinaciones de color. Al variar la intensidad de cada canal (Rojo, Verde y Azul) en sus 256 niveles posibles, el sistema es capaz de generar los más de 16.7 millones de colores únicos que componen el espectro RGB.</p>
+<p><img src="../content/resources/48fed23c-fbc7-1bb2-ae8c-fbfd14ded519/Ejemplo_RGB_anidados.png" alt="Ejemplo RGB anidados" title="Ejemplo RGB anidados" width="711" height="756"></p>
+<p>256×256×256≈16.7 millones de colores</p>
+</div></div></div></section></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons"> <a href="../html/sensor-de-temperatura-el-erizo-dice-la-temperatura.html" title="Previous" class="nav-button nav-button-left"> <span>Previous</span></a><a href="../html/microfono-vumetro.html" title="Next" class="nav-button nav-button-right"> <span>Next</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">creative commons: attribution - share alike 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

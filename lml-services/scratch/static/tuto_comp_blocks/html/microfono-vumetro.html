@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mk2xtkaa-e4i5dqkmg">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v3.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>Micrófono: Vúmetro</title>
+<meta name="description" content="Manual Echidna ML y EchidnaBlack">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><script src="../libs/exe_lightbox/exe_lightbox.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../libs/exe_lightbox/exe_lightbox.css">
+<script src="../idevices/udl-content/udl-content.js"></script><link rel="stylesheet" href="../idevices/udl-content/udl-content.css">
+<script src="../libs/exe_effects/exe_effects.js"> </script>
+<link rel="stylesheet" href="../libs/exe_effects/exe_effects.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/default.js"> </script><link rel="stylesheet" href="../theme/content.css">
+</head>
+<body class="exe-export exe-web-site" lang="es">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"> <nav id="siteNav">
+<ul>
+<li class="current-page-parent"> <a href="../index.html" class="main-node daddy">Componentes de la placa</a>
+<ul class="other-section">
+<li> <a href="../html/ledes-semaforo-e-intensidad-luminosa.html" class="no-ch">Ledes: Semáforo e intensidad luminosa</a>
+</li>
+<li> <a href="../html/pulsadores-encenderapagar-led.html" class="no-ch">Pulsadores: Encender/Apagar Led</a>
+</li>
+<li> <a href="../html/zumbador-pulsador-sonido.html" class="no-ch">Zumbador: Pulsador-sonido</a>
+</li>
+<li> <a href="../html/sensor-de-luz-ldr-interruptor-crepuscular.html" class="no-ch">Sensor de Luz (LDR): Interruptor crepuscular</a>
+</li>
+<li> <a href="../html/joystick-pintamos.html" class="no-ch">Joystick: Pintamos</a>
+</li>
+<li> <a href="../html/acelerometro-movemos-el-echidna.html" class="no-ch">Acelerómetro:  Movemos el echidna</a>
+</li>
+<li> <a href="../html/sensor-de-temperatura-el-erizo-dice-la-temperatura.html" class="no-ch">Sensor de temperatura: El erizo dice la temperatura</a>
+</li>
+<li> <a href="../html/led-rgb-mezclamos-colores.html" class="no-ch">LED RGB: Mezclamos colores</a>
+</li>
+<li id="active" class="active"> <a href="../html/microfono-vumetro.html" class="active no-ch">Micrófono: Vúmetro</a>
+</li>
+<li> <a href="../html/entrada-mkmk-piano.html" class="no-ch">Entrada MKMk: Piano</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/componentes-complementarios.html" class="daddy">Componentes complementarios</a>
+<ul class="other-section">
+<li> <a href="../html/servomotor-de-posicion-control-posicion-servo-con-.html" class="no-ch">Servomotor de posición: Control posición servo con joystick</a>
+</li>
+<li> <a href="../html/servomotor-de-rotacion-continua-control-de-sentido.html" class="no-ch">Servomotor de rotación continua: Control de sentido de giro con pulsadores</a>
+</li>
+<li> <a href="../html/sensor-de-distancia-de-infrarrojos-sistema-de-asis.html" class="no-ch">Sensor de distancia de infrarrojos: Sistema de asistencia al estacionamiento</a>
+</li>
+<li> <a href="../html/sensor-de-humedad-del-suelo-monitorizacion-de-rieg.html" class="no-ch">Sensor de humedad del suelo: Monitorización de riego</a>
+</li>
+</ul>
+</li>
+</ul>
+</nav><main id="page-mk2xtkaa-e4i5dqkmg" class="page"> 
+<header class="package-header package-node"><h1 class="package-title">Tutoriales componentes y bloques</h1></header>
+<header class="page-header"><h2 class="page-title">Micrófono: Vúmetro</h2></header><div id="page-content-page-mk2xtkaa-e4i5dqkmg" class="page-content">
+<article id="block-mk2xtkbn-2yr2knuse" class="box no-header">
+<div class="box-head"></div>
+<div class="box-content">
+<div id="idevice-mk2xtkbn-hrec7zxpj" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
+<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<div class="exe-layout-2-cols exe-layout-2-30-70 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="../content/resources/307f6fc4-8b25-408e-9fcc-57609d2486a6/microfono_componente.png" alt="microfono componente" title="microfono componente" width="200" height="200" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p>Es un transductor acústico-eléctrico. Utiliza el efecto piezoeléctrico para convertir las vibraciones de sonido en una señal eléctrica.</p>
+<p><strong>Principio de funcionamiento</strong>: al recibir una onda sonora, el material piezoeléctrico genera una señal eléctrica que reproduce las mismas características (frecuencia y amplitud) del sonido captado.</p>
+<p><strong>Variabilidad de la señal:</strong>&nbsp;la señal eléctrica refleja directamente el sonido recibido, por lo que presenta una gran variabilidad. Se trata de una señal analógica compleja y que cambia constantemente, por lo que para poder trabajar adecuadamente con ella, se requiere un procesamiento posterior para su análisis (por ejemplo hallando la media aritmética), o, como alternativa, puede limitarse a detectar únicamente la intensidad del sonido.</p>
+</div>
+</div>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Para leer el valor del sensor podemos usar el siguiente <strong>bloque</strong>:</p>
+<p><img src="../content/resources/e876f29c-9507-d99c-79da-9b423af1ec11/bloque_microfono.png" alt="Bloque microfono" title="Bloque microfono" width="243" height="75"></p>
+<p>Puedes activar la casilla de verificación para ver el valor registrado.</p>
+<p><strong>Valores</strong>: el micrófono proporciona valores bajos en presencia de poco sonido o silencio, y valores más altos cuando capta sonidos intensos. Con una variabilidad entre 0 (no hay sonido) y 1023 (sonido de alta intensidad).</p>
+<h2>🛠️ EJEMPLO: Vúmetro</h2>
+<p>Este ejemplo programa la placa para actuar como un semáforo de ruido o vúmetro, que indica visualmente la intensidad del sonido ambiente. El sistema opera según tres umbrales de sonido:</p>
+<p><strong>Nivel Bajo:</strong>&nbsp;si el sensor de sonido registra valores menores a 20 (ambiente silencioso), solo se enciende el LED verde.</p>
+<p><strong>Nivel Medio:</strong>&nbsp;si los valores están entre 20 y 50, se encienden los LEDs verde y naranja (precaución).</p>
+<p><strong>Nivel Alto:</strong>&nbsp;si el valor es superior a 50, se encienden los tres LEDs (alerta).</p>
+<p><img src="../content/resources/b613919b-ef18-1a8b-d42a-c2a894616d0f/Ejemplo_vumetro.png" alt="Ejemplo vumetro" title="Ejemplo vumetro" width="359" height="652"></p>
+<p>Es probable que, al ejecutar este código, se observe que el funcionamiento es inestable y los LEDs parpadean constantemente. Esto ocurre debido a la variabilidad de la señal de sonido.</p>
+<p>Para solucionar esto mostramos el siguiente ejemplo.</p>
+<h2>🛠️ EJEMPLO: Vúmetro con media</h2>
+<p>Como hemos visto, la señal de sonido, se caracteriza por tener mucha variabilidad. Por ello, resulta conveniente aplicar un <strong>tratamiento</strong> o <strong>filtrado</strong> a la <strong>señal</strong>.</p>
+<p>Una técnica efectiva para reducir esta variabilidad es el cálculo de la <strong>media móvil</strong> (o promedio). Esto implica tomar un número fijo de mediciones sucesivas y promediarlas.</p>
+<p><img src="../content/resources/19c601d9-a73c-7458-432c-e4c8a4c5a365/Ejemplo_Vumetro-media.png" alt="Ejemplo vumetro media" title="Ejemplo vumetro media" width="822" height="736"></p>
+<p><strong>Cálculo de la media: </strong>para implementar el cálculo de la media</p>
+<p>1. Creamos las siguientes variables:</p>
+<ol style="list-style-type: lower-alpha;">
+<li>Variable suma para acumular los valores medidos en un ciclo.</li>
+<li>Variable numeroDatos para llevar la contabilidad del número de medidas.</li>
+<li>Variable mediaSonido para almacenar el valor de la media.</li>
+</ol>
+<p>2. Cada diez medidas (o el número de muestras predefinido):</p>
+<ol style="list-style-type: lower-alpha;">
+<li>Calculamos el valor promedio (mediaSonido) dividiendo la suma entre el número de muestras.</li>
+<li>Inicializamos las variables suma y númeroDatos.</li>
+</ol>
+<p>De esta forma, se suaviza la lectura y se obtienen valores más estables y representativos de la intensidad del sonido ambiente.</p>
+</div></div></div></section></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons"> <a href="../html/led-rgb-mezclamos-colores.html" title="Previous" class="nav-button nav-button-left"> <span>Previous</span></a><a href="../html/entrada-mkmk-piano.html" title="Next" class="nav-button nav-button-right"> <span>Next</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">creative commons: attribution - share alike 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

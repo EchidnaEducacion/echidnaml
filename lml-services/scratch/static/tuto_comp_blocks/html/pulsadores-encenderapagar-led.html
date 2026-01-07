@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mk2xtkaa-olmqquroy">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v3.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>Pulsadores: Encender/Apagar Led</title>
+<meta name="description" content="Manual Echidna ML y EchidnaBlack">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><script src="../libs/exe_lightbox/exe_lightbox.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../libs/exe_lightbox/exe_lightbox.css">
+<script src="../idevices/udl-content/udl-content.js"></script><link rel="stylesheet" href="../idevices/udl-content/udl-content.css">
+<script src="../libs/exe_effects/exe_effects.js"> </script>
+<link rel="stylesheet" href="../libs/exe_effects/exe_effects.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/default.js"> </script><link rel="stylesheet" href="../theme/content.css">
+</head>
+<body class="exe-export exe-web-site" lang="es">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"> <nav id="siteNav">
+<ul>
+<li class="current-page-parent"> <a href="../index.html" class="main-node daddy">Componentes de la placa</a>
+<ul class="other-section">
+<li> <a href="../html/ledes-semaforo-e-intensidad-luminosa.html" class="no-ch">Ledes: Semáforo e intensidad luminosa</a>
+</li>
+<li id="active" class="active"> <a href="../html/pulsadores-encenderapagar-led.html" class="active no-ch">Pulsadores: Encender/Apagar Led</a>
+</li>
+<li> <a href="../html/zumbador-pulsador-sonido.html" class="no-ch">Zumbador: Pulsador-sonido</a>
+</li>
+<li> <a href="../html/sensor-de-luz-ldr-interruptor-crepuscular.html" class="no-ch">Sensor de Luz (LDR): Interruptor crepuscular</a>
+</li>
+<li> <a href="../html/joystick-pintamos.html" class="no-ch">Joystick: Pintamos</a>
+</li>
+<li> <a href="../html/acelerometro-movemos-el-echidna.html" class="no-ch">Acelerómetro:  Movemos el echidna</a>
+</li>
+<li> <a href="../html/sensor-de-temperatura-el-erizo-dice-la-temperatura.html" class="no-ch">Sensor de temperatura: El erizo dice la temperatura</a>
+</li>
+<li> <a href="../html/led-rgb-mezclamos-colores.html" class="no-ch">LED RGB: Mezclamos colores</a>
+</li>
+<li> <a href="../html/microfono-vumetro.html" class="no-ch">Micrófono: Vúmetro</a>
+</li>
+<li> <a href="../html/entrada-mkmk-piano.html" class="no-ch">Entrada MKMk: Piano</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/componentes-complementarios.html" class="daddy">Componentes complementarios</a>
+<ul class="other-section">
+<li> <a href="../html/servomotor-de-posicion-control-posicion-servo-con-.html" class="no-ch">Servomotor de posición: Control posición servo con joystick</a>
+</li>
+<li> <a href="../html/servomotor-de-rotacion-continua-control-de-sentido.html" class="no-ch">Servomotor de rotación continua: Control de sentido de giro con pulsadores</a>
+</li>
+<li> <a href="../html/sensor-de-distancia-de-infrarrojos-sistema-de-asis.html" class="no-ch">Sensor de distancia de infrarrojos: Sistema de asistencia al estacionamiento</a>
+</li>
+<li> <a href="../html/sensor-de-humedad-del-suelo-monitorizacion-de-rieg.html" class="no-ch">Sensor de humedad del suelo: Monitorización de riego</a>
+</li>
+</ul>
+</li>
+</ul>
+</nav><main id="page-mk2xtkaa-olmqquroy" class="page"> 
+<header class="package-header package-node"><h1 class="package-title">Tutoriales componentes y bloques</h1></header>
+<header class="page-header"><h2 class="page-title">Pulsadores: Encender/Apagar Led</h2></header><div id="page-content-page-mk2xtkaa-olmqquroy" class="page-content">
+<article id="block-mk2xtkb3-wkg5pvieq" class="box no-header">
+<div class="box-head"></div>
+<div class="box-content">
+<div id="idevice-mk2xtkb3-xbtcg3r5e" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
+<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<div class="exe-layout-2-cols exe-layout-2-30-70 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="../content/resources/218bc4cd-61bc-490e-9050-fcbf2803afd8/Pulsador.png" alt="Pulsador" title="Pulsador" width="200" height="200" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p>El <strong>pulsador</strong> es un <strong>componente</strong> <strong>electromecánico</strong> que permite <strong>abrir</strong> o <strong>cerrar</strong> un <strong>circuito</strong> con un solo estado estable. La clave de su funcionamiento es que solo posee un estado estable o de reposo:</p>
+<p><strong>Estado Estable</strong> <strong>Abierto</strong> (Normalmente Abierto / NO): por defecto, el circuito está abierto (interrumpido) y solo se cierra mientras se mantiene presionado. Al soltarse, regresa inmediatamente a su estado abierto.</p>
+<p>En la placa tenemos <strong>2 pulsadores</strong>, <strong>SL</strong> (Switch Left) y <strong>SR</strong> (Switch Right), situados en la parte derecha.</p>
+</div>
+</div>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Para <strong>leer</strong> el <strong>estado</strong> del <strong>pulsador</strong> podemos usar el siguiente <strong>bloque de programación</strong>:</p>
+<p><img src="../content/resources/ae1716fc-eea3-86a4-c413-18029661027f/bloque_pulsador.png" alt="Bloque pulsador" title="Bloque pulsador" width="332" height="75"></p>
+<p><strong>Valor</strong>: cuando leemos el estado del pulsador nos <strong>devuelve</strong> <strong>true</strong> (1) si está pulsado y <strong>false</strong> (0) si no está pulsado.</p>
+<p>El bloque nos permite seleccionar el pulsador derecho SR o el izquierdo SL.</p>
+<h2>🛠️ EJEMPLO: Control encendido LED con dos pulsadores</h2>
+<p>Este ejemplo utiliza <strong>dos pulsadores</strong> para <strong>controlar</strong> el <strong>encendido</strong> y <strong>apagado</strong> del <strong>LED</strong> <strong>rojo</strong>. El pulsador <strong>derecho</strong> (SR) controla el <strong>encendido</strong> del LED rojo y el pulsador <strong>izquierdo</strong> (SL) el <strong>apagado</strong>.</p>
+<p><img src="../content/resources/02d08348-db2b-acd7-7fda-6004c530f196/Ejemplo_encender_apagar_led_pulsadores.png" alt="Ejemplo encender apagar LED pulsadores" title="Ejemplo encender apagar LED pulsadores" width="576" height="581"></p>
+<p><strong>Lógica de programación:</strong></p>
+<p>El programa comprueba continuamente:&nbsp;</p>
+<p>SI el pulsador derecho (SR) está presionado:</p>
+<p>&nbsp;&nbsp; --> Enciende el LED Rojo inmediatamente.</p>
+<p>SI NO (es decir, si SR no está presionado el programa comprueba la segunda condición):</p>
+<p>&nbsp;&nbsp; SI el pulsador izquierdo (SL) está presionado:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> Apaga el LED Rojo.</p>
+<h2>🛠️ EJEMPLO: Pulsador con memoria</h2>
+<p>Este ejemplo ilustra cómo <strong>programar</strong> un <strong>pulsador</strong> para que actúe como un <strong>interruptor</strong>. Es decir, la primera pulsación enciende un LED y la siguiente pulsación lo apaga.</p>
+<p>Para que el sistema pueda "<strong>recordar</strong>" si el LED está actualmente encendido o apagado, utilizamos una <strong>variable</strong> de estado denominada <em><strong>estadoLED</strong></em>. De esta forma, la variable estadoLED actúa como la memoria que permite al pulsador alternar entre los dos estados con cada activación.</p>
+<p><img src="../content/resources/df236437-db8c-7cdc-3f55-52e7ecadc10c/Ejemplo_pulsador_memoria.png" alt="Ejemplo pulsador con memoria" title="Ejemplo pulsador con memoria" width="547" height="683"></p>
+<p><strong>Lógica de programación:</strong></p>
+<p>SI se pulsa el botón, el programa consulta el valor actual de la variable <em>estadoLED</em>:</p>
+<p>&nbsp;&nbsp; SI <em>estadoLED</em> indica APAGADO (valor 0), el programa:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> Enciende el LED.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> Cambia el valor de <em>estadoLED</em> a 1 (encendido).</p>
+<p>&nbsp;&nbsp; SI NO (si <em>estadoLED</em> indica ENCENDIDO valor 1):</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> Apaga el LED.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> Cambia el valor de <em>estadoLED</em> a valor 0 (apagado).</p>
+<p>Para asegurar que el cambio de estado (encendido → apagado, o viceversa) ocurra una única vez por cada pulsación, es crucial evitar que el programa registre múltiples activaciones mientras el botón se mantiene presionado.</p>
+<p>Para ello, se añade un bloque "esperar hasta que" que mantiene la ejecución del programa en pausa hasta que el pulsador sea liberado. Esta técnica previene eficazmente el efecto de rebote y garantiza que la variable de estado se altere una sola vez por cada interacción física, logrando un control de memoria estable y predecible.</p>
+</div></div></div></section></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons"> <a href="../html/ledes-semaforo-e-intensidad-luminosa.html" title="Previous" class="nav-button nav-button-left"> <span>Previous</span></a><a href="../html/zumbador-pulsador-sonido.html" title="Next" class="nav-button nav-button-right"> <span>Next</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">creative commons: attribution - share alike 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

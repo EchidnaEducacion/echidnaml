@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ode xmlns="http://www.intef.es/xsd/ode" version="2.0">
+<odeProperties>
+  <pp_title>Tutoriales componentes y bloques</pp_title>
+  <pp_author>Echidna Educación</pp_author>
+  <pp_lang>es</pp_lang>
+  <pp_description>Manual Echidna ML y EchidnaBlack</pp_description>
+  <pp_license>creative commons: attribution - share alike 4.0</pp_license>
+  <pp_theme>base</pp_theme>
+  <pp_addExeLink>true</pp_addExeLink>
+  <pp_addPagination>false</pp_addPagination>
+  <pp_addSearchBox>false</pp_addSearchBox>
+  <pp_addAccessibilityToolbar>false</pp_addAccessibilityToolbar>
+  <pp_addMathJax>false</pp_addMathJax>
+  <exportSource>true</exportSource>
+</odeProperties>
+<odeNavStructures>
+<odeNavStructure odeNavStructureId="page-mk2xtkaa-e076104um" odePageName="Componentes de la placa" odeNavStructureOrder="7" >
+  <odePagStructure odePagStructureId="block-mk2xtkay-byk44lr45" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2xtkay-2i8ghro8u" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>En este apartado se <strong>describen</strong> los <strong>componentes</strong> que lleva integrados la <strong>placa</strong>. En cada uno de ellos se explica uno o varios ejemplos de uso, recuerda que los tienes accesibles en EchidnaBlocks.</p></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2xtkaa-f76imu9q2" odePageName="Ledes: Semáforo e intensidad luminosa" odeNavStructureOrder="15" parentOdeNavStructureId="page-mk2xtkaa-e076104um" >
+  <odePagStructure odePagStructureId="block-mk2xtkb0-q5oma4xir" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2xtkb0-hn5egsxkw" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<div class="exe-layout-2-cols exe-layout-2-30-70 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="asset://7bee31a8-7717-7089-4ed1-09bcbd9ea1c7/Led_componente.png" alt="LED componente" title="LED componente" width="150" height="150" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p><strong>Diodos LED</strong>: es el acrónimo de Light Emitting Diode (Diodo emisor de luz), y está basado en el fenómeno de electroluminiscencia. Se usan como testigos (indicadores) y como fuente de iluminación.</p>
+</div>
+</div>
+<p>En la <strong>placa</strong> tenemos 3 diodos LED Verde, Naranja y Rojo.</p>
+<p><img src="asset://3a3b42bd-1a51-eddc-a6f7-a80ba5d2c54b/Lupa_Ledes.png" alt="Lupa Ledes" title="Lupa Ledes" width="600" height="338" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p>Los <strong>LEDs Naranja y Rojo</strong> pueden ser controlados únicamente de forma <strong>digital</strong> (estados de encendido/apagado). Por otro lado, el <strong>LED Verde</strong> puede ser controlado <strong>digitalmente</strong> y, además, permite el control de su intensidad luminosa (modulación analógica o <strong>PWM</strong>).</p>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Para <strong>controlar digitalmente</strong> los LEDs podemos usar el siguiente bloque:</p>
+<p><img src="asset://75905fe6-f0b0-172a-b0b1-4e52ffa14600/Led_bloque.png" alt="LED Bloque" title="LED Bloque" width="198" height="43"></p>
+<p>En el que podemos:</p>
+<ul>
+<li>Controlar el estado: encender o apagar</li>
+<li>Controlar qué LED queremos encender/apagar</li>
+</ul>
+<p><br>Para <strong>controlar la intensidad luminosa</strong> del <strong>LED Verde</strong> podemos usar el siguiente bloque:</p>
+<p><img src="asset://08c7e152-7e38-4fab-aac1-2ad0e9481ce5/LED_Verde_bloque.png" alt="LED Verde bloque" title="LED Verde bloque" width="159" height="50"></p>
+<p>En el que podemos regular la intensidad luminosa entre 0 (apagado) y 255 (máxima intensidad luminosa)</p>
+<h2>🛠️ EJEMPLO: Semáforo</h2>
+<p>Este ejemplo muestra cómo programar un semáforo utilizando los LEDs de la placa. La programación se basa en una secuencia cíclica donde cada LED permanece encendido durante un tiempo específico y luego pasa al siguiente estado de forma automática.</p>
+<p><img src="asset://991afca7-792d-308f-1aff-a11751bfc486/Semaforo.png" alt="Semaforo" title="Semaforo" width="365" height="646"></p>
+<p><strong>Estados</strong>:</p>
+<ol>
+<li>El LED verde se enciende durante 5 segundos. Al finalizar este tiempo, se apaga.</li>
+<li>El LED naranja se enciende durante 2 segundos, y luego se apaga.</li>
+<li>El LED rojo se enciende durante 5 segundos. Transcurrido este tiempo, se apaga.</li>
+</ol>
+<p>Luego, el ciclo vuelve a comenzar con la luz verde y se repite de forma indefinida.</p>
+<h2>🛠️ EJEMPLO: Control intensidad luminosa LED verde</h2>
+<p>Este ejemplo muestra cómo <strong>controlar la intensidad luminosa del LED verde</strong> para crear un <strong>efecto</strong> de "<strong>fundido</strong>" (fade) gradual, simulando un ciclo suave de encendido y apagado.</p>
+<p>Para lograrlo, el programa utiliza dos bucles secuenciales que modifican progresivamente el valor de intensidad del LED (de 0 a 255):</p>
+<p><img src="asset://7828316f-c2fd-7f06-3431-611acacf197a/Fade.png" alt="Fade" title="Fade" width="273" height="664"></p>
+<p><strong>Bucle de encendido progresivo:</strong></p>
+<p>El bucle controla la intensidad del LED aumentando su valor de forma gradual desde 0 (apagado) hasta 255 (máxima luminosidad). Este proceso se realiza en incrementos de una unidad, lo cual simula un efecto de fundido (fade) muy suave.</p>
+<p><strong>Bucle de apagado progresivo:</strong></p>
+<p>La intensidad del LED disminuye de 255 (máxima luminosidad) a 0, creando un efecto de fundido hasta apagarse por completo.<br>Ambos bucles se ejecutan consecutivamente para generar el efecto de fundido suave y cíclico. Volviendo a repetirse al final del ciclo.</p>
+</div></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2xtkaa-olmqquroy" odePageName="Pulsadores: Encender/Apagar Led" odeNavStructureOrder="17" parentOdeNavStructureId="page-mk2xtkaa-e076104um" >
+  <odePagStructure odePagStructureId="block-mk2xtkb3-wkg5pvieq" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2xtkb3-xbtcg3r5e" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<div class="exe-layout-2-cols exe-layout-2-30-70 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="asset://218bc4cd-61bc-490e-9050-fcbf2803afd8/Pulsador.png" alt="Pulsador" title="Pulsador" width="200" height="200" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p>El <strong>pulsador</strong> es un <strong>componente</strong> <strong>electromecánico</strong> que permite <strong>abrir</strong> o <strong>cerrar</strong> un <strong>circuito</strong> con un solo estado estable. La clave de su funcionamiento es que solo posee un estado estable o de reposo:</p>
+<p><strong>Estado Estable</strong> <strong>Abierto</strong> (Normalmente Abierto / NO): por defecto, el circuito está abierto (interrumpido) y solo se cierra mientras se mantiene presionado. Al soltarse, regresa inmediatamente a su estado abierto.</p>
+<p>En la placa tenemos <strong>2 pulsadores</strong>, <strong>SL</strong> (Switch Left) y <strong>SR</strong> (Switch Right), situados en la parte derecha.</p>
+</div>
+</div>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Para <strong>leer</strong> el <strong>estado</strong> del <strong>pulsador</strong> podemos usar el siguiente <strong>bloque de programación</strong>:</p>
+<p><img src="asset://ae1716fc-eea3-86a4-c413-18029661027f/bloque_pulsador.png" alt="Bloque pulsador" title="Bloque pulsador" width="332" height="75"></p>
+<p><strong>Valor</strong>: cuando leemos el estado del pulsador nos <strong>devuelve</strong> <strong>true</strong> (1) si está pulsado y <strong>false</strong> (0) si no está pulsado.</p>
+<p>El bloque nos permite seleccionar el pulsador derecho SR o el izquierdo SL.</p>
+<h2>🛠️ EJEMPLO: Control encendido LED con dos pulsadores</h2>
+<p>Este ejemplo utiliza <strong>dos pulsadores</strong> para <strong>controlar</strong> el <strong>encendido</strong> y <strong>apagado</strong> del <strong>LED</strong> <strong>rojo</strong>. El pulsador <strong>derecho</strong> (SR) controla el <strong>encendido</strong> del LED rojo y el pulsador <strong>izquierdo</strong> (SL) el <strong>apagado</strong>.</p>
+<p><img src="asset://02d08348-db2b-acd7-7fda-6004c530f196/Ejemplo_encender_apagar_led_pulsadores.png" alt="Ejemplo encender apagar LED pulsadores" title="Ejemplo encender apagar LED pulsadores" width="576" height="581"></p>
+<p><strong>Lógica de programación:</strong></p>
+<p>El programa comprueba continuamente:&nbsp;</p>
+<p>SI el pulsador derecho (SR) está presionado:</p>
+<p>&nbsp;&nbsp; --> Enciende el LED Rojo inmediatamente.</p>
+<p>SI NO (es decir, si SR no está presionado el programa comprueba la segunda condición):</p>
+<p>&nbsp;&nbsp; SI el pulsador izquierdo (SL) está presionado:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> Apaga el LED Rojo.</p>
+<h2>🛠️ EJEMPLO: Pulsador con memoria</h2>
+<p>Este ejemplo ilustra cómo <strong>programar</strong> un <strong>pulsador</strong> para que actúe como un <strong>interruptor</strong>. Es decir, la primera pulsación enciende un LED y la siguiente pulsación lo apaga.</p>
+<p>Para que el sistema pueda "<strong>recordar</strong>" si el LED está actualmente encendido o apagado, utilizamos una <strong>variable</strong> de estado denominada <em><strong>estadoLED</strong></em>. De esta forma, la variable estadoLED actúa como la memoria que permite al pulsador alternar entre los dos estados con cada activación.</p>
+<p><img src="asset://df236437-db8c-7cdc-3f55-52e7ecadc10c/Ejemplo_pulsador_memoria.png" alt="Ejemplo pulsador con memoria" title="Ejemplo pulsador con memoria" width="547" height="683"></p>
+<p><strong>Lógica de programación:</strong></p>
+<p>SI se pulsa el botón, el programa consulta el valor actual de la variable <em>estadoLED</em>:</p>
+<p>&nbsp;&nbsp; SI <em>estadoLED</em> indica APAGADO (valor 0), el programa:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> Enciende el LED.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> Cambia el valor de <em>estadoLED</em> a 1 (encendido).</p>
+<p>&nbsp;&nbsp; SI NO (si <em>estadoLED</em> indica ENCENDIDO valor 1):</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> Apaga el LED.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> Cambia el valor de <em>estadoLED</em> a valor 0 (apagado).</p>
+<p>Para asegurar que el cambio de estado (encendido → apagado, o viceversa) ocurra una única vez por cada pulsación, es crucial evitar que el programa registre múltiples activaciones mientras el botón se mantiene presionado.</p>
+<p>Para ello, se añade un bloque "esperar hasta que" que mantiene la ejecución del programa en pausa hasta que el pulsador sea liberado. Esta técnica previene eficazmente el efecto de rebote y garantiza que la variable de estado se altere una sola vez por cada interacción física, logrando un control de memoria estable y predecible.</p>
+</div></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2xtkaa-87shavy5s" odePageName="Zumbador: Pulsador-sonido" odeNavStructureOrder="19" parentOdeNavStructureId="page-mk2xtkaa-e076104um" >
+  <odePagStructure odePagStructureId="block-mk2xtkb8-lorpvoydo" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2xtkb8-svm37zkf5" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<p>Disponemos de dos salidas para reproducir audio, el <strong>zumbador</strong> y el <strong>jack</strong> al que podemos conectar auriculares o altavoces autoamplificados. Al conectar una clavija de audio en el jack se desconecta el zumbador.</p>
+<div class="exe-layout-2-cols exe-layout-2-50-50 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="asset://d29e09f1-f77c-abec-0220-d85367301740/zumbador.png" alt="zumbador" title="zumbador" width="150" height="150" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p><img src="asset://59cb6fb9-bbcb-1189-6514-a3e61a01d6d0/jack_audio.png" alt="jack audio" title="jack audio" width="227" height="150" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+</div>
+<p>Además, contamos con un potenciómetro que permite ajustar el volumen del sonido.</p>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Para controlar el <strong>zumbador</strong> podemos usar el siguiente <strong>bloque</strong>:</p>
+<p><img src="asset://03b44c83-7ef4-7d86-108b-3a0b9f87fb2a/bloque_zumbador.png" alt="bloque zumbador" title="bloque zumbador" width="393" height="109"></p>
+<p>En el cual podemos cambiar su estado a encender o apagar.</p>
+<h2>🛠️ EJEMPLO: Timbre</h2>
+<p>Este ejemplo muestra cómo <strong>controlar</strong> el <strong>zumbador</strong> (actuador de sonido) utilizando un <strong>pulsador</strong> como <strong>entrada</strong>.</p>
+<p><img src="asset://3328f254-dd42-397e-80e0-fe726670b5ce/Ejemplo_pulsador-zumbador.png" alt="Ejemplo pulsador zumbador" title="Ejemplo pulsador zumbador" width="655" height="552"></p>
+<p><strong>Lógica de programación:</strong></p>
+<p>SI el pulsador es presionado (o activado):</p>
+<p>&nbsp;&nbsp; ---> El zumbador suena.</p>
+<p>SI el pulsador es liberado (o soltado):&nbsp;</p>
+<p>&nbsp;&nbsp; ---> El zumbador deja de sonar</p>
+<p>De esta forma, el zumbador solo se activa mientras el pulsador se mantiene presionado.</p>
+</div></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2xtkaa-idzq2dycw" odePageName="Sensor de Luz (LDR): Interruptor crepuscular" odeNavStructureOrder="21" parentOdeNavStructureId="page-mk2xtkaa-e076104um" >
+  <odePagStructure odePagStructureId="block-mk2xtkbb-q3ofo48zv" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2xtkbb-msc3deag1" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<div class="exe-layout-2-cols exe-layout-2-30-70 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="asset://cc7296db-3e5d-5667-79eb-73d48bc499c3/SensorLuz-LDR.png" alt="Sensor luz LDR" title="Sensor luz LDR" width="200" height="200" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p><strong>LDR</strong> es el acrónimo de “Light Dependent Resistor” (resistencia dependiente de la luz), es una <strong>resistencia</strong> cuyo <strong>valor</strong> depende de la <strong>cantidad</strong> de <strong>luz</strong> que incide sobre ella.</p>
+<p>En la placa Echidnablack2 podemos encontrar la LDR en la esquina superior derecha.</p>
+</div>
+</div>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Para <strong>leer</strong> el valor del <strong>sensor</strong> podemos usar el siguiente <strong>bloque</strong>:</p>
+<p><img src="asset://cf31fa07-183d-063e-d4e1-e6d57b1c2635/bloque_sensor_luz.png" alt="bloque sensor luz" title="bloque sensor luz" width="224" height="75"></p>
+<p>Puedes activar la casilla de verificación para ver el valor registrado.</p>
+<p><strong>Valores</strong>: el sensor de luz proporciona valores bajos con poca luz y valores altos con mucha luz. Con una variabilidad entre 0 (no hay luz) y 1023 (mucha luz).</p>
+<ul>
+<li>0 ausencia de luz</li>
+<li>1023 mucha luz</li>
+</ul>
+<h2>🛠️ EJEMPLO: Interruptor crepuscular</h2>
+<p>Este ejemplo muestra como <strong>controlar</strong> automaticamente el <strong>encendido</strong> de un <strong>LED</strong> en función de la <strong>intensidad</strong> de la <strong>luz</strong> ambiental detectada por la LDR.</p>
+<p><img src="asset://27616359-3cbd-7399-bb7c-c4c887ef206d/Ejemplo_sensor_luz.png" alt="Ejemplo sensor luz" title="Ejemplo sensor luz" width="556" height="477"></p>
+<p><strong>Lógica de programación:</strong></p>
+<p>El programa revisa continuamente:</p>
+<p>SI el sensor de luz registra valores menores de 200:</p>
+<p>&nbsp;&nbsp; --> Se enciende el LED verde.</p>
+<p>SI NO (si registra valores mayores):</p>
+<p>&nbsp;&nbsp; --> Se apaga el LED.</p>
+<p>El valor 200 actúa como el umbral que define cuándo debe encenderse o apagarse la luz.</p>
+</div></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2xtkaa-ky55kn3w7" odePageName="Joystick: Pintamos" odeNavStructureOrder="23" parentOdeNavStructureId="page-mk2xtkaa-e076104um" >
+  <odePagStructure odePagStructureId="block-mk2xtkbf-q2kd61jvp" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2xtkbf-cbvdxbsxz" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<div class="exe-layout-2-cols exe-layout-2-30-70 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="asset://97a2f276-d579-b96a-8f35-be2fba3bf70d/joystick_componente.png" alt="joystick componente" title="joystick componente" width="200" height="200" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p>Es un <strong>dispositivo</strong> de <strong>entrada</strong> con una palanca que se mueve en varias direcciones. Al inclinar la palanca, el joystick envía señales que indican hacia dónde y cuánto se ha desplazado respecto a dos ejes: horizontal (X) y vertical (Y).</p>
+<p>Consta internamente de dos potenciómetros, uno para el eje X (movimiento horizontal) y otro para el eje Y (movimiento vertical), que convierten la posición del stick en valores de resistencia.</p>
+</div>
+</div>
+<p><strong>Pulsador adicional:</strong> este modelo incorpora además un pulsador (botón) que se activa al presionar el stick hacia abajo. En Echidnablack2, el pulsador del Joystick está conectado directamente con el pulsador "SR".</p>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Para leer el valor del joystick podemos usar el siguiente bloque:</p>
+<p><img src="asset://a60d7a7f-9486-773b-f587-c3f0d1387f83/bloque_joystick.png" alt="Bloque joystick" title="Bloque joystick" width="266" height="72"></p>
+<p>En el bloque podemos seleccionar eje x, o eje y</p>
+<p><strong>Valores proporcionados por el joystick:</strong></p>
+<ul>
+<li>El joystick en reposo proporciona valores en torno a 512 en el eje x e y.</li>
+<li>En el eje x proporciona valor de 0 a la izquierda y valor 1023 a la derecha.</li>
+<li>En el eje y valor 0 abajo y 1023 arriba.</li>
+</ul>
+<p><strong>Gráfica de valores del joystick:</strong></p>
+<p><strong><img src="asset://579fc4a0-f9f0-7608-0e04-88fb10c4656a/valores_joystick.png" alt="grafica valores joystick" title="grafica valores joystick" width="600" height="535"></strong></p>
+<h2>🛠️ EJEMPLO: Pintamos</h2>
+<p>Este ejemplo utiliza el Joystick (control de dos ejes) para controlar el movimiento de un puntero o lápiz virtual en la pantalla del entorno de programación.</p>
+<p><strong>Cargar la herramienta lápiz:</strong> Lo primero que tenemos que hacer es cargar la herramienta lápiz.</p>
+<p><img src="asset://34fa6369-64b0-6667-febd-5d68ad909ff1/Ejemplo_joystick_configuracion_inicial.png" alt="Ejemplo Joystick configuracion inicial pintamos" title="Ejemplo Joystick configuracion inicial pintamos" width="324" height="359"></p>
+<p><strong>Configuración inicial:</strong> Configuramos la herramienta lápiz para que al inicio</p>
+<ul>
+<li>Borre el fondo.</li>
+<li>Se vaya al punto (0,0).</li>
+<li>Fijamos el color y el grosor con el que se va a pintar.</li>
+<li>Bajamos el lápiz.</li>
+</ul>
+<p><strong>Lógica de programación de control del joystick:</strong></p>
+<p><strong><img src="asset://2365d61a-9f81-0390-f2e6-05f084866b17/Ejemplo_Pintamos.png" alt="Ejemplo pintamos joystick" title="Ejemplo pintamos joystick" width="357" height="662"></strong></p>
+<p>SI el joystick se desplaza a la derecha y registra valores mayores de 900 en el eje x:</p>
+<p>&nbsp;&nbsp; --> El puntero se desplaza hacia la derecha.</p>
+<p>SI el joystick se desplaza a la izquierda y registra valores menores de 100 en el eje x:</p>
+<p>&nbsp;&nbsp; --> El puntero se desplaza hacia la izquierda.</p>
+<p>SI el joystick se desplaza hacia arriba y registra valores mayores de 900 en el eje y:</p>
+<p>&nbsp;&nbsp; --> El puntero se desplaza hacia arriba.&nbsp;</p>
+<p>SI el joystick se desplaza hacia abajo y registra valores menores de 100 en el eje y:</p>
+<p>&nbsp;&nbsp; --> El puntero se desplaza hacia abajo.</p>
+</div></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2xtkaa-1b8nrchf4" odePageName="Acelerómetro:  Movemos el echidna" odeNavStructureOrder="25" parentOdeNavStructureId="page-mk2xtkaa-e076104um" >
+  <odePagStructure odePagStructureId="block-mk2xtkbi-qdt0lmouh" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2xtkbi-q07wa0ig8" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<div class="exe-layout-2-cols exe-layout-2-30-70 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="asset://50879ac8-8bd1-2b1f-97ee-c98c2d910aa8/acelerometro_componente.png" alt="acelerometro componente" title="acelerometro componente" width="207" height="200" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p>Es un <strong>sensor</strong> <strong>microelectromecánico</strong> (MEMS) de aceleración que <strong>mide</strong> los <strong>movimientos</strong> en los tres ejes: X, Y y Z.</p>
+<p><strong>Mide la inclinación en los ejes X e Y: e</strong>sto es posible porque la aceleración de la gravedad (1g) genera un cambio de capacitancia proporcional al ángulo de inclinación del sensor</p>
+<p><strong>Permite detectar cambios bruscos o dinámicos de movimiento en el eje Z.: c</strong>ualquier movimiento vertical repentino provoca una variación rápida en la aceleración medida a lo largo de este eje.</p>
+</div>
+</div>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Para leer el valor del acelerómetro podemos usar el siguiente <strong>bloque</strong>:</p>
+<p><img src="asset://5ec0c7d6-0b4f-ed08-3ecf-2c88fbc6d6a6/bloque_acelerometro.png" alt="bloque acelerómetro" title="bloque acelerómetro" width="297" height="75"><br>En el bloque <strong>seleccionamos</strong> eje x, eje y o eje z.</p>
+<p><strong>Valores:</strong></p>
+<ul>
+<li>El acelerómetro en reposo proporciona valores en torno a 0 en los ejes x e y, y 1 en el eje z.</li>
+<li>En el eje x proporciona valor de 0 a -1 al elevar la parte derecha y de 0 a 1 al elevar la parte izquierda.</li>
+<li>En el eje y proporciona valor de 0 a -1 al elevar la parte trasera y de 0 a 1 al elevar la parte delantera.</li>
+<li>En el eje z se pueden registrar valores de menores de -2 al subirla placa rápidamente y de más de 2 al bajarla rápidamente.</li>
+</ul>
+<h2>🛠️ EJEMPLO: Movemos el echidna</h2>
+<p>Este programa permite que <strong>movamos</strong> el <strong>personaje</strong> en la <strong>pantalla</strong> mediante la <strong>inclinación</strong> de la <strong>placa</strong>.</p>
+<p>Programamos la placa en dos hilos de ejecución:</p>
+<p><img src="asset://f67c6d18-ddd4-435f-1ab0-cf12554c8e9a/Ejemplo_acelerometro.png" alt="Ejemplo acelerometro" title="Ejemplo acelerometro" width="794" height="639"></p>
+<p><strong>Hilo de control de movimiento:</strong></p>
+<p>SI la placa se inclina a la izquierda y registra valores menores de -0,5 en el eje x:</p>
+<p>&nbsp;&nbsp; --> El personaje se desplaza hacia la izquierda.</p>
+<p>SI la placa se inclina a la derecha y registra valores mayores de 0,5 en el eje x:</p>
+<p>&nbsp;&nbsp; --> El personaje se desplaza hacia la derecha.&nbsp;</p>
+<p>SI la placa se inclina hacia atrás y registra valores menores de -0,5 en el eje y:</p>
+<p>&nbsp;&nbsp; --> El personaje se desplaza hacia abajo.&nbsp;</p>
+<p>SI se inclina hacia delante y registra valores mayores de 0,5 en el eje y:</p>
+<p>&nbsp;&nbsp; --> El personaje se desplaza hacia arriba.</p>
+<p><strong>Hilo de control de salto:</strong></p>
+<p>Si se eleva bruscamente la placa y el eje z registra valores mayores de 1,5:</p>
+<p>&nbsp;&nbsp; --> El personaje efectúa un salto.</p>
+</div></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2xtkaa-xn4y0sox1" odePageName="Sensor de temperatura: El erizo dice la temperatura" odeNavStructureOrder="26" parentOdeNavStructureId="page-mk2xtkaa-e076104um" >
+  <odePagStructure odePagStructureId="block-mk2xtkbk-7rhi5bycw" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2xtkbk-xa7tgfiap" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<div class="exe-layout-2-cols exe-layout-2-30-70 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="asset://d1fff45c-e656-2477-f071-3c2f9fde1ade/Sensor_temperatura_componente.png" alt="Sensor temperatura componente" title="Sensor temperatura componente" width="200" height="181" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p>El MCP9700T es un sensor que entrega un voltaje analógico proporcional a la temperatura en grados Celsius (°C).</p>
+<ul>
+<li><strong>Sensibilidad</strong>: cada 10 mV equivalen a 1°C.</li>
+<li><strong>Offset</strong>: posee un voltaje de 500 mV (0.5V) a 0°C.</li>
+</ul>
+<p><strong>Fórmula de Conversión:</strong>&nbsp;la temperatura en grados Celsius se calcula como: T(°C)=(V −0.5)×100.</p>
+</div>
+</div>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Para leer la temperatura podemos usar el siguiente <strong>bloque</strong>.</p>
+<p><img src="asset://9f598e61-148c-6a4d-31a6-9802aedacb24/bloque_temperatura.png" alt="bloque temperatura" title="bloque temperatura" width="275" height="75"></p>
+<p>El bloque utiliza la fórmula de conversión anterior para convertir la tensión de lectura en voltios a ºC.</p>
+<p>Puedes activar la casilla de verificación para ver el valor registrado.</p>
+<h2>🛠️ EJEMPLO: El erizo dice la temperatura</h2>
+<p>En el ejemplo el erizo nos dice qué temperatura hace cuando pulsamos la letra "t" del teclado del ordenador.</p>
+<p><img src="asset://53b750a7-d1fd-4b9a-6246-9d29041a8fb4/Echidna_dice-temperatura.png" alt="Echidna dice temperatura" title="Echidna dice temperatura" width="400" height="252"></p>
+<p><img src="asset://8b179e7c-c1f5-4666-98e3-a3304144cb2c/Ejempo_temperatura.png" alt="Ejemplo temperatura" title="Ejemplo temperatura" width="895" height="191"></p>
+</div></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2xtkaa-8n6vc3nui" odePageName="LED RGB: Mezclamos colores" odeNavStructureOrder="27" parentOdeNavStructureId="page-mk2xtkaa-e076104um" >
+  <odePagStructure odePagStructureId="block-mk2xtkbl-wnuje3giz" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2xtkbl-3gmd9618a" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<div class="exe-layout-2-cols exe-layout-2-30-70 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="asset://632e6309-c495-0ce7-1917-a45f2405d855/LED_RGB_Componente.png" alt="LED RGB Componente" title="LED RGB Componente" width="200" height="200" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p>El <strong>LED RGB</strong> es un único componente que <strong>integra</strong> <strong>tres</strong> <strong>diodos</strong> emisores de luz (LEDes) independientes <strong>Rojo, Verde y Azul&nbsp;</strong>dentro de la misma cápsula.</p>
+<p>El acrónimo significa Light Emitting Diode (Diodo Emisor de Luz) y Red Green Blue (Rojo, Verde, Azul).</p>
+<p><strong>Control de Luminosidad LED (PWM):</strong>&nbsp;la luminosidad de cada uno de los tres LEDs se puede ajustar individualmente utilizando el control PWM (Modulación por Ancho de Pulso), a menudo denominado "analógico" en este contexto.</p>
+</div>
+</div>
+<p><strong>Generación de Colores:</strong>&nbsp;podemos controlar el brillo de cada color (R, G y B) variando su intensidad desde 0 (apagado) hasta 255 (máxima intensidad).</p>
+<p><strong>Capacidad Cromática:</strong>&nbsp;dado que cada canal ofrece 256 niveles de intensidad, la combinación de los tres colores (Rojo, Verde y Azul) permite generar un total de 256 x 256 x 256 = 16.777.216, más de 16 millones de colores diferentes.</p>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Para controlar la luminosidad y el color del LED RGB tenemos el siguiente <strong>bloque</strong>:</p>
+<p><img src="asset://7385f6ea-a4a1-5283-a4c8-d28f86f4b758/Bloque_LED_RGB.png" alt="Bloque LED RGB" title="Bloque LED RGB" width="311" height="75"></p>
+<p>En bloque podemos ajustar el valor de cada LED entre 0 y 255.</p>
+<p><strong>Por ejemplo:</strong> si queremos reproducir el naranja Echidna debemos establecer los siguientes valores:</p>
+<p><img src="asset://d40a8257-03ed-4f06-b130-4bec33edb284/Bloque_LEDRGB_NaranajaEchidna.png" alt="Bloque LED RGB Naranja" title="Bloque LED RGB Naranja" width="348" height="75"></p>
+<h2>🛠️ EJEMPLO: Indicador de Temperatura RGB</h2>
+<p>Este <strong>ejemplo</strong> utiliza el <strong>sensor de temperatura</strong> como dato de entrada para <strong>controlar</strong> el <strong>color</strong> del <strong>LED RGB</strong> (actuador). El <strong>objetivo</strong> es que el LED cambie de color automáticamente para indicar visualmente si la temperatura ambiente es baja (Azul), media (Verde) o alta (Rojo), funcionando como un termómetro visual.</p>
+<p>El programa evalúa continuamente la temperatura ambiente y asigna un color específico según el umbral que se cumpla.</p>
+<p><img src="asset://10bbc75a-1385-df65-c34f-837d9d29789e/Ejemplo_temp-RGB.png" alt="Ejemplo temperatura RGB" title="Ejemplo temperatura RGB" width="626" height="696"></p>
+<p><strong>Lógica de programación:</strong></p>
+<p><strong>Zona Fría</strong> (Alerta Azul):</p>
+<p>SI la temperatura es inferior a 20°C:</p>
+<p>&nbsp;&nbsp; --> El LED RGB se ilumina en color azul.</p>
+<p><strong>Zona Media</strong> (Temperatura Óptima/Verde):&nbsp;</p>
+<p>SI NO</p>
+<p>&nbsp;&nbsp; SI la temperatura es menor de 30ºC (está entre 20°C y 30°C):</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> El LED RGB se ilumina en color verde.&nbsp;</p>
+<p><strong>Zona Caliente</strong> (Alerta Roja):&nbsp;</p>
+<p>&nbsp;&nbsp; SI NO (es decir, si la temperatura supera los 30°C):</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> El LED RGB se ilumina en color rojo.</p>
+<h2>🛠️ EJEMPLO: Recorremos los 16.7 millones de colores</h2>
+<p>Este programa utiliza tres bucles anidados de repetición para recorrer sistemáticamente la totalidad de las combinaciones de color. Al variar la intensidad de cada canal (Rojo, Verde y Azul) en sus 256 niveles posibles, el sistema es capaz de generar los más de 16.7 millones de colores únicos que componen el espectro RGB.</p>
+<p><img src="asset://48fed23c-fbc7-1bb2-ae8c-fbfd14ded519/Ejemplo_RGB_anidados.png" alt="Ejemplo RGB anidados" title="Ejemplo RGB anidados" width="711" height="756"></p>
+<p>256×256×256≈16.7 millones de colores</p>
+</div></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2xtkaa-e4i5dqkmg" odePageName="Micrófono: Vúmetro" odeNavStructureOrder="28" parentOdeNavStructureId="page-mk2xtkaa-e076104um" >
+  <odePagStructure odePagStructureId="block-mk2xtkbn-2yr2knuse" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2xtkbn-hrec7zxpj" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<div class="exe-layout-2-cols exe-layout-2-30-70 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="asset://307f6fc4-8b25-408e-9fcc-57609d2486a6/microfono_componente.png" alt="microfono componente" title="microfono componente" width="200" height="200" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p>Es un transductor acústico-eléctrico. Utiliza el efecto piezoeléctrico para convertir las vibraciones de sonido en una señal eléctrica.</p>
+<p><strong>Principio de funcionamiento</strong>: al recibir una onda sonora, el material piezoeléctrico genera una señal eléctrica que reproduce las mismas características (frecuencia y amplitud) del sonido captado.</p>
+<p><strong>Variabilidad de la señal:</strong>&nbsp;la señal eléctrica refleja directamente el sonido recibido, por lo que presenta una gran variabilidad. Se trata de una señal analógica compleja y que cambia constantemente, por lo que para poder trabajar adecuadamente con ella, se requiere un procesamiento posterior para su análisis (por ejemplo hallando la media aritmética), o, como alternativa, puede limitarse a detectar únicamente la intensidad del sonido.</p>
+</div>
+</div>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Para leer el valor del sensor podemos usar el siguiente <strong>bloque</strong>:</p>
+<p><img src="asset://e876f29c-9507-d99c-79da-9b423af1ec11/bloque_microfono.png" alt="Bloque microfono" title="Bloque microfono" width="243" height="75"></p>
+<p>Puedes activar la casilla de verificación para ver el valor registrado.</p>
+<p><strong>Valores</strong>: el micrófono proporciona valores bajos en presencia de poco sonido o silencio, y valores más altos cuando capta sonidos intensos. Con una variabilidad entre 0 (no hay sonido) y 1023 (sonido de alta intensidad).</p>
+<h2>🛠️ EJEMPLO: Vúmetro</h2>
+<p>Este ejemplo programa la placa para actuar como un semáforo de ruido o vúmetro, que indica visualmente la intensidad del sonido ambiente. El sistema opera según tres umbrales de sonido:</p>
+<p><strong>Nivel Bajo:</strong>&nbsp;si el sensor de sonido registra valores menores a 20 (ambiente silencioso), solo se enciende el LED verde.</p>
+<p><strong>Nivel Medio:</strong>&nbsp;si los valores están entre 20 y 50, se encienden los LEDs verde y naranja (precaución).</p>
+<p><strong>Nivel Alto:</strong>&nbsp;si el valor es superior a 50, se encienden los tres LEDs (alerta).</p>
+<p><img src="asset://b613919b-ef18-1a8b-d42a-c2a894616d0f/Ejemplo_vumetro.png" alt="Ejemplo vumetro" title="Ejemplo vumetro" width="359" height="652"></p>
+<p>Es probable que, al ejecutar este código, se observe que el funcionamiento es inestable y los LEDs parpadean constantemente. Esto ocurre debido a la variabilidad de la señal de sonido.</p>
+<p>Para solucionar esto mostramos el siguiente ejemplo.</p>
+<h2>🛠️ EJEMPLO: Vúmetro con media</h2>
+<p>Como hemos visto, la señal de sonido, se caracteriza por tener mucha variabilidad. Por ello, resulta conveniente aplicar un <strong>tratamiento</strong> o <strong>filtrado</strong> a la <strong>señal</strong>.</p>
+<p>Una técnica efectiva para reducir esta variabilidad es el cálculo de la <strong>media móvil</strong> (o promedio). Esto implica tomar un número fijo de mediciones sucesivas y promediarlas.</p>
+<p><img src="asset://19c601d9-a73c-7458-432c-e4c8a4c5a365/Ejemplo_Vumetro-media.png" alt="Ejemplo vumetro media" title="Ejemplo vumetro media" width="822" height="736"></p>
+<p><strong>Cálculo de la media: </strong>para implementar el cálculo de la media</p>
+<p>1. Creamos las siguientes variables:</p>
+<ol style="list-style-type: lower-alpha;">
+<li>Variable suma para acumular los valores medidos en un ciclo.</li>
+<li>Variable numeroDatos para llevar la contabilidad del número de medidas.</li>
+<li>Variable mediaSonido para almacenar el valor de la media.</li>
+</ol>
+<p>2. Cada diez medidas (o el número de muestras predefinido):</p>
+<ol style="list-style-type: lower-alpha;">
+<li>Calculamos el valor promedio (mediaSonido) dividiendo la suma entre el número de muestras.</li>
+<li>Inicializamos las variables suma y númeroDatos.</li>
+</ol>
+<p>De esta forma, se suaviza la lectura y se obtienen valores más estables y representativos de la intensidad del sonido ambiente.</p>
+</div></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2xtkaa-vu14vpj0v" odePageName="Entrada MKMk: Piano" odeNavStructureOrder="29" parentOdeNavStructureId="page-mk2xtkaa-e076104um" >
+  <odePagStructure odePagStructureId="block-mk2xtkbo-rhlgtekjy" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2xtkbo-9a7tq1ax4" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<p>⚠️ ¡RECUERDA! Para que funcione el modo MkMk debemos poner el selector del modo de funcionamiento hacia la derecha, y se nos encenderá el LED testigo en la parte inferior.</p>
+<p>Echidna dispone de 8 conexiones MkMk.</p>
+<p>Una conexión MkMk es un conector que permite detectar gran variedad de objetos al conectarlos entre una entrada y el común (El logo Echidna también se comporta como común).</p>
+<p>Para detectar elementos debemos conectar un cable al común y otro a una de las entradas.</p>
+<p><img src="asset://61d6c11e-56b4-a6a4-ed3d-7cbacf3ac93d/mkmk_conexion.png" alt="MkMk conexion" title="MkMk conexión" width="600" height="601"></p>
+<p>Entradas MkMk: A0, A1, A2, A3, A6, A7, D2, D3.</p>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Echidna dispone de un bloque de programación específico para las entradas MkMk que nos devuelve un <strong>true</strong> o un <strong>false</strong> en función de si detecta que el <strong>circuito</strong> se ha <strong>cerrado</strong> o es un circuito <strong>abierto</strong>.</p>
+<p><img src="asset://6999852d-df04-5b81-f24b-583f6dd1658c/Bloque_leer_MkMk.png" alt="Bloque leer MkMk" title="Bloque leer MkMk" width="299" height="75"></p>
+<p>En el bloque podemos seleccionar la entrada MkMk que queramos utilizar.</p>
+<p><strong>Valores</strong>:</p>
+<ul>
+<li>Con el circuito abierto el sensor da valor <strong>false</strong> (0).</li>
+<li>Cuando cerramos el circuito, si el valor leido en la entrada analógica es mayor de 350, el valor reportado por el bloque es <strong>true</strong> (1).</li>
+<li>El <strong>umbral</strong> para cambiar de <strong>false</strong> a <strong>true</strong> está establecido en 350 dentro del rango de lecturas analógicas que puede registrar la entrada MKMK (0–1023).</li>
+</ul>
+<p>Si queremos cambiar el valor del umbral podemos usar el bloque leer entrada analógica tal como se muestra en el segundo ejemplo: Ajustar sensibilidad.</p>
+<h2>🛠️ EJEMPLO: Piano</h2>
+<p>En este ejemplo vamos a ver cómo programar una nota de piano, que suena cuando tocamos la entrada MkMk A0.</p>
+<p>En este caso sonará la nota 60 del piano durante 0,25 s cada vez que se activa la entrada MkMk A0.</p>
+<p><img src="asset://ff1e76c5-a31d-a560-6b14-3a7b6531c404/Ejemplo_MkMk_piano.png" alt="Ejemplo MkMk piano" title="Ejemplo MkMk piano" width="456" height="393"></p>
+<h2>🛠️ EJEMPLO: Ajustar la sensibilidad</h2>
+<p>Para ajustar el umbral de activación de las entradas analógicas del módulo MkMk, podemos utilizar el bloque "leer entrada analógica Ax".</p>
+<p>En este caso el piano suena cuando el valor de la lectura es mayor de 150.&nbsp;</p>
+<p><img src="asset://a12e62b9-d7dc-d94c-1012-a076696d7246/ejemplo_MkMk_Anal_A0.png" alt="Ejemplo MkMk piano sensibilidad" title="Ejemplo MkMk piano sensibilidad" width="697" height="426"></p>
+<p>Las entradas analógicas (A0, A1, A2, A3, A6, y A7) permiten definir un límite conductivo específico. Sin embargo, las entradas D2 y D3 son digitales. Por ello, solo detectan dos estados y no es posible realizar un ajuste del límite conductivo o umbral de activación.</p>
+</div></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2xtkaa-v82ehnqev" odePageName="Componentes complementarios" odeNavStructureOrder="8" >
+  <odePagStructure odePagStructureId="block-mk2xtkb2-scrvtd220" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2xtkb2-1tn02hi0y" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>En este apartado vamos a ver algunos de los componentes que podemos conectar a las entradas/ salidas (I/O) de EchidnaBlack. Estos componentes no vienen incluidos con la placa.</p></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2xtkaa-vpnyywqoi" odePageName="Servomotor de posición: Control posición servo con joystick" odeNavStructureOrder="21" parentOdeNavStructureId="page-mk2xtkaa-v82ehnqev" >
+  <odePagStructure odePagStructureId="block-mk2xtkb5-3jq6nwg4o" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2xtkb5-ies8ums1t" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<div class="exe-layout-2-cols exe-layout-2-30-70 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="asset://a6392999-8b86-a03b-983d-52bd8cb71c14/servo_componente.png" alt="Servomotor componente" title="sercomotor componente" width="200" height="183" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p>Son <strong>motores</strong> de corriente continua con una reductora y electrónica de control que permiten <strong>posicionarlo</strong> en un <strong>ángulo</strong> entre <strong>0</strong> y <strong>180º</strong>.</p>
+<p>Para conectarlo usamos los <strong>pines I/O</strong> de entrada-salida<strong>: D4, D7, D8, A2</strong>.</p>
+</div>
+</div>
+<p>⚠️ Presta atención al conectar los cables: Vcc, GND y señal, que están indicados por los colores rojo, negro y amarillo.</p>
+<p><img src="asset://8b7a6712-a998-8cfb-b4db-4b8376d7bb60/Conexion_Servo_posicion.png" alt="Conexion Servomotor" title="Conexion Servomotor" width="800" height="489" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p>En caso de que vayas a conectar varios servomotores usa alimentación externa y coloca el selector de alimentación en la posición Vin. Ver apartado 2.4. Pines de entrada- salida.</p>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Para <strong>controlar</strong> el <strong>servomotor</strong> de <strong>posición</strong> podemos usar el siguiente <strong>bloque</strong>:</p>
+<p><img src="asset://26f94c44-8fd5-e1cd-430b-e99689636eed/servo-bloque.png" alt="Bloque servomotor posicion" title="Bloque servomotor posicion" width="287" height="75"></p>
+<p>En el <strong>bloque</strong> podemos seleccionar el <strong>pin</strong> al que conectamos nuestro servomotor y el <strong>ángulo</strong> de <strong>giro</strong>.</p>
+<p><strong>Pines</strong>: podemos seleccionar los pines; <strong>D4, D7, D8 y A2</strong>.</p>
+<p><strong>Ángulo</strong> de giro:<strong> 0-180</strong>º.</p>
+<h2>🛠️ EJEMPLO: Control de posición de servo con joystick</h2>
+<p>Este ejemplo muestra cómo <strong>controlar</strong> la <strong>posición</strong> <strong>angular</strong> de un <strong>servomotor</strong> de posición utilizando el <strong>eje x</strong> del <strong>joystick</strong> como entrada. La variable <em>ángulo</em> almacena la posición deseada y es la que determina la posición del motor.</p>
+<p><img src="asset://ef4e8f91-cf9d-a6d2-cf07-bdd9dfaa148b/Ejemplo_servo-joystick.png" alt="Ejemplo control servomotor posicion joystick" title="Ejemplo control servomotor posicion joystick" width="600" height="546"></p>
+<p><strong>Lógica de programación:</strong></p>
+<p>El programa ajusta el valor de la variable ángulo mediante dos condiciones:</p>
+<p>SI el valor del joystick x es mayor de 600 y el ángulo menor de 180º:</p>
+<p>&nbsp;&nbsp; --> Sumamos uno al valor de la variable ángulo.</p>
+<p>&nbsp;&nbsp; --> Ajustamos la posición del servo.</p>
+<p>SI el valor del joystick x es menor de 600 y el ángulo mayor de 0º:</p>
+<p>&nbsp;&nbsp; --> Restamos uno al valor de la variable ángulo.</p>
+<p>&nbsp;&nbsp; --> Ajustamos la posición del servo.</p>
+<p>Introducimos un tiempo de espera de 0,1 s que evita que el servo esté continuamente reposicionándose, lo cual podría llevar a un funcionamiento inestable.</p>
+</div></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2xtkaa-jw0jtympu" odePageName="Servomotor de rotación continua: Control de sentido de giro con pulsadores" odeNavStructureOrder="23" parentOdeNavStructureId="page-mk2xtkaa-v82ehnqev" >
+  <odePagStructure odePagStructureId="block-mk2xtkb9-84r9itodu" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2xtkb9-48hbhu4a3" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<div class="exe-layout-2-cols exe-layout-2-30-70 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="asset://96a26e92-abb7-e91d-af4f-1d3b8c091cbb/Servo_continuo_componente.png" alt="Servo continuo componente" title="Servo continuo componente" width="200" height="200" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p>Son <strong>motores</strong> de corriente continua con una reductora y electrónica de control que permiten <strong>controlar</strong> el <strong>sentido</strong> de <strong>giro</strong> del motor. Estos motores además permiten <strong>ajustar</strong> una pequeña variación en su <strong>velocidad</strong>.</p>
+<p>Para conectarlo usamos los <strong>pines I/O</strong> de <strong>entrada-salida</strong> (D4, D7, D8, A2).</p>
+</div>
+</div>
+<p>⚠️ Presta atención al conectar los cables: Vcc, GND y señal, que están indicados por los colores rojo, negro y amarillo.</p>
+<p><img src="asset://8b7a6712-a998-8cfb-b4db-4b8376d7bb60/Conexion_Servo_posicion.png" alt="Conexion Servomotor" title="Conexion Servomotor" width="800" height="489" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p>En caso de que vayas a conectar varios servomotores usa alimentación externa y coloca el selector de alimentación en la posición Vin. Ver apartado 2.4.</p>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Para <strong>controlar</strong> el <strong>servomotor</strong> de <strong>rotación</strong> <strong>continua</strong> podemos usar el siguiente <strong>bloque</strong>:</p>
+<p><img src="asset://bdea4c6e-2a05-2f46-513a-e3f3e15956dc/bloque_servo-continuo.png" alt="bloque servo continuo" title="bloque servo continuo" width="462" height="75"></p>
+<p>En el <strong>bloque</strong> podemos <strong>seleccionar</strong> el <strong>pin</strong> al que conectamos nuestro servo, el <strong>sentido de giro</strong> y la <strong>velocidad</strong>.</p>
+<p><strong>Pines</strong>: podemos seleccionar los pines; D4, D7, D8 y A2.</p>
+<p><strong>Sentido de giro</strong>: horario/ antihorario</p>
+<p><strong>Velocidad</strong>: 0-100%</p>
+<h2>🛠️ EJEMPLO: Control de sentido de giro de servomotor continuo con pulsadores</h2>
+<p>Este <strong>ejemplo</strong> ilustra cómo <strong>controlar</strong> el <strong>sentido de giro</strong> de un servomotor continuo (360 grados) utilizando <strong>dos pulsadores</strong> como entradas.</p>
+<p>Si pulsamos el <strong>botón</strong> <strong>SR</strong> el motor gira en sentido <strong>horario</strong>. Si pulsamos el botón <strong>SL</strong> el motor gira en sentido <strong>antihorario</strong>. Si <strong>no</strong> <strong>presionamos</strong> ninguno de los dos pulsadores, el motor se <strong>para</strong>.</p>
+<p><img src="asset://5f7aaac7-a7cd-20b6-52ce-8387afa3202c/Ejemplo_servocontinuo-pulsadores.png" alt="Ejemplo servocontinuo pulsadores" title="Ejemplo servocontinuo pulsadores" width="854" height="540"></p>
+<p><strong>Hilo de control:</strong></p>
+<p>El programa evalúa el estado de los pulsadores para determinar la dirección del giro o la detención del servomotor.</p>
+<p>Creamos las <strong>variables</strong>:</p>
+<ul>
+<li><strong>velocidad</strong>: para controlar encendido (100)/ apagado (0) del motor.</li>
+<li><strong>sentido</strong>: para controlar el sentido de giro, horario/antihorario, del motor.</li>
+</ul>
+<p><strong>Giro Horario: </strong></p>
+<p>SI el pulsador SR (Derecho) está presionado:</p>
+<p>&nbsp;&nbsp; --> La variable sentido= horario (indica que el giro será en sentido horario).</p>
+<p>&nbsp;&nbsp; --> La variable velocidad=100.</p>
+<p><strong>Giro Antihorario:</strong></p>
+<p>SI NO:</p>
+<p>&nbsp;&nbsp; SI el pulsador SR (Derecho) está presionado:<br>&nbsp;&nbsp; --> La variable sentido= antihorario (indica que el giro será en sentido anti-horario).<br>&nbsp;&nbsp; --> La variable velocidad=100.</p>
+<p><strong>Detención:</strong></p>
+<p>&nbsp;&nbsp; SI NO (es decir, si ninguno de los dos pulsadores está presionado):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> La variable velocidad=0.</p>
+<p><strong>Hilo de actuación:</strong></p>
+<p>EL servomotor continuo gira en el sentido que le indica la variable sentido y a la velocidad indicada por la variable velocidad.</p>
+<p>Introducimos un tiempo de espera de 0,1 s que evita que el servomotor esté continuamente reposicionándose, lo cual podría llevar a un funcionamiento inestable.</p>
+</div></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2xtkaa-wihypt4jm" odePageName="Sensor de distancia de infrarrojos: Sistema de asistencia al estacionamiento" odeNavStructureOrder="25" parentOdeNavStructureId="page-mk2xtkaa-v82ehnqev" >
+  <odePagStructure odePagStructureId="block-mk2xtkbc-2wbjqwqo5" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2xtkbc-13dzyf57h" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<div class="exe-layout-2-cols exe-layout-2-30-70 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="asset://6bd90c5f-3cab-69b5-bdb5-dfa517b1a929/Sensor_IR_componente.png" alt="Sensor IR componente" title="Sensor IR componente" width="200" height="200" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p>Es un <strong>sensor</strong> de <strong>distancia</strong> que proporciona una tensión según la cantidad de infrarrojo que rebota en una superficie.</p>
+<p><strong>Salida Inversamente Proporcional y No Lineal:</strong> el <strong>valor</strong> de salida es <strong>inversamente</strong> <strong>proporcional</strong> a la <strong>distancia</strong> al objeto. Es decir, el valor aumenta cuanto más se acerca el objeto. Además, la relación entre el valor de salida y la distancia no es lineal, por lo que requiere calibración o el uso de tablas para obtener una distancia precisa.</p>
+</div>
+</div>
+<p><strong>Rango de medida:</strong> El rango efectivo de medición varía significativamente según el modelo específico del sensor utilizado.</p>
+<p><strong>Susceptibilidad a la luz:</strong> La precisión del sensor puede verse afectada por la presencia de luz ambiente intensa o fuentes de infrarrojos externas.</p>
+<p><strong>Conexión:</strong> Se conecta directamente a<strong> 5v, GND y A2.</strong></p>
+<p><img src="asset://a4673965-bbcb-d610-8da6-854dab776f2a/Conexion_Sensor_IR_distancia.png" alt="Conexion Sensor IR distancia" title="Conexion Sensor IR distancia" width="800" height="454" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Utilizaremos el bloque genérico, leer entrada analógica, seleccionando la entrada A2:</p>
+<p><img src="asset://1be7f67a-5d8e-eb16-e85b-43420dd50693/bloque_leerA2.png" alt="Bloque leer A2" title="Bloque leer A2" width="387" height="75"></p>
+<p><strong>Valores</strong>: el rango de valores de la entrada analógica es 0-1023.</p>
+<h2>🛠️ EJEMPLO: Sistema de asistencia al estacionamiento</h2>
+<p>Este <strong>ejemplo</strong> simula un <strong>sistema</strong> de <strong>ayuda</strong> al <strong>estacionamiento</strong>.</p>
+<p>El <strong>sensor de distancia IR</strong> conectado en el pin de entrada/salida (I/O A2) <strong>mide</strong> continuamente la <strong>distancia</strong> a un objeto. La funcionalidad del programa es modular la <strong>frecuencia</strong> del <strong>zumbador</strong> en función de esta distancia.</p>
+<p><strong>1º Medir valores de distancia:</strong></p>
+<p>El primer paso es medir los valores de distancia y almacenarlos en la variable <em>lecturaIR</em>, que utilizaremos para monitorizar y mostrar el valor del sensor.</p>
+<p><img src="asset://baae5641-1d65-345e-d2d3-25ba99a5ba17/Ejemplo_lecturaIR.png" alt="Ejemplo lectura IR" title="Ejemplo lectura IR" width="466" height="218"></p>
+<p>Para ello podemos usar este programa que lee continuamente el valor del sensor conectado al pin analógico A2 y se guarda en la variable <em>lecturaIR</em>. Cada medida se realiza con un intervalo de 0,2 segundos para estabilizar la lectura.</p>
+<p>Podemos activar la casilla de verificación de la variable para ver el valor registrado.</p>
+<p><strong>2º Selección de umbrales:</strong></p>
+<p>El siguiente paso será seleccionar tres umbrales diferentes poniendo un obstáculo frente al sensor a las tres distancias que queramos definir. En este caso usamos estos tres valores:</p>
+<ul>
+<li><strong>Distancia Pequeña</strong>: 200</li>
+<li><strong>Distancia Muy Pequeña</strong>: 400</li>
+<li><strong>Distancia Mínima</strong>: 600</li>
+</ul>
+<p><strong>3º Programa</strong></p>
+<p>Tenemos dos hilos de ejecución:</p>
+<p><img src="asset://507ebfdd-f7eb-7c60-f463-d330f19cb55a/Ejemplo_parkingIR.png" alt="Ejemplo parking IR" title="Ejemplo parking IR" width="273" height="687"></p>
+<p><strong>Hilo 1 de adquisición de datos:</strong></p>
+<p>Medimos el valor del sensor y lo almacenamos en la variable lecturaIR. Tal como hemos visto en el paso 1º Medir valores de distancia.</p>
+<p><strong>Hilo 2 Lógica de programación:</strong></p>
+<p><strong>Zona Segura:</strong></p>
+<p>SI la distancia es menor de 200:</p>
+<p>&nbsp;&nbsp; --> El zumbador permanece apagado.</p>
+<p><strong>Zona de Advertencia:</strong></p>
+<p>SI NO:</p>
+<p>&nbsp;&nbsp; SI la variable <em>lecturaIR</em> es menor de 400 (200≤distancia<400):</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> Los pitidos se encienden y apagan con pausas de 0,2 segundos.</p>
+<p><strong>Zona de Peligro Alto:</strong></p>
+<p>&nbsp;&nbsp; SI NO,</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SI la variable <em>lecturaIR</em> es menor de 600 (400≤distancia<600):</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> El zumbador se enciende y apaga cada 0,1 segundos, produciendo un ritmo más rápido.</p>
+<p>Zona Crítica (Colisión Inminente):</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SI NO (si ninguna de las condiciones anteriores se cumple, es decir, la variable lecturaIR es mayor o igual a 600):</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> El zumbador emite pitidos muy rápidos, encendiéndose y apagándose cada 0,05 segundos.</p>
+<p>Todo este proceso se repite mediante un bucle por siempre, ajustando el sonido según lo cerca o lejos que esté el objeto.</p>
+</div></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+<odeNavStructure odeNavStructureId="page-mk2xtkaa-raiq3iaws" odePageName="Sensor de humedad del suelo: Monitorización de riego" odeNavStructureOrder="27" parentOdeNavStructureId="page-mk2xtkaa-v82ehnqev" >
+  <odePagStructure odePagStructureId="block-mk2xtkbh-cvvb5qsiv" blockName="" odePagStructureOrder="0">
+    <odeComponent odeComponentId="idevice-mk2xtkbh-jhvr9mfu3" odeIdeviceTypeDirName="udl-content" odeComponentOrder="0">
+      <htmlView><![CDATA[<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<p>El <strong>sensor</strong> de <strong>humedad</strong> del suelo permite <strong>medir</strong> la <strong>cantidad</strong> de <strong>agua</strong> en la <strong>tierra</strong>.</p>
+<p>Tiene dos componentes principales: los electrodos, que se introducen en la tierra, y un circuito electrónico que convierte la humedad detectada en una señal eléctrica. Cuando el suelo contiene más agua, la conductividad entre los electrodos aumenta y, por tanto, el sensor devuelve un voltaje mayor; cuando el suelo está seco, la conductividad disminuye y el voltaje es menor.</p>
+<p><img src="asset://303353ac-d601-1a4a-ec20-f614202ec02f/Sensor_humedad_componente.png" alt="Sensor humedad" title="Sensor humedad" width="798" height="102" style="display: block; margin-left: auto; margin-right: auto;"><strong>Conexión:</strong> Se conecta directamente a 5v, GND y A2.</p>
+<p><img src="asset://c1e25bc0-dc41-0722-c47d-d7121faf43d5/Conexion_Sensor_humedad.png" alt="Conexion sensor humedad" title="Conexion sensor humedad" width="800" height="789" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Utilizaremos el <strong>bloque</strong> <strong>genérico</strong>, <strong>leer entrada analógica</strong>, seleccionando la entrada <strong>A2</strong>.</p>
+<p><img src="asset://1be7f67a-5d8e-eb16-e85b-43420dd50693/bloque_leerA2.png" alt="Bloque leer A2" title="Bloque leer A2" width="387" height="75"></p>
+<p><strong>Valores</strong>: el rango de valores de la entrada analógica es 0-1023.</p>
+<h2>🛠️ EJEMPLO: Monitorización de riego</h2>
+<p>En el <strong>ejemplo</strong> vemos cómo hacer un sistema que nos <strong>indique</strong> cuando hay que <strong>regar</strong> una <strong>planta</strong>.</p>
+<ul>
+<li>Si la <strong>humedad</strong> es <strong>adecuada</strong> lo indicamos con el <strong>LED verde</strong>.</li>
+<li>Si la <strong>humedad</strong> es <strong>baja</strong> y la planta necesita ser regada lo indicamos con el <strong>LED rojo</strong>.</li>
+</ul>
+<p><img src="asset://00256529-ef15-a9d0-8f59-8374803571fe/Ejemplo_monitorizacion_riego.png" alt="Ejemplo monitorización de riego" title="Ejemplo monitorización de riego" width="1000" height="542"></p>
+<p>Lo primero es leer y almacenar los valores que proporciona el sensor de humedad en función del grado de humedad de la tierra.</p>
+<p>En función de estos valores fijamos el umbral (en este caso 600) que determina que si la humedad es inferior se enciende el LED rojo y si es mayor se encienda el LED verde.</p>
+</div></div></div></section></div>]]></htmlView>
+    </odeComponent>
+  </odePagStructure>
+</odeNavStructure>
+</odeNavStructures>
+</ode>

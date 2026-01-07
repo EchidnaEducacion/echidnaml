@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mk2xtkaa-vu14vpj0v">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v3.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>Entrada MKMk: Piano</title>
+<meta name="description" content="Manual Echidna ML y EchidnaBlack">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><script src="../libs/exe_lightbox/exe_lightbox.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../libs/exe_lightbox/exe_lightbox.css">
+<script src="../idevices/udl-content/udl-content.js"></script><link rel="stylesheet" href="../idevices/udl-content/udl-content.css">
+<script src="../libs/exe_effects/exe_effects.js"> </script>
+<link rel="stylesheet" href="../libs/exe_effects/exe_effects.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/default.js"> </script><link rel="stylesheet" href="../theme/content.css">
+</head>
+<body class="exe-export exe-web-site" lang="es">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"> <nav id="siteNav">
+<ul>
+<li class="current-page-parent"> <a href="../index.html" class="main-node daddy">Componentes de la placa</a>
+<ul class="other-section">
+<li> <a href="../html/ledes-semaforo-e-intensidad-luminosa.html" class="no-ch">Ledes: Semáforo e intensidad luminosa</a>
+</li>
+<li> <a href="../html/pulsadores-encenderapagar-led.html" class="no-ch">Pulsadores: Encender/Apagar Led</a>
+</li>
+<li> <a href="../html/zumbador-pulsador-sonido.html" class="no-ch">Zumbador: Pulsador-sonido</a>
+</li>
+<li> <a href="../html/sensor-de-luz-ldr-interruptor-crepuscular.html" class="no-ch">Sensor de Luz (LDR): Interruptor crepuscular</a>
+</li>
+<li> <a href="../html/joystick-pintamos.html" class="no-ch">Joystick: Pintamos</a>
+</li>
+<li> <a href="../html/acelerometro-movemos-el-echidna.html" class="no-ch">Acelerómetro:  Movemos el echidna</a>
+</li>
+<li> <a href="../html/sensor-de-temperatura-el-erizo-dice-la-temperatura.html" class="no-ch">Sensor de temperatura: El erizo dice la temperatura</a>
+</li>
+<li> <a href="../html/led-rgb-mezclamos-colores.html" class="no-ch">LED RGB: Mezclamos colores</a>
+</li>
+<li> <a href="../html/microfono-vumetro.html" class="no-ch">Micrófono: Vúmetro</a>
+</li>
+<li id="active" class="active"> <a href="../html/entrada-mkmk-piano.html" class="active no-ch">Entrada MKMk: Piano</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/componentes-complementarios.html" class="daddy">Componentes complementarios</a>
+<ul class="other-section">
+<li> <a href="../html/servomotor-de-posicion-control-posicion-servo-con-.html" class="no-ch">Servomotor de posición: Control posición servo con joystick</a>
+</li>
+<li> <a href="../html/servomotor-de-rotacion-continua-control-de-sentido.html" class="no-ch">Servomotor de rotación continua: Control de sentido de giro con pulsadores</a>
+</li>
+<li> <a href="../html/sensor-de-distancia-de-infrarrojos-sistema-de-asis.html" class="no-ch">Sensor de distancia de infrarrojos: Sistema de asistencia al estacionamiento</a>
+</li>
+<li> <a href="../html/sensor-de-humedad-del-suelo-monitorizacion-de-rieg.html" class="no-ch">Sensor de humedad del suelo: Monitorización de riego</a>
+</li>
+</ul>
+</li>
+</ul>
+</nav><main id="page-mk2xtkaa-vu14vpj0v" class="page"> 
+<header class="package-header package-node"><h1 class="package-title">Tutoriales componentes y bloques</h1></header>
+<header class="page-header"><h2 class="page-title">Entrada MKMk: Piano</h2></header><div id="page-content-page-mk2xtkaa-vu14vpj0v" class="page-content">
+<article id="block-mk2xtkbo-rhlgtekjy" class="box no-header">
+<div class="box-head"></div>
+<div class="box-content">
+<div id="idevice-mk2xtkbo-9a7tq1ax4" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
+<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<p>⚠️ ¡RECUERDA! Para que funcione el modo MkMk debemos poner el selector del modo de funcionamiento hacia la derecha, y se nos encenderá el LED testigo en la parte inferior.</p>
+<p>Echidna dispone de 8 conexiones MkMk.</p>
+<p>Una conexión MkMk es un conector que permite detectar gran variedad de objetos al conectarlos entre una entrada y el común (El logo Echidna también se comporta como común).</p>
+<p>Para detectar elementos debemos conectar un cable al común y otro a una de las entradas.</p>
+<p><img src="../content/resources/61d6c11e-56b4-a6a4-ed3d-7cbacf3ac93d/mkmk_conexion.png" alt="MkMk conexion" title="MkMk conexión" width="600" height="601"></p>
+<p>Entradas MkMk: A0, A1, A2, A3, A6, A7, D2, D3.</p>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Echidna dispone de un bloque de programación específico para las entradas MkMk que nos devuelve un <strong>true</strong> o un <strong>false</strong> en función de si detecta que el <strong>circuito</strong> se ha <strong>cerrado</strong> o es un circuito <strong>abierto</strong>.</p>
+<p><img src="../content/resources/6999852d-df04-5b81-f24b-583f6dd1658c/Bloque_leer_MkMk.png" alt="Bloque leer MkMk" title="Bloque leer MkMk" width="299" height="75"></p>
+<p>En el bloque podemos seleccionar la entrada MkMk que queramos utilizar.</p>
+<p><strong>Valores</strong>:</p>
+<ul>
+<li>Con el circuito abierto el sensor da valor <strong>false</strong> (0).</li>
+<li>Cuando cerramos el circuito, si el valor leido en la entrada analógica es mayor de 350, el valor reportado por el bloque es <strong>true</strong> (1).</li>
+<li>El <strong>umbral</strong> para cambiar de <strong>false</strong> a <strong>true</strong> está establecido en 350 dentro del rango de lecturas analógicas que puede registrar la entrada MKMK (0–1023).</li>
+</ul>
+<p>Si queremos cambiar el valor del umbral podemos usar el bloque leer entrada analógica tal como se muestra en el segundo ejemplo: Ajustar sensibilidad.</p>
+<h2>🛠️ EJEMPLO: Piano</h2>
+<p>En este ejemplo vamos a ver cómo programar una nota de piano, que suena cuando tocamos la entrada MkMk A0.</p>
+<p>En este caso sonará la nota 60 del piano durante 0,25 s cada vez que se activa la entrada MkMk A0.</p>
+<p><img src="../content/resources/ff1e76c5-a31d-a560-6b14-3a7b6531c404/Ejemplo_MkMk_piano.png" alt="Ejemplo MkMk piano" title="Ejemplo MkMk piano" width="456" height="393"></p>
+<h2>🛠️ EJEMPLO: Ajustar la sensibilidad</h2>
+<p>Para ajustar el umbral de activación de las entradas analógicas del módulo MkMk, podemos utilizar el bloque "leer entrada analógica Ax".</p>
+<p>En este caso el piano suena cuando el valor de la lectura es mayor de 150.&nbsp;</p>
+<p><img src="../content/resources/a12e62b9-d7dc-d94c-1012-a076696d7246/ejemplo_MkMk_Anal_A0.png" alt="Ejemplo MkMk piano sensibilidad" title="Ejemplo MkMk piano sensibilidad" width="697" height="426"></p>
+<p>Las entradas analógicas (A0, A1, A2, A3, A6, y A7) permiten definir un límite conductivo específico. Sin embargo, las entradas D2 y D3 son digitales. Por ello, solo detectan dos estados y no es posible realizar un ajuste del límite conductivo o umbral de activación.</p>
+</div></div></div></section></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons"> <a href="../html/microfono-vumetro.html" title="Previous" class="nav-button nav-button-left"> <span>Previous</span></a><a href="../html/componentes-complementarios.html" title="Next" class="nav-button nav-button-right"> <span>Next</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">creative commons: attribution - share alike 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

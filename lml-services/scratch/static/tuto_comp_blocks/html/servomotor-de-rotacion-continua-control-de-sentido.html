@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mk2xtkaa-jw0jtympu">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v3.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>Servomotor de rotación continua: Control de sentido de giro con pulsadores</title>
+<meta name="description" content="Manual Echidna ML y EchidnaBlack">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><script src="../libs/exe_lightbox/exe_lightbox.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../libs/exe_lightbox/exe_lightbox.css">
+<script src="../idevices/udl-content/udl-content.js"></script><link rel="stylesheet" href="../idevices/udl-content/udl-content.css">
+<script src="../libs/exe_effects/exe_effects.js"> </script>
+<link rel="stylesheet" href="../libs/exe_effects/exe_effects.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/default.js"> </script><link rel="stylesheet" href="../theme/content.css">
+</head>
+<body class="exe-export exe-web-site" lang="es">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node daddy">Componentes de la placa</a>
+<ul class="other-section">
+<li> <a href="../html/ledes-semaforo-e-intensidad-luminosa.html" class="no-ch">Ledes: Semáforo e intensidad luminosa</a>
+</li>
+<li> <a href="../html/pulsadores-encenderapagar-led.html" class="no-ch">Pulsadores: Encender/Apagar Led</a>
+</li>
+<li> <a href="../html/zumbador-pulsador-sonido.html" class="no-ch">Zumbador: Pulsador-sonido</a>
+</li>
+<li> <a href="../html/sensor-de-luz-ldr-interruptor-crepuscular.html" class="no-ch">Sensor de Luz (LDR): Interruptor crepuscular</a>
+</li>
+<li> <a href="../html/joystick-pintamos.html" class="no-ch">Joystick: Pintamos</a>
+</li>
+<li> <a href="../html/acelerometro-movemos-el-echidna.html" class="no-ch">Acelerómetro:  Movemos el echidna</a>
+</li>
+<li> <a href="../html/sensor-de-temperatura-el-erizo-dice-la-temperatura.html" class="no-ch">Sensor de temperatura: El erizo dice la temperatura</a>
+</li>
+<li> <a href="../html/led-rgb-mezclamos-colores.html" class="no-ch">LED RGB: Mezclamos colores</a>
+</li>
+<li> <a href="../html/microfono-vumetro.html" class="no-ch">Micrófono: Vúmetro</a>
+</li>
+<li> <a href="../html/entrada-mkmk-piano.html" class="no-ch">Entrada MKMk: Piano</a>
+</li>
+</ul>
+</li>
+<li class="current-page-parent"> <a href="../html/componentes-complementarios.html" class="daddy">Componentes complementarios</a>
+<ul class="other-section">
+<li> <a href="../html/servomotor-de-posicion-control-posicion-servo-con-.html" class="no-ch">Servomotor de posición: Control posición servo con joystick</a>
+</li>
+<li id="active" class="active"> <a href="../html/servomotor-de-rotacion-continua-control-de-sentido.html" class="active no-ch">Servomotor de rotación continua: Control de sentido de giro con pulsadores</a>
+</li>
+<li> <a href="../html/sensor-de-distancia-de-infrarrojos-sistema-de-asis.html" class="no-ch">Sensor de distancia de infrarrojos: Sistema de asistencia al estacionamiento</a>
+</li>
+<li> <a href="../html/sensor-de-humedad-del-suelo-monitorizacion-de-rieg.html" class="no-ch">Sensor de humedad del suelo: Monitorización de riego</a>
+</li>
+</ul>
+</li>
+</ul>
+</nav><main id="page-mk2xtkaa-jw0jtympu" class="page"> 
+<header class="package-header package-node"><h1 class="package-title">Tutoriales componentes y bloques</h1></header>
+<header class="page-header"><h2 class="page-title">Servomotor de rotación continua: Control de sentido de giro con pulsadores</h2></header><div id="page-content-page-mk2xtkaa-jw0jtympu" class="page-content">
+<article id="block-mk2xtkb9-84r9itodu" class="box no-header">
+<div class="box-head"></div>
+<div class="box-content">
+<div id="idevice-mk2xtkb9-48hbhu4a3" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
+<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<div class="exe-layout-2-cols exe-layout-2-30-70 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="../content/resources/96a26e92-abb7-e91d-af4f-1d3b8c091cbb/Servo_continuo_componente.png" alt="Servo continuo componente" title="Servo continuo componente" width="200" height="200" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p>Son <strong>motores</strong> de corriente continua con una reductora y electrónica de control que permiten <strong>controlar</strong> el <strong>sentido</strong> de <strong>giro</strong> del motor. Estos motores además permiten <strong>ajustar</strong> una pequeña variación en su <strong>velocidad</strong>.</p>
+<p>Para conectarlo usamos los <strong>pines I/O</strong> de <strong>entrada-salida</strong> (D4, D7, D8, A2).</p>
+</div>
+</div>
+<p>⚠️ Presta atención al conectar los cables: Vcc, GND y señal, que están indicados por los colores rojo, negro y amarillo.</p>
+<p><img src="../content/resources/8b7a6712-a998-8cfb-b4db-4b8376d7bb60/Conexion_Servo_posicion.png" alt="Conexion Servomotor" title="Conexion Servomotor" width="800" height="489" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p>En caso de que vayas a conectar varios servomotores usa alimentación externa y coloca el selector de alimentación en la posición Vin. Ver apartado 2.4.</p>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Para <strong>controlar</strong> el <strong>servomotor</strong> de <strong>rotación</strong> <strong>continua</strong> podemos usar el siguiente <strong>bloque</strong>:</p>
+<p><img src="../content/resources/bdea4c6e-2a05-2f46-513a-e3f3e15956dc/bloque_servo-continuo.png" alt="bloque servo continuo" title="bloque servo continuo" width="462" height="75"></p>
+<p>En el <strong>bloque</strong> podemos <strong>seleccionar</strong> el <strong>pin</strong> al que conectamos nuestro servo, el <strong>sentido de giro</strong> y la <strong>velocidad</strong>.</p>
+<p><strong>Pines</strong>: podemos seleccionar los pines; D4, D7, D8 y A2.</p>
+<p><strong>Sentido de giro</strong>: horario/ antihorario</p>
+<p><strong>Velocidad</strong>: 0-100%</p>
+<h2>🛠️ EJEMPLO: Control de sentido de giro de servomotor continuo con pulsadores</h2>
+<p>Este <strong>ejemplo</strong> ilustra cómo <strong>controlar</strong> el <strong>sentido de giro</strong> de un servomotor continuo (360 grados) utilizando <strong>dos pulsadores</strong> como entradas.</p>
+<p>Si pulsamos el <strong>botón</strong> <strong>SR</strong> el motor gira en sentido <strong>horario</strong>. Si pulsamos el botón <strong>SL</strong> el motor gira en sentido <strong>antihorario</strong>. Si <strong>no</strong> <strong>presionamos</strong> ninguno de los dos pulsadores, el motor se <strong>para</strong>.</p>
+<p><img src="../content/resources/5f7aaac7-a7cd-20b6-52ce-8387afa3202c/Ejemplo_servocontinuo-pulsadores.png" alt="Ejemplo servocontinuo pulsadores" title="Ejemplo servocontinuo pulsadores" width="854" height="540"></p>
+<p><strong>Hilo de control:</strong></p>
+<p>El programa evalúa el estado de los pulsadores para determinar la dirección del giro o la detención del servomotor.</p>
+<p>Creamos las <strong>variables</strong>:</p>
+<ul>
+<li><strong>velocidad</strong>: para controlar encendido (100)/ apagado (0) del motor.</li>
+<li><strong>sentido</strong>: para controlar el sentido de giro, horario/antihorario, del motor.</li>
+</ul>
+<p><strong>Giro Horario: </strong></p>
+<p>SI el pulsador SR (Derecho) está presionado:</p>
+<p>&nbsp;&nbsp; --> La variable sentido= horario (indica que el giro será en sentido horario).</p>
+<p>&nbsp;&nbsp; --> La variable velocidad=100.</p>
+<p><strong>Giro Antihorario:</strong></p>
+<p>SI NO:</p>
+<p>&nbsp;&nbsp; SI el pulsador SR (Derecho) está presionado:<br>&nbsp;&nbsp; --> La variable sentido= antihorario (indica que el giro será en sentido anti-horario).<br>&nbsp;&nbsp; --> La variable velocidad=100.</p>
+<p><strong>Detención:</strong></p>
+<p>&nbsp;&nbsp; SI NO (es decir, si ninguno de los dos pulsadores está presionado):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --> La variable velocidad=0.</p>
+<p><strong>Hilo de actuación:</strong></p>
+<p>EL servomotor continuo gira en el sentido que le indica la variable sentido y a la velocidad indicada por la variable velocidad.</p>
+<p>Introducimos un tiempo de espera de 0,1 s que evita que el servomotor esté continuamente reposicionándose, lo cual podría llevar a un funcionamiento inestable.</p>
+</div></div></div></section></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons"> <a href="../html/servomotor-de-posicion-control-posicion-servo-con-.html" title="Previous" class="nav-button nav-button-left"> <span>Previous</span></a><a href="../html/sensor-de-distancia-de-infrarrojos-sistema-de-asis.html" title="Next" class="nav-button nav-button-right"> <span>Next</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">creative commons: attribution - share alike 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>

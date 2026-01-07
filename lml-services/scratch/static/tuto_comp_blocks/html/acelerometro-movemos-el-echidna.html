@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-page-mk2xtkaa-1b8nrchf4">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v3.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>Acelerómetro:  Movemos el echidna</title>
+<meta name="description" content="Manual Echidna ML y EchidnaBlack">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><script src="../libs/exe_lightbox/exe_lightbox.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../libs/exe_lightbox/exe_lightbox.css">
+<script src="../idevices/udl-content/udl-content.js"></script><link rel="stylesheet" href="../idevices/udl-content/udl-content.css">
+<script src="../libs/exe_effects/exe_effects.js"> </script>
+<link rel="stylesheet" href="../libs/exe_effects/exe_effects.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/default.js"> </script><link rel="stylesheet" href="../theme/content.css">
+</head>
+<body class="exe-export exe-web-site" lang="es">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"> <nav id="siteNav">
+<ul>
+<li class="current-page-parent"> <a href="../index.html" class="main-node daddy">Componentes de la placa</a>
+<ul class="other-section">
+<li> <a href="../html/ledes-semaforo-e-intensidad-luminosa.html" class="no-ch">Ledes: Semáforo e intensidad luminosa</a>
+</li>
+<li> <a href="../html/pulsadores-encenderapagar-led.html" class="no-ch">Pulsadores: Encender/Apagar Led</a>
+</li>
+<li> <a href="../html/zumbador-pulsador-sonido.html" class="no-ch">Zumbador: Pulsador-sonido</a>
+</li>
+<li> <a href="../html/sensor-de-luz-ldr-interruptor-crepuscular.html" class="no-ch">Sensor de Luz (LDR): Interruptor crepuscular</a>
+</li>
+<li> <a href="../html/joystick-pintamos.html" class="no-ch">Joystick: Pintamos</a>
+</li>
+<li id="active" class="active"> <a href="../html/acelerometro-movemos-el-echidna.html" class="active no-ch">Acelerómetro:  Movemos el echidna</a>
+</li>
+<li> <a href="../html/sensor-de-temperatura-el-erizo-dice-la-temperatura.html" class="no-ch">Sensor de temperatura: El erizo dice la temperatura</a>
+</li>
+<li> <a href="../html/led-rgb-mezclamos-colores.html" class="no-ch">LED RGB: Mezclamos colores</a>
+</li>
+<li> <a href="../html/microfono-vumetro.html" class="no-ch">Micrófono: Vúmetro</a>
+</li>
+<li> <a href="../html/entrada-mkmk-piano.html" class="no-ch">Entrada MKMk: Piano</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/componentes-complementarios.html" class="daddy">Componentes complementarios</a>
+<ul class="other-section">
+<li> <a href="../html/servomotor-de-posicion-control-posicion-servo-con-.html" class="no-ch">Servomotor de posición: Control posición servo con joystick</a>
+</li>
+<li> <a href="../html/servomotor-de-rotacion-continua-control-de-sentido.html" class="no-ch">Servomotor de rotación continua: Control de sentido de giro con pulsadores</a>
+</li>
+<li> <a href="../html/sensor-de-distancia-de-infrarrojos-sistema-de-asis.html" class="no-ch">Sensor de distancia de infrarrojos: Sistema de asistencia al estacionamiento</a>
+</li>
+<li> <a href="../html/sensor-de-humedad-del-suelo-monitorizacion-de-rieg.html" class="no-ch">Sensor de humedad del suelo: Monitorización de riego</a>
+</li>
+</ul>
+</li>
+</ul>
+</nav><main id="page-mk2xtkaa-1b8nrchf4" class="page"> 
+<header class="package-header package-node"><h1 class="package-title">Tutoriales componentes y bloques</h1></header>
+<header class="page-header"><h2 class="page-title">Acelerómetro:  Movemos el echidna</h2></header><div id="page-content-page-mk2xtkaa-1b8nrchf4" class="page-content">
+<article id="block-mk2xtkbi-qdt0lmouh" class="box no-header">
+<div class="box-head"></div>
+<div class="box-content">
+<div id="idevice-mk2xtkbi-q07wa0ig8" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
+<div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
+<h2>⚙️ COMPONENTE:</h2>
+<div class="exe-layout-2-cols exe-layout-2-30-70 exe-clear">
+<div class="exe-col exe-col-1">
+<p><img src="../content/resources/50879ac8-8bd1-2b1f-97ee-c98c2d910aa8/acelerometro_componente.png" alt="acelerometro componente" title="acelerometro componente" width="207" height="200" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</div>
+<div class="exe-col exe-col-2">
+<p>Es un <strong>sensor</strong> <strong>microelectromecánico</strong> (MEMS) de aceleración que <strong>mide</strong> los <strong>movimientos</strong> en los tres ejes: X, Y y Z.</p>
+<p><strong>Mide la inclinación en los ejes X e Y: e</strong>sto es posible porque la aceleración de la gravedad (1g) genera un cambio de capacitancia proporcional al ángulo de inclinación del sensor</p>
+<p><strong>Permite detectar cambios bruscos o dinámicos de movimiento en el eje Z.: c</strong>ualquier movimiento vertical repentino provoca una variación rápida en la aceleración medida a lo largo de este eje.</p>
+</div>
+</div>
+<h2>🖥️ BLOQUE DE PROGRAMACIÓN:</h2>
+<p>Para leer el valor del acelerómetro podemos usar el siguiente <strong>bloque</strong>:</p>
+<p><img src="../content/resources/5ec0c7d6-0b4f-ed08-3ecf-2c88fbc6d6a6/bloque_acelerometro.png" alt="bloque acelerómetro" title="bloque acelerómetro" width="297" height="75"><br>En el bloque <strong>seleccionamos</strong> eje x, eje y o eje z.</p>
+<p><strong>Valores:</strong></p>
+<ul>
+<li>El acelerómetro en reposo proporciona valores en torno a 0 en los ejes x e y, y 1 en el eje z.</li>
+<li>En el eje x proporciona valor de 0 a -1 al elevar la parte derecha y de 0 a 1 al elevar la parte izquierda.</li>
+<li>En el eje y proporciona valor de 0 a -1 al elevar la parte trasera y de 0 a 1 al elevar la parte delantera.</li>
+<li>En el eje z se pueden registrar valores de menores de -2 al subirla placa rápidamente y de más de 2 al bajarla rápidamente.</li>
+</ul>
+<h2>🛠️ EJEMPLO: Movemos el echidna</h2>
+<p>Este programa permite que <strong>movamos</strong> el <strong>personaje</strong> en la <strong>pantalla</strong> mediante la <strong>inclinación</strong> de la <strong>placa</strong>.</p>
+<p>Programamos la placa en dos hilos de ejecución:</p>
+<p><img src="../content/resources/f67c6d18-ddd4-435f-1ab0-cf12554c8e9a/Ejemplo_acelerometro.png" alt="Ejemplo acelerometro" title="Ejemplo acelerometro" width="794" height="639"></p>
+<p><strong>Hilo de control de movimiento:</strong></p>
+<p>SI la placa se inclina a la izquierda y registra valores menores de -0,5 en el eje x:</p>
+<p>&nbsp;&nbsp; --> El personaje se desplaza hacia la izquierda.</p>
+<p>SI la placa se inclina a la derecha y registra valores mayores de 0,5 en el eje x:</p>
+<p>&nbsp;&nbsp; --> El personaje se desplaza hacia la derecha.&nbsp;</p>
+<p>SI la placa se inclina hacia atrás y registra valores menores de -0,5 en el eje y:</p>
+<p>&nbsp;&nbsp; --> El personaje se desplaza hacia abajo.&nbsp;</p>
+<p>SI se inclina hacia delante y registra valores mayores de 0,5 en el eje y:</p>
+<p>&nbsp;&nbsp; --> El personaje se desplaza hacia arriba.</p>
+<p><strong>Hilo de control de salto:</strong></p>
+<p>Si se eleva bruscamente la placa y el eje z registra valores mayores de 1,5:</p>
+<p>&nbsp;&nbsp; --> El personaje efectúa un salto.</p>
+</div></div></div></section></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons"> <a href="../html/joystick-pintamos.html" title="Previous" class="nav-button nav-button-left"> <span>Previous</span></a><a href="../html/sensor-de-temperatura-el-erizo-dice-la-temperatura.html" title="Next" class="nav-button nav-button-right"> <span>Next</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">creative commons: attribution - share alike 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>
