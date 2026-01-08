@@ -28,6 +28,9 @@ const OPEN_DEV_TOOLS = /^(1|true|yes)$/i.test(process.env.OPEN_DEV_TOOLS || '');
 const PORT_SCAN_MS = 3000; // frecuencia de refresco de puertos
 const IS_MAC = process.platform === 'darwin';
 
+// Deshabilitar caché de GPU para evitar conflictos de WebGL entre iframes
+app.commandLine.appendSwitch('disable-gpu-shader-disk-cache');
+
 // Registrar esquemas privilegiados (mantengo tu configuración original)
 protocol.registerSchemesAsPrivileged([
   { scheme: 'http', privileges: { standard: true, secure: true } }
