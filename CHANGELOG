@@ -4,6 +4,40 @@ Todas las modificaciones importantes de este proyecto se documentarán en este a
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.6.0-beta1] - 2026-01-08
+
+### Mejoras en la interfaz de usuario
+- Se elimina la pantalla principal y se entra directamente en Scratch (438c9dc) — 2026-01-08
+  * Mejora la experiencia de usuario eliminando una pantalla intermedia innecesaria
+- Iconos de echidna hacia la derecha (f71d3c0) — 2026-01-07
+  * Reorganización de iconos en la interfaz para mejor disposición visual
+- Se evita que el usuario recargue el contenido del BrowserWindows con Ctrl+R o F5 (db50ddb) — 2026-01-06
+  * Previene pérdida accidental de trabajo al deshabilitar atajos de recarga
+- Se añade el menú home a LML (0180fd2) — 2026-01-06
+  * Mejora la navegación en LearningML añadiendo opción para volver al inicio
+
+### Sistema de ayuda
+- Tutoriales de EchidnaML en EchidnaBlock como subconjunto del manual (578ea62) — 2026-01-07
+  * Apartado de dispositivos con bloques que lo controlan y programas de ejemplo
+- Ayuda como web estática que es un subconjunto del manual (4e1c5a8) — 2026-01-06
+  * Realizada con eXeLearning 3.1 para mejor navegación offline
+
+### Internacionalización
+- Persistencia del lenguaje seleccionado entre reaperturas de la aplicación (8a2a96c) — 2026-01-06
+  * El idioma elegido se mantiene al cerrar y volver a abrir la aplicación
+
+### Cambios en contenido y recursos
+- Se añaden los ejemplos del manual sobre LML como ficheros de datos (e4cb1f3) — 2026-01-06
+  * Cargables desde el menú Archivos->ejemplos para facilitar el aprendizaje
+
+### Correcciones y mejoras
+- Deshabilitar caché de GPU para evitar conflictos de WebGL entre iframes (3b2ccfe) — 2026-01-08
+  * Resuelve definitivamente el problema con los modelos de imágenes
+- Se resuelve el problema con los modelos de imágenes que aparecía en ocasiones (73a5cd7) — 2026-01-08
+  * Resuelto en el commit b9fdc1 de echidna-scratch-vm
+- Corrige condición de carrera en configurePinAndRead (1dc8558) — 2025-12-18
+  * Añade verificación de board.isReady para evitar errores de sincronización
+
 ## [1.5.0-beta3] - 2025-12-17
 
 ### Mejoras en la interfaz de usuario
