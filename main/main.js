@@ -718,7 +718,7 @@ function bootWebServerAndLoadUI() {
 
       // Carga UI local (mantengo tu file:// hacia dist)
       if (state.mainWindow && !state.mainWindow.isDestroyed()) {
-        state.mainWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=home`);
+        state.mainWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=app&app=scratch`);
       }
 
       // IPC principal

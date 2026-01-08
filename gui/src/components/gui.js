@@ -83,10 +83,18 @@ export class EchidnaMLGUI extends LitElement {
         const url = new URL(window.location.href);
         const params = new URLSearchParams(url.search);
         const screenParam = params.get('screen');
+        const appParam = params.get('app');
         const localeParam = params.get('locale');
 
         if (screenParam) {
             this.screen = screenParam;
+        }
+
+        // Establecer qué app mostrar si entramos directamente a screen=app
+        if (appParam === 'scratch') {
+            this.scratchVisible = true;
+        } else if (appParam === 'learningml') {
+            this.scratchVisible = false;
         }
 
         // Establecer el locale con prioridad: URL > localStorage > 'es' por defecto
