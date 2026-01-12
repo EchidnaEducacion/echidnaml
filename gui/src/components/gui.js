@@ -79,6 +79,9 @@ export class EchidnaMLGUI extends LitElement {
     connectedCallback() {
         super.connectedCallback();
 
+        // Establecer el título de la ventana con la versión
+        document.title = `EchidnaML ${this.version}`;
+
         // Leer el parámetro screen y locale de la URL inmediatamente
         const url = new URL(window.location.href);
         const params = new URLSearchParams(url.search);
