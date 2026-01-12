@@ -319,14 +319,24 @@ class EchidnaBoard {
     configurePinAndRead(pin, mode, readType, clientEvent, transform = (v) => v) {
         if (!this.board || !this.board.isReady) return;
 
-        this.board.pinMode(pin, mode);
-        const readFn = readType === 'digital'
-            ? this.board.digitalRead.bind(this.board)
-            : this.board.analogRead.bind(this.board);
+        // Verificar que el pin existe en el array de pins de Firmata
+        if (!this.board.pins || !this.board.pins[pin]) {
+            console.error(`configurePinAndRead: pin ${pin} no está disponible en el array de pins de Firmata`);
+            return;
+        }
 
-        readFn(pin, (value) => {
-            this.io.emit(clientEvent, transform(value));
-        });
+        try {
+            this.board.pinMode(pin, mode);
+            const readFn = readType === 'digital'
+                ? this.board.digitalRead.bind(this.board)
+                : this.board.analogRead.bind(this.board);
+
+            readFn(pin, (value) => {
+                this.io.emit(clientEvent, transform(value));
+            });
+        } catch (error) {
+            console.error(`Error en configurePinAndRead para pin ${pin}:`, error.message);
+        }
     }
 
     //
