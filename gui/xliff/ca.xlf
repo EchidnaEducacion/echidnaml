@@ -166,10 +166,6 @@
   <source>Firmata Not Installed</source>
   <target>Firmata no instal·lat</target>
 </trans-unit>
-<trans-unit id="s9df2c99fdee60e5e">
-  <source>The connected board does not have Firmata firmware installed. Firmata is required for the board to communicate with EchidnaML. Please upload Firmata using the Upload Firmata button or Arduino IDE.</source>
-  <target>La placa connectada no té instal·lat el firmware Firmata. Firmata és necessari perquè la placa es comuniqui amb EchidnaML. Carrega Firmata amb el botó Carrega Firmata o amb l'IDE d'Arduino.</target>
-</trans-unit>
 <trans-unit id="s40a936ecaacaf4c6">
   <source>Board Disconnected</source>
   <target>Placa desconnectada</target>
@@ -177,6 +173,10 @@
 <trans-unit id="s339b71067cb4e950">
   <source>The Echidna board has been disconnected. You can continue using LearningML and EchidnaBlocks, but Echidna blocks will not work. To use the board again, reconnect it to a USB port and it will be detected automatically.</source>
   <target>La placa Echidna s'ha desconnectat. Pots continuar utilitzant LearningML i EchidnaBlocks, però els blocs d'Echidna no funcionaran. Per tornar a utilitzar la placa, torna-la a connectar a un port USB i es detectarà automàticament.</target>
+</trans-unit>
+<trans-unit id="sdb3d98c3d50f6d47">
+  <source>The connected board does not have Firmata firmware installed. Firmata is required for the board to communicate with EchidnaML. Please upload Firmata Arduino IDE.</source>
+  <target>La placa connectada no té instal·lat el firmware Firmata. Firmata és necessari perquè la placa es comuniqui amb EchidnaML. Si us plau, carrega Firmata amb l'IDE d'Arduino.</target>
 </trans-unit>
 </body>
 </file>

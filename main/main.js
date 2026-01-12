@@ -235,7 +235,8 @@ function registerBoardEvents(board) {
       title: 'Firmata Not Installed',
       body:
         'The connected board does not have Firmata firmware installed.\n' +
-        'Please upload Firmata using the "Upload Firmata" button or Arduino IDE.'
+        'Firmata is required for the board to communicate with EchidnaML.\n' +
+        'Please upload Firmata Arduino IDE.'
     }).show();
   });
 

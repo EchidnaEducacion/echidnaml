@@ -482,7 +482,7 @@ export class EchidnaMLGUI extends LitElement {
         name="firmataNotFound"
         visible=${this.firmataNotFoundVisible}
         summary="${msg('Firmata Not Installed')}",
-        description="${msg('The connected board does not have Firmata firmware installed. Firmata is required for the board to communicate with EchidnaML. Please upload Firmata using the Upload Firmata button or Arduino IDE.')}"
+        description="${msg('The connected board does not have Firmata firmware installed. Firmata is required for the board to communicate with EchidnaML. Please upload Firmata Arduino IDE.')}"
     >
     </echidnaml-modal-message>
     `
@@ -576,7 +576,7 @@ export class EchidnaMLGUI extends LitElement {
         name="firmataNotFound"
         visible=${this.firmataNotFoundVisible}
         summary="${msg('Firmata Not Installed')}",
-        description="${msg('The connected board does not have Firmata firmware installed. Firmata is required for the board to communicate with EchidnaML. Please upload Firmata using the Upload Firmata button or Arduino IDE.')}"
+        description="${msg('The connected board does not have Firmata firmware installed. Firmata is required for the board to communicate with EchidnaML. Please upload Firmata Arduino IDE.')}"
     >
     </echidnaml-modal-message>
 
