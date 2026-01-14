@@ -554,12 +554,6 @@ function tryShowMainWindow() {
     if (state.mainWindow && !state.mainWindow.isDestroyed()) {
       state.mainWindow.show();
     }
-
-    // Iniciar conexión con la placa (después de mostrar la ventana)
-    console.log("creating new board in a port found automatically ('tryShowMainWindow')");
-    setTimeout(async () => {
-      await startEchidnaLink(null);
-    }, 500);
   }
 }
 
@@ -570,9 +564,19 @@ function tryShowMainWindow() {
 function createSplashWindow() {
   const { width: scrW, height: scrH } = screen.getPrimaryDisplay().size;
 
+  // Dimensiones exactas de la imagen splash
+  const splashWidth = 500;
+  const splashHeight = 650;
+
+  // Calcular posición centrada
+  const x = Math.floor((scrW - splashWidth) / 2);
+  const y = Math.floor((scrH - splashHeight) / 2);
+
   const splash = new BrowserWindow({
-    width: scrW,
-    height: scrH,
+    width: splashWidth,
+    height: splashHeight,
+    x: x,
+    y: y,
     frame: false,
     alwaysOnTop: true,
     skipTaskbar: true,
@@ -590,6 +594,28 @@ function createSplashWindow() {
   splash.once('ready-to-show', () => {
     console.log('Splash ready-to-show, displaying for 5 seconds');
     splash.show();
+
+    // Iniciar servicios inmediatamente mientras se muestra la splash
+    console.log('Starting services during splash screen...');
+
+    // Refresco periódico de puertos
+    if (!state.portScanInterval) {
+      state.portScanInterval = setInterval(async () => {
+        try {
+          const ports = await echidnalink.getPorts();
+          sendToRenderer('echidnalink-ports', ports);
+        } catch (_) { /* no-op */ }
+      }, PORT_SCAN_MS);
+    }
+
+    console.log('starting websocket');
+    state.wsServer = echidnalink.startWebSocket();
+
+    console.log('creating new board in a port found automatically (during splash)');
+    // Iniciar búsqueda de la placa inmediatamente
+    startEchidnaLink(null).catch(err => {
+      console.error('Error starting board during splash:', err);
+    });
 
     // Timer de 5 segundos para el tiempo mínimo de splash
     setTimeout(() => {
@@ -666,19 +692,6 @@ function createMainWindow() {
 
   win.on('ready-to-show', async () => {
     console.log('Main window ready-to-show');
-
-    // Refresco periódico de puertos
-    if (!state.portScanInterval) {
-      state.portScanInterval = setInterval(async () => {
-        try {
-          const ports = await echidnalink.getPorts();
-          sendToRenderer('echidnalink-ports', ports);
-        } catch (_) { /* no-op */ }
-      }, PORT_SCAN_MS);
-    }
-
-    console.log('starting websocket');
-    state.wsServer = echidnalink.startWebSocket();
 
     // Marcar que la ventana principal está lista
     state.mainWindowReady = true;
