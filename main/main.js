@@ -46,12 +46,15 @@ const state = {
   board: /** @type {any|null} */ (null),
   changingPort: false,
   mainWindow: /** @type {BrowserWindow|null} */ (null),
+  splashWindow: /** @type {BrowserWindow|null} */ (null),
   errorWindow: /** @type {BrowserWindow|null} */ (null),
   helpWindow: /** @type {BrowserWindow|null} */ (null),
   wsServer: /** @type {any|null} */ (null),
   portScanInterval: /** @type {NodeJS.Timeout|null} */ (null),
   zoomFactor: 1.0,
   currentLocale: 'es',
+  splashMinTimeElapsed: false,
+  mainWindowReady: false,
 };
 
 /** =========================
@@ -532,6 +535,74 @@ async function uploadFirmata() {
  *  ========================= */
 
 /**
+ * Intenta mostrar la ventana principal si se cumplen todas las condiciones.
+ * Solo muestra la ventana si:
+ * - Han pasado 5 segundos desde que se mostró la splash
+ * - La ventana principal está lista (ready-to-show)
+ */
+function tryShowMainWindow() {
+  if (state.splashMinTimeElapsed && state.mainWindowReady) {
+    console.log('Both conditions met, closing splash and showing main window');
+
+    // Cerrar splash screen
+    if (state.splashWindow && !state.splashWindow.isDestroyed()) {
+      state.splashWindow.close();
+      state.splashWindow = null;
+    }
+
+    // Mostrar ventana principal
+    if (state.mainWindow && !state.mainWindow.isDestroyed()) {
+      state.mainWindow.show();
+    }
+
+    // Iniciar conexión con la placa (después de mostrar la ventana)
+    console.log("creating new board in a port found automatically ('tryShowMainWindow')");
+    setTimeout(async () => {
+      await startEchidnaLink(null);
+    }, 500);
+  }
+}
+
+/**
+ * Crea la ventana de splash screen.
+ * @returns {BrowserWindow}
+ */
+function createSplashWindow() {
+  const { width: scrW, height: scrH } = screen.getPrimaryDisplay().size;
+
+  const splash = new BrowserWindow({
+    width: scrW,
+    height: scrH,
+    frame: false,
+    alwaysOnTop: true,
+    skipTaskbar: true,
+    resizable: false,
+    show: false,
+    webPreferences: {
+      nodeIntegration: false,
+      contextIsolation: true,
+      sandbox: true,
+    }
+  });
+
+  splash.loadFile(path.join(__dirname, 'splash.html'));
+
+  splash.once('ready-to-show', () => {
+    console.log('Splash ready-to-show, displaying for 5 seconds');
+    splash.show();
+
+    // Timer de 5 segundos para el tiempo mínimo de splash
+    setTimeout(() => {
+      console.log('Splash minimum time (5s) elapsed');
+      state.splashMinTimeElapsed = true;
+      tryShowMainWindow();
+    }, 5000);
+  });
+
+  return splash;
+}
+
+/**
  * Crea la ventana principal.
  * @returns {BrowserWindow}
  */
@@ -594,7 +665,7 @@ function createMainWindow() {
   });
 
   win.on('ready-to-show', async () => {
-    win.show();
+    console.log('Main window ready-to-show');
 
     // Refresco periódico de puertos
     if (!state.portScanInterval) {
@@ -609,11 +680,11 @@ function createMainWindow() {
     console.log('starting websocket');
     state.wsServer = echidnalink.startWebSocket();
 
-    console.log("creating new board in a port found automatically ('ready-to-show' event)");
-    // Pequeño delay para asegurar que el GUI está completamente cargado y los listeners registrados
-    setTimeout(async () => {
-      await startEchidnaLink(null);
-    }, 500);
+    // Marcar que la ventana principal está lista
+    state.mainWindowReady = true;
+
+    // Intentar mostrar la ventana principal (solo si han pasado 5s de splash)
+    tryShowMainWindow();
   });
 
   if (OPEN_DEV_TOOLS) {
@@ -795,7 +866,14 @@ const version = app.getVersion();
 app.setPath('userData', `${app.getPath('appData')}/${app.getName()}/${version}`);
 
 app.whenReady().then(() => {
-  // Ventana principal
+  // Resetear banderas de estado
+  state.splashMinTimeElapsed = false;
+  state.mainWindowReady = false;
+
+  // Crear splash screen primero
+  state.splashWindow = createSplashWindow();
+
+  // Ventana principal (se muestra después via ready-to-show)
   state.mainWindow = createMainWindow();
 
   // Arranca servidor embebido y UI
@@ -805,6 +883,11 @@ app.whenReady().then(() => {
   app.on('activate', () => {
     console.log('activate');
     if (BrowserWindow.getAllWindows().length === 0) {
+      // Resetear banderas
+      state.splashMinTimeElapsed = false;
+      state.mainWindowReady = false;
+
+      state.splashWindow = createSplashWindow();
       state.mainWindow = createMainWindow();
       bootWebServerAndLoadUI();
     }
