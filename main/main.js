@@ -55,6 +55,7 @@ const state = {
   currentLocale: 'es',
   splashMinTimeElapsed: false,
   mainWindowReady: false,
+  mainWindowLoaded: false,
 };
 
 /** =========================
@@ -595,8 +596,8 @@ function createSplashWindow() {
     console.log('Splash ready-to-show, displaying for 5 seconds');
     splash.show();
 
-    // Iniciar servicios inmediatamente mientras se muestra la splash
-    console.log('Starting services during splash screen...');
+    // Iniciar servicios ligeros durante la splash
+    console.log('Starting lightweight services during splash screen...');
 
     // Refresco periódico de puertos
     if (!state.portScanInterval) {
@@ -610,12 +611,6 @@ function createSplashWindow() {
 
     console.log('starting websocket');
     state.wsServer = echidnalink.startWebSocket();
-
-    console.log('creating new board in a port found automatically (during splash)');
-    // Iniciar búsqueda de la placa inmediatamente
-    startEchidnaLink(null).catch(err => {
-      console.error('Error starting board during splash:', err);
-    });
 
     // Timer de 5 segundos para el tiempo mínimo de splash
     setTimeout(() => {
@@ -677,6 +672,17 @@ function createMainWindow() {
   // Notifica a renderer que ya puede medir el DOM (mitiga innerHeight=0)
   win.webContents.on('did-finish-load', () => {
     sendToRenderer('ready-to-measure', null);
+
+    // GUI cargado: ahora es seguro iniciar búsqueda de placa
+    if (!state.mainWindowLoaded) {
+      state.mainWindowLoaded = true;
+      console.log('Main window loaded, starting board search...');
+
+      // Iniciar búsqueda de la placa después de que el GUI esté cargado
+      startEchidnaLink(null).catch(err => {
+        console.error('Error starting board:', err);
+      });
+    }
   });
 
   win.on('close', async (event) => {
@@ -882,6 +888,7 @@ app.whenReady().then(() => {
   // Resetear banderas de estado
   state.splashMinTimeElapsed = false;
   state.mainWindowReady = false;
+  state.mainWindowLoaded = false;
 
   // Crear splash screen primero
   state.splashWindow = createSplashWindow();
@@ -899,6 +906,7 @@ app.whenReady().then(() => {
       // Resetear banderas
       state.splashMinTimeElapsed = false;
       state.mainWindowReady = false;
+      state.mainWindowLoaded = false;
 
       state.splashWindow = createSplashWindow();
       state.mainWindow = createMainWindow();
