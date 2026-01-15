@@ -11,5 +11,6 @@ module.exports = {
     screen: electron.screen,
     systemPreferences: electron.systemPreferences,
     Notification: electron.Notification,
-    app: electron.app
+    app: electron.app,
+    dialog: electron.dialog
 };

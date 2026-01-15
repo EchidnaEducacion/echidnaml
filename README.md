@@ -39,6 +39,31 @@ Y para ejecutar la aplicación:
 # yarn start
 ```
 
+## Pruebas (Testing)
+
+La aplicación cuenta con una suite de pruebas unitarias e integradas utilizando **Vitest**.
+
+### Ejecutar las pruebas
+
+Para ejecutar todas las pruebas desde la terminal:
+
+```bash
+yarn test
+```
+
+### Otras opciones de pruebas
+
+- **Interfaz Visual**: Para abrir la interfaz de usuario de Vitest y ver los resultados de forma interactiva:
+  ```bash
+  yarn test:ui
+  ```
+- **Cobertura de código**: Para generar un informe de cobertura (los resultados se guardarán en el directorio `coverage/`):
+  ```bash
+  yarn coverage
+  ```
+
+Las pruebas están organizadas en el directorio `tests/`, divididas en pruebas de la `gui` y del proceso `main`.
+
 Para abrir automáticamente las DevTools de Electron al arrancar, establece la variable de entorno antes de ejecutar:
 
 ```bash
