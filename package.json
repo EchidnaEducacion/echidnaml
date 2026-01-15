@@ -10,10 +10,13 @@
     "postinstall": "electron-builder install-app-deps",
     "dev-gui": "vite",
     "build-gui": "vite build --base=./",
-    "test": "vitest",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/main tests/gui",
+    "test:integration": "vitest run tests/integration",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
     "test:ui": "vitest --ui",
-    "coverage": "vitest run --coverage",
-    "test:e2e": "playwright test"
+    "coverage": "vitest run --coverage"
   },
   "build": {
     "appId": "org.echidnaml",

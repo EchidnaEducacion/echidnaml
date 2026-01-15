@@ -51,27 +51,52 @@ Para ejecutar todas las pruebas desde la terminal:
 yarn test
 ```
 
-### Otras opciones de pruebas
+### Ejecución de Pruebas
 
-- **Interfaz Visual**: Para abrir la interfaz de usuario de Vitest y ver los resultados de forma interactiva:
-  ```bash
-  yarn test:ui
-  ```
-- **Cobertura de código**: Para generar un informe de cobertura (los resultados se guardarán en el directorio `coverage/`):
-  ```bash
-  yarn coverage
-  ```
+La suite de pruebas está organizada en tres niveles principales:
 
-### Pruebas End-to-End (E2E) con Playwright
+1. **Pruebas Unitarias** (Lógica de bajo nivel):
+   ```bash
+   yarn test:unit
+   ```
 
-Para realizar pruebas que simulan el comportamiento real de un usuario (abrir la app, cargar ejemplos, pulsar botones):
+2. **Pruebas de Integración** (Comunicación IPC y Hardware):
+   ```bash
+   yarn test:integration
+   ```
+
+3. **Pruebas End-to-End (E2E)** (Simulación de usuario real):
 
 > [!IMPORTANT]
 > Para que las pruebas E2E pasen correctamente, es necesario tener una **placa Echidna conectada** al equipo, ya que la aplicación realiza una búsqueda de hardware al inicio.
 
-```bash
-yarn test:e2e
-```
+   ```bash
+   yarn test:e2e
+   ```
+
+#### Otras opciones de pruebas:
+
+- **Modo Observación (Watch mode)**: Para que las pruebas se ejecuten automáticamente al detectar cambios:
+  ```bash
+  yarn test:watch
+  ```
+- **Ejecutar todas las pruebas de Vitest** (Unitarias + Integración):
+  ```bash
+  yarn test
+  ```
+- **Interfaz Visual (Vitest UI)**:
+  ```bash
+  yarn test:ui
+  ```
+- **Informe de Cobertura**:
+  ```bash
+  yarn coverage
+  ```
+
+> [!NOTE]
+> Todos los comandos de prueba anteriores (excepto `test:watch` y `test:ui`) están configurados para ejecutarse una sola vez y finalizar automáticamente.
+
+Estas pruebas aseguran que tanto el proceso `main` de Electron como la `gui` funcionen correctamente y mantengan la calidad del código.
 
 Estas pruebas utilizan Playwright para controlar la instancia de Electron y asegurar que los flujos críticos (como la integración con Scratch) funcionen correctamente.
 
