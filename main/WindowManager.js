@@ -1,6 +1,6 @@
 'use strict';
 
-const { BrowserWindow, screen, systemPreferences } = require('electron');
+const { BrowserWindow, screen, systemPreferences, app } = require('./electron-bridge');
 const path = require('path');
 const { state, constants } = require('./state');
 const { preventReload, confirmAndQuit, sendToRenderer } = require('./utils');
@@ -165,7 +165,6 @@ function createMainWindow() {
 
     win.on('closed', () => {
         console.log('window closed');
-        const { app } = require('electron');
         app.quit();
     });
 

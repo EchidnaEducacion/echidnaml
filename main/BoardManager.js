@@ -1,57 +1,52 @@
 'use strict';
 
-const { Notification } = require('electron');
+const { echidnalink } = require('./EchidnaLink');
 const { state } = require('./state');
 const { sendToRenderer } = require('./utils');
-const { echidnalink } = require('./EchidnaLink');
+const { Notification } = require('./electron-bridge');
 
 /**
  * Marca y gestiona la bandera de cambio de puerto con un pequeño debounce.
- * @param {boolean} value
- */
-function setChangingPort(value) {
-    state.changingPort = value;
-    if (value) {
-        // Vuelve a false en breve para no bloquear eventos prolongadamente
-        setTimeout(() => { state.changingPort = false; }, 100);
-    }
-}
-
-/**
- * Cierra la placa actual si existe.
- */
-function closeCurrentBoard() {
-    if (state.board && typeof state.board.closeBoard === 'function') {
-        try { state.board.closeBoard(); } catch (_) { /* no-op */ }
-    }
-}
-
-/**
- * Cambia el puerto activo de la placa Echidna.
- * @param {string} portPath - Nuevo path del puerto serie.
+ * @param {string} portPath 
  */
 function changePort(portPath) {
-    setChangingPort(true);
-    console.log('closing board');
-    closeCurrentBoard();
+    if (state.changingPort) return;
 
-    if (state.activePort) state.echidnaLinkOnByPort[state.activePort] = false;
+    state.changingPort = true;
+    console.log(`changing port to ${portPath}`);
+    sendToRenderer('board-searching');
 
-    console.log(`creating new board in port ${portPath} ('change-port' event)`);
     startEchidnaLink(portPath);
+
+    setTimeout(() => {
+        state.changingPort = false;
+    }, 500);
+}
+
+/**
+ * Cierra la conexión de la placa actual si existe.
+ */
+function closeCurrentBoard() {
+    if (state.board && state.board.serialport && state.board.serialport.isOpen) {
+        state.board.serialport.close();
+        state.board = null;
+    }
 }
 
 /**
  * Registra los manejadores de eventos del board una sola vez.
  * @param {any} board
+ * @param {object} deps - Dependencias (para testing)
  */
-function registerBoardEvents(board) {
+function registerBoardEvents(board, deps = { sendToRenderer, Notification, echidnalink, state }) {
     if (board.eventsRegistered) return;
+
+    const { sendToRenderer: _sendToRenderer, Notification: _Notification, echidnalink: _echidnalink, state: _state } = deps;
 
     board.eventEmitter.on('serialport-error', () => {
         console.log('Serialport error');
-        sendToRenderer('board-not-found');
-        new Notification({
+        _sendToRenderer('board-not-found');
+        new _Notification({
             title: 'Attention',
             body:
                 "Can't connect to the board. Possible causes:\n" +
@@ -62,8 +57,8 @@ function registerBoardEvents(board) {
     });
 
     board.eventEmitter.on('board-closed', () => {
-        console.log(`changingPort is ${state.changingPort}`);
-        if (state.changingPort) {
+        console.log(`changingPort is ${_state.changingPort}`);
+        if (_state.changingPort) {
             // Desconexión voluntaria por cambio de placa
             console.log('skip notify (intentional change)');
             return;
@@ -71,37 +66,37 @@ function registerBoardEvents(board) {
 
         try {
             const portPath = board.board?.transport?.settings?.path;
-            if (portPath) state.echidnaLinkOnByPort[portPath] = false;
+            if (portPath) _state.echidnaLinkOnByPort[portPath] = false;
         } catch (_) { /* no-op */ }
 
-        console.log(state.echidnaLinkOnByPort);
+        console.log(_state.echidnaLinkOnByPort);
 
         // Caso 3: Placa que estaba conectada se ha desconectado
-        sendToRenderer('board-disconnected');
+        _sendToRenderer('board-disconnected');
 
-        new Notification({
+        new _Notification({
             title: 'Board Disconnected',
             body: 'The Echidna board has been disconnected.'
         }).show();
 
         // Re-obtener puertos disponibles
-        echidnalink.getPorts().then(ports => {
-            sendToRenderer('echidnalink-ports', ports);
+        _echidnalink.getPorts().then(ports => {
+            _sendToRenderer('echidnalink-ports', ports);
         }).catch(() => {/* no-op */ });
     });
 
     board.eventEmitter.on('board-ready', boardType => {
         const portPath = board.board?.transport?.settings?.path ?? '';
-        state.echidnaLinkOnByPort[portPath] = true;
-        state.activePort = portPath;
+        _state.echidnaLinkOnByPort[portPath] = true;
+        _state.activePort = portPath;
 
         console.log(
-            `board-ready event received, echidnalinkOn: ${JSON.stringify(state.echidnaLinkOnByPort)}, activePort: ${state.activePort}`
+            `board-ready event received, echidnalinkOn: ${JSON.stringify(_state.echidnaLinkOnByPort)}, activePort: ${_state.activePort}`
         );
 
-        sendToRenderer('echidna-board-type', boardType);
-        sendToRenderer('echidnalink-active-port', portPath);
-        sendToRenderer('board-connected');
+        _sendToRenderer('echidna-board-type', boardType);
+        _sendToRenderer('echidnalink-active-port', portPath);
+        _sendToRenderer('board-connected');
     });
 
     board.eventEmitter.on('change-port', (portPath) => {
@@ -116,14 +111,14 @@ function registerBoardEvents(board) {
         // para poder usarlo en la función uploadFirmata
         const portPath = board.board?.transport?.settings?.path ?? board.portPath ?? '';
         if (portPath) {
-            state.activePort = portPath;
+            _state.activePort = portPath;
             console.log(`Port saved for Firmata upload: ${portPath}`);
         }
 
         // Caso 2: Placa conectada pero sin Firmata instalado
-        sendToRenderer('firmata-not-found');
+        _sendToRenderer('firmata-not-found');
 
-        new Notification({
+        new _Notification({
             title: 'Firmata Not Installed',
             body:
                 'The connected board does not have Firmata firmware installed.\n' +
@@ -136,27 +131,36 @@ function registerBoardEvents(board) {
 }
 
 /**
- * Inicia la conexión con la placa Echidna en el puerto especificado.
- * @param {string|null} portPath
+ * Inicia la conexión con una placa EchidnaLink en el puerto especificado.
+ * @param {string} portPath - El path del puerto serie.
+ * @param {object} [overrides] - Opcional, para testing.
  */
-async function startEchidnaLink(portPath = null) {
+async function startEchidnaLink(portPath, overrides = {}) {
+    const deps = {
+        echidnalink: require('./EchidnaLink').echidnalink,
+        sendToRenderer: require('./utils').sendToRenderer,
+        state: require('./state').state,
+        Notification: require('./electron-bridge').Notification,
+        ...overrides
+    };
+    const { echidnalink: _echidnalink, sendToRenderer: _sendToRenderer, state: _state } = deps;
+
     console.log(`startEchidnaLink called with port: ${portPath}`);
 
     // Enviar evento de búsqueda ANTES de iniciar el proceso
-    sendToRenderer('board-searching');
+    _sendToRenderer('board-searching');
 
     try {
-        const result = await echidnalink.startBoard(portPath);
+        const result = await _echidnalink.startBoard(portPath);
 
-        // Caso 1: No se encontró ninguna placa conectada
-        if (!result || !result.portPath) {
-            console.log('No Echidna board found in any port');
-            sendToRenderer('board-not-found');
-            new Notification({
-                title: 'Board Not Found',
-                body:
-                    'No Echidna board detected.\n' +
-                    'Please connect an Echidna board to a USB port.'
+        // Caso 1: No se encuentra el puerto
+        if (result.portPath === null) {
+            console.log('Board not found in startup');
+            _sendToRenderer('board-not-found');
+
+            new (deps.Notification)({
+                title: 'Echidna Not Found',
+                body: 'Please check the connection and try again.'
             }).show();
             return;
         }
@@ -164,17 +168,17 @@ async function startEchidnaLink(portPath = null) {
         // Caso 2: Se encontró puerto pero no se pudo crear la instancia de la placa
         if (!result.board) {
             console.log('Port found but board instance could not be created');
-            sendToRenderer('board-not-found');
+            _sendToRenderer('board-not-found');
             return;
         }
 
-        state.board = result.board;
-        state.board.init(state.wsServer, result.portPath);
-        registerBoardEvents(state.board);
+        _state.board = result.board;
+        _state.board.init(_state.wsServer, result.portPath);
+        registerBoardEvents(_state.board, deps);
 
     } catch (err) {
         console.error('startEchidnaLink error:', err);
-        sendToRenderer('board-not-found');
+        _sendToRenderer('board-not-found');
     }
 }
 

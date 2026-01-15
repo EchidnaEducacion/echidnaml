@@ -1,16 +1,25 @@
 'use strict';
 
-const { ipcMain, BrowserWindow } = require('electron');
 const { state } = require('./state');
-const { changePort } = require('./BoardManager');
-const { createHelpWindow } = require('./WindowManager');
-const { confirmAndQuit } = require('./utils');
-const { uploadFirmata } = require('./FirmataUploader');
 
 /**
  * Registra los manejadores de eventos IPC para la comunicación entre procesos.
+ * @param {object} [overrides] - Opcional, para testing.
  */
-function wireIpcHandlers() {
+function wireIpcHandlers(overrides = {}) {
+    const deps = {
+        ipcMain: require('./electron-bridge').ipcMain,
+        BrowserWindow: require('./electron-bridge').BrowserWindow,
+        changePort: require('./BoardManager').changePort,
+        createHelpWindow: require('./WindowManager').createHelpWindow,
+        confirmAndQuit: require('./utils').confirmAndQuit,
+        uploadFirmata: require('./FirmataUploader').uploadFirmata,
+        state: require('./state').state,
+        ...overrides
+    };
+
+    const { ipcMain, BrowserWindow, changePort, createHelpWindow, confirmAndQuit, uploadFirmata, state } = deps;
+
     // Evitar dobles registro si se re-creara la ventana (defensivo)
     ipcMain.removeAllListeners('exit');
     ipcMain.removeAllListeners('change-port');
