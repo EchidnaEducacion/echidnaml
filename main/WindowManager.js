@@ -1,0 +1,272 @@
+'use strict';
+
+const { BrowserWindow, screen, systemPreferences } = require('electron');
+const path = require('path');
+const { state, constants } = require('./state');
+const { preventReload, confirmAndQuit, sendToRenderer } = require('./utils');
+const { echidnalink } = require('./EchidnaLink');
+const { startEchidnaLink } = require('./BoardManager');
+
+/**
+ * Intenta mostrar la ventana principal si se cumplen todas las condiciones.
+ * Solo muestra la ventana si:
+ * - Han pasado 5 segundos desde que se mostró la splash
+ * - La ventana principal está lista (ready-to-show)
+ */
+function tryShowMainWindow() {
+    if (state.splashMinTimeElapsed && state.mainWindowReady) {
+        console.log('Both conditions met, closing splash and showing main window');
+
+        // Cerrar splash screen
+        if (state.splashWindow && !state.splashWindow.isDestroyed()) {
+            state.splashWindow.close();
+            state.splashWindow = null;
+        }
+
+        // Mostrar ventana principal
+        if (state.mainWindow && !state.mainWindow.isDestroyed()) {
+            state.mainWindow.show();
+        }
+    }
+}
+
+/**
+ * Crea la ventana de splash screen.
+ * @returns {import('electron').BrowserWindow}
+ */
+function createSplashWindow() {
+    const { width: scrW, height: scrH } = screen.getPrimaryDisplay().size;
+
+    // Dimensiones exactas de la imagen splash
+    const splashWidth = 500;
+    const splashHeight = 650;
+
+    // Calcular posición centrada
+    const x = Math.floor((scrW - splashWidth) / 2);
+    const y = Math.floor((scrH - splashHeight) / 2);
+
+    const splash = new BrowserWindow({
+        width: splashWidth,
+        height: splashHeight,
+        x: x,
+        y: y,
+        frame: false,
+        alwaysOnTop: true,
+        skipTaskbar: true,
+        resizable: false,
+        show: false,
+        webPreferences: {
+            nodeIntegration: false,
+            contextIsolation: true,
+            sandbox: true,
+        }
+    });
+
+    splash.loadFile(path.join(__dirname, 'splash.html'));
+
+    splash.once('ready-to-show', () => {
+        console.log('Splash ready-to-show, displaying for 5 seconds');
+        splash.show();
+
+        // Iniciar servicios ligeros durante la splash
+        console.log('Starting lightweight services during splash screen...');
+
+        // Refresco periódico de puertos
+        if (!state.portScanInterval) {
+            state.portScanInterval = setInterval(async () => {
+                try {
+                    const ports = await echidnalink.getPorts();
+                    sendToRenderer('echidnalink-ports', ports);
+                } catch (_) { /* no-op */ }
+            }, constants.PORT_SCAN_MS);
+        }
+
+        console.log('starting websocket');
+        state.wsServer = echidnalink.startWebSocket();
+
+        // Timer de 5 segundos para el tiempo mínimo de splash
+        setTimeout(() => {
+            console.log('Splash minimum time (5s) elapsed');
+            state.splashMinTimeElapsed = true;
+            tryShowMainWindow();
+        }, 5000);
+    });
+
+    return splash;
+}
+
+/**
+ * Crea la ventana principal.
+ * @returns {import('electron').BrowserWindow}
+ */
+function createMainWindow() {
+    const { width: scrW, height: scrH } = screen.getPrimaryDisplay().size;
+
+    if (constants.IS_MAC) {
+        // No bloquear: pedir permisos de cámara si aplica (no esperamos el resultado)
+        systemPreferences.askForMediaAccess('camera')
+            .then(() => console.log('OK camera'))
+            .catch(() => {/* no-op */ });
+    }
+
+    const targetHeight = Math.floor(scrH * 0.9);
+    const targetWidth = Math.floor(targetHeight * 1.78);
+
+    console.log(`screen width: ${scrW}, height: ${scrH}`);
+    console.log(`window width: ${targetWidth}, height: ${targetHeight}`);
+
+    const win = new BrowserWindow({
+        width: targetWidth,
+        height: targetHeight,
+        minWidth: 1068,
+        minHeight: 600,
+        show: false,
+        webPreferences: {
+            preload: path.join(__dirname, 'preload.js'),
+            nodeIntegration: true,
+            contextIsolation: true,
+            webviewTag: false,
+            sandbox: true,
+        }
+    });
+
+    win.setMenu(null);
+
+    // Prevenir recarga con F5, Ctrl+R o Cmd+R
+    preventReload(win);
+
+    // Evita perder cambios al recargar
+    win.webContents.on('will-prevent-unload', (e) => {
+        console.log(e);
+        e.preventDefault();
+    });
+
+    // Notifica a renderer que ya puede medir el DOM (mitiga innerHeight=0)
+    win.webContents.on('did-finish-load', () => {
+        sendToRenderer('ready-to-measure', null);
+
+        // GUI cargado: ahora es seguro iniciar búsqueda de placa
+        if (!state.mainWindowLoaded) {
+            state.mainWindowLoaded = true;
+            console.log('Main window loaded, starting board search...');
+
+            // Iniciar búsqueda de la placa después de que el GUI esté cargado
+            startEchidnaLink(null).catch(err => {
+                console.error('Error starting board:', err);
+            });
+        }
+    });
+
+    win.on('close', async (event) => {
+        console.log('window close');
+        event.preventDefault();
+        await confirmAndQuit(win);
+    });
+
+    win.on('closed', () => {
+        console.log('window closed');
+        const { app } = require('electron');
+        app.quit();
+    });
+
+    win.on('ready-to-show', async () => {
+        console.log('Main window ready-to-show');
+
+        // Marcar que la ventana principal está lista
+        state.mainWindowReady = true;
+
+        // Intentar mostrar la ventana principal (solo si han pasado 5s de splash)
+        tryShowMainWindow();
+    });
+
+    if (constants.OPEN_DEV_TOOLS) {
+        win.webContents.openDevTools();
+    }
+
+    return win;
+}
+
+/**
+ * Crea una ventana de error simple.
+ * @returns {import('electron').BrowserWindow}
+ */
+function ensureErrorWindow() {
+    if (state.errorWindow && !state.errorWindow.isDestroyed()) return state.errorWindow;
+
+    state.errorWindow = new BrowserWindow({
+        width: 1100,
+        height: 200,
+        show: false,
+    });
+    return state.errorWindow;
+}
+
+/**
+ * Crea o muestra la ventana de ayuda.
+ * @param {string} mode - 'help' para ayuda local o 'manual' para la URL del manual
+ * @returns {import('electron').BrowserWindow}
+ */
+function createHelpWindow(mode = 'help') {
+    // Si ya existe y no está destruida, la enfocamos y actualizamos el contenido
+    if (state.helpWindow && !state.helpWindow.isDestroyed()) {
+        state.helpWindow.focus();
+        if (mode === 'manual') {
+            state.helpWindow.loadURL('https://rea.echidna.es/manual');
+        } else {
+            state.helpWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=help&locale=${state.currentLocale}`);
+        }
+        return state.helpWindow;
+    }
+
+    const { width: scrW, height: scrH } = screen.getPrimaryDisplay().size;
+    const targetHeight = Math.floor(scrH * 0.8);
+    const targetWidth = Math.floor(scrW * 0.7);
+
+    state.helpWindow = new BrowserWindow({
+        width: targetWidth,
+        height: targetHeight,
+        minWidth: 800,
+        minHeight: 600,
+        show: false,
+        webPreferences: {
+            preload: path.join(__dirname, 'preload.js'),
+            nodeIntegration: true,
+            contextIsolation: true,
+            webviewTag: false,
+            sandbox: true,
+        }
+    });
+
+    state.helpWindow.setMenu(null);
+
+    // Prevenir recarga con F5, Ctrl+R o Cmd+R
+    preventReload(state.helpWindow);
+
+    state.helpWindow.on('closed', () => {
+        state.helpWindow = null;
+    });
+
+    // Cargar el contenido según el modo
+    if (mode === 'manual') {
+        state.helpWindow.loadURL('https://rea.echidna.es/manual');
+    } else {
+        state.helpWindow.loadURL(`file://${__dirname}/../gui/dist/index.html?screen=help&locale=${state.currentLocale}`);
+    }
+
+    state.helpWindow.once('ready-to-show', () => {
+        state.helpWindow.show();
+    });
+
+    if (constants.OPEN_DEV_TOOLS) {
+        state.helpWindow.webContents.openDevTools();
+    }
+
+    return state.helpWindow;
+}
+
+module.exports = {
+    createSplashWindow,
+    createMainWindow,
+    ensureErrorWindow,
+    createHelpWindow
+};
