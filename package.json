@@ -12,7 +12,8 @@
     "build-gui": "vite build --base=./",
     "test": "vitest",
     "test:ui": "vitest --ui",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "test:e2e": "playwright test"
   },
   "build": {
     "appId": "org.echidnaml",
@@ -62,6 +63,7 @@
   "license": "GPL-3.0-only",
   "devDependencies": {
     "@lit/localize-tools": "^0.7.2",
+    "@playwright/test": "^1.57.0",
     "@vitest/coverage-v8": "1.6.0",
     "electron": "^38.3.0",
     "electron-builder": "^26.0.12",

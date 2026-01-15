@@ -62,6 +62,16 @@ yarn test
   yarn coverage
   ```
 
+### Pruebas End-to-End (E2E) con Playwright
+
+Para realizar pruebas que simulan el comportamiento real de un usuario (abrir la app, cargar ejemplos, pulsar botones):
+
+```bash
+yarn test:e2e
+```
+
+Estas pruebas utilizan Playwright para controlar la instancia de Electron y asegurar que los flujos críticos (como la integración con Scratch) funcionen correctamente.
+
 Las pruebas están organizadas en el directorio `tests/`, divididas en pruebas de la `gui` y del proceso `main`.
 
 Para abrir automáticamente las DevTools de Electron al arrancar, establece la variable de entorno antes de ejecutar:
