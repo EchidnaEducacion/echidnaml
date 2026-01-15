@@ -1,6 +1,5 @@
 'use strict';
 
-const { dialog, app } = require('electron');
 const { state } = require('./state');
 
 /**
@@ -37,8 +36,10 @@ function preventReload(win) {
 /**
  * Muestra un diálogo de confirmación antes de salir.
  * @param {import('electron').BrowserWindow} win
+ * @param {any} [deps] - Opcional, para testing.
  */
-async function confirmAndQuit(win) {
+async function confirmAndQuit(win, deps = require('./electron-bridge')) {
+    const { dialog, app } = deps;
     const { response } = await dialog.showMessageBox(win, {
         type: 'question',
         buttons: ['Cancelar', 'Salir'],
