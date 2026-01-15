@@ -1,4 +1,6 @@
 node_modules
-lml-services/build
+lml-services/build-*
 dist
+gui/dist
+coverage
 .vscode
