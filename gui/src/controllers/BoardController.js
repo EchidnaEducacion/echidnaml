@@ -1,0 +1,121 @@
+/**
+ * Controller to manage Echidna board status and Electron IPC events.
+ */
+export class BoardController {
+    constructor(host) {
+        this.host = host;
+        host.addController(this);
+
+        this.status = 'not-found';
+        this.boardType = 'black-i2c';
+        this.searching = true;
+        this.activePort = window.localStorage.getItem('activePort') || '';
+        this.connecting = false;
+        this.uploadingFirmata = false;
+        this.firmataNotFoundVisible = 0;
+        this.echidnaNotFoundVisible = 0;
+        this.echidnaHasBeenDisconnectedModalVisible = 0;
+        this.notificationEchidnaConnectingVisible = 1;
+
+        // Bind methods
+        this._handleSearching = this._handleSearching.bind(this);
+        this._handleConnected = this._handleConnected.bind(this);
+        this._handleActivePort = this._handleActivePort.bind(this);
+        this._handleBoardType = this._handleBoardType.bind(this);
+        this._handleNotFound = this._handleNotFound.bind(this);
+        this._handleNoFirmata = this._handleNoFirmata.bind(this);
+        this._handleDisconnected = this._handleDisconnected.bind(this);
+        this._handleFirmataSuccess = this._handleFirmataSuccess.bind(this);
+        this._handleFirmataError = this._handleFirmataError.bind(this);
+    }
+
+    hostConnected() {
+        window.electron.receive('board-searching', this._handleSearching);
+        window.electron.receive('board-connected', this._handleConnected);
+        window.electron.receive('echidnalink-active-port', this._handleActivePort);
+        window.electron.receive('echidna-board-type', this._handleBoardType);
+        window.electron.receive('board-not-found', this._handleNotFound);
+        window.electron.receive('firmata-not-found', this._handleNoFirmata);
+        window.electron.receive('board-disconnected', this._handleDisconnected);
+        window.electron.receive('firmata-upload-success', this._handleFirmataSuccess);
+        window.electron.receive('firmata-upload-error', this._handleFirmataError);
+    }
+
+    _handleSearching() {
+        this.status = 'searching';
+        this.searching = true;
+        this.notificationEchidnaConnectingVisible = 0;
+        this.host.requestUpdate();
+    }
+
+    _handleConnected() {
+        this.status = 'connected';
+        this.searching = false;
+        this.connecting = false;
+        this.notificationEchidnaConnectingVisible = 0;
+        this.host.requestUpdate();
+    }
+
+    _handleActivePort(port) {
+        this.activePort = port || '';
+        window.localStorage.setItem('activePort', this.activePort);
+        this.host.requestUpdate();
+    }
+
+    _handleBoardType(type) {
+        this.boardType = type;
+        this.host.requestUpdate();
+    }
+
+    _handleNotFound() {
+        this.status = 'not-found';
+        this.echidnaNotFoundVisible = 1;
+        this.searching = false;
+        this.connecting = false;
+        this.activePort = '';
+        window.localStorage.setItem('activePort', '');
+        this.host.requestUpdate();
+    }
+
+    _handleNoFirmata() {
+        this.status = 'no-firmata';
+        this.firmataNotFoundVisible = 1;
+        this.searching = false;
+        this.connecting = false;
+        this.activePort = '';
+        window.localStorage.setItem('activePort', '');
+        this.host.requestUpdate();
+    }
+
+    _handleDisconnected() {
+        this.status = 'disconnected';
+        this.echidnaHasBeenDisconnectedModalVisible = 1;
+        this.searching = false;
+        this.activePort = '';
+        window.localStorage.setItem('activePort', '');
+        this.host.requestUpdate();
+    }
+
+    _handleFirmataSuccess() {
+        this.uploadingFirmata = false;
+        this.firmataNotFoundVisible = 0;
+        this.host.requestUpdate();
+    }
+
+    _handleFirmataError(error) {
+        this.uploadingFirmata = false;
+        alert(`Error uploading Firmata: ${error}`);
+        this.host.requestUpdate();
+    }
+
+    uploadFirmata() {
+        this.uploadingFirmata = true;
+        window.electron.send('upload-firmata');
+    }
+
+    confirmPortChange(port) {
+        this.connecting = true;
+        this.host.notificationEchidnaConnectingVisible = 1;
+        window.electron.send('change-port', port);
+    }
+}

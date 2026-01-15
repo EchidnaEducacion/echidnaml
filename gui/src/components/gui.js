@@ -12,60 +12,35 @@ import "./loading-spinner";
 import { classMap } from 'lit/directives/class-map.js';
 import "./camera-menu";
 import "./help-screen";
+import { BoardController } from '../controllers/BoardController';
+import { CameraController } from '../controllers/CameraController';
 
 export class EchidnaMLGUI extends LitElement {
 
     static properties = {
         screen: { type: String },
-        echidnaStatus: { type: Number },
-        echidnaHasBeenDisconnectedModalVisible: { type: Number },
-        echidnaNotFoundVisible: { type: Number },
-        notificationEchidnaConnectingVisible: { type: Number },
         scratchVisible: { type: Boolean },
-        searchingBoard: { type: Boolean },
         locale: { type: String },
-        activePort: { type: String },
-        connectingEchidna: { type: Boolean },
         changePortModalVisible: { type: Boolean },
         pendingPort: { type: String },
         changeLocaleModalVisible: { type: Boolean },
         pendingLocale: { type: String },
-        selectedCameraId: { type: String },
-        selectedCameraLabel: { type: String },
-        shouldShowCameraSelector: { type: Boolean },
-        firmataNotFoundVisible: { type: Number },
-        uploadingFirmata: { type: Boolean },
         showButtonFirmata: { type: Boolean }
     }
 
     constructor() {
         super();
+        this.board = new BoardController(this);
+        this.camera = new CameraController(this);
+
         this.screen = 'home';
         this.version = pjson.version;
-        this.echidnaStatus = 'not-found';
-        this.echidnaHasBeenDisconnectedModalVisible = 0;
-        this.echidnaNotFoundVisible = 0;
-        this.firmataNotFoundVisible = 0;
-        this.notificationEchidnaConnectingVisible = 1;
         this.scratchVisible = true;
-        this.echidnaBoardType = 'black-i2c';
-        this.searchingBoard = true;
         this.locale = 'es';
-        this.activePort = (typeof window !== 'undefined' && window.localStorage)
-            ? window.localStorage.getItem('activePort') || ''
-            : '';
-        this.connectingEchidna = false;
         this.changePortModalVisible = false;
         this.pendingPort = '';
         this.changeLocaleModalVisible = false;
         this.pendingLocale = '';
-        this.selectedCameraId = (typeof window !== 'undefined' && window.localStorage)
-            ? window.localStorage.getItem('selectedCameraId') || ''
-            : '';
-        this.selectedCameraLabel = (typeof window !== 'undefined' && window.localStorage)
-            ? window.localStorage.getItem('selectedCameraLabel') || ''
-            : '';
-        this.shouldShowCameraSelector = false;
         this.uploadingFirmata = false;
         this.showButtonFirmata = (typeof window !== 'undefined' && window.electron && window.electron.env)
             ? window.electron.env.SHOW_BUTTON_FIRMATA
@@ -150,12 +125,13 @@ export class EchidnaMLGUI extends LitElement {
             if (!event.detail) {
                 return;
             }
-            this.applyCameraSelection(event.detail);
+            this.camera.applySelection(event.detail);
         });
 
         this.addEventListener('camera-selector-visibility-changed', event => {
             if (event.detail && event.detail.shouldShow !== undefined) {
-                this.shouldShowCameraSelector = event.detail.shouldShow;
+                this.camera.shouldShowSelector = event.detail.shouldShow;
+                this.requestUpdate();
             }
         });
 
@@ -167,91 +143,10 @@ export class EchidnaMLGUI extends LitElement {
             this.changeLocaleModalVisible = true;
         });
 
-        this.addEventListener('connectingEchidna', () => {
-            this.connectingEchidna = true;
-        });
-
-        // Evento semántico: buscando placa
-        window.electron.receive('board-searching', () => {
-            console.log('Board searching');
-            this.echidnaStatus = 'searching';
-            this.searchingBoard = true;
-            this.notificationEchidnaConnectingVisible = 0;
-        });
-
-        // Evento semántico: placa conectada exitosamente
-        window.electron.receive('board-connected', () => {
-            console.log('Board connected successfully');
-            this.echidnaStatus = 'connected';
-            this.searchingBoard = false;
-            this.connectingEchidna = false;
-            this.notificationEchidnaConnectingVisible = 0;
-        });
-
-        window.electron.receive('echidnalink-active-port', (port) => {
-            console.log("active port received");
-            const normalizedPort = port || '';
-            this.activePort = normalizedPort;
-            window.localStorage.setItem('activePort', normalizedPort);
-        });
-
-        window.electron.receive('echidna-board-type', (value) => {
-            console.log(`Echidna board type ${value}`)
-            this.echidnaBoardType = value;
-            this.requestUpdate();
-        });
-
-        // Caso 1: No se encuentra ninguna placa conectada
-        window.electron.receive('board-not-found', () => {
-            console.log('No board found in any port');
-            this.echidnaStatus = 'not-found';
-            this.echidnaNotFoundVisible = 1;
-            this.searchingBoard = false;
-            this.activePort = '';
-            this.connectingEchidna = false;
-            window.localStorage.setItem('activePort', '');
-        });
-
-        // Caso 2: Placa encontrada pero sin Firmata instalado
-        window.electron.receive('firmata-not-found', () => {
-            console.log('Firmata not found on board');
-            this.echidnaStatus = 'no-firmata';
-            this.firmataNotFoundVisible = 1;
-            this.searchingBoard = false;
-            this.activePort = '';
-            this.connectingEchidna = false;
-            window.localStorage.setItem('activePort', '');
-        });
-
-        // Caso 3: Placa desconectada (estaba funcionando y se desconectó)
-        window.electron.receive('board-disconnected', () => {
-            console.log('Board has been disconnected');
-            this.echidnaStatus = 'disconnected';
-            this.echidnaHasBeenDisconnectedModalVisible = 1;
-            this.activePort = '';
-            this.searchingBoard = false;
-            window.localStorage.setItem('activePort', '');
-        });
-
-        // Eventos de carga de Firmata
-        window.electron.receive('firmata-upload-success', () => {
-            console.log('Firmata uploaded successfully');
-            this.uploadingFirmata = false;
-            this.firmataNotFoundVisible = 0;
-        });
-
-        window.electron.receive('firmata-upload-error', (error) => {
-            console.error('Firmata upload error:', error);
-            this.uploadingFirmata = false;
-            alert(`Error uploading Firmata: ${error}`);
-        });
-
     }
 
     uploadFirmata() {
-        console.log('Uploading Firmata...');
-        this.uploadingFirmata = true;
-        window.electron.send('upload-firmata');
+        this.board.uploadFirmata();
     }
 
     cancelPortChange() {
@@ -265,9 +160,7 @@ export class EchidnaMLGUI extends LitElement {
             this.pendingPort = '';
             return;
         }
-        this.connectingEchidna = true;
-        this.notificationEchidnaConnectingVisible = 1;
-        window.electron.send('change-port', this.pendingPort);
+        this.board.confirmPortChange(this.pendingPort);
         this.changePortModalVisible = false;
         this.pendingPort = '';
     }
@@ -305,41 +198,32 @@ export class EchidnaMLGUI extends LitElement {
         this.pendingLocale = '';
     }
 
-    applyCameraSelection(camera) {
-        const deviceId = camera?.deviceId || '';
-        const label = camera?.label || '';
-        this.selectedCameraId = deviceId;
-        this.selectedCameraLabel = label;
-
-        if (typeof window !== 'undefined' && window.localStorage) {
-            window.localStorage.setItem('selectedCameraId', deviceId);
-            window.localStorage.setItem('selectedCameraLabel', label);
+    confirmLocaleChange() {
+        if (!this.pendingLocale) {
+            this.changeLocaleModalVisible = false;
+            this.pendingLocale = '';
+            return;
         }
+        const url = new URL(window.location.href);
+        url.searchParams.set('locale', this.pendingLocale);
+        window.history.pushState(null, '', url.toString());
+        setLocaleFromUrl();
+        this.dispatchEvent(new CustomEvent('locale-changed', {
+            detail: this.pendingLocale
+        }));
 
+        // Notificar al proceso principal del cambio de idioma
         if (window.electron?.send) {
-            window.electron.send('camera-selected', { deviceId, label });
+            window.electron.send('locale-changed', this.pendingLocale);
         }
 
-        this.propagateCameraSelection();
-    }
+        // Guardar el locale seleccionado en localStorage para persistencia
+        if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem('selectedLocale', this.pendingLocale);
+        }
 
-    propagateCameraSelection() {
-        // Notifica a las apps embebidas para que usen la cámara seleccionada.
-        const message = {
-            type: 'echidna-camera-selected',
-            deviceId: this.selectedCameraId,
-            label: this.selectedCameraLabel
-        };
-
-        ['iEchidnaBlocks', 'iEditor'].forEach(id => {
-            console.log("antes de is ready");
-            const frame = this.querySelector(`#${id}`);
-            const isReady = id === 'iEchidnaBlocks' ? this.scratchIframeReady : this.editorIframeReady;
-            if (isReady && frame?.contentWindow) {
-                console.log("is ready");
-                frame.contentWindow.postMessage(message, '*');
-            }
-        });
+        this.changeLocaleModalVisible = false;
+        this.pendingLocale = '';
     }
 
     renderChangePortModal() {
@@ -406,27 +290,27 @@ export class EchidnaMLGUI extends LitElement {
                     <div class="field is-grouped is-grouped-multiline is-justify-content-flex-end is-align-items-center">
                         <p class="control">
                             <echidnaml-status
-                                echidnaStatus=${this.echidnaStatus}
-                                echidnaBoardType=${this.echidnaBoardType}>
+                                echidnaStatus=${this.board.status}
+                                echidnaBoardType=${this.board.boardType}>
                             </echidnaml-status>
                         </p>
-                        ${this.echidnaStatus === 'no-firmata' && this.showButtonFirmata ? html`
+                        ${this.board.status === 'no-firmata' && this.showButtonFirmata ? html`
                         <p class="control">
                             <button
-                                class="${classMap({ "button": true, "is-warning": true, "is-rounded": true, "is-loading": this.uploadingFirmata })}"
+                                class="${classMap({ "button": true, "is-warning": true, "is-rounded": true, "is-loading": this.board.uploadingFirmata })}"
                                 @click=${this.uploadFirmata}
-                                ?disabled=${this.uploadingFirmata}>
+                                ?disabled=${this.board.uploadingFirmata}>
                                 ${msg('Upload Firmata')}
                             </button>
                         </p>
                         ` : ''}
                         <p class="control">
-                            <button class="${classMap({ "button": true, "is-rounded": true, "is-loading": this.connectingEchidna })}">
-                                ${this.activePort || msg('Select a port')}<ports-menu></ports-menu>
+                            <button class="${classMap({ "button": true, "is-rounded": true, "is-loading": this.board.connecting })}">
+                                ${this.board.activePort || msg('Select a port')}<ports-menu></ports-menu>
                             </button>
                         </p>
                         <p class="control">
-                            <echidnaml-buttons ?connectingEchidna="${this.notificationEchidnaConnectingVisible}"></echidnaml-buttons>
+                            <echidnaml-buttons ?connectingEchidna="${this.board.notificationEchidnaConnectingVisible}"></echidnaml-buttons>
                         </p>
                     </div>
                 </div>
@@ -464,7 +348,7 @@ export class EchidnaMLGUI extends LitElement {
 
     <echidnaml-modal-message
         name="echidnaNotFound"
-        visible=${this.echidnaNotFoundVisible}
+        visible=${this.board.echidnaNotFoundVisible}
         summary="${msg('Board Not Found')}",
         description="${msg('No Echidna board detected on any USB port. Please connect an Echidna board and it will be detected automatically. You can continue using LearningML and EchidnaBlocks, but Echidna blocks will not work until a board is connected.')}"
     >
@@ -472,7 +356,7 @@ export class EchidnaMLGUI extends LitElement {
 
     <echidnaml-modal-message
         name="echidnaHasBeenDisconnected"
-        visible=${this.echidnaHasBeenDisconnectedModalVisible}
+        visible=${this.board.echidnaHasBeenDisconnectedModalVisible}
         summary="${msg('Attention!')}",
         description="${msg('Attention! The board has been disconnected. You can continue to use LearningML and EchidnaBlocks, but Echidna blocks won\'t work. To use the board again you must reconnect it and choose it in the board selector.')}"
     >
@@ -480,7 +364,7 @@ export class EchidnaMLGUI extends LitElement {
 
     <echidnaml-modal-message
         name="firmataNotFound"
-        visible=${this.firmataNotFoundVisible}
+        visible=${this.board.firmataNotFoundVisible}
         summary="${msg('Firmata Not Installed')}",
         description="${msg('The connected board does not have Firmata firmware installed. Firmata is required for the board to communicate with EchidnaML. Please upload Firmata Arduino IDE.')}"
     >
@@ -498,29 +382,29 @@ export class EchidnaMLGUI extends LitElement {
                 <div class="field is-grouped is-align-items-center">
                     <p class="control">
                         <echidnaml-status 
-                            echidnaStatus=${this.echidnaStatus}
-                            echidnaBoardType=${this.echidnaBoardType}>
+                            echidnaStatus=${this.board.status}
+                            echidnaBoardType=${this.board.boardType}>
                         </echidnaml-status>
                     </p>
-                    ${this.echidnaStatus === 'no-firmata' && this.showButtonFirmata ? html`
+                    ${this.board.status === 'no-firmata' && this.showButtonFirmata ? html`
                     <p class="control">
                         <button
-                            class="${classMap({ "button": true, "is-warning": true, "is-rounded": true, "is-loading": this.uploadingFirmata })}"
+                            class="${classMap({ "button": true, "is-warning": true, "is-rounded": true, "is-loading": this.board.uploadingFirmata })}"
                             @click=${this.uploadFirmata}
-                            ?disabled=${this.uploadingFirmata}>
+                            ?disabled=${this.board.uploadingFirmata}>
                             ${msg('Upload Firmata')}
                         </button>
                     </p>
                     ` : ''}
                     <p class="control">
-                        <button class="${classMap({ "button": true, "is-rounded": true, "is-loading": this.connectingEchidna })}">
-                            ${this.activePort || msg('Select a port')}<ports-menu></ports-menu>
+                        <button class="${classMap({ "button": true, "is-rounded": true, "is-loading": this.board.connecting })}">
+                            ${this.board.activePort || msg('Select a port')}<ports-menu></ports-menu>
                         </button>
                     </p>
-                    ${this.shouldShowCameraSelector ? html`
+                    ${this.camera.shouldShowSelector ? html`
                     <p class="control">
                         <button class="button is-rounded">
-                            ${this.selectedCameraLabel || msg('Select a camera')}<camera-menu></camera-menu>
+                            ${this.camera.selectedLabel || msg('Select a camera')}<camera-menu></camera-menu>
                         </button>
                     </p>
                     ` : html`<camera-menu style="display: none;"></camera-menu>`}
@@ -533,9 +417,9 @@ export class EchidnaMLGUI extends LitElement {
     </div>
     
     <div id="blockApp" style="height: ${this.windowHeight};" class="block">
-        ${!this.searchingBoard ?
+        ${!this.board.searching ?
                 html`
-            <iframe title="scratch" id="iEchidnaBlocks" allow="camera" src="http://localhost:12653/scratch/?locale=${this.locale}&echidnaboardtype=${this.echidnaBoardType}"
+            <iframe title="scratch" id="iEchidnaBlocks" allow="camera" src="http://localhost:12653/scratch/?locale=${this.locale}&echidnaboardtype=${this.board.boardType}"
                 style="width:100%; height:100%; border: none; float: left;"
                 class="${classMap({ "hidden-iframe": !this.scratchVisible })}"
                 @load=${this.handleIframeLoad}>
@@ -557,7 +441,7 @@ export class EchidnaMLGUI extends LitElement {
 
     <echidnaml-modal-message
         name="echidnaNotFound"
-        visible=${this.echidnaNotFoundVisible}
+        visible=${this.board.echidnaNotFoundVisible}
         summary="${msg('Board Not Found')}",
         description="${msg('No Echidna board detected on any USB port. Please connect an Echidna board and it will be detected automatically. You can continue using LearningML and EchidnaBlocks, but Echidna blocks will not work until a board is connected.')}"
     >
@@ -565,16 +449,15 @@ export class EchidnaMLGUI extends LitElement {
 
     <echidnaml-modal-message
         name="echidnaHasBeenDisconnected"
-        visible=${this.echidnaHasBeenDisconnectedModalVisible}
+        visible=${this.board.echidnaHasBeenDisconnectedModalVisible}
         summary="${msg('Board Disconnected')}",
         description="${msg('The Echidna board has been disconnected. You can continue using LearningML and EchidnaBlocks, but Echidna blocks will not work. To use the board again, reconnect it to a USB port and it will be detected automatically.')}"
-    >
     >
     </echidnaml-modal-message>
 
     <echidnaml-modal-message
         name="firmataNotFound"
-        visible=${this.firmataNotFoundVisible}
+        visible=${this.board.firmataNotFoundVisible}
         summary="${msg('Firmata Not Installed')}",
         description="${msg('The connected board does not have Firmata firmware installed. Firmata is required for the board to communicate with EchidnaML. Please upload Firmata Arduino IDE.')}"
     >
@@ -585,10 +468,8 @@ export class EchidnaMLGUI extends LitElement {
     }
 
     updated(changedProperties) {
-        if ((changedProperties.has('screen') && this.screen === 'app') ||
-            changedProperties.has('selectedCameraId') ||
-            changedProperties.has('selectedCameraLabel')) {
-            this.propagateCameraSelection();
+        if ((changedProperties.has('screen') && this.screen === 'app')) {
+            this.camera.propagate();
         }
     }
 
@@ -601,7 +482,7 @@ export class EchidnaMLGUI extends LitElement {
         }
 
         // Reenvía la selección de cámara cuando el iframe termina de cargar.
-        this.propagateCameraSelection();
+        this.camera.propagate();
     }
 
     render() {
