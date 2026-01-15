@@ -5,5 +5,17 @@ export default defineConfig({
         globals: true,
         environment: 'node',
         include: ['tests/**/*.test.js'],
+        coverage: {
+            provider: 'v8',
+            reporter: ['text', 'json', 'html'],
+            include: ['main/**/*.js', 'gui/src/**/*.js'],
+            exclude: [
+                'main/electron-bridge.js',
+                'tests/**',
+                'gui/dist/**',
+                'node_modules/**',
+                'lml-services/**'
+            ]
+        }
     },
 });
