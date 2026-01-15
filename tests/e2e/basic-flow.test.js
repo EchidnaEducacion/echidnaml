@@ -2,9 +2,18 @@ const { _electron: electron } = require('@playwright/test');
 const { test, expect } = require('@playwright/test');
 const path = require('path');
 
-test('should open "00 Hola Mundo" example and click green flag', async () => {
+test('should open "00 Hola Mundo" example, click green flag, wait, stop and exit', async () => {
     const electronApp = await electron.launch({
         args: [path.join(__dirname, '../../main/main.js')],
+    });
+
+    // Mock dialog.showMessageBox to always return "Salir" (1)
+    await electronApp.evaluate(async ({ dialog }) => {
+        dialog.showMessageBox = async () => {
+            // Small delay to allow playwright to stay in sync
+            await new Promise(r => setTimeout(r, 100));
+            return { response: 1 };
+        };
     });
 
     let window;
@@ -12,8 +21,7 @@ test('should open "00 Hola Mundo" example and click green flag', async () => {
         const windows = await electronApp.windows();
         for (const win of windows) {
             const title = await win.title();
-            const url = win.url();
-            if (title.includes('EchidnaML') && url.includes('index.html')) {
+            if (title.includes('EchidnaML')) {
                 window = win;
                 break;
             }
@@ -31,34 +39,40 @@ test('should open "00 Hola Mundo" example and click green flag', async () => {
     if (!scratchFrame) throw new Error('Scratch iframe content frame not found');
 
     console.log('Scratch iframe ready. Clicking "File" menu...');
-
-    // 1. Click "File" (Archivo)
     const fileMenu = scratchFrame.locator('text=/File|Archivo/');
     await fileMenu.waitFor({ state: 'visible', timeout: 15000 });
     await fileMenu.click();
 
     console.log('"File" menu clicked. Clicking "Examples" item...');
-
-    // 2. Click "Examples" (Ejemplos) inside File menu
     const examplesItem = scratchFrame.locator('text=/Examples|Ejemplos/');
     await examplesItem.waitFor({ state: 'visible', timeout: 5000 });
     await examplesItem.click();
 
     console.log('"Examples" item clicked. Selecting "00 Hola Mundo"...');
-
-    // 3. Select "00 Hola Mundo"
     const exampleItem = scratchFrame.locator('text=00 Hola Mundo');
     await exampleItem.waitFor({ state: 'visible', timeout: 5000 });
     await exampleItem.click();
 
     console.log('Example selected. Clicking green flag...');
-
-    // 4. Click Green Flag
-    const greenFlag = scratchFrame.locator('img[title="Go"], img[title="Ir"]');
-    await greenFlag.waitFor({ state: 'visible', timeout: 5000 });
+    const greenFlag = scratchFrame.locator('img[title="Go"], img[title="Ir"], img[class*="green-flag"], img[src*="green-flag"]');
+    await greenFlag.waitFor({ state: 'visible', timeout: 10000 });
     await greenFlag.click();
 
-    console.log('Green flag clicked! Test successful.');
-    await window.waitForTimeout(3000);
+    console.log('Green flag clicked! Running for 5 seconds...');
+    await window.waitForTimeout(5000);
+
+    console.log('Stopping execution...');
+    const stopButton = scratchFrame.locator('img[title="Stop"], img[title="Parar"], img[class*="stop-all"], img[src*="stop-all"]');
+    await stopButton.waitFor({ state: 'visible', timeout: 10000 });
+    await stopButton.click();
+
+    console.log('Execution stopped. Clicking exit button...');
+
+    // To avoid protocol errors during app quit, we perform the click 
+    // and then close the session via Playwright API which is more stable for tests.
+    await window.click('#buttonSalir', { noWaitAfter: true });
+
+    await window.waitForTimeout(500);
     await electronApp.close();
+    console.log('Test completed successfully.');
 });

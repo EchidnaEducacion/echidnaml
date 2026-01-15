@@ -4,3 +4,6 @@ dist
 gui/dist
 coverage
 .vscode
+test-results/
+playwright-report/
+blob-report/

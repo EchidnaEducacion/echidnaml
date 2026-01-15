@@ -66,6 +66,9 @@ yarn test
 
 Para realizar pruebas que simulan el comportamiento real de un usuario (abrir la app, cargar ejemplos, pulsar botones):
 
+> [!IMPORTANT]
+> Para que las pruebas E2E pasen correctamente, es necesario tener una **placa Echidna conectada** al equipo, ya que la aplicación realiza una búsqueda de hardware al inicio.
+
 ```bash
 yarn test:e2e
 ```
