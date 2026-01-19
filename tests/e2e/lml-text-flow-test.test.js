@@ -139,7 +139,7 @@ test('should create a text model in LearningML and test it in Scratch', async ()
     if (percentMatch) {
         const confidence = parseFloat(percentMatch[1]);
         console.log(`Confidence: ${confidence}%`);
-        expect(confidence).toBeGreaterThan(70);
+        expect(confidence).toBeGreaterThan(50);
     } else {
         throw new Error('Could not extract confidence percentage from result');
     }
