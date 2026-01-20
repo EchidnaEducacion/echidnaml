@@ -554,10 +554,23 @@ class EchidnaBoard {
     digitalOutput(data) {
         if (!this.board.isReady) return;
 
-        this.board.pinMode(DIGITAL_PINS[data.id], this.board.MODES.OUTPUT);
+        let pin;
+        if (data.id === 'a2') {
+            // A2 puede actuar como pin digital 16 (A0=14, A1=15, A2=16)
+            pin = 16;
+        } else {
+            pin = DIGITAL_PINS[data.id];
+        }
+
+        if (pin === undefined) {
+            console.error(`digitalOutput: pin no válido "${data.id}"`);
+            return;
+        }
+
+        this.board.pinMode(pin, this.board.MODES.OUTPUT);
 
         /**
-         * Si el pinName es d11, se coloca this.greenPWM = false; 
+         * Si el pinName es d11, se coloca this.greenPWM = false;
          * para que cuando vuelva a actuar como PWM, no tenga que realizarse
          * el cambio de modo a PWM que provoca parpadeo.
          */
@@ -565,7 +578,7 @@ class EchidnaBoard {
             this.greenPWM = false;
         }
 
-        this.board.digitalWrite(DIGITAL_PINS[data.id], data.value);
+        this.board.digitalWrite(pin, data.value);
     }
 
     //
