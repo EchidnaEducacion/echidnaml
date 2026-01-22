@@ -74,6 +74,15 @@ La suite de pruebas está organizada en tres niveles principales:
    yarn test:e2e
    ```
 
+   Para ejecutar un test e2e específico:
+   ```bash
+   # Por archivo
+   npx playwright test tests/e2e/help-window.test.js
+
+   # Por nombre del test (usa -g para grep)
+   npx playwright test -g "should open help window"
+   ```
+
 #### Otras opciones de pruebas:
 
 - **Modo Observación (Watch mode)**: Para que las pruebas se ejecuten automáticamente al detectar cambios:

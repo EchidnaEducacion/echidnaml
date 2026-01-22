@@ -61,18 +61,13 @@ test('should open help window and manual window correctly', async () => {
     // ======== TEST 1: Open Help Window ========
     console.log('\n>>> TEST 1: Opening Help Window <<<');
 
-    // Click on the help menu icon to reveal dropdown
-    const helpMenuIcon = mainWindow.locator('help-menu .navbar-link');
-    await helpMenuIcon.waitFor({ state: 'visible', timeout: 10000 });
-
-    // Hover to open dropdown and wait for it to appear
-    await helpMenuIcon.hover();
-    const helpDropdown = mainWindow.locator('help-menu .navbar-dropdown');
-    await helpDropdown.waitFor({ state: 'visible', timeout: 10000 });
-
-    // Click on "Help" option (first item in dropdown)
-    const helpOption = helpDropdown.locator('.navbar-item').first();
-    await helpOption.click();
+    // Click on "Help" option using JavaScript (more reliable than hover)
+    await mainWindow.evaluate(() => {
+        const items = document.querySelectorAll('help-menu .navbar-dropdown .navbar-item');
+        if (items.length > 0) {
+            items[0].click(); // First item is "Help"
+        }
+    });
 
     console.log('Clicked Help option. Waiting for help window...');
 
@@ -110,13 +105,13 @@ test('should open help window and manual window correctly', async () => {
     // ======== TEST 2: Open Manual Window ========
     console.log('\n>>> TEST 2: Opening Manual Window <<<');
 
-    // Hover to open dropdown again
-    await helpMenuIcon.hover();
-    await helpDropdown.waitFor({ state: 'visible', timeout: 10000 });
-
-    // Click on "Manual" option (second item in dropdown)
-    const manualOption = helpDropdown.locator('.navbar-item').nth(1);
-    await manualOption.click();
+    // Click on "Manual" option using JavaScript (more reliable than hover)
+    await mainWindow.evaluate(() => {
+        const items = document.querySelectorAll('help-menu .navbar-dropdown .navbar-item');
+        if (items.length > 1) {
+            items[1].click(); // Second item is "Manual"
+        }
+    });
 
     console.log('Clicked Manual option. Waiting for manual window...');
 

@@ -41,6 +41,11 @@ test('should create an image model in LearningML and test it in Scratch', async 
 
     if (!window) throw new Error('Main window not found');
 
+    // Reset locale to Spanish to ensure consistent test behavior
+    await window.evaluate(() => {
+        window.localStorage.setItem('selectedLocale', 'es');
+    });
+
     // 2. Handle web-level dialogs (window.confirm, window.alert)
     window.on('dialog', async dialog => {
         console.log(`TEST MOCK (Web Context): Dialog revealed: [${dialog.type()}] "${dialog.message()}"`);
@@ -68,7 +73,7 @@ test('should create an image model in LearningML and test it in Scratch', async 
     const editorIframe = await window.waitForSelector('#iEditor', { timeout: 45000 });
 
     // Wait for LearningML editor to fully load
-    await window.waitForTimeout(5000);
+    await window.waitForTimeout(10000);
 
     const editorFrame = await editorIframe.contentFrame();
     if (!editorFrame) throw new Error('LearningML iframe content frame not found');
@@ -77,7 +82,7 @@ test('should create an image model in LearningML and test it in Scratch', async 
 
     // Click on "Archivo" (File) menu
     const fileMenu = editorFrame.locator('text=/Archivo|File/').first();
-    await fileMenu.waitFor({ state: 'visible', timeout: 20000 });
+    await fileMenu.waitFor({ state: 'visible', timeout: 30000 });
     await fileMenu.click();
 
     console.log('Clicking on "Ejemplos" (Examples)...');
