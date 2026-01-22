@@ -30,6 +30,7 @@ const constants = {
   OPEN_DEV_TOOLS: /^(1|true|yes)$/i.test(process.env.OPEN_DEV_TOOLS || ''),
   PORT_SCAN_MS: 3000,
   IS_MAC: process.platform === 'darwin',
+  SPLASH_TIME: parseInt(process.env.SPLASH_TIME, 10) || 4000,
 };
 
 module.exports = {

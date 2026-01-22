@@ -10,7 +10,7 @@ const { startEchidnaLink } = require('./BoardManager');
 /**
  * Intenta mostrar la ventana principal si se cumplen todas las condiciones.
  * Solo muestra la ventana si:
- * - Han pasado 5 segundos desde que se mostró la splash
+ * - Ha pasado el tiempo mínimo de splash (SPLASH_TIME)
  * - La ventana principal está lista (ready-to-show)
  */
 function tryShowMainWindow() {
@@ -65,7 +65,7 @@ function createSplashWindow() {
     splash.loadFile(path.join(__dirname, 'splash.html'));
 
     splash.once('ready-to-show', () => {
-        console.log('Splash ready-to-show, displaying for 5 seconds');
+        console.log(`Splash ready-to-show, displaying for ${constants.SPLASH_TIME}ms`);
         splash.show();
 
         // Iniciar servicios ligeros durante la splash
@@ -84,12 +84,12 @@ function createSplashWindow() {
         console.log('starting websocket');
         state.wsServer = echidnalink.startWebSocket();
 
-        // Timer de 5 segundos para el tiempo mínimo de splash
+        // Timer para el tiempo mínimo de splash
         setTimeout(() => {
-            console.log('Splash minimum time (5s) elapsed');
+            console.log(`Splash minimum time (${constants.SPLASH_TIME}ms) elapsed`);
             state.splashMinTimeElapsed = true;
             tryShowMainWindow();
-        }, 5000);
+        }, constants.SPLASH_TIME);
     });
 
     return splash;
@@ -174,7 +174,7 @@ function createMainWindow() {
         // Marcar que la ventana principal está lista
         state.mainWindowReady = true;
 
-        // Intentar mostrar la ventana principal (solo si han pasado 5s de splash)
+        // Intentar mostrar la ventana principal (solo si ha pasado SPLASH_TIME)
         tryShowMainWindow();
     });
 
