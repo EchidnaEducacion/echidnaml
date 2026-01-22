@@ -20,6 +20,7 @@ const state = {
   splashMinTimeElapsed: false,
   mainWindowReady: false,
   mainWindowLoaded: false,
+  boardDetectionComplete: false,
 };
 
 /**

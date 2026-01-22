@@ -6,6 +6,21 @@ const { sendToRenderer } = require('./utils');
 const { Notification } = require('./electron-bridge');
 
 /**
+ * Marca la detección de la tarjeta como completa y cierra la splash screen.
+ * Usa require dinámico para evitar dependencia circular con WindowManager.
+ */
+function markBoardDetectionComplete() {
+    if (state.boardDetectionComplete) return; // Ya se completó
+
+    console.log('Board detection complete, signaling to close splash');
+    state.boardDetectionComplete = true;
+
+    // Require dinámico para evitar dependencia circular
+    const { tryShowMainWindow } = require('./WindowManager');
+    tryShowMainWindow();
+}
+
+/**
  * Marca y gestiona la bandera de cambio de puerto con un pequeño debounce.
  * @param {string} portPath 
  */
@@ -54,6 +69,9 @@ function registerBoardEvents(board, deps = { sendToRenderer, Notification, echid
                 '- Another application is using the serial port.\n' +
                 '- The selected port is not correct.'
         }).show();
+
+        // Error de conexión: cerrar splash
+        markBoardDetectionComplete();
     });
 
     board.eventEmitter.on('board-closed', () => {
@@ -97,6 +115,9 @@ function registerBoardEvents(board, deps = { sendToRenderer, Notification, echid
         _sendToRenderer('echidna-board-type', boardType);
         _sendToRenderer('echidnalink-active-port', portPath);
         _sendToRenderer('board-connected');
+
+        // Tarjeta detectada y lista: cerrar splash
+        markBoardDetectionComplete();
     });
 
     board.eventEmitter.on('change-port', (portPath) => {
@@ -125,6 +146,9 @@ function registerBoardEvents(board, deps = { sendToRenderer, Notification, echid
                 'Firmata is required for the board to communicate with EchidnaML.\n' +
                 'Please upload Firmata Arduino IDE.'
         }).show();
+
+        // Detección completa (sin Firmata): cerrar splash
+        markBoardDetectionComplete();
     });
 
     board.eventsRegistered = true;
@@ -162,6 +186,9 @@ async function startEchidnaLink(portPath, overrides = {}) {
                 title: 'Echidna Not Found',
                 body: 'Please check the connection and try again.'
             }).show();
+
+            // No se encontró tarjeta: cerrar splash
+            markBoardDetectionComplete();
             return;
         }
 
@@ -169,6 +196,7 @@ async function startEchidnaLink(portPath, overrides = {}) {
         if (!result.board) {
             console.log('Port found but board instance could not be created');
             _sendToRenderer('board-not-found');
+            markBoardDetectionComplete();
             return;
         }
 
@@ -179,6 +207,7 @@ async function startEchidnaLink(portPath, overrides = {}) {
     } catch (err) {
         console.error('startEchidnaLink error:', err);
         _sendToRenderer('board-not-found');
+        markBoardDetectionComplete();
     }
 }
 

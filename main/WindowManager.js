@@ -10,12 +10,12 @@ const { startEchidnaLink } = require('./BoardManager');
 /**
  * Intenta mostrar la ventana principal si se cumplen todas las condiciones.
  * Solo muestra la ventana si:
- * - Ha pasado el tiempo mínimo de splash (SPLASH_TIME)
+ * - Se ha completado la detección de la tarjeta (conectada, no encontrada, o sin Firmata)
  * - La ventana principal está lista (ready-to-show)
  */
 function tryShowMainWindow() {
-    if (state.splashMinTimeElapsed && state.mainWindowReady) {
-        console.log('Both conditions met, closing splash and showing main window');
+    if (state.boardDetectionComplete && state.mainWindowReady) {
+        console.log('Board detection complete and main window ready, closing splash and showing main window');
 
         // Cerrar splash screen
         if (state.splashWindow && !state.splashWindow.isDestroyed()) {
@@ -65,7 +65,7 @@ function createSplashWindow() {
     splash.loadFile(path.join(__dirname, 'splash.html'));
 
     splash.once('ready-to-show', () => {
-        console.log(`Splash ready-to-show, displaying for ${constants.SPLASH_TIME}ms`);
+        console.log('Splash ready-to-show, waiting for board detection...');
         splash.show();
 
         // Iniciar servicios ligeros durante la splash
@@ -83,13 +83,6 @@ function createSplashWindow() {
 
         console.log('starting websocket');
         state.wsServer = echidnalink.startWebSocket();
-
-        // Timer para el tiempo mínimo de splash
-        setTimeout(() => {
-            console.log(`Splash minimum time (${constants.SPLASH_TIME}ms) elapsed`);
-            state.splashMinTimeElapsed = true;
-            tryShowMainWindow();
-        }, constants.SPLASH_TIME);
     });
 
     return splash;
@@ -267,5 +260,6 @@ module.exports = {
     createSplashWindow,
     createMainWindow,
     ensureErrorWindow,
-    createHelpWindow
+    createHelpWindow,
+    tryShowMainWindow
 };
