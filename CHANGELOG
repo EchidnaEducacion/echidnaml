@@ -4,6 +4,74 @@ Todas las modificaciones importantes de este proyecto se documentarán en este a
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.6.0-beta2] - 2026-01-22
+
+### Pantalla de splash
+- Se implementa pantalla de splash al iniciar la aplicación (9c8d785) — 2026-01-14
+  * Nueva pantalla de bienvenida mientras se carga la aplicación
+- Corrección de splash en Windows (ace31a5) — 2026-01-14
+  * Soluciona problemas de compatibilidad en Windows
+- El splash screen espera a que se cargue la placa (43323e5) — 2026-01-22
+  * Mejora la experiencia de inicio mostrando el progreso de conexión
+- Tiempo de splash configurable por variable de entorno (9372713) — 2026-01-22
+  * Permite ajustar la duración del splash para testing y desarrollo
+
+### Mejoras en la interfaz de usuario
+- Mostrar versión en el título de la ventana (52fd632) — 2026-01-12
+  * Facilita identificar la versión de la aplicación instalada
+- Se deshabilita la mochila en Scratch (5b4ddc4) — 2026-01-14
+  * Simplifica la interfaz eliminando funcionalidad no utilizada
+
+### Extensiones y hardware
+- Se añade extensión Echidna Devices (vacía) a Scratch (e79accf, 521d58e) — 2026-01-22
+  * Preparación para futuros bloques de dispositivos Echidna
+- Se añade A2 a la función digitalOutput y es tratado como pin digital (655cd51) — 2026-01-20
+  * Expande las capacidades de salida digital del pin A2
+
+### Testing
+- Añadir testing E2E con Playwright (50cf615) — 2026-01-15
+  * Infraestructura completa para pruebas end-to-end automatizadas
+- Implementar tests unitarios e integración con inyección de dependencias (552b265, 9bc8c30) — 2026-01-15
+  * Mejora la cobertura de tests del proceso principal
+- Separar tests unitarios, integración y E2E (ed4b019) — 2026-01-15
+  * Mejor organización de la suite de tests
+- Tests E2E para modelos de imágenes (7f1baed) — 2026-01-19
+  * Verifica funcionamiento de modelos de imágenes en LearningML
+- Tests E2E para modelos de números (9a4de85) — 2026-01-19
+  * Verifica funcionamiento de modelos numéricos en LearningML
+- Tests E2E para modelos de texto (95108a7) — 2026-01-19
+  * Verifica funcionamiento de modelos de texto en LearningML
+- Tests E2E para probar ayuda y manual (9372713) — 2026-01-22
+  * Verifica que el sistema de ayuda funcione correctamente
+- Arreglo problema con idioma en tests E2E (584be6d) — 2026-01-22
+  * Soluciona problemas de localización en las pruebas
+
+### Arquitectura y refactorización
+- Refactorizar main/main.js en arquitectura modular (3855bbd) — 2026-01-15
+  * Mejora la mantenibilidad separando responsabilidades en módulos
+- Añadir documentación ARQUITECTURA.md (3855bbd) — 2026-01-15
+  * Documenta la nueva estructura modular del proyecto
+- Refactorización de la GUI (c046fd0) — 2026-01-15
+  * Mejora la organización de los componentes de la interfaz
+- Se documenta el flujo e interacciones de componentes (36d017a) — 2026-01-15
+  * Documentación técnica de la comunicación entre componentes
+
+### Correcciones y mejoras
+- Proteger configurePinAndRead contra race condition de pins no inicializados (4b5510d) — 2026-01-12
+  * Evita errores cuando los pins aún no están configurados
+- Actualizar mensaje de error de Firmata (f7b2410) — 2026-01-12
+  * Mejora la claridad de los mensajes de error
+- Corregir programa de ejemplo LML 6-2 modelo Texto.sb3 (95108a7) — 2026-01-19
+  * Arregla el ejemplo de modelo de texto de LearningML
+- Corregir bug de diálogo en electron-bridge (ab89337) — 2026-01-15
+  * Soluciona problema con diálogos en el puente de Electron
+
+### Gestión de repositorio
+- Añadir coverage y gui/dist al .gitignore (c37d223) — 2026-01-15
+  * Limpieza de archivos que no deben estar en el repositorio
+- Añadir documentación de testing al README (ab89337) — 2026-01-15
+  * Instrucciones para ejecutar las pruebas
+
 ## [1.6.0-beta1] - 2026-01-08
 
 ### Mejoras en la interfaz de usuario
