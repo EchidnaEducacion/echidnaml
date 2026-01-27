@@ -20,7 +20,7 @@ La ventana principal de EchidnaML se dimensiona automáticamente al 90% del alto
 
 | Resolución pantalla | Alto ventana (90%) | Ancho ventana | Resultado |
 |---------------------|-------------------|---------------|-----------|
-| 1280×720 (HD)       | 648               | 1153          | Funciona  |
+| 1280×720 (HD)       | 648               | 1153          | Funciona EchidnaBlocks con scroll vertical |
 | 1366×768            | 691               | 1230          | Funciona  |
 | 1920×1080 (FHD)     | 972               | 1730          | Ideal     |
 
