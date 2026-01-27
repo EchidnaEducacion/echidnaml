@@ -13,8 +13,6 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
   * Soluciona problemas de compatibilidad en Windows
 - El splash screen espera a que se cargue la placa (43323e5) — 2026-01-22
   * Mejora la experiencia de inicio mostrando el progreso de conexión
-- Tiempo de splash configurable por variable de entorno (9372713) — 2026-01-22
-  * Permite ajustar la duración del splash para testing y desarrollo
 
 ### Mejoras en la interfaz de usuario
 - Mostrar versión en el título de la ventana (52fd632) — 2026-01-12

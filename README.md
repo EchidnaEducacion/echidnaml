@@ -10,6 +10,22 @@ La estrategia para convertir LML en una aplicación de escritorio es la siguient
 
 4. La aplicación electron se encargará de cargar en pantalla el editor de ML o de Scratch, según lo solicite el usuario.
 
+# Requisitos de pantalla
+
+La ventana principal de EchidnaML se dimensiona automáticamente al 90% del alto de la pantalla, con una relación de aspecto de 16:9 (ancho = alto × 1.78).
+
+**Dimensiones mínimas de la ventana**: 1068×600 píxeles
+
+**Resolución mínima recomendada**: 1280×720 (HD)
+
+| Resolución pantalla | Alto ventana (90%) | Ancho ventana | Resultado |
+|---------------------|-------------------|---------------|-----------|
+| 1280×720 (HD)       | 648               | 1153          | Funciona  |
+| 1366×768            | 691               | 1230          | Funciona  |
+| 1920×1080 (FHD)     | 972               | 1730          | Ideal     |
+
+Con resoluciones menores a 1280×720, la ventana podría no caber completamente en la pantalla.
+
 # Instalación para el desarrollo
 
 Usar node v20.11.0 o superior (se ha probado hasta v22.17.0)
