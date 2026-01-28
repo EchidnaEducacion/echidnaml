@@ -110,7 +110,8 @@ describe('EchidnaML Complete Integration (DI Only)', () => {
 
             expect(state.echidnaLinkOnByPort['/dev/ttyDI_DISC']).toBe(false);
             expect(mockUtils.sendToRenderer).toHaveBeenCalledWith('board-disconnected');
-            expect(mockNotification).toHaveBeenCalled();
+            // Notificaciones de Electron desactivadas - la información se muestra en ventanas modales
+            // expect(mockNotification).toHaveBeenCalled();
         });
     });
 });
