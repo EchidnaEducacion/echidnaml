@@ -61,14 +61,15 @@ function registerBoardEvents(board, deps = { sendToRenderer, Notification, echid
     board.eventEmitter.on('serialport-error', () => {
         console.log('Serialport error');
         _sendToRenderer('board-not-found');
-        new _Notification({
-            title: 'Attention',
-            body:
-                "Can't connect to the board. Possible causes:\n" +
-                '- The board is not connected properly.\n' +
-                '- Another application is using the serial port.\n' +
-                '- The selected port is not correct.'
-        }).show();
+        // Notificación desactivada - la información se muestra en la ventana modal
+        // new _Notification({
+        //     title: 'Attention',
+        //     body:
+        //         "Can't connect to the board. Possible causes:\n" +
+        //         '- The board is not connected properly.\n' +
+        //         '- Another application is using the serial port.\n' +
+        //         '- The selected port is not correct.'
+        // }).show();
 
         // Error de conexión: cerrar splash
         markBoardDetectionComplete();
@@ -92,10 +93,11 @@ function registerBoardEvents(board, deps = { sendToRenderer, Notification, echid
         // Caso 3: Placa que estaba conectada se ha desconectado
         _sendToRenderer('board-disconnected');
 
-        new _Notification({
-            title: 'Board Disconnected',
-            body: 'The Echidna board has been disconnected.'
-        }).show();
+        // Notificación desactivada - la información se muestra en la ventana modal
+        // new _Notification({
+        //     title: 'Board Disconnected',
+        //     body: 'The Echidna board has been disconnected.'
+        // }).show();
 
         // Re-obtener puertos disponibles
         _echidnalink.getPorts().then(ports => {
@@ -139,13 +141,14 @@ function registerBoardEvents(board, deps = { sendToRenderer, Notification, echid
         // Caso 2: Placa conectada pero sin Firmata instalado
         _sendToRenderer('firmata-not-found');
 
-        new _Notification({
-            title: 'Firmata Not Installed',
-            body:
-                'The connected board does not have Firmata firmware installed.\n' +
-                'Firmata is required for the board to communicate with EchidnaML.\n' +
-                'Please upload Firmata Arduino IDE.'
-        }).show();
+        // Notificación desactivada - la información se muestra en la ventana modal
+        // new _Notification({
+        //     title: 'Firmata Not Installed',
+        //     body:
+        //         'The connected board does not have Firmata firmware installed.\n' +
+        //         'Firmata is required for the board to communicate with EchidnaML.\n' +
+        //         'Please upload Firmata Arduino IDE.'
+        // }).show();
 
         // Detección completa (sin Firmata): cerrar splash
         markBoardDetectionComplete();
@@ -182,10 +185,11 @@ async function startEchidnaLink(portPath, overrides = {}) {
             console.log('Board not found in startup');
             _sendToRenderer('board-not-found');
 
-            new (deps.Notification)({
-                title: 'Echidna Not Found',
-                body: 'Please check the connection and try again.'
-            }).show();
+            // Notificación desactivada - la información se muestra en la ventana modal
+            // new (deps.Notification)({
+            //     title: 'Echidna Not Found',
+            //     body: 'Please check the connection and try again.'
+            // }).show();
 
             // No se encontró tarjeta: cerrar splash
             markBoardDetectionComplete();

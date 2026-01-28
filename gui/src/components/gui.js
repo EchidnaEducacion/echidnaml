@@ -374,14 +374,14 @@ export class EchidnaMLGUI extends LitElement {
 
     appTemplate() {
         return html`
-<div class="container is-fluid">
+<div class="container is-fluid" style="height: 100vh; display: flex; flex-direction: column; padding-top: 0.5rem; padding-bottom: 0.5rem;">
 
-    <div class="block mt-2 is-flex-direction-column is-justify-content-center">   
+    <div class="mb-2" style="flex-shrink: 0;">
         <div class="columns">
             <div class="column">
                 <div class="field is-grouped is-align-items-center">
                     <p class="control">
-                        <echidnaml-status 
+                        <echidnaml-status
                             echidnaStatus=${this.board.status}
                             echidnaBoardType=${this.board.boardType}>
                         </echidnaml-status>
@@ -413,10 +413,10 @@ export class EchidnaMLGUI extends LitElement {
             <div class="column">
                 <echidnaml-buttons ?showLaunchButtons=${true} ?scratchVisible=${this.scratchVisible}></echidnaml-buttons>
             </div>
-        </div>     
+        </div>
     </div>
-    
-    <div id="blockApp" style="height: ${this.windowHeight};" class="block">
+
+    <div id="blockApp" style="flex-grow: 1; min-height: 0; overflow: hidden;">
         ${!this.board.searching ?
                 html`
             <iframe title="scratch" id="iEchidnaBlocks" allow="camera" src="http://localhost:12653/scratch/?locale=${this.locale}&echidnaboardtype=${this.board.boardType}"
