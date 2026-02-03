@@ -91,9 +91,9 @@ test('should create a numerical model in LearningML and test it in Scratch', asy
     await examplesItem.waitFor({ state: 'visible', timeout: 10000 });
     await examplesItem.click();
 
-    console.log('Selecting "LML 6-4: Modelo de Números" example...');
+    console.log('Selecting "Modelo de Números" example...');
     // Select the numerical model example
-    const numericalModelExample = editorFrame.locator('text=/LML 6-4.*Modelo.*Números|LML 6-4.*Numerical.*Model/i');
+    const numericalModelExample = editorFrame.locator('text=/Modelo de Números|Numerical Model/i');
     await numericalModelExample.waitFor({ state: 'visible', timeout: 10000 });
     await numericalModelExample.click();
 
@@ -159,7 +159,7 @@ test('should create a numerical model in LearningML and test it in Scratch', asy
     const scratchFrame = await scratchIframe.contentFrame();
     if (!scratchFrame) throw new Error('Scratch iframe content frame not found');
 
-    console.log('Loading "LML 6-4" example in Scratch...');
+    console.log('Loading "LML-Modelo_numeros" example in Scratch...');
     // Open File menu in Scratch
     const scratchFileMenu = scratchFrame.locator('text=/File|Archivo/');
     await scratchFileMenu.waitFor({ state: 'visible', timeout: 20000 });
@@ -170,8 +170,8 @@ test('should create a numerical model in LearningML and test it in Scratch', asy
     await scratchExamplesItem.waitFor({ state: 'visible', timeout: 10000 });
     await scratchExamplesItem.click();
 
-    // Select the numerical model example (LML 6-4)
-    const scratchNumericalExample = scratchFrame.locator('text=/LML 6-4/i');
+    // Select the numerical model example
+    const scratchNumericalExample = scratchFrame.locator('text=/LML-Modelo_numeros/i');
     await scratchNumericalExample.waitFor({ state: 'visible', timeout: 20000 });
     await scratchNumericalExample.click();
 

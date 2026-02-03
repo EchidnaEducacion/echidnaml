@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ##
-# Importante, usar node v14.21.3
+# Importante, usar node v20.18.0
 ##
 
 VERSION_SCRATCH_GUI=develop

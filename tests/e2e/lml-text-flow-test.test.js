@@ -91,9 +91,9 @@ test('should create a text model in LearningML and test it in Scratch', async ()
     await examplesItem.waitFor({ state: 'visible', timeout: 10000 });
     await examplesItem.click();
 
-    console.log('Selecting "LML 6-2: Modelo de Texto" example...');
+    console.log('Selecting "Modelo de Texto" example...');
     // Select the text model example
-    const textModelExample = editorFrame.locator('text=/LML 6-2.*Modelo.*Texto|LML 6-2.*Text.*Model/i');
+    const textModelExample = editorFrame.locator('text=/Modelo de Texto|Text Model/i');
     await textModelExample.waitFor({ state: 'visible', timeout: 10000 });
     await textModelExample.click();
 
@@ -164,7 +164,7 @@ test('should create a text model in LearningML and test it in Scratch', async ()
     const scratchFrame = await scratchIframe.contentFrame();
     if (!scratchFrame) throw new Error('Scratch iframe content frame not found');
 
-    console.log('Loading "LML 6-2 modelo Texto" example in Scratch...');
+    console.log('Loading "LML-Modelo_texto" example in Scratch...');
     // Open File menu in Scratch
     const scratchFileMenu = scratchFrame.locator('text=/File|Archivo/');
     await scratchFileMenu.waitFor({ state: 'visible', timeout: 20000 });
@@ -175,8 +175,8 @@ test('should create a text model in LearningML and test it in Scratch', async ()
     await scratchExamplesItem.waitFor({ state: 'visible', timeout: 10000 });
     await scratchExamplesItem.click();
 
-    // Select the text model example (matches "LML 6-2" with "modelo" or "model" and "Texto" or "Text")
-    const scratchTextExample = scratchFrame.locator('text=/LML 6-2.*[Mm]odelo.*[Tt]exto|LML 6-2.*[Tt]ext.*[Mm]odel/i');
+    // Select the text model example
+    const scratchTextExample = scratchFrame.locator('text=/LML-Modelo_texto/i');
     await scratchTextExample.waitFor({ state: 'visible', timeout: 20000 });
     await scratchTextExample.click();
 

@@ -1,14 +1,14 @@
 [
   {
-    "file": "LML 6-2 texto.json",
-    "name": "LML 6-2: Modelo de Texto"
+    "file": "LML-Modelo_texto.json",
+    "name": "LML-Modelo_texto"
   },
   {
-    "file": "LML 6-3 Modelo_Imagen.json",
-    "name": "LML 6-3: Modelo de Imagen"
+    "file": "LML-Modelo_imagen.json",
+    "name": "LML-Modelo_imagen"
   },
   {
-    "file": "LML 6-4 Derecha izquierda acel numeros.json",
-    "name": "LML 6-4: Modelo de Números (Aceleración)"
+    "file": "LML-Modelo_numeros.json",
+    "name": "LML-Modelo_numeros"
   }
 ]

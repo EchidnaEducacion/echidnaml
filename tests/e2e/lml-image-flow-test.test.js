@@ -91,9 +91,9 @@ test('should create an image model in LearningML and test it in Scratch', async 
     await examplesItem.waitFor({ state: 'visible', timeout: 10000 });
     await examplesItem.click();
 
-    console.log('Selecting "LML 6-3: Modelo de Imagen" example...');
+    console.log('Selecting "Modelo de Imagen" example...');
     // Select the image model example
-    const imageModelExample = editorFrame.locator('text=/LML 6-3.*Modelo.*Imagen|LML 6-3.*Image.*Model/i');
+    const imageModelExample = editorFrame.locator('text=/Modelo de Imagen|Image Model/i');
     await imageModelExample.waitFor({ state: 'visible', timeout: 10000 });
     await imageModelExample.click();
 
@@ -153,7 +153,7 @@ test('should create an image model in LearningML and test it in Scratch', async 
     const scratchFrame = await scratchIframe.contentFrame();
     if (!scratchFrame) throw new Error('Scratch iframe content frame not found');
 
-    console.log('Loading "LML 6-3 Modelo_Imagen" example in Scratch...');
+    console.log('Loading "LML-Modelo_imagen" example in Scratch...');
     // Open File menu in Scratch
     const scratchFileMenu = scratchFrame.locator('text=/File|Archivo/');
     await scratchFileMenu.waitFor({ state: 'visible', timeout: 20000 });
@@ -165,7 +165,7 @@ test('should create an image model in LearningML and test it in Scratch', async 
     await scratchExamplesItem.click();
 
     // Select the image model example
-    const scratchImageExample = scratchFrame.locator('text=/LML 6-3.*[Mm]odelo.*[Ii]magen|LML 6-3.*[Ii]mage.*[Mm]odel/i');
+    const scratchImageExample = scratchFrame.locator('text=/LML-Modelo_imagen/i');
     await scratchImageExample.waitFor({ state: 'visible', timeout: 20000 });
     await scratchImageExample.click();
 
