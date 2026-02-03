@@ -91,9 +91,9 @@ test('should create an image model in LearningML and test it in Scratch', async 
     await examplesItem.waitFor({ state: 'visible', timeout: 10000 });
     await examplesItem.click();
 
-    console.log('Selecting "Modelo de Imagen" example...');
+    console.log('Selecting "LML-Modelo_imagen" example...');
     // Select the image model example
-    const imageModelExample = editorFrame.locator('text=/Modelo de Imagen|Image Model/i');
+    const imageModelExample = editorFrame.locator('text=/LML-Modelo_imagen/i');
     await imageModelExample.waitFor({ state: 'visible', timeout: 10000 });
     await imageModelExample.click();
 

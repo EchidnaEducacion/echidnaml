@@ -91,9 +91,9 @@ test('should create a text model in LearningML and test it in Scratch', async ()
     await examplesItem.waitFor({ state: 'visible', timeout: 10000 });
     await examplesItem.click();
 
-    console.log('Selecting "Modelo de Texto" example...');
+    console.log('Selecting "LML-Modelo_texto" example...');
     // Select the text model example
-    const textModelExample = editorFrame.locator('text=/Modelo de Texto|Text Model/i');
+    const textModelExample = editorFrame.locator('text=/LML-Modelo_texto/i');
     await textModelExample.waitFor({ state: 'visible', timeout: 10000 });
     await textModelExample.click();
 

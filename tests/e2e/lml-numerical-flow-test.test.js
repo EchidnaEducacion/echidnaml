@@ -91,9 +91,9 @@ test('should create a numerical model in LearningML and test it in Scratch', asy
     await examplesItem.waitFor({ state: 'visible', timeout: 10000 });
     await examplesItem.click();
 
-    console.log('Selecting "Modelo de Números" example...');
+    console.log('Selecting "LML-Modelo_numeros" example...');
     // Select the numerical model example
-    const numericalModelExample = editorFrame.locator('text=/Modelo de Números|Numerical Model/i');
+    const numericalModelExample = editorFrame.locator('text=/LML-Modelo_numeros/i');
     await numericalModelExample.waitFor({ state: 'visible', timeout: 10000 });
     await numericalModelExample.click();
 
