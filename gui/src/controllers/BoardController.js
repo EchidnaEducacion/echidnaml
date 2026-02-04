@@ -16,6 +16,9 @@ export class BoardController {
         this.echidnaNotFoundVisible = 0;
         this.echidnaHasBeenDisconnectedModalVisible = 0;
         this.notificationEchidnaConnectingVisible = 1;
+        this.boardConnectedSuccessVisible = 0;
+        this._pendingBoardConnected = false;
+        this._pendingBoardType = null;
 
         // Bind methods
         this._handleSearching = this._handleSearching.bind(this);
@@ -53,6 +56,8 @@ export class BoardController {
         this.searching = false;
         this.connecting = false;
         this.notificationEchidnaConnectingVisible = 0;
+        this._pendingBoardConnected = true;
+        this._tryShowSuccessModal();
         this.host.requestUpdate();
     }
 
@@ -64,6 +69,24 @@ export class BoardController {
 
     _handleBoardType(type) {
         this.boardType = type;
+        this._pendingBoardType = type;
+        this._tryShowSuccessModal();
+        this.host.requestUpdate();
+    }
+
+    _tryShowSuccessModal() {
+        // Show success modal only when both events have been received
+        if (this._pendingBoardConnected && this._pendingBoardType) {
+            this.boardConnectedSuccessVisible = 1;
+            // Reset pending flags
+            this._pendingBoardConnected = false;
+            this._pendingBoardType = null;
+            this.host.requestUpdate();
+        }
+    }
+
+    closeBoardConnectedSuccessModal() {
+        this.boardConnectedSuccessVisible = 0;
         this.host.requestUpdate();
     }
 

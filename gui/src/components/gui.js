@@ -8,6 +8,7 @@ import "./status";
 import "./ports-menu";
 import "./app-card";
 import "./modal-message";
+import "./modal-success";
 import "./loading-spinner";
 import { classMap } from 'lit/directives/class-map.js';
 import "./camera-menu";
@@ -45,6 +46,9 @@ export class EchidnaMLGUI extends LitElement {
         this.showButtonFirmata = (typeof window !== 'undefined' && window.electron && window.electron.env)
             ? window.electron.env.SHOW_BUTTON_FIRMATA
             : false;
+        this.successModalTime = (typeof window !== 'undefined' && window.electron && window.electron.env)
+            ? window.electron.env.SUCCESS_CONECTION_MODAL_TIME
+            : 2000;
         this.scratchIframeReady = false;
         this.editorIframeReady = false;
         this.handleIframeLoad = this.handleIframeLoad.bind(this);
@@ -369,6 +373,17 @@ export class EchidnaMLGUI extends LitElement {
         description="${msg('The connected board does not have Firmata firmware installed. Firmata is required for the board to communicate with EchidnaML. Please upload Firmata Arduino IDE.')}"
     >
     </echidnaml-modal-message>
+
+    <echidnaml-modal-success
+        name="boardConnectedSuccess"
+        visible=${this.board.boardConnectedSuccessVisible}
+        summary="${msg('Board Connected!')}"
+        description="${msg('The Echidna board has been detected and connected successfully.')}"
+        boardType="${this.board.boardType}"
+        autoCloseTime="${this.successModalTime}"
+        @modal-closed="${() => this.board.closeBoardConnectedSuccessModal()}"
+    >
+    </echidnaml-modal-success>
     `
     }
 
@@ -463,7 +478,18 @@ export class EchidnaMLGUI extends LitElement {
     >
     </echidnaml-modal-message>
 
-</div>        
+    <echidnaml-modal-success
+        name="boardConnectedSuccess"
+        visible=${this.board.boardConnectedSuccessVisible}
+        summary="${msg('Board Connected!')}"
+        description="${msg('The Echidna board has been detected and connected successfully.')}"
+        boardType="${this.board.boardType}"
+        autoCloseTime="${this.successModalTime}"
+        @modal-closed="${() => this.board.closeBoardConnectedSuccessModal()}"
+    >
+    </echidnaml-modal-success>
+
+</div>
         `
     }
 

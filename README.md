@@ -141,6 +141,13 @@ SPLASH_TIME=5000 yarn start
 ```
 Si no se define, el valor por defecto es 3000ms (3 segundos).
 
+Para configurar el tiempo de visualización de la modal de conexión exitosa de la placa (en milisegundos):
+
+```bash
+SUCCESS_CONECTION_MODAL_TIME=3000 yarn start
+```
+Si no se define, el valor por defecto es 2000ms (2 segundos). Esta modal muestra un mensaje de éxito cuando se detecta y conecta una placa Echidna, indicando el tipo de placa detectada (Echidna Black o Echidna Black I2C).
+
 ## Permisos de dialout en linux
 
 Para que el software pueda acceder al puerto USB en linux, es necesario que el usuario que lo usa pertenezca al grupo `dialout`

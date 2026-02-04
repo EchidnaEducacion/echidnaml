@@ -6,7 +6,8 @@ contextBridge.exposeInMainWorld('electron', {
   send: (channel, data) => ipcRenderer.send(channel, data),
   receive: (channel, func) => ipcRenderer.on(channel, (event, ...args) => func(...args)),
   env: {
-    SHOW_BUTTON_FIRMATA: process.env.SHOW_BUTTON_FIRMATA === '1'
+    SHOW_BUTTON_FIRMATA: process.env.SHOW_BUTTON_FIRMATA === '1',
+    SUCCESS_CONECTION_MODAL_TIME: parseInt(process.env.SUCCESS_CONECTION_MODAL_TIME, 10) || 2000
   }
 });
 

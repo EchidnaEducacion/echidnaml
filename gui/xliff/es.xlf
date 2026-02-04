@@ -178,6 +178,14 @@
   <source>The connected board does not have Firmata firmware installed. Firmata is required for the board to communicate with EchidnaML. Please upload Firmata Arduino IDE.</source>
   <target>La placa conectada no tiene instalado el firmware Firmata. Firmata es necesario para que la placa se comunique con EchidnaML. Por favor, sube Firmata con Arduino IDE.</target>
 </trans-unit>
+<trans-unit id="s60c4841ff5599a17">
+  <source>Board Connected!</source>
+  <target>¡Placa conectada!</target>
+</trans-unit>
+<trans-unit id="s799e2b5f63065007">
+  <source>The Echidna board has been detected and connected successfully.</source>
+  <target>La placa Echidna ha sido detectada y conectada correctamente.</target>
+</trans-unit>
 
 </body>
 </file>
