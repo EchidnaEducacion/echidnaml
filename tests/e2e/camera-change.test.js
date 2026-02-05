@@ -1,6 +1,7 @@
 const { _electron: electron } = require('@playwright/test');
 const { test, expect } = require('@playwright/test');
 const path = require('path');
+const { ensureSpanishLocale, setupDialogMocks, closeApplication } = require('./test-utils');
 
 test('should change camera correctly when multiple cameras available', async () => {
     test.setTimeout(120000);
@@ -8,19 +9,6 @@ test('should change camera correctly when multiple cameras available', async () 
     console.log('Launching Electron app...');
     const electronApp = await electron.launch({
         args: [path.join(__dirname, '../../main/main.js')],
-    });
-
-    // Mock Electron native dialogs
-    await electronApp.evaluate(async (Electron) => {
-        const { dialog } = Electron;
-        dialog.showMessageBox = async (browserWindow, options) => {
-            const opt = (options && options.message) ? options : (typeof browserWindow === 'object' ? browserWindow : {});
-            console.log('TEST MOCK (Electron): Dialog opened:', opt.message);
-            if (opt.message && opt.message.toLowerCase().includes('salir')) {
-                return { response: 1 };
-            }
-            return { response: 0 };
-        };
     });
 
     let mainWindow;
@@ -40,14 +28,9 @@ test('should change camera correctly when multiple cameras available', async () 
 
     if (!mainWindow) throw new Error('Main window not found');
 
-    mainWindow.on('dialog', async dialog => {
-        console.log(`TEST MOCK (Web Context): Dialog: [${dialog.type()}] "${dialog.message()}"`);
-        try {
-            await dialog.accept();
-        } catch (e) {
-            console.log('Web dialog already closed:', e.message);
-        }
-    });
+    // Setup dialog mocks and ensure Spanish locale
+    await setupDialogMocks(electronApp, mainWindow);
+    await ensureSpanishLocale(mainWindow);
 
     console.log('Main window found. URL:', mainWindow.url());
     console.log('Waiting for page to be ready...');
@@ -128,12 +111,7 @@ test('should change camera correctly when multiple cameras available', async () 
         if (!isMenuPresent) {
             console.log('Camera menu not visible (possibly no multiple cameras detected). Skipping camera change test.');
             // Clean up and exit
-            const exitButton = mainWindow.locator('#buttonSalir');
-            await exitButton.waitFor({ state: 'visible', timeout: 10000 });
-            const closePromise = electronApp.waitForEvent('close');
-            await exitButton.click({ noWaitAfter: true });
-            try { await closePromise; } catch (e) { }
-            await electronApp.close();
+            await closeApplication(electronApp, mainWindow);
             console.log('Test skipped - camera selector requires 2+ cameras.');
             return;
         }
@@ -192,19 +170,7 @@ test('should change camera correctly when multiple cameras available', async () 
     console.log('Camera change verified successfully!');
 
     // ======== CLEANUP ========
-    console.log('\nTest passed. Triggering exit...');
-
-    const exitButton = mainWindow.locator('#buttonSalir');
-    await exitButton.waitFor({ state: 'visible', timeout: 10000 });
-
-    const closePromise = electronApp.waitForEvent('close');
-    await exitButton.click({ noWaitAfter: true });
-
-    try {
-        await closePromise;
-    } catch (e) {
-        // Ignore
-    }
-    await electronApp.close();
+    console.log('\nTest passed. Closing application...');
+    await closeApplication(electronApp, mainWindow);
     console.log('Test completed successfully.');
 });

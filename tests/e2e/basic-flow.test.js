@@ -1,6 +1,7 @@
 const { _electron: electron } = require('@playwright/test');
 const { test, expect } = require('@playwright/test');
 const path = require('path');
+const { ensureSpanishLocale, setupDialogMocks, closeApplication } = require('./test-utils');
 
 test('should iterate through multiple examples, run them, and exit', async () => {
     // Increase timeout for this long-running sequential test
@@ -9,19 +10,6 @@ test('should iterate through multiple examples, run them, and exit', async () =>
     console.log('Launching Electron app...');
     const electronApp = await electron.launch({
         args: [path.join(__dirname, '../../main/main.js')],
-    });
-
-    // 1. Mock Electron native dialogs
-    await electronApp.evaluate(async (Electron) => {
-        const { dialog } = Electron;
-        dialog.showMessageBox = async (browserWindow, options) => {
-            const opt = (options && options.message) ? options : (typeof browserWindow === 'object' ? browserWindow : {});
-            console.log('TEST MOCK (Electron): Dialog opened:', opt.message);
-            if (opt.message && opt.message.toLowerCase().includes('salir')) {
-                return { response: 1 }; // Index for "Salir"
-            }
-            return { response: 0 }; // Usually "OK"
-        };
     });
 
     let window;
@@ -41,16 +29,11 @@ test('should iterate through multiple examples, run them, and exit', async () =>
 
     if (!window) throw new Error('Main window not found');
 
-    // 2. Handle web-level dialogs (window.confirm, window.alert)
-    window.on('dialog', async dialog => {
-        console.log(`TEST MOCK (Web Context): Dialog revealed: [${dialog.type()}] "${dialog.message()}"`);
-        try {
-            await dialog.accept();
-            console.log('Web dialog accepted.');
-        } catch (e) {
-            console.log('Web dialog already closed or failed to accept:', e.message);
-        }
-    });
+    // Setup dialog mocks (handles both Electron and web dialogs)
+    await setupDialogMocks(electronApp, window);
+
+    // Ensure Spanish locale at the start
+    await ensureSpanishLocale(window);
 
     console.log('Main window found. Waiting for Scratch iframe...');
     const iframeElement = await window.waitForSelector('#iEchidnaBlocks', { timeout: 45000 });
@@ -112,19 +95,6 @@ test('should iterate through multiple examples, run them, and exit', async () =>
 
     console.log('\nAll examples tested successfully. Triggering exit...');
 
-    const exitButton = window.locator('#buttonSalir');
-    await exitButton.waitFor({ state: 'visible', timeout: 10000 });
-
-    const closePromise = electronApp.waitForEvent('close');
-
-    await exitButton.click({ noWaitAfter: true });
-
-    console.log('Exit button clicked. Waiting for app closure...');
-    try {
-        await closePromise;
-    } catch (e) {
-        // Ignore error
-    }
-    await electronApp.close();
+    await closeApplication(electronApp, window);
     console.log('Test completed successfully.');
 });

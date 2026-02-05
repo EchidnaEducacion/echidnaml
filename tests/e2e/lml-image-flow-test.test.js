@@ -1,6 +1,7 @@
 const { _electron: electron } = require('@playwright/test');
 const { test, expect } = require('@playwright/test');
 const path = require('path');
+const { ensureSpanishLocale, setupDialogMocks, closeApplication } = require('./test-utils');
 
 test('should create an image model in LearningML and test it in Scratch', async () => {
     // Increase timeout for this long-running test
@@ -9,19 +10,6 @@ test('should create an image model in LearningML and test it in Scratch', async 
     console.log('Launching Electron app...');
     const electronApp = await electron.launch({
         args: [path.join(__dirname, '../../main/main.js')],
-    });
-
-    // 1. Mock Electron native dialogs
-    await electronApp.evaluate(async (Electron) => {
-        const { dialog } = Electron;
-        dialog.showMessageBox = async (browserWindow, options) => {
-            const opt = (options && options.message) ? options : (typeof browserWindow === 'object' ? browserWindow : {});
-            console.log('TEST MOCK (Electron): Dialog opened:', opt.message);
-            if (opt.message && opt.message.toLowerCase().includes('salir')) {
-                return { response: 1 }; // Index for "Salir"
-            }
-            return { response: 0 }; // Usually "OK"
-        };
     });
 
     let window;
@@ -41,21 +29,9 @@ test('should create an image model in LearningML and test it in Scratch', async 
 
     if (!window) throw new Error('Main window not found');
 
-    // Reset locale to Spanish to ensure consistent test behavior
-    await window.evaluate(() => {
-        window.localStorage.setItem('selectedLocale', 'es');
-    });
-
-    // 2. Handle web-level dialogs (window.confirm, window.alert)
-    window.on('dialog', async dialog => {
-        console.log(`TEST MOCK (Web Context): Dialog revealed: [${dialog.type()}] "${dialog.message()}"`);
-        try {
-            await dialog.accept();
-            console.log('Web dialog accepted.');
-        } catch (e) {
-            console.log('Web dialog already closed or failed to accept:', e.message);
-        }
-    });
+    // Setup dialog mocks and ensure Spanish locale
+    await setupDialogMocks(electronApp, window);
+    await ensureSpanishLocale(window);
 
     console.log('Main window found. Waiting for Scratch iframe to load...');
     await window.waitForSelector('#iEchidnaBlocks', { timeout: 45000 });
@@ -190,20 +166,7 @@ test('should create an image model in LearningML and test it in Scratch', async 
     await stopButton.waitFor({ state: 'visible', timeout: 15000 });
     await stopButton.click();
 
-    console.log('Clicking exit button...');
-    const exitButton = window.locator('#buttonSalir');
-    await exitButton.waitFor({ state: 'visible', timeout: 10000 });
-
-    const closePromise = electronApp.waitForEvent('close');
-
-    await exitButton.click({ noWaitAfter: true });
-
-    console.log('Exit button clicked. Waiting for app closure...');
-    try {
-        await closePromise;
-    } catch (e) {
-        // Ignore error
-    }
-    await electronApp.close();
+    console.log('Closing application...');
+    await closeApplication(electronApp, window);
     console.log('Test completed successfully.');
 });

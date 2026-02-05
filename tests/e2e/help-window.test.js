@@ -1,6 +1,7 @@
 const { _electron: electron } = require('@playwright/test');
 const { test, expect } = require('@playwright/test');
 const path = require('path');
+const { ensureSpanishLocale, setupDialogMocks, closeApplication } = require('./test-utils');
 
 test('should open help window and manual window correctly', async () => {
     // Increase timeout for this test
@@ -9,19 +10,6 @@ test('should open help window and manual window correctly', async () => {
     console.log('Launching Electron app...');
     const electronApp = await electron.launch({
         args: [path.join(__dirname, '../../main/main.js')],
-    });
-
-    // Mock Electron native dialogs
-    await electronApp.evaluate(async (Electron) => {
-        const { dialog } = Electron;
-        dialog.showMessageBox = async (browserWindow, options) => {
-            const opt = (options && options.message) ? options : (typeof browserWindow === 'object' ? browserWindow : {});
-            console.log('TEST MOCK (Electron): Dialog opened:', opt.message);
-            if (opt.message && opt.message.toLowerCase().includes('salir')) {
-                return { response: 1 }; // Index for "Salir"
-            }
-            return { response: 0 }; // Usually "OK"
-        };
     });
 
     let mainWindow;
@@ -41,16 +29,9 @@ test('should open help window and manual window correctly', async () => {
 
     if (!mainWindow) throw new Error('Main window not found');
 
-    // Handle web-level dialogs (window.confirm, window.alert)
-    mainWindow.on('dialog', async dialog => {
-        console.log(`TEST MOCK (Web Context): Dialog revealed: [${dialog.type()}] "${dialog.message()}"`);
-        try {
-            await dialog.accept();
-            console.log('Web dialog accepted.');
-        } catch (e) {
-            console.log('Web dialog already closed or failed to accept:', e.message);
-        }
-    });
+    // Setup dialog mocks and ensure Spanish locale
+    await setupDialogMocks(electronApp, mainWindow);
+    await ensureSpanishLocale(mainWindow);
 
     console.log('Main window found. Waiting for page to be ready...');
 
@@ -143,21 +124,7 @@ test('should open help window and manual window correctly', async () => {
     console.log('Manual window closed.');
 
     // ======== CLEANUP ========
-    console.log('\nAll tests passed. Triggering exit...');
-
-    const exitButton = mainWindow.locator('#buttonSalir');
-    await exitButton.waitFor({ state: 'visible', timeout: 10000 });
-
-    const closePromise = electronApp.waitForEvent('close');
-
-    await exitButton.click({ noWaitAfter: true });
-
-    console.log('Exit button clicked. Waiting for app closure...');
-    try {
-        await closePromise;
-    } catch (e) {
-        // Ignore error
-    }
-    await electronApp.close();
+    console.log('\nAll tests passed. Closing application...');
+    await closeApplication(electronApp, mainWindow);
     console.log('Test completed successfully.');
 });
