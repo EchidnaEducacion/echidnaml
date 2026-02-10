@@ -7,7 +7,8 @@
 const {
   app,
   protocol,
-  globalShortcut
+  globalShortcut,
+  dialog
 } = require('electron');
 
 const path = require('path');
@@ -20,6 +21,32 @@ const { registerShortcuts } = require('./Shortcuts');
 
 // Deshabilitar caché de GPU para evitar conflictos de WebGL entre iframes
 app.commandLine.appendSwitch('disable-gpu-shader-disk-cache');
+
+// Bloqueo de instancia única: si ya hay otra instancia corriendo, mostrar aviso y salir
+const gotTheLock = app.requestSingleInstanceLock();
+
+if (!gotTheLock) {
+  app.whenReady().then(() => {
+    dialog.showMessageBoxSync({
+      type: 'info',
+      title: 'EchidnaML',
+      message: 'EchidnaML ya está en ejecución',
+      detail: 'Ya hay una instancia de EchidnaML abierta. Cierra la instancia actual antes de abrir una nueva.',
+      buttons: ['Cerrar'],
+      defaultId: 0,
+    });
+    app.exit(0);
+  });
+  return;
+}
+
+// Si se intenta abrir una segunda instancia, enfocar la ventana existente
+app.on('second-instance', () => {
+  if (state.mainWindow) {
+    if (state.mainWindow.isMinimized()) state.mainWindow.restore();
+    state.mainWindow.focus();
+  }
+});
 
 // Registrar esquemas privilegiados
 protocol.registerSchemesAsPrivileged([
