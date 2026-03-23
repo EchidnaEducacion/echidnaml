@@ -4,6 +4,25 @@ Todas las modificaciones importantes de este proyecto se documentarán en este a
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## v1.6.0-beta5 - 2026-03-23
+
+### Correcciones en arranque y detección de placa
+- Se corrige un problema en la detección de la placa y en el cierre de la splash screen durante el arranque (87bf37d) — 2026-03-23
+  * La búsqueda de la placa comienza cuando el DOM de la ventana principal está listo, sin depender de la carga completa de recursos externos
+  * Si hay errores al abrir el puerto serie, como falta de permisos sobre `/dev/ttyUSB0`, la detección termina correctamente y la interfaz puede mostrar el estado correspondiente
+  * Se añaden trazas adicionales para diagnosticar fallos de carga de la ventana principal
+
+### Desarrollo en Linux
+- Se ajusta el arranque en entorno de desarrollo para Linux evitando el error de `chrome-sandbox` al usar `yarn start` (87bf37d) — 2026-03-23
+  * El script `start` pasa a usar `scripts/start-electron.js`
+  * En desarrollo se arranca Electron con `--no-sandbox` y `--disable-setuid-sandbox`, sin afectar a las builds empaquetadas
+
+### Documentación
+- Se amplía la documentación de arranque y diagnóstico en Linux (87bf37d) — 2026-03-23
+  * Nueva sección de problemas frecuentes al arrancar
+  * Documentación ampliada sobre permisos del grupo `dialout`
+  * Actualización del valor por defecto documentado para `SPLASH_TIME` a 4000 ms
+
 ## v1.6.0-beta4 - 2026-02-27
 
 - Si ya hay una instancia de echidnaml y se intenta abrir otra, se muestra un mensaje que advierte de que no se puede abrir porque ya hay una instancia ejecutándose (89121bf) 
