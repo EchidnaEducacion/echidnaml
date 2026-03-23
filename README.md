@@ -55,6 +55,49 @@ Y para ejecutar la aplicación:
 # yarn start
 ```
 
+## Problemas frecuentes al arrancar
+
+### 1. Error de `chrome-sandbox` al ejecutar `yarn start` en Linux
+
+Si aparece un error como este:
+
+```text
+FATAL:sandbox/linux/suid/client/setuid_sandbox_host.cc
+The SUID sandbox helper binary was found, but is not configured correctly
+```
+
+el problema no está en la aplicación, sino en cómo Electron intenta arrancar Chromium en Linux dentro del entorno de desarrollo. El script `yarn start` de este proyecto ya aplica el arranque adecuado para desarrollo, así que si el error sigue apareciendo conviene revisar que se esté ejecutando el script del repositorio actualizado y no un comando `electron .` manual.
+
+### 2. La placa se detecta pero no puede abrir `/dev/ttyUSB0`
+
+Si en los logs aparece algo como:
+
+```text
+startingBoard in port /dev/ttyUSB0, the port has been found automatically.
+Error al conectar con el puerto serie: Error: Permiso denegado, cannot open /dev/ttyUSB0
+```
+
+la detección automática del puerto está funcionando, pero Linux está denegando permisos sobre el dispositivo serie. En ese caso revisa la sección [Permisos de dialout en linux](#permisos-de-dialout-en-linux).
+
+### 3. La placa aparece, pero Firmata no responde
+
+Si la aplicación encuentra el puerto y, tras varios segundos, termina indicando que no hay Firmata, el flujo esperado es que se cierre la splash screen y la interfaz muestre el estado correspondiente para poder cargar el firmware.
+
+Las trazas típicas son:
+
+```text
+Timeout: Firmata no responde. Es posible que no esté instalado en la placa.
+Firmata not detected on connected board
+```
+
+En ese caso:
+
+- la aplicación sí ha abierto el puerto serie
+- la placa está conectada
+- el firmware Firmata no está instalado o no responde correctamente
+
+La solución es cargar `StandardFirmata` en la placa y volver a iniciar la aplicación.
+
 ## Pruebas (Testing)
 
 La aplicación cuenta con una suite de pruebas unitarias e integradas utilizando **Vitest**.
@@ -139,7 +182,7 @@ Para configurar el tiempo de visualización de la splash screen (en milisegundos
 ```bash
 SPLASH_TIME=5000 yarn start
 ```
-Si no se define, el valor por defecto es 3000ms (3 segundos).
+Si no se define, el valor por defecto es 4000ms (4 segundos).
 
 Para configurar el tiempo de visualización de la modal de conexión exitosa de la placa (en milisegundos):
 
@@ -150,13 +193,51 @@ Si no se define, el valor por defecto es 2000ms (2 segundos). Esta modal muestra
 
 ## Permisos de dialout en linux
 
-Para que el software pueda acceder al puerto USB en linux, es necesario que el usuario que lo usa pertenezca al grupo `dialout`
+Para que el software pueda acceder al puerto USB en linux, es necesario que el usuario que lo usa pertenezca al grupo `dialout`.
+
+Si no es así, al arrancar con una placa conectada pueden aparecer trazas como estas:
+
+```text
+startingBoard in port /dev/ttyUSB0, the port has been found automatically.
+board created in port /dev/ttyUSB0
+EchidnaBoard is being initializing ...
+init board in port /dev/ttyUSB0 and baudRate 57600
+Error al conectar con el puerto serie: Error: Permiso denegado, cannot open /dev/ttyUSB0
+Serialport error
+```
+
+En ese caso el problema no está en la splash screen ni en la detección automática del puerto. La aplicación sí encuentra la placa, pero Linux impide abrir `/dev/ttyUSB0` porque el usuario no tiene permisos sobre el dispositivo serie.
+
+Para comprobarlo:
+
+```bash
+ls -l /dev/ttyUSB0
+id
+```
+
+Lo normal es ver algo parecido a:
+
+```text
+crw-rw---- 1 root dialout ... /dev/ttyUSB0
+```
+
+Si el puerto pertenece al grupo `dialout` y tu usuario no aparece en ese grupo, añádelo así:
 
 ```bash
 sudo usermod -aG dialout $USER
 ```
 
-Una vez añadido hay que reiniciar el sistema.
+Después hay que cerrar sesión y volver a entrar. Como alternativa temporal, en la misma terminal puede usarse:
+
+```bash
+newgrp dialout
+```
+
+Si aun así no funciona, comprueba también que ningún otro proceso esté usando el puerto:
+
+```bash
+lsof /dev/ttyUSB0
+```
 
 ## Borrado de cache de electron
 
@@ -328,7 +409,7 @@ Referencia: https://lit.dev/docs/localization/overview/
 
 ## Flujo de inicialización de la placa
 
-El flujo de inicialización de la placa comienza en el archivo `main/main.js` dentro de la función `startEchidnaLink(homeWindow, io);` cuando la `homeWindow` está `ready-to-show`. A continuación se describe el proceso detallado:
+El flujo de inicialización de la placa comienza cuando el DOM de la ventana principal de Electron está listo. En ese momento se llama a `startEchidnaLink(...)` y se inicia la detección del puerto y de la placa. A continuación se describe el proceso detallado:
 
 1. **Inicio de la función `startEchidnaLink`:** Se llama a `echidnalink.startBoard(portPath)` para iniciar la placa en el puerto especificado o encontrar uno automáticamente si no se proporciona.
 
@@ -336,7 +417,7 @@ El flujo de inicialización de la placa comienza en el archivo `main/main.js` de
 
 3. **Registro de eventos:** Se registran eventos importantes como `serialport-error`, `board-closed`, `board-ready`, y `change-port` para manejar errores de conexión, desconexiones, y cambios de puerto.
 
-4. **Manejo de errores:** Si ocurre un error de conexión, se notifica al usuario mediante una notificación de sistema.
+4. **Manejo de errores:** Si ocurre un error de conexión, como por ejemplo falta de permisos sobre `/dev/ttyUSB0`, se emite `serialport-error`, se da por terminada la detección y la splash screen se cierra para que la aplicación continúe mostrando el estado correspondiente en la interfaz.
 
 5. **Notificación de estado:** Una vez que la placa está lista, se envía una notificación al proceso renderer para actualizar el estado de la conexión.
 

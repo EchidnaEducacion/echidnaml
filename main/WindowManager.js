@@ -125,6 +125,18 @@ function createMainWindow() {
 
     win.setMenu(null);
 
+    function startBoardSearchOnce() {
+        if (state.mainWindowLoaded) return;
+
+        state.mainWindowLoaded = true;
+        sendToRenderer('ready-to-measure', null);
+        console.log('Main window DOM ready, starting board search...');
+
+        startEchidnaLink(null).catch(err => {
+            console.error('Error starting board:', err);
+        });
+    }
+
     // Prevenir recarga con F5, Ctrl+R o Cmd+R
     preventReload(win);
 
@@ -134,20 +146,17 @@ function createMainWindow() {
         e.preventDefault();
     });
 
-    // Notifica a renderer que ya puede medir el DOM (mitiga innerHeight=0)
+    // Inicia la detección cuando el DOM está listo, sin esperar a recursos externos del frontend.
+    win.webContents.on('dom-ready', () => {
+        startBoardSearchOnce();
+    });
+
     win.webContents.on('did-finish-load', () => {
-        sendToRenderer('ready-to-measure', null);
+        console.log('Main window finished loading');
+    });
 
-        // GUI cargado: ahora es seguro iniciar búsqueda de placa
-        if (!state.mainWindowLoaded) {
-            state.mainWindowLoaded = true;
-            console.log('Main window loaded, starting board search...');
-
-            // Iniciar búsqueda de la placa después de que el GUI esté cargado
-            startEchidnaLink(null).catch(err => {
-                console.error('Error starting board:', err);
-            });
-        }
+    win.webContents.on('did-fail-load', (_event, errorCode, errorDescription, validatedURL) => {
+        console.error(`Main window failed to load (${errorCode}): ${errorDescription} - ${validatedURL}`);
     });
 
     win.on('close', async (event) => {

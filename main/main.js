@@ -22,6 +22,13 @@ const { registerShortcuts } = require('./Shortcuts');
 // Deshabilitar caché de GPU para evitar conflictos de WebGL entre iframes
 app.commandLine.appendSwitch('disable-gpu-shader-disk-cache');
 
+// En Linux, Electron requiere un chrome-sandbox con permisos root/setuid.
+// Para desarrollo local con `yarn start`, evitamos ese requisito sin afectar builds empaquetadas.
+if (process.platform === 'linux' && !app.isPackaged) {
+  app.commandLine.appendSwitch('no-sandbox');
+  app.commandLine.appendSwitch('disable-setuid-sandbox');
+}
+
 // Bloqueo de instancia única: si ya hay otra instancia corriendo, mostrar aviso y salir
 const gotTheLock = app.requestSingleInstanceLock();
 
