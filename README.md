@@ -98,7 +98,7 @@ En ese caso:
 
 La solución es cargar `StandardFirmata` en la placa y volver a iniciar la aplicación.
 
-## Solucionar el conflicto con brltty
+### 4. Solucionar el conflicto con brltty
 
 Ubuntu 22.04 y 24.04 traen instalado de serie un servicio para lectores de Braille llamado brltty. Este servicio "secuestra" el chip CH340 y evita que aparezca como un puerto serie `/dev/ttyUSB0`.
 La solución es eliminarlo (si no usas un lector Braille):
