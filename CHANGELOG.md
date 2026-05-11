@@ -4,6 +4,15 @@ Todas las modificaciones importantes de este proyecto se documentarán en este a
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [v1.6.0] - 2026-05-11
+
+### Estabilidad y distribución Linux
+- Corrección del problema con la detección de la placa y la splash screen (87bf37d)
+- Añadidas instrucciones para resolver el conflicto con `brltty` en Linux (1141272, 450bc3f)
+
+### Testing E2E
+- Estabilizada la suite Playwright E2E con utilidades compartidas y sincronización por estado observable (1c3e20b)
+
 ## v1.6.0-beta4 - 2026-02-27
 
 - Si ya hay una instancia de echidnaml y se intenta abrir otra, se muestra un mensaje que advierte de que no se puede abrir porque ya hay una instancia ejecutándose (89121bf) 
