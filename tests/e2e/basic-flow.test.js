@@ -1,100 +1,56 @@
-const { _electron: electron } = require('@playwright/test');
-const { test, expect } = require('@playwright/test');
-const path = require('path');
-const { ensureSpanishLocale, setupDialogMocks, closeApplication } = require('./test-utils');
+const { test } = require('@playwright/test');
+const {
+    launchApp,
+    ensureSpanishLocale,
+    setupDialogMocks,
+    closeApplication,
+    waitForScratchReady
+} = require('./test-utils');
 
 test('should iterate through multiple examples, run them, and exit', async () => {
-    // Increase timeout for this long-running sequential test
     test.setTimeout(180000);
 
-    console.log('Launching Electron app...');
-    const electronApp = await electron.launch({
-        args: [path.join(__dirname, '../../main/main.js')],
-    });
+    const { electronApp, mainWindow } = await launchApp();
 
-    let window;
-    console.log('Waiting for main window...');
-    for (let i = 0; i < 30; i++) {
-        const windows = await electronApp.windows();
-        for (const win of windows) {
-            const url = win.url();
-            if (url.includes('index.html')) {
-                window = win;
-                break;
-            }
+    try {
+        await setupDialogMocks(electronApp, mainWindow);
+        await ensureSpanishLocale(mainWindow);
+
+        console.log('Waiting for Scratch iframe...');
+        const scratchFrame = await waitForScratchReady(mainWindow);
+
+        const examplesPattern = [
+            /00.*Hola.*Mundo/i,
+            /01.*Fade/i,
+            /04.*Sensor.*Luz/i,
+            /07.*Dice.*Temperatura/i,
+            /08.*RGB.*Anidado/i,
+            /08.*Term.*metro.*RGB/i
+        ];
+
+        for (const pattern of examplesPattern) {
+            console.log(`\n>>> STARTING TEST FOR: ${pattern} <<<`);
+
+            const fileMenu = scratchFrame.locator('text=/File|Archivo/').first();
+            await fileMenu.click();
+
+            const examplesItem = scratchFrame.locator('text=/Examples|Ejemplos/').first();
+            await examplesItem.waitFor({ state: 'visible', timeout: 10000 });
+            await examplesItem.click();
+
+            const exampleItem = scratchFrame.locator(`text=${pattern}`).first();
+            await exampleItem.waitFor({ state: 'visible', timeout: 20000 });
+            await exampleItem.click();
+
+            const greenFlag = scratchFrame.locator('img[title="Go"], img[title="Ir"], img[class*="green-flag"], img[src*="green-flag"]').first();
+            await greenFlag.waitFor({ state: 'visible', timeout: 15000 });
+            await greenFlag.click();
+
+            const stopButton = scratchFrame.locator('img[title="Stop"], img[title="Parar"], img[class*="stop-all"], img[src*="stop-all"]').first();
+            await stopButton.waitFor({ state: 'visible', timeout: 15000 });
+            await stopButton.click();
         }
-        if (window) break;
-        await new Promise(r => setTimeout(r, 1000));
+    } finally {
+        await closeApplication(electronApp, mainWindow);
     }
-
-    if (!window) throw new Error('Main window not found');
-
-    // Setup dialog mocks (handles both Electron and web dialogs)
-    await setupDialogMocks(electronApp, window);
-
-    // Ensure Spanish locale at the start
-    await ensureSpanishLocale(window);
-
-    console.log('Main window found. Waiting for Scratch iframe...');
-    const iframeElement = await window.waitForSelector('#iEchidnaBlocks', { timeout: 45000 });
-
-    // Wait for initial Scratch load
-    await window.waitForTimeout(10000);
-
-    const scratchFrame = await iframeElement.contentFrame();
-    if (!scratchFrame) throw new Error('Scratch iframe content frame not found');
-
-    // Using robust regex to handle accents, spaces and hyphens exactly as defined in examples.js
-    const examplesPattern = [
-        /00.*Hola.*Mundo/i,
-        /01.*Fade/i,
-        /04.*Sensor.*Luz/i,
-        /07.*Dice.*Temperatura/i,
-        /08.*RGB.*Anidado/i,
-        /08.*Term.*metro.*RGB/i
-    ];
-
-    for (const pattern of examplesPattern) {
-        console.log(`\n>>> STARTING TEST FOR: ${pattern} <<<`);
-
-        console.log('Opening "File" menu...');
-        const fileMenu = scratchFrame.locator('text=/File|Archivo/');
-        await fileMenu.waitFor({ state: 'visible', timeout: 20000 });
-        await fileMenu.click();
-
-        console.log('Clicking "Examples" item...');
-        const examplesItem = scratchFrame.locator('text=/Examples|Ejemplos/');
-        await examplesItem.waitFor({ state: 'visible', timeout: 10000 });
-        await examplesItem.click();
-
-        console.log(`Selecting example matching "${pattern}"...`);
-        const exampleItem = scratchFrame.locator(`text=${pattern}`);
-        // Click with auto-scroll and higher timeout
-        await exampleItem.waitFor({ state: 'visible', timeout: 20000 });
-        await exampleItem.click();
-
-        console.log('Clicked example. Waiting for load sequence...');
-        await window.waitForTimeout(5000);
-
-        console.log('Clicking green flag...');
-        const greenFlag = scratchFrame.locator('img[title="Go"], img[title="Ir"], img[class*="green-flag"], img[src*="green-flag"]', { state: 'visible' }).first();
-        await greenFlag.waitFor({ state: 'visible', timeout: 15000 });
-        await greenFlag.click();
-
-        console.log('Running for 2 seconds...');
-        await window.waitForTimeout(2000);
-
-        console.log('Stopping execution...');
-        const stopButton = scratchFrame.locator('img[title="Stop"], img[title="Parar"], img[class*="stop-all"], img[src*="stop-all"]', { state: 'visible' }).first();
-        await stopButton.waitFor({ state: 'visible', timeout: 15000 });
-        await stopButton.click();
-
-        console.log(`--- Finished test for: ${pattern} ---`);
-        await window.waitForTimeout(1000);
-    }
-
-    console.log('\nAll examples tested successfully. Triggering exit...');
-
-    await closeApplication(electronApp, window);
-    console.log('Test completed successfully.');
 });
