@@ -4,6 +4,11 @@ Todas las modificaciones importantes de este proyecto se documentarán en este a
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [v1.6.1] - 2026-09-24
+
+### LearningML
+- Corregido el error `Failed to compile fragment shader` (`getT1`) al entrenar modelos con ciertos números de ejemplos (17, 33, 49…, 257-273…), causado por un bug del `concat` del backend WebGL de TensorFlow.js. Los tensores de entrenamiento se construyen ahora con `tf.tensor2d` en lugar de `tf.stack` (echidna-lml-editor 9ad2433) (509a461)
+
 ## [v1.6.0] - 2026-05-11
 
 ### Estabilidad y distribución Linux
