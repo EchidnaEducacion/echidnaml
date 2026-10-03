@@ -76,11 +76,12 @@
   },
   "dependencies": {
     "@lit/localize": "^0.12.1",
+    "finalhandler": "^2.1.1",
     "firmata-io": "^2.3.0",
     "lit": "^3.3.1",
     "node-abi": "^3.52.0",
-    "node-static": "^0.7.11",
     "serialport": "^13.0.0",
+    "serve-static": "^2.2.1",
     "socket.io": "^4.8.0"
   }
 }

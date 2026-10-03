@@ -1,12 +1,15 @@
 /**
  * Módulo para servir archivos estáticos.
  */
-const staticServer = require('node-static');
+const serveStatic = require('serve-static');
+const finalhandler = require('finalhandler');
 const http = require('http');
+const path = require('path');
 /**
- * Crea un servidor de archivos estáticos que sirve contenido desde el directorio lml-services.
+ * Crea un manejador de archivos estáticos que sirve contenido desde el directorio lml-services.
+ * serve-static gestiona correctamente las peticiones Range (206), HEAD y condicionales (304).
  */
-const file = new staticServer.Server(`${__dirname}/../lml-services`)
+const serve = serveStatic(path.join(__dirname, '..', 'lml-services'))
 
 /**
  * Inicia un servidor HTTP para servir archivos estáticos en el puerto especificado.
@@ -15,9 +18,7 @@ const file = new staticServer.Server(`${__dirname}/../lml-services`)
  */
 function startWebServer(port) {
     return http.createServer(function (request, response) {
-        request.addListener('end', function () {
-            file.serve(request, response)
-        }).resume()
+        serve(request, response, finalhandler(request, response))
     }).listen(port)
 }
 
