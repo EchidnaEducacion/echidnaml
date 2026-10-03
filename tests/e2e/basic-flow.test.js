@@ -4,10 +4,12 @@ const {
     ensureSpanishLocale,
     setupDialogMocks,
     closeApplication,
-    waitForScratchReady
+    waitForScratchReady,
+    requireBoard
 } = require('./test-utils');
 
 test('should iterate through multiple examples, run them, and exit', async () => {
+    requireBoard();
     test.setTimeout(180000);
 
     const { electronApp, mainWindow } = await launchApp();

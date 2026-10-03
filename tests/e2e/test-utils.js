@@ -3,7 +3,7 @@
  */
 
 const path = require('path');
-const { _electron: electron, expect } = require('@playwright/test');
+const { _electron: electron, expect, test } = require('@playwright/test');
 
 /**
  * Wait for the main window to be ready and set Spanish locale
@@ -49,7 +49,29 @@ async function launchApp() {
     });
 
     const mainWindow = await waitForMainWindow(electronApp);
+    await dismissBoardModals(mainWindow);
     return { electronApp, mainWindow };
+}
+
+/**
+ * Close the "board not found" / "board disconnected" modals automatically.
+ * They can appear at any moment when no board is connected and would block clicks.
+ * @param {import('@playwright/test').Page} mainWindow
+ */
+async function dismissBoardModals(mainWindow) {
+    const boardModal = mainWindow.locator('echidnaml-modal-message .modal.is-active');
+    await mainWindow.addLocatorHandler(boardModal, async (modal) => {
+        console.log('Closing board modal (no Echidna board connected).');
+        await modal.locator('button.delete').click();
+    });
+}
+
+/**
+ * Skip the current test when no Echidna board is connected.
+ * Board detection is done once in global-setup.js (E2E_BOARD_CONNECTED).
+ */
+function requireBoard() {
+    test.skip(process.env.E2E_BOARD_CONNECTED !== '1', 'Requiere una placa Echidna conectada por USB');
 }
 
 /**
@@ -376,5 +398,6 @@ module.exports = {
     waitForScratchReady,
     waitVisible,
     ensureSpanishLocale,
-    closeApplication
+    closeApplication,
+    requireBoard
 };
