@@ -4,6 +4,19 @@ Todas las modificaciones importantes de este proyecto se documentarán en este a
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [v1.6.2] - 2026-10-03
+
+### Servidor interno
+- Corregido el diálogo «A JavaScript error occurred in the main process» (`ERR_HTTP_HEADERS_SENT`) que aparecía al pulsar «Crear un bloque» en Scratch con la caché vacía. `node-static` escribía dos veces las cabeceras en respuestas parciales (206) y peticiones `HEAD`; se sustituye por `serve-static` + `finalhandler` y se añade un test del servidor (d67a236)
+
+### Ejemplos de Scratch
+- `09-Vumetro_media_sonido`: la media se calculaba mal (`suma = micrófono + mediaSonido`); ahora acumula `suma = suma + micrófono`. Actualizada también la imagen del tutorial «Micrófono - vúmetro» (#110) (c4cfa85)
+- `LML-Modelo_imagen`: en la rama «amarillo» se devolvía a 90° el servo D4 en lugar del D8 (#111) (c4cfa85)
+- `LML-Modelo_numeros`: el umbral de confianza era `0.7`, pero el bloque devuelve un porcentaje; ahora es `70` (#112) (c4cfa85)
+
+### Testing E2E
+- Los avisos de «Placa no encontrada» bloqueaban los clics y hacían fallar todos los tests sin placa; ahora se cierran automáticamente. `basic-flow` se omite con un aviso si no hay una placa Echidna conectada (5c378df)
+
 ## [v1.6.1] - 2026-09-24
 
 ### LearningML
