@@ -393,7 +393,7 @@
 <h2>🛠️ EJEMPLO: Vúmetro con media</h2>
 <p>Como hemos visto, la señal de sonido, se caracteriza por tener mucha variabilidad. Por ello, resulta conveniente aplicar un <strong>tratamiento</strong> o <strong>filtrado</strong> a la <strong>señal</strong>.</p>
 <p>Una técnica efectiva para reducir esta variabilidad es el cálculo de la <strong>media móvil</strong> (o promedio). Esto implica tomar un número fijo de mediciones sucesivas y promediarlas.</p>
-<p><img src="asset://19c601d9-a73c-7458-432c-e4c8a4c5a365/Ejemplo_Vumetro-media.png" alt="Ejemplo vumetro media" title="Ejemplo vumetro media" width="822" height="736"></p>
+<p><img src="asset://19c601d9-a73c-7458-432c-e4c8a4c5a365/Ejemplo_Vumetro-media.png" alt="Ejemplo vumetro media" title="Ejemplo vumetro media" width="821" height="764"></p>
 <p><strong>Cálculo de la media: </strong>para implementar el cálculo de la media</p>
 <p>1. Creamos las siguientes variables:</p>
 <ol style="list-style-type: lower-alpha;">
