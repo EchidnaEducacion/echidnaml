@@ -1,5 +1,7 @@
 # EchidnaML
 
+[Descargar la última versión estable (v1.6.2-1)](https://github.com/EchidnaEducacion/echidnaml-releases/releases/tag/v1.6.2-1) · [Versiones anteriores](https://github.com/EchidnaEducacion/echidnaml-releases/releases)
+
 ## Edición web
 
 Ejecuta `yarn build-web` para generar la PWA en `dist/web`. Puedes servir ese directorio sobre HTTPS en la raíz o bajo un subdirectorio. Chrome y Chromium permiten conectar una Echidna por USB desde el selector de puertos. Ambos editores se pueden usar también sin placa. Consulta la [arquitectura web, las pruebas y el procedimiento de validación física](ARQUITECTURA-WEB.md).

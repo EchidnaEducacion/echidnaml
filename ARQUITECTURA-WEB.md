@@ -68,7 +68,7 @@ yarn test:e2e:web
 
 Publica el contenido de `dist/web` como archivos estáticos sobre HTTPS. Si lo sirves en una ruta como `/aula/echidnaml/`, mantén la barra final y sirve `index.html` como índice del directorio. La instalación se realiza desde el menú de Chrome o Chromium. La PWA necesita una primera visita en línea para descargar la distribución completa, de unos 266 MiB en disco, incluidos los recursos de Scratch, los modelos y los ejemplos. Se puede comprobar la activación del service worker en las herramientas de desarrollo de Chrome. La caché se identifica por ruta y revisión de contenido.
 
-El workflow `EchidnaML Web` verifica la compilación, ejecuta las pruebas del navegador y empaqueta el artefacto estático. El workflow `EchidnaML Desktop` verifica la GUI, IPC y los flujos de escritorio. La distribución de instaladores continúa mediante el workflow de releases existente.
+El workflow `EchidnaML Web` verifica la compilación, ejecuta las pruebas del navegador y empaqueta el artefacto estático. El workflow `EchidnaML Desktop` verifica la GUI, IPC y los flujos de escritorio. El workflow de releases publica los instaladores y despliega la PWA del mismo tag en GitHub Pages. Consulta [la estrategia de distribución](CI-CD-STRATEGY.md).
 
 Para escritorio instala las dependencias con sus scripts y usa `yarn build-gui`, `yarn test`, `yarn test:e2e` y `yarn dist`. La carga de firmware desde el navegador queda para una fase posterior.
 
