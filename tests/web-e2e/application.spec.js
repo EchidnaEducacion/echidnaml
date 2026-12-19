@@ -10,7 +10,7 @@ test('trains and tests a LearningML model locally when installed under a subdire
             external.push(request.url());
         }
     });
-    await page.goto('./?screen=app&app=scratch&locale=es');
+    await page.goto('./');
     await runNumericalFlow(page);
     expect(external).toEqual([]);
 });
@@ -37,7 +37,7 @@ test('loads a legacy Echidna SB3 and routes Scratch commands without reloading o
         });
         Object.defineProperty(navigator, 'serial', { value: serial });
     });
-    await page.goto('./?screen=app&app=scratch&locale=en');
+    await page.goto('./?locale=en');
     const scratch = await waitForScratchReady(page);
     await scratch.locator('text=/^File$/').first().click();
     const [chooser] = await Promise.all([
@@ -69,9 +69,9 @@ test('opens both editors offline after the service worker caches the distributio
     expect(JSON.parse(manifest.data)).toMatchObject({ start_url: './', scope: './', display: 'standalone' });
     await devtools.detach();
     await context.setOffline(true);
-    await page.goto('./?screen=app&app=scratch&locale=es', { waitUntil: 'domcontentloaded' });
+    await page.goto('./', { waitUntil: 'domcontentloaded' });
     await waitForScratchReady(page);
-    await page.goto('./?screen=app&app=learningml&locale=es', { waitUntil: 'domcontentloaded' });
+    await page.goto('./?app=learningml&locale=es', { waitUntil: 'domcontentloaded' });
     await waitForEditorReady(page);
 });
 
@@ -85,7 +85,7 @@ test('loads the bundled MobileNet weights and classifies a local image', async (
             modelRequests.push(url.pathname);
         }
     });
-    await page.goto('./?screen=app&app=learningml&locale=es');
+    await page.goto('./?app=learningml&locale=es');
     const editor = await waitForEditorReady(page);
     await editor.locator('text=/Archivo|File/').first().click();
     await editor.locator('text=/Ejemplos|Examples/').first().click();

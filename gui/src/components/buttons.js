@@ -7,13 +7,11 @@ import "./help-menu";
 export class EchidnaMLButtons extends LitElement {
 
     static properties = {
-        showLaunchButtons: { type: Boolean },
         scratchVisible: { type: Boolean }
     }
 
     constructor() {
         super();
-        this.showLaunchButtons = false;
         updateWhenLocaleChanges(this);
     }
 
@@ -39,8 +37,6 @@ export class EchidnaMLButtons extends LitElement {
     render() {
         return html`
 <div class="buttons">
-${this.showLaunchButtons
-                ? html`
     <button @click=${() => { this.openFrame(this.scratchVisible ? 'learningml' : 'scratch') }}
             class="button is-rounded ${this.scratchVisible ? 'bg-color-lml' : 'bg-color-echidna'} card-footer-item">
         <span class="icon">
@@ -48,9 +44,6 @@ ${this.showLaunchButtons
         </span>
         <span>${this.scratchVisible ? msg('Go to LearningML') : msg('Go to EchidnaBlocks')}</span>
     </button>
-    `
-                : html``
-            }
 
     <div class="field is-grouped">
         <p class="control">

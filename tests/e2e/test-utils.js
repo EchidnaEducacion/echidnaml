@@ -91,18 +91,6 @@ async function waitForGuiReady(mainWindow) {
 async function ensureAppScreen(mainWindow, target = 'scratch') {
     await waitForGuiReady(mainWindow);
 
-    const hasAppScreen = await mainWindow.evaluate(() => {
-        const gui = document.querySelector('echidnaml-gui');
-        return Boolean(gui && gui.screen === 'app');
-    });
-
-    if (!hasAppScreen) {
-        const cardScreen = target === 'scratch' ? 'scratch' : 'lml';
-        const cardImage = mainWindow.locator(`echidnaml-app-card[screen="${cardScreen}"] .card-image`);
-        await cardImage.waitFor({ state: 'visible', timeout: 15000 });
-        await cardImage.click();
-    }
-
     const expectedScratchVisible = target === 'scratch';
     await mainWindow.waitForFunction((expected) => {
         const gui = document.querySelector('echidnaml-gui');
