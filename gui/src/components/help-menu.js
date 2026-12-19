@@ -15,7 +15,7 @@ export class HelpMenu extends LitElement {
     }
 
     openManual() {
-        if (isWeb) window.open('https://rea.echidna.es/manual', '_blank', 'noopener');
+        if (isWeb) window.open('https://echidna.es/manual/', '_blank', 'noopener');
         else window.electron.send('open-help', 'manual');
     }
 
