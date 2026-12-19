@@ -1,3 +1,4 @@
+import { isWeb } from '../hardware/platform.js';
 import { LitElement, html, css } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import { classMap } from 'lit/directives/class-map.js';
@@ -134,7 +135,7 @@ export class EchidnaMLModalSuccess extends LitElement {
 
     render() {
         return html`
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+<link rel="stylesheet" href=${isWeb ? "./styles/lmlstyles.css" : "https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"}>
 <div class="${classMap({ "modal": true, "is-active": this.visible == 1 })}">
     <div class="modal-background" @click="${this.closeModal}"></div>
     <div class="modal-card">

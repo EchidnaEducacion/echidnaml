@@ -1,3 +1,4 @@
+import { appUrl, isWeb } from '../hardware/platform.js';
 import { LitElement, html } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import { setLocale, setLocaleFromUrl } from './localization';
@@ -88,7 +89,7 @@ export class EchidnaMLGUI extends LitElement {
         this.locale = localeToUse;
 
         // Se toma la medida de la pantalla solo cuando el DOM está completamente cargado
-        window.electron.receive('ready-to-measure', () => {
+        window.electron?.receive('ready-to-measure', () => {
             this.windowHeight = `${parseInt(0.90 * window.innerHeight)}px`;
 
             console.log(this.windowHeight);
@@ -280,6 +281,18 @@ export class EchidnaMLGUI extends LitElement {
         `
     }
 
+    renderPortSelector() {
+        if (isWeb) {
+            return html`<button class="button is-rounded" @click=${() => this.board.connect()}
+                ?disabled=${!navigator.serial || this.board.connecting}>
+                ${msg('Select a port')}
+            </button>`;
+        }
+        return html`<button class=${classMap({ button: true, 'is-rounded': true, 'is-loading': this.board.connecting })}>
+            ${this.board.activePort || msg('Select a port')}<ports-menu></ports-menu>
+        </button>`;
+    }
+
     homeTemplate() {
         return html`        
 <div class="container is-fluid">
@@ -309,9 +322,7 @@ export class EchidnaMLGUI extends LitElement {
                         </p>
                         ` : ''}
                         <p class="control">
-                            <button class="${classMap({ "button": true, "is-rounded": true, "is-loading": this.board.connecting })}">
-                                ${this.board.activePort || msg('Select a port')}<ports-menu></ports-menu>
-                            </button>
+                            ${this.renderPortSelector()}
                         </p>
                         <p class="control">
                             <echidnaml-buttons ?connectingEchidna="${this.board.notificationEchidnaConnectingVisible}"></echidnaml-buttons>
@@ -412,9 +423,7 @@ export class EchidnaMLGUI extends LitElement {
                     </p>
                     ` : ''}
                     <p class="control">
-                        <button class="${classMap({ "button": true, "is-rounded": true, "is-loading": this.board.connecting })}">
-                            ${this.board.activePort || msg('Select a port')}<ports-menu></ports-menu>
-                        </button>
+                        ${this.renderPortSelector()}
                     </p>
                     ${this.camera.shouldShowSelector ? html`
                     <p class="control">
@@ -434,7 +443,7 @@ export class EchidnaMLGUI extends LitElement {
     <div id="blockApp" style="flex-grow: 1; min-height: 0; overflow: hidden;">
         ${!this.board.searching ?
                 html`
-            <iframe title="scratch" id="iEchidnaBlocks" allow="camera" src="http://localhost:12653/scratch/?locale=${this.locale}&echidnaboardtype=${this.board.boardType}"
+            <iframe title="scratch" id="iEchidnaBlocks" allow="camera" src="${appUrl('scratch')}?locale=${this.locale}${isWeb ? '' : `&echidnaboardtype=${this.board.boardType}`}"
                 style="width:100%; height:100%; border: none; float: left;"
                 class="${classMap({ "hidden-iframe": !this.scratchVisible })}"
                 @load=${this.handleIframeLoad}>
@@ -444,7 +453,7 @@ export class EchidnaMLGUI extends LitElement {
                 html`<echidnaml-loading-spinner></echidnaml-loading-spinner>`
             }
         
-        <iframe title="lml" id="iEditor" allow="camera" src="http://localhost:12653/editor/?locale=${this.locale}"
+        <iframe title="lml" id="iEditor" allow="camera" src="${appUrl('editor')}?locale=${this.locale}"
             style="width:100%; height:100%; border: none; float: left;"
             class="${classMap({ "hidden-iframe": this.scratchVisible })}"
             @load=${this.handleIframeLoad}>
@@ -503,6 +512,7 @@ export class EchidnaMLGUI extends LitElement {
         const iframeId = event?.target?.id;
         if (iframeId === 'iEchidnaBlocks') {
             this.scratchIframeReady = true;
+            if (isWeb) this.board.attachScratch(event.target);
         } else if (iframeId === 'iEditor') {
             this.editorIframeReady = true;
         }

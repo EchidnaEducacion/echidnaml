@@ -16,7 +16,9 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:ui": "vitest --ui",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "build-web": "vite build --mode web --base=./ --outDir ../dist/web --emptyOutDir && node scripts/web/build.mjs",
+    "test:e2e:web": "playwright test -c playwright.web.config.js"
   },
   "build": {
     "appId": "org.echidnaml",

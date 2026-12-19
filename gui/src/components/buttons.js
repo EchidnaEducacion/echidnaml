@@ -1,3 +1,4 @@
+import { isWeb } from '../hardware/platform.js';
 import { LitElement, html } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import "./language-menu";
@@ -64,14 +65,14 @@ ${this.showLaunchButtons
             </button>
         </p>
 
-        <p class="control">
+        ${isWeb ? '' : html`<p class="control">
             <button @click="${this.exit}" id="buttonSalir" class="button is-rounded is-danger">
                 <span class="icon">
                     <i class="fa-solid fa-right-to-bracket"></i>
                 </span>
                 <span class="color-blanco">${msg("Exit")}</span>
             </button>
-        </p>
+        </p>`}
     </div>
 
 </div>
