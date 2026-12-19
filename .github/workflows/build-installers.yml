@@ -85,9 +85,9 @@ jobs:
           path: |
             node_modules
             ~/.cache/yarn
-          key: ${{ runner.os }}-${{ runner.arch }}-yarn-${{ hashFiles('**/yarn.lock') }}
+          key: ${{ matrix.os }}-${{ runner.arch }}-yarn-${{ hashFiles('**/yarn.lock') }}
           restore-keys: |
-            ${{ runner.os }}-${{ runner.arch }}-yarn-
+            ${{ matrix.os }}-${{ runner.arch }}-yarn-
 
       - name: Install project dependencies
         run: yarn install --frozen-lockfile
