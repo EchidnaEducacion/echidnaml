@@ -128,7 +128,7 @@ class BoardCommands {
 
         console.log(`data.id = ${pinName}`)
         /**
-         * Si el pinName es d11, se coloca this.greenPWM = false; 
+         * Si el pinName es d11, se coloca this.greenPWM = false;
          * para que cuando vuelva a actuar como PWM, no tenga que realizarse
          * el cambio de modo a PWM que provoca parpadeo.
          */
@@ -179,7 +179,7 @@ class BoardCommands {
 
         let pinName = LEDS['green'];
         /**
-         * Si el pinName es d11, se coloca this.greenPWM = true; 
+         * Si el pinName es d11, se coloca this.greenPWM = true;
          * para que cuando vuelva a actuar como PWM, no tenga que realizarse
          * el cambio de modo a PWM que provoca parpadeo.
          */
