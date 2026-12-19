@@ -1,0 +1,25 @@
+name: EchidnaML Desktop
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn build-gui
+      - run: yarn test
+      - run: xvfb-run -a yarn test:e2e --grep 'change language|numerical model|text model'

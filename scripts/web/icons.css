@@ -1,0 +1,19 @@
+@font-face {
+    font-family: "Echidna Material Icons";
+    src: url("../editor/assets/fonts/flUhRq6tzZclQEJ-Vdg-IuiaDsNcIhQ8tQ.woff2") format("woff2");
+    font-display: block;
+}
+
+.fa-solid::before, .fa-brands::before {
+    font-family: "Echidna Material Icons", sans-serif;
+    font-feature-settings: "liga";
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+}
+
+.fa-camera::before { content: "photo_camera"; }
+.fa-circle-question::before { content: "help"; }
+.fa-globe::before { content: "language"; }
+.fa-right-to-bracket::before { content: "login"; }
+.fa-usb::before { content: "usb"; }

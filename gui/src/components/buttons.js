@@ -1,3 +1,4 @@
+import { isWeb } from '../hardware/platform.js';
 import { LitElement, html } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import "./language-menu";
@@ -6,13 +7,11 @@ import "./help-menu";
 export class EchidnaMLButtons extends LitElement {
 
     static properties = {
-        showLaunchButtons: { type: Boolean },
         scratchVisible: { type: Boolean }
     }
 
     constructor() {
         super();
-        this.showLaunchButtons = false;
         updateWhenLocaleChanges(this);
     }
 
@@ -38,8 +37,6 @@ export class EchidnaMLButtons extends LitElement {
     render() {
         return html`
 <div class="buttons">
-${this.showLaunchButtons
-                ? html`
     <button @click=${() => { this.openFrame(this.scratchVisible ? 'learningml' : 'scratch') }}
             class="button is-rounded ${this.scratchVisible ? 'bg-color-lml' : 'bg-color-echidna'} card-footer-item">
         <span class="icon">
@@ -47,9 +44,6 @@ ${this.showLaunchButtons
         </span>
         <span>${this.scratchVisible ? msg('Go to LearningML') : msg('Go to EchidnaBlocks')}</span>
     </button>
-    `
-                : html``
-            }
 
     <div class="field is-grouped">
         <p class="control">
@@ -64,14 +58,14 @@ ${this.showLaunchButtons
             </button>
         </p>
 
-        <p class="control">
+        ${isWeb ? '' : html`<p class="control">
             <button @click="${this.exit}" id="buttonSalir" class="button is-rounded is-danger">
                 <span class="icon">
                     <i class="fa-solid fa-right-to-bracket"></i>
                 </span>
                 <span class="color-blanco">${msg("Exit")}</span>
             </button>
-        </p>
+        </p>`}
     </div>
 
 </div>

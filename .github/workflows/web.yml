@@ -1,0 +1,32 @@
+name: EchidnaML Web
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    # Playwright 1.58 supports Ubuntu 24.04 for Chromium dependencies.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: yarn
+      - run: yarn install --frozen-lockfile --ignore-scripts
+      - run: yarn vitest run tests/web tests/gui
+      - run: yarn build-web
+      - run: yarn playwright install --with-deps chromium
+      - run: yarn test:e2e:web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: echidnaml-web
+          path: dist/web
+          if-no-files-found: error

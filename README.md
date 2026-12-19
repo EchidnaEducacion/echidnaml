@@ -1,5 +1,11 @@
 # EchidnaML
 
+## Edición web
+
+Ejecuta `yarn build-web` para generar la PWA en `dist/web`. Puedes servir ese directorio sobre HTTPS en la raíz o bajo un subdirectorio. Chrome y Chromium permiten conectar una Echidna por USB desde el selector de puertos. Ambos editores se pueden usar también sin placa. Consulta la [arquitectura web, las pruebas y el procedimiento de validación física](ARQUITECTURA-WEB.md).
+
+## Edición de escritorio
+
 La estrategia para convertir LML en una aplicación de escritorio es la siguiente:
 
 1. Construir el paquete lml-editor (https://gitlab.com/lml-corp/lml-editor rama dev, usar node v14.21.3) 

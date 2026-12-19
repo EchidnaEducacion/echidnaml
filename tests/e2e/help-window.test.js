@@ -28,11 +28,11 @@ test('should open help window and manual window correctly', async () => {
         await helpWindow.locator('echidnaml-help-screen iframe').waitFor({ state: 'visible', timeout: 15000 });
         await helpWindow.close();
 
-        const manualWindowPromise = waitForElectronWindow(electronApp, win => win.url().includes('rea.echidna.es/manual'));
+        const manualWindowPromise = waitForElectronWindow(electronApp, win => win.url().includes('echidna.es/manual/'));
         await clickDropdownItem(mainWindow, 'help-menu', /Manual/i);
         const manualWindow = await manualWindowPromise;
 
-        await expect.poll(() => manualWindow.url(), { timeout: 15000 }).toContain('rea.echidna.es/manual');
+        await expect.poll(() => manualWindow.url(), { timeout: 15000 }).toContain('echidna.es/manual/');
         await manualWindow.close();
     } finally {
         await closeApplication(electronApp, mainWindow);

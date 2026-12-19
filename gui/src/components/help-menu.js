@@ -1,3 +1,4 @@
+import { isWeb } from '../hardware/platform.js';
 import { LitElement, html } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 
@@ -9,11 +10,13 @@ export class HelpMenu extends LitElement {
     }
 
     openHelp() {
-        window.electron.send('open-help', 'help');
+        if (isWeb) window.open('./help/index.html', '_blank', 'noopener');
+        else window.electron.send('open-help', 'help');
     }
 
     openManual() {
-        window.electron.send('open-help', 'manual');
+        if (isWeb) window.open('https://echidna.es/manual/', '_blank', 'noopener');
+        else window.electron.send('open-help', 'manual');
     }
 
     render() {

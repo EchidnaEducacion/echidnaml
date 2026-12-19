@@ -1,5 +1,13 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-    root: 'gui',  // Configura 'gui' como el directorio raíz
-})
+    root: 'gui',
+    optimizeDeps: {
+        include: ['./src/hardware/BoardCommands.cjs'],
+    },
+    build: {
+        commonjsOptions: {
+            include: [/node_modules/, /BoardCommands\.cjs$/],
+        },
+    },
+});
