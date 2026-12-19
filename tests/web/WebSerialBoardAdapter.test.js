@@ -69,6 +69,29 @@ describe('WebSerialBoardAdapter', () => {
         expect(adapter.board).toBeNull();
     });
 
+    it('initializes additional digital subscribers from a received report', async () => {
+        vi.useFakeTimers();
+        const device = serialDevice();
+        const events = vi.fn();
+        const adapter = new WebSerialBoardAdapter(device.serial, events);
+        const connection = adapter.selectPort();
+        await vi.advanceTimersByTimeAsync(3000);
+        await connection;
+
+        adapter.dispatch('read-button', { button: 'sr' });
+        adapter.dispatch('read-mkmk', { pin: 'i6' });
+        expect(events).not.toHaveBeenCalledWith('mkmk-input-i6', expect.anything());
+
+        device.receive(0x90, 4, 0);
+        await vi.advanceTimersByTimeAsync(0);
+        expect(events).toHaveBeenCalledWith('button-sr', 1);
+        expect(events).toHaveBeenCalledWith('mkmk-input-i6', true);
+
+        adapter.dispatch('digital-input', { pin: 'd2' });
+        expect(events).toHaveBeenCalledWith('digital-input-d2', 1);
+        await adapter.close();
+    });
+
     it('reopens the same port once after an A5 timeout and uses analog light and temperature', async () => {
         vi.useFakeTimers();
         const device = serialDevice({ identity: null });

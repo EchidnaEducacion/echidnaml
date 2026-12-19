@@ -126,10 +126,13 @@ export class WebSerialBoardAdapter extends BoardCommands {
         client.onAnalogMessage = (channel, value) => {
             for (const callback of analog.get(channel) ?? []) callback(value);
         };
+        const digitalValues = new Map();
         client.onDigitalMessage = port => {
             for (const [pin, callbacks] of digital) {
                 if (pin >> 3 !== port || modes.get(pin) !== FirmataClient.INPUT) continue;
-                for (const callback of callbacks) callback(client.getDigitalPin(pin));
+                const value = client.getDigitalPin(pin);
+                digitalValues.set(pin, value);
+                for (const callback of callbacks) callback(value);
             }
         };
         const subscribe = (subscriptions, pin, callback, enable) => {
@@ -142,6 +145,7 @@ export class WebSerialBoardAdapter extends BoardCommands {
         const setMode = (pin, mode) => {
             if (modes.get(pin) === mode) return;
             modes.set(pin, mode);
+            digitalValues.delete(pin);
             enqueue(() => client.setPinMode(pin, mode));
         };
         return {
@@ -162,12 +166,18 @@ export class WebSerialBoardAdapter extends BoardCommands {
                 if (this.isI2C && [4, 5].includes(Number(pin))) return;
                 subscribe(analog, Number(pin), cb, () => client.reportAnalog(Number(pin), true));
             },
-            digitalRead: (pin, cb) => subscribe(digital, Number(pin), cb, () => client.reportDigital(Number(pin) >> 3, true)),
+            digitalRead: (pin, cb) => {
+                const number = Number(pin);
+                const port = number >> 3;
+                subscribe(digital, number, cb, () => client.reportDigital(port, true));
+                if (digitalValues.has(number)) cb(digitalValues.get(number));
+            },
             digitalWrite: (pin, value) => enqueue(() => client.digitalWrite(Number(pin), value)),
             analogWrite: (pin, value) => enqueue(() => client.analogWrite(Number(pin), value)),
             servoConfig: (pin, min, max) => {
                 enqueue(() => client.servoConfig(Number(pin), min, max));
                 modes.set(Number(pin), 4);
+                digitalValues.delete(Number(pin));
             },
             servoWrite: (pin, angle) => enqueue(() => client.analogWrite(Number(pin), angle)),
             i2cRead: (address, register, length, callback) => {
