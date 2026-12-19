@@ -1,18 +1,212 @@
-name: Trigger Public Build
+name: EchidnaML Release
 on:
   push:
-    tags:
-      - "*"
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: echidnaml-release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  trigger-public-build:
-    runs-on: ubuntu-latest
+  validate:
+    runs-on: ubuntu-24.04
+    outputs:
+      prerelease: ${{ steps.version.outputs.prerelease }}
     steps:
-      - name: Trigger build in public repo
+      - uses: actions/checkout@v4
+      - id: version
+        if: github.event_name == 'push'
         run: |
-          curl --fail-with-body -sS -X POST \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer ${{ secrets.PACKAGE_TOKEN }}" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            https://api.github.com/repos/EchidnaEducacion/echidnaml-releases/dispatches \
-            -d '{"event_type":"build-release","client_payload":{"tag":"${{ github.ref_name }}"}}'
+          node <<'JS'
+          const fs = require('node:fs');
+          const version = JSON.parse(fs.readFileSync('package.json', 'utf8')).version;
+          const valid = /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$/;
+          if (!valid.test(process.env.GITHUB_REF_NAME) || process.env.GITHUB_REF_NAME !== 'v' + version) {
+            throw new Error('The tag must match the release version in package.json');
+          }
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'prerelease=' + version.includes('-') + '\n');
+          JS
+  web:
+    needs: validate
+    uses: ./.github/workflows/web.yml
+
+  dist:
+    name: Build ${{ matrix.os }} installers
+    runs-on: ${{ matrix.os }}
+    needs: validate
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            artifact_glob: dist/*.deb
+          - os: ubuntu-24.04
+            artifact_glob: dist/*.deb
+          - os: ubuntu-22.04
+            build_target: appimage
+            artifact_glob: dist/*.AppImage
+          - os: macos-15
+            artifact_glob: dist/*.dmg
+          - os: macos-15-intel
+            artifact_glob: dist/*.dmg
+          - os: windows-2022
+            artifact_glob: dist/*.msi
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.14.0
+          cache: yarn
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install Linux build dependencies
+        if: startsWith(matrix.os, 'ubuntu-')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm binutils
+
+      - name: Install Windows build dependencies
+        if: matrix.os == 'windows-2022'
+        shell: pwsh
+        run: |
+          npm install -g node-gyp
+
+      - name: Cache node_modules
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            ~/.cache/yarn
+          key: ${{ runner.os }}-${{ runner.arch }}-yarn-${{ hashFiles('**/yarn.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-yarn-
+
+      - name: Install project dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build installers with electron-builder (AppImage)
+        if: matrix.build_target == 'appimage'
+        run: yarn dist --linux AppImage --publish never
+
+      - name: Build installers with electron-builder (macOS Intel x64)
+        if: matrix.os == 'macos-15-intel'
+        run: yarn dist --mac dmg --x64 --publish never
+
+      - name: Build installers with electron-builder
+        if: matrix.build_target != 'appimage' && matrix.os != 'macos-15-intel'
+        run: yarn dist --publish never
+
+      - name: Rename macOS Intel .dmg file
+        if: matrix.os == 'macos-15-intel'
+        run: |
+          cd dist
+          for file in *.dmg; do
+            if [ -f "$file" ] && [[ "$file" != *x64* ]]; then
+              newname="${file%.dmg}-x64.dmg"
+              mv "$file" "$newname"
+              echo "Renamed: $file -> $newname"
+            fi
+          done
+
+      - name: Rename Ubuntu 24.04 .deb file
+        if: matrix.os == 'ubuntu-24.04'
+        run: |
+          cd dist
+          for file in *.deb; do
+            if [ -f "$file" ]; then
+              # Extract version from filename: echidnaml_<version>_amd64.deb
+              newname=$(echo "$file" | sed 's/_amd64\.deb$/-ubuntu-24.04_amd64.deb/')
+              mv "$file" "$newname"
+              echo "Renamed: $file -> $newname"
+            fi
+          done
+
+      - name: Upload distributables
+        uses: actions/upload-artifact@v4
+        with:
+          name: echidnaml-${{ matrix.os }}${{ matrix.build_target && format('-{0}', matrix.build_target) || '' }}
+          path: ${{ matrix.artifact_glob }}
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+
+  pages-artifact:
+    if: github.event_name == 'push'
+    needs: web
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: echidnaml-web
+          path: site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+          retention-days: 7
+
+  release:
+    if: github.event_name == 'push'
+    needs: [validate, dist, pages-artifact]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: echidnaml-{ubuntu,macos,windows}-*
+          path: artifacts
+      - name: Verify the six installers
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import shutil
+          expected = {
+              'echidnaml-ubuntu-22.04': '.deb',
+              'echidnaml-ubuntu-24.04': '.deb',
+              'echidnaml-ubuntu-22.04-appimage': '.AppImage',
+              'echidnaml-macos-15': '.dmg',
+              'echidnaml-macos-15-intel': '.dmg',
+              'echidnaml-windows-2022': '.msi',
+          }
+          release = Path('release')
+          release.mkdir()
+          for name, suffix in expected.items():
+              files = list((Path('artifacts') / name).glob('*'))
+              if len(files) != 1 or files[0].suffix != suffix or not files[0].is_file() or files[0].stat().st_size == 0:
+                  raise SystemExit(f'Expected one nonempty {suffix} in {name}')
+              target = release / files[0].name
+              if target.exists():
+                  raise SystemExit(f'Duplicate installer name: {target.name}')
+              shutil.copyfile(files[0], target)
+          PYTHON
+      - name: Publish installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ needs.validate.outputs.prerelease }}
+        run: |
+          flags=(--latest)
+          if [[ "$PRERELEASE" == true ]]; then flags=(--prerelease --latest=false); fi
+          gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "$GITHUB_REF_NAME" --generate-notes "${flags[@]}"
+
+  deploy-pages:
+    if: github.event_name == 'push'
+    needs: release
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
