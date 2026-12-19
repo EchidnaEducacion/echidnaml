@@ -30,3 +30,64 @@ EchidnaML ya incluye las distribuciones compiladas de Scratch y LearningML. Vite
 3. Transportar eventos de hardware a través de un MessageChannel con un puerto dedicado a Scratch. Inicializarlo desde el iframe esperado y validar el origen y la ventana; conservar el canal existente de intercambio de modelos.
 4. Generar los dos editores web a partir de los artefactos versionados, adaptar las rutas de compilación y verificar los flujos locales y el funcionamiento sin placa.
 5. Generar la PWA relativa al directorio de instalación y validar ambas distribuciones. Probar manualmente los casos que requieren una placa.
+
+## Arquitectura resultante
+
+```mermaid
+flowchart LR
+    GUI[Interfaz Lit]
+    Scratch[EchidnaBlocks]
+    LML[LearningML]
+    Scratch <-->|BroadcastChannel| LML
+    GUI --> Scratch
+    GUI --> LML
+    Scratch -->|Socket.IO en escritorio| Electron[ElectronBoardAdapter]
+    Scratch -->|MessageChannel en web| Web[WebSerialBoardAdapter]
+    Electron --> Commands[BoardCommands]
+    Web --> Commands
+    Electron --> Native[SerialPort y firmata-io]
+    Web --> Client[FirmataClient y Web Serial]
+    Native --> Board[Placa Echidna]
+    Client --> Board
+```
+
+`BoardCommands` comparte el despacho de eventos Scratch, el mapa de pines y las conversiones de valores. Los adaptadores proporcionan la interfaz de placa que consumen esos manejadores. Electron conserva su detección y su flujo IPC de carga de firmware. El cliente web incorpora la consulta de versión de Firmata, el servo con pin extendido y la reapertura del mismo puerto cuando falla la sonda I²C. Configura el LIS3DH a 100 Hz y recoge muestras con consultas secuenciales separadas por 20 ms, además de la latencia serie. Las entradas analógicas y digitales se reportan a la cadencia del firmware.
+
+El padre transfiere un puerto de MessageChannel al iframe de Scratch. El iframe comprueba ventana emisora y origen. El puerto mantiene el orden de los mensajes y aísla los comandos de hardware de los mensajes de cámara y del BroadcastChannel de LearningML. Los nombres de eventos y los valores son los de escritorio. Al detectar otro tipo de placa Scratch actualiza sus bloques y reinicia el estado de los sensores dentro del proyecto abierto.
+
+La compilación consume exactamente los editores versionados en `lml-services`. La adaptación de Scratch se aplica al artefacto web y falla si los puntos de integración dejan de coincidir. Al actualizar el editor o la VM hay que revisar `scripts/web/build.mjs` y ejecutar Playwright. LearningML utiliza rutas hash y MobileNet desde el mismo origen. La edición web elimina la analítica del editor y el kit de iconos remoto. La política de contenido restringe las conexiones de los editores a recursos locales.
+
+## Compilación y distribución
+
+```sh
+yarn install --frozen-lockfile --ignore-scripts
+yarn build-web
+yarn playwright install chromium
+yarn test:e2e:web
+```
+
+Publica el contenido de `dist/web` como archivos estáticos sobre HTTPS. Si lo sirves en una ruta como `/aula/echidnaml/`, mantén la barra final y sirve `index.html` como índice del directorio. La instalación se realiza desde el menú de Chrome o Chromium. La PWA necesita una primera visita en línea para descargar la distribución completa, de unos 266 MiB en disco, incluidos los recursos de Scratch, los modelos y los ejemplos. Se puede comprobar la activación del service worker en las herramientas de desarrollo de Chrome. La caché se identifica por ruta y revisión de contenido.
+
+El workflow `EchidnaML Web` verifica la compilación, ejecuta las pruebas del navegador y empaqueta el artefacto estático. El workflow `EchidnaML Desktop` verifica la GUI, IPC y los flujos de escritorio. La distribución de instaladores continúa mediante el workflow de releases existente.
+
+Para escritorio instala las dependencias con sus scripts y usa `yarn build-gui`, `yarn test`, `yarn test:e2e` y `yarn dist`. La carga de firmware desde el navegador queda para una fase posterior.
+
+## Validación física pendiente
+
+1. En Chrome o Chromium, instalar desde un origen HTTPS con subdirectorio. Abrir ambos editores sin dispositivo y repetir en modo offline tras activar el service worker.
+2. Conectar una Echidna Black I²C con StandardFirmata. Seleccionarla desde el control de puertos y confirmar el tipo. Cargar `sb3Tests/EchidnaTestIN.sb3` y comprobar joystick, botones, luz, temperatura, micrófono, entradas MKMK y aceleración X, Y y Z.
+3. Repetir con una Echidna Black analógica. Cubrir la LDR de A5 al conectar, verificar la reapertura automática y comprobar que la lectura de luz y el acelerómetro X/Y quedan operativos.
+4. Ejecutar `sb3Tests/EchidnaTestOUT.sb3`. Verificar LEDs, GPIO, PWM, piezo y servos de posición y giro con el mismo montaje en ambas ediciones. Contrastar el zumbador y el PWM RGB mientras se usa un servo.
+5. Con un proyecto abierto, desconectar el USB, volver a conectarlo y cambiar de tipo de placa. Verificar el estado, la recuperación de lecturas y que el proyecto sigue abierto. Probar también el permiso cancelado y un Arduino sin Firmata.
+6. En escritorio repetir detección, cambio de puerto, proyectos y carga de firmware. En Chromebook verificar que el administrador permite acceso a puertos serie USB.
+
+## Resultado de la validación local
+
+| Entorno | Resultado |
+| --- | --- |
+| Vitest | 29 pruebas superadas, incluido el puerto serie de prueba, la recuperación de A5, la pérdida de conexión y el flujo IPC de carga de firmware |
+| Playwright en Chrome | Cuatro casos superados: modelo numérico sin peticiones externas, ejecución de un SB3 Echidna cargado desde disco, manifiesto y reapertura offline, y clasificación local de imagen con MobileNet |
+| Playwright en Electron | Tres regresiones superadas: idioma, modelo numérico y modelo de texto |
+| Manual de escritorio | La prueba del manual en `rea.echidna.es` falla en esta instalación tanto en la revisión original `f700da5` como en la rama web |
+
+La detección de dispositivos de la prueba de escritorio no encontró ninguna placa. Quedan pendientes los ensayos físicos con ambas revisiones de Echidna y con Chromebook.

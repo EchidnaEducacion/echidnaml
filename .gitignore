@@ -5,6 +5,7 @@ gui/dist
 coverage
 .vscode
 test-results/
+test-results-web/
 playwright-report/
 blob-report/
 package-lock.json
