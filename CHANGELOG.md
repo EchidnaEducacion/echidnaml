@@ -4,6 +4,17 @@ Todas las modificaciones importantes de este proyecto se documentarán en este a
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [v1.6.3] - 2026-12-19
+
+### EchidnaML Web
+- Primera edición web instalable como PWA. Abre EchidnaBlocks directamente, integra LearningML y permite conectar una placa mediante Web Serial en Chrome y Chromium.
+- El entrenamiento y la inferencia se ejecutan localmente. Ambos editores pueden abrirse sin conexión tras la primera carga completa.
+- Los bloques que comparten un pin digital reciben su último valor medido al empezar a leerlo.
+
+### Distribución
+- Los tags de versión publican los seis instaladores de escritorio en este repositorio y despliegan la PWA del mismo commit en GitHub Pages (#115).
+- Actualizado el enlace al manual oficial.
+
 ## [v1.6.2] - 2026-10-03
 
 ### Servidor interno

@@ -6,7 +6,7 @@ Los pull requests y los cambios en `main` ejecutan los checks web y de escritori
 
 1. Pages usa **GitHub Actions** y el entorno `github-pages` admite etiquetas `v*`. La URL HTTPS prevista por la configuración actual del dominio de la organización es `https://echidna.es/echidnaml/`.
 2. Después de fusionar el workflow **EchidnaML Release**, ejecutarlo manualmente desde `main`. Revisar sus seis instaladores y el artefacto `echidnaml-web`. Una ejecución manual solo construye y comprueba los artefactos.
-3. Preparar `v1.7.0` en `package.json`, fusionar el cambio y subir la etiqueta desde ese commit cuando se autorice la publicación.
+3. Preparar `v1.6.3` en `package.json`, fusionar el cambio y subir la etiqueta desde ese commit cuando se autorice la publicación.
 
 ## Publicar una versión
 
