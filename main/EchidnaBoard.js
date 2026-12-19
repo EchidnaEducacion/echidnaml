@@ -1,7 +1,7 @@
 const { SerialPort } = require('serialport')
 const Firmata = require("firmata-io")(SerialPort);
 const EventEmitter = require('events');
-const { BoardCommands } = require('../gui/src/hardware/BoardCommands.mjs');
+const { BoardCommands } = require('../gui/src/hardware/BoardCommands.cjs');
 
 /**
  * Escribe datos en el transporte serie de la placa.

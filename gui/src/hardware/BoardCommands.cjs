@@ -62,7 +62,7 @@ const ANALOG_PINS = {
     a7: '7'
 }
 
-export class BoardCommands {
+class BoardCommands {
     rgbActivated = false;
     greenPWM = false;
 
@@ -553,3 +553,5 @@ export class BoardCommands {
 
     }
 }
+
+module.exports = { BoardCommands };

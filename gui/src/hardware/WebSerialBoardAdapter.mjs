@@ -1,4 +1,4 @@
-import { BoardCommands } from './BoardCommands.mjs';
+import { BoardCommands } from './BoardCommands.cjs';
 import { FirmataClient } from './FirmataClient.mjs';
 
 const LIS3DH = 0x18;
