@@ -328,22 +328,13 @@ async function setupDialogMocks(electronApp, mainWindow) {
  * @param {import('@playwright/test').Page} mainWindow
  */
 async function ensureSpanishLocale(mainWindow) {
-    const currentLocale = await mainWindow.evaluate(() => {
-        return window.localStorage.getItem('selectedLocale');
+    await waitForGuiReady(mainWindow);
+    await mainWindow.locator('echidnaml-gui').evaluate(gui => {
+        if (gui.locale !== 'es') {
+            gui.pendingLocale = 'es';
+            gui.confirmLocaleChange();
+        }
     });
-
-    if (currentLocale !== 'es') {
-        console.log(`Current locale is '${currentLocale}', setting to Spanish...`);
-        await mainWindow.evaluate(() => {
-            window.localStorage.setItem('selectedLocale', 'es');
-        });
-        // Reload the page to apply the locale change
-        await mainWindow.reload();
-        await mainWindow.waitForTimeout(3000);
-        console.log('Locale set to Spanish and page reloaded.');
-    } else {
-        console.log('Locale is already Spanish.');
-    }
 }
 
 /**
