@@ -1,3 +1,4 @@
+import { ElectronBoardAdapter } from '../hardware/ElectronBoardAdapter.js';
 import { isWeb } from '../hardware/platform.js';
 import { WebSerialBoardAdapter } from '../hardware/WebSerialBoardAdapter.mjs';
 
@@ -53,6 +54,8 @@ export class BoardController {
                 if (handler) handler(value);
                 else this.hardwarePort?.postMessage({ event, value });
             });
+        } else {
+            this.adapter = new ElectronBoardAdapter(window.electron);
         }
     }
 
@@ -84,15 +87,17 @@ export class BoardController {
 
     hostConnected() {
         if (isWeb) return;
-        window.electron.receive('board-searching', this._handleSearching);
-        window.electron.receive('board-connected', this._handleConnected);
-        window.electron.receive('echidnalink-active-port', this._handleActivePort);
-        window.electron.receive('echidna-board-type', this._handleBoardType);
-        window.electron.receive('board-not-found', this._handleNotFound);
-        window.electron.receive('firmata-not-found', this._handleNoFirmata);
-        window.electron.receive('board-disconnected', this._handleDisconnected);
-        window.electron.receive('firmata-upload-success', this._handleFirmataSuccess);
-        window.electron.receive('firmata-upload-error', this._handleFirmataError);
+        this.adapter.subscribe({
+            'board-searching': this._handleSearching,
+            'board-connected': this._handleConnected,
+            'echidnalink-active-port': this._handleActivePort,
+            'echidna-board-type': this._handleBoardType,
+            'board-not-found': this._handleNotFound,
+            'firmata-not-found': this._handleNoFirmata,
+            'board-disconnected': this._handleDisconnected,
+            'firmata-upload-success': this._handleFirmataSuccess,
+            'firmata-upload-error': this._handleFirmataError
+        });
     }
 
     _handleSearching() {
@@ -185,12 +190,12 @@ export class BoardController {
 
     uploadFirmata() {
         this.uploadingFirmata = true;
-        window.electron.send('upload-firmata');
+        this.adapter.uploadFirmata();
     }
 
     confirmPortChange(port) {
         this.connecting = true;
         this.host.notificationEchidnaConnectingVisible = 1;
-        window.electron.send('change-port', port);
+        this.adapter.selectPort(port);
     }
 }

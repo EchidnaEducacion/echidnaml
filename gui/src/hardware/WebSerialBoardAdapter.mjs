@@ -1,38 +1,42 @@
-import { BoardCommands } from './BoardCommands.cjs';
-import { FirmataClient } from './FirmataClient.mjs';
+import { createBoardSession } from './board-session.mjs';
 
-const LIS3DH = 0x18;
-const PRODUCT_IDS = [0x0043, 0x7523];
+const filters = [
+    { usbVendorId: 0x2341, usbProductId: 0x0043 },
+    { usbVendorId: 0x1a86, usbProductId: 0x7523 }
+];
 
-export class WebSerialBoardAdapter extends BoardCommands {
+export class WebSerialBoardAdapter {
     constructor(serial, emit) {
-        super();
         this.serial = serial;
         this.emit = emit;
-        this.io = { emit };
-        this.commands = new Map();
-        this.define_events({ on: (event, handler) => this.commands.set(event, handler) });
-        this.serial?.addEventListener('connect', event => {
-            if (event.target === this.lastPort) void this.open(this.lastPort);
+        this.session = createBoardSession({
+            serial,
+            publish: (event, value) => this.publish(event, value)
+        });
+        serial?.addEventListener('connect', event => {
+            if (event.target === this.lastPort) void this.open(event.target);
         });
     }
 
+    get board() {
+        return this.session.board;
+    }
+
     dispatch(event, data) {
-        if (this.board?.isReady) this.commands.get(event)?.(data ?? {});
+        this.session.command(event, data ?? {});
     }
 
     async selectPort() {
         if (!this.serial || this.connecting) return;
         this.connecting = true;
         try {
-            const port = await this.serial.requestPort({
-                filters: PRODUCT_IDS.map(usbProductId => ({
-                    usbProductId, usbVendorId: usbProductId === 0x0043 ? 0x2341 : 0x1a86
-                }))
-            });
+            const port = await this.serial.requestPort({ filters });
             await this.openPort(port);
         } catch (error) {
-            if (error.name !== 'NotFoundError') this.reportError(error);
+            if (error.name !== 'NotFoundError') {
+                console.error(error);
+                this.emit('board-not-found');
+            }
         } finally {
             this.connecting = false;
         }
@@ -43,160 +47,50 @@ export class WebSerialBoardAdapter extends BoardCommands {
         this.connecting = true;
         try {
             await this.openPort(port);
-        } catch (error) {
-            this.reportError(error);
         } finally {
             this.connecting = false;
         }
     }
 
-    reportError(error) {
-        console.error(error);
-        this.emit(error.name === 'TimeoutError' ? 'firmata-not-found' : 'board-not-found');
-    }
-
     async openPort(port) {
-        this.emit('board-searching');
-        await this.close();
-        let client = new FirmataClient();
-        this.client = client;
+        if (!port) return;
+        this.selectedPort = port;
+        const ready = new Promise(resolve => { this.finishOpening = resolve; });
         try {
-            await client.connect(port);
-            this.isI2C = false;
-            await client.i2cConfig();
-            try {
-                const [id] = await client.i2cReadOnce(LIS3DH, 0x0F, 1, 2000);
-                this.isI2C = id === 0x33;
-            } catch (error) {
-                if (error.name !== 'TimeoutError') throw error;
-                // Low light can hold A5 low on the analog board. Reopen once,
-                // using the permission granted for this same port.
-                await client.disconnect();
-                client = new FirmataClient();
-                this.client = client;
-                await client.connect(port);
-            }
-            if (this.isI2C) {
-                await client.i2cWrite(LIS3DH, 0x20, [0x57]);
-            } else {
-                await client._send([FirmataClient.SYSTEM_RESET]);
-            }
-            this.lastPort = port;
-            this.board = this.createBoardInterface(client);
-            this.rgbActivated = false;
-            this.greenPWM = false;
-            client.onDisconnect = () => this.handleDisconnect(client);
-            this.emit('echidna-board-type', this.isI2C ? 'black-i2c' : 'black');
-            this.emit('new-board-connected');
-            this.emit('board-connected');
-        } catch (error) {
-            await this.close().catch(console.error);
-            throw error;
+            await this.session.connect(port);
+            await ready;
+        } finally {
+            this.finishOpening = null;
         }
     }
 
-    async handleDisconnect(client) {
-        if (client !== this.client) return;
-        await this.close().catch(console.error);
-        this.emit('board-disconnected');
+    async close() {
+        await this.session.disconnect();
+        this.finishOpening?.();
     }
 
-    close() {
-        if (this.closing) return this.closing;
-        this.board = null;
-        const client = this.client;
-        this.client = null;
-        if (!client) return;
-        this.closing = client.disconnect().finally(() => { this.closing = null; });
-        return this.closing;
-    }
-
-    createBoardInterface(client) {
-        const modes = new Map();
-        const analog = new Map();
-        const digital = new Map();
-        let accelerometer;
-        let polling = false;
-        const enqueue = operation => {
-            if (client.connected) operation().catch(error => {
-                console.error(error);
-                void this.handleDisconnect(client);
-            });
-        };
-        client.onAnalogMessage = (channel, value) => {
-            for (const callback of analog.get(channel) ?? []) callback(value);
-        };
-        const digitalValues = new Map();
-        client.onDigitalMessage = port => {
-            for (const [pin, callbacks] of digital) {
-                if (pin >> 3 !== port || modes.get(pin) !== FirmataClient.INPUT) continue;
-                const value = client.getDigitalPin(pin);
-                digitalValues.set(pin, value);
-                for (const callback of callbacks) callback(value);
-            }
-        };
-        const subscribe = (subscriptions, pin, callback, enable) => {
-            if (!subscriptions.has(pin)) {
-                subscriptions.set(pin, []);
-                enqueue(enable);
-            }
-            subscriptions.get(pin).push(callback);
-        };
-        const setMode = (pin, mode) => {
-            if (modes.get(pin) === mode) return;
-            modes.set(pin, mode);
-            digitalValues.delete(pin);
-            enqueue(() => client.setPinMode(pin, mode));
-        };
-        return {
-            isReady: true,
-            LOW: 0,
-            HIGH: 1,
-            MODES: { INPUT: 0, OUTPUT: 1, ANALOG: 2, PWM: 3, SERVO: 4 },
-            pins: Array(22).fill(true),
-            pinMode: (pin, mode) => {
-                if (mode === FirmataClient.ANALOG) {
-                    if (this.isI2C && [4, 5].includes(Number(pin))) return;
-                    setMode(Number(pin) + 14, mode);
-                } else {
-                    setMode(Number(pin), mode);
-                }
-            },
-            analogRead: (pin, cb) => {
-                if (this.isI2C && [4, 5].includes(Number(pin))) return;
-                subscribe(analog, Number(pin), cb, () => client.reportAnalog(Number(pin), true));
-            },
-            digitalRead: (pin, cb) => {
-                const number = Number(pin);
-                const port = number >> 3;
-                subscribe(digital, number, cb, () => client.reportDigital(port, true));
-                if (digitalValues.has(number)) cb(digitalValues.get(number));
-            },
-            digitalWrite: (pin, value) => enqueue(() => client.digitalWrite(Number(pin), value)),
-            analogWrite: (pin, value) => enqueue(() => client.analogWrite(Number(pin), value)),
-            servoConfig: (pin, min, max) => {
-                enqueue(() => client.servoConfig(Number(pin), min, max));
-                modes.set(Number(pin), 4);
-                digitalValues.delete(Number(pin));
-            },
-            servoWrite: (pin, angle) => enqueue(() => client.analogWrite(Number(pin), angle)),
-            i2cRead: (address, register, length, callback) => {
-                accelerometer = callback;
-                if (!polling) void poll(address, register, length);
-            }
-        };
-
-        async function poll(address, register, length) {
-            polling = true;
-            while (client.connected) {
-                try {
-                    const bytes = await client.i2cReadOnce(address, register, length);
-                    if (bytes.length === length) accelerometer(bytes);
-                } catch (error) {
-                    if (client.connected) console.error(error);
-                }
-                await new Promise(resolve => setTimeout(resolve, 20));
-            }
+    publish(event, value) {
+        switch (event) {
+            case 'change-port':
+                void this.session.retryBlocked();
+                return;
+            case 'board-connected':
+                this.lastPort = this.selectedPort;
+                this.emit('new-board-connected');
+                this.finishOpening?.();
+                break;
+            case 'board-not-found':
+            case 'firmata-not-found':
+            case 'board-disconnected':
+                this.finishOpening?.();
+                break;
+            case 'board-ready':
+            case 'board-closed':
+            case 'firmata-not-detected':
+            case 'new-board-connected':
+                return;
         }
+        if (value === undefined) this.emit(event);
+        else this.emit(event, value);
     }
 }

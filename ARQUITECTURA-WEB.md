@@ -46,7 +46,7 @@ flowchart LR
     Electron --> Commands[BoardCommands]
     Web --> Commands
     Electron --> Native[SerialPort y firmata-io]
-    Web --> Client[FirmataClient y Web Serial]
+    Web --> Client[Sesión Firmata y Web Serial]
     Native --> Board[Placa Echidna]
     Client --> Board
 ```
