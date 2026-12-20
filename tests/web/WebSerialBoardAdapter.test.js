@@ -69,6 +69,36 @@ describe('WebSerialBoardAdapter', () => {
         expect(adapter.board).toBeNull();
     });
 
+    it('reports the active port disconnect before stream cleanup completes', async () => {
+        vi.useFakeTimers();
+        const device = serialDevice();
+        const events = vi.fn();
+        const adapter = new WebSerialBoardAdapter(device.serial, events);
+        const connection = adapter.selectPort();
+        await vi.advanceTimersByTimeAsync(0);
+        await connection;
+
+        let finishClose;
+        device.port.close.mockImplementationOnce(() => new Promise(resolve => { finishClose = resolve; }));
+        const notifyDisconnect = port => {
+            const event = new Event('disconnect');
+            Object.defineProperty(event, 'target', { value: port });
+            device.serial.dispatchEvent(event);
+        };
+        notifyDisconnect({});
+        expect(events).not.toHaveBeenCalledWith('board-disconnected');
+
+        notifyDisconnect(device.port);
+        await vi.advanceTimersByTimeAsync(0);
+        expect(events).toHaveBeenCalledWith('board-disconnected');
+        expect(adapter.board).toBeNull();
+
+        notifyDisconnect(device.port);
+        finishClose();
+        await adapter.close();
+        expect(events.mock.calls.filter(([event]) => event === 'board-disconnected')).toHaveLength(1);
+    });
+
     it('initializes additional digital subscribers from a received report', async () => {
         vi.useFakeTimers();
         const device = serialDevice();

@@ -102,22 +102,24 @@ export function createBoardSession({serial,publish}){
   const blocked=new Set()
   function disconnect(timeout=false,replacing=false){
     if(!current) return closing
-    const {reader,writer,port,controls,timer,lost}=current
+    const {reader,writer,port,controls,timer,lost,serialDisconnect}=current
     current=null
     clearTimeout(timer)
     clearTimeout(controls.probe)
     port.removeEventListener?.('disconnect',lost)
+    serial.removeEventListener?.('disconnect', serialDisconnect, true)
     closing=(async()=>{
       try { await reader?.cancel() } catch(e){ console.error(e) }
       for(const stream of [reader,writer]){
         try { stream?.releaseLock() } catch(e){ console.error(e) }
       }
       try { await port.close() } catch(e){ console.error(e) }
-      if(!timeout){
-        publish('board-closed')
-        if(!replacing) publish('board-disconnected')
-      }
     })()
+    // An unplugged device may hold up stream cancellation or closing the port.
+    if (!timeout) {
+      publish('board-closed')
+      if (!replacing) publish('board-disconnected')
+    }
     return closing
   }
   async function open(port){
@@ -144,6 +146,10 @@ export function createBoardSession({serial,publish}){
         if(err instanceof Error) console.error(err)
         disconnect()
       }
+      const serialDisconnect = session.serialDisconnect = event => {
+        if (event.target === port) lost()
+      }
+      serial.addEventListener?.('disconnect', serialDisconnect, true)
       port.addEventListener?.('disconnect',lost)
       const reader=session.reader=port.readable.getReader()
       const writer=session.writer=port.writable.getWriter()
