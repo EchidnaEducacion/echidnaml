@@ -98,30 +98,52 @@ function firmata(send,ready){
 }
 
 export function createBoardSession({serial,publish}){
-  let current,closing,opening
-  const blocked=new Set()
-  function disconnect(timeout=false,replacing=false){
-    if(!current) return closing
-    const {reader,writer,port,controls,timer,lost,serialDisconnect}=current
-    current=null
+  let current, opening
+  const blocked = new Set()
+  const pendingCloses = new WeakMap()
+
+  function disconnect(timeout = false, replacing = false) {
+    if (!current) return
+    const { reader, writer, port, controls, timer, presenceTimer, lost, serialDisconnect } = current
+    current = null
     clearTimeout(timer)
     clearTimeout(controls.probe)
-    port.removeEventListener?.('disconnect',lost)
+    clearTimeout(presenceTimer)
+    port.removeEventListener?.('disconnect', lost)
     serial.removeEventListener?.('disconnect', serialDisconnect, true)
-    closing=(async()=>{
-      try { await reader?.cancel() } catch(e){ console.error(e) }
-      for(const stream of [reader,writer]){
-        try { stream?.releaseLock() } catch(e){ console.error(e) }
-      }
-      try { await port.close() } catch(e){ console.error(e) }
-    })()
-    // An unplugged device may hold up stream cancellation or closing the port.
+
+    const closing = (async () => {
+      // Start cancellation without letting its completion hold the locks.
+      reader?.cancel().catch(console.error)
+      reader?.releaseLock()
+      writer?.releaseLock()
+      await port.close()
+    })().catch(console.error).finally(() => pendingCloses.delete(port))
+    pendingCloses.set(port, closing)
+
     if (!timeout) {
       publish('board-closed')
       if (!replacing) publish('board-disconnected')
     }
     return closing
   }
+
+  async function waitForPortClose(port) {
+    const closing = pendingCloses.get(port)
+    if (!closing) return
+    let timer
+    try {
+      await Promise.race([
+        closing,
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new DOMException('El puerto todavía se está cerrando.', 'TimeoutError')), 2000)
+        })
+      ])
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+
   async function open(port){
     const replacing=!!current
     if(!replacing) publish('board-searching')
@@ -129,7 +151,8 @@ export function createBoardSession({serial,publish}){
       port??=await serial.requestPort()
       if(!port) return current ? undefined : publish('board-not-found')
       if(replacing) publish('board-searching')
-      if(current||closing) await disconnect(false,true)
+      if (current) void disconnect(false, true)
+      await waitForPortClose(port)
       await port.open({baudRate:57600})
       const controls = new BoardCommands()
       const configurePinAndRead = controls.configurePinAndRead.bind(controls)
@@ -153,6 +176,18 @@ export function createBoardSession({serial,publish}){
       port.addEventListener?.('disconnect',lost)
       const reader=session.reader=port.readable.getReader()
       const writer=session.writer=port.writable.getWriter()
+      if (typeof serial.getPorts === 'function') {
+        const checkPresence = async () => {
+          try {
+            const ports = await serial.getPorts()
+            if (current === session && !ports.includes(port)) lost()
+          } catch {
+            // Stream and disconnect events still work when port enumeration is unavailable.
+          }
+          if (current === session) session.presenceTimer = setTimeout(checkPresence, 1000)
+        }
+        session.presenceTimer = setTimeout(checkPresence, 1000)
+      }
       const path=port.path??port.getInfo?.().usbProductId?.toString()??''
       function send(...bytes){
         if(current!==session) return

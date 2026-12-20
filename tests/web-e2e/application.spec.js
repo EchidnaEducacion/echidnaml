@@ -66,7 +66,12 @@ test('loads a legacy Echidna SB3 and routes Scratch commands without reloading o
     const status = page.locator('echidnaml-status #labelConexion');
     await expect(status).toHaveClass(/is-danger/);
     await expect(status).toHaveText('disconnected');
-    await expect(page.locator('echidnaml-modal-message[name="echidnaHasBeenDisconnected"] .modal')).toHaveClass(/is-active/);
+    const warning = page.locator('echidnaml-modal-message[name="echidnaHasBeenDisconnected"] .modal');
+    await expect(warning).toHaveClass(/is-active/);
+    await warning.getByRole('button', { name: 'close' }).click();
+    await page.getByRole('button', { name: 'Select a port' }).click();
+    await expect(status).toHaveClass(/is-success/);
+    expect(await scratch.evaluate(() => window.sb3Session)).toBe(true);
 });
 
 test('opens both editors offline after the service worker caches the distribution', async ({ page, context }) => {

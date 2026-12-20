@@ -99,6 +99,35 @@ describe('WebSerialBoardAdapter', () => {
         expect(events.mock.calls.filter(([event]) => event === 'board-disconnected')).toHaveLength(1);
     });
 
+    it('detects an absent authorized port without a disconnect event and opens a new port', async () => {
+        vi.useFakeTimers();
+        const device = serialDevice();
+        const replacement = serialDevice();
+        device.serial.getPorts = vi.fn().mockResolvedValue([device.port]);
+        const events = vi.fn();
+        const adapter = new WebSerialBoardAdapter(device.serial, events);
+        const firstConnection = adapter.selectPort();
+        await vi.advanceTimersByTimeAsync(0);
+        await firstConnection;
+
+        let finishClose;
+        device.port.close.mockImplementationOnce(() => new Promise(resolve => { finishClose = resolve; }));
+        device.serial.getPorts.mockResolvedValue([]);
+        await vi.advanceTimersByTimeAsync(2000);
+        expect(events).toHaveBeenCalledWith('board-disconnected');
+
+        device.serial.getPorts.mockResolvedValue([replacement.port]);
+        device.serial.requestPort.mockResolvedValueOnce(replacement.port);
+        const secondConnection = adapter.selectPort();
+        await vi.advanceTimersByTimeAsync(0);
+        expect(replacement.port.open).toHaveBeenCalledOnce();
+        await secondConnection;
+        expect(events.mock.calls.filter(([event]) => event === 'board-connected')).toHaveLength(2);
+
+        finishClose();
+        await adapter.close();
+    });
+
     it('initializes additional digital subscribers from a received report', async () => {
         vi.useFakeTimers();
         const device = serialDevice();
