@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { cp, readFile, readdir, writeFile } from 'node:fs/promises';
+import { cp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,6 +8,22 @@ const output = join(root, 'dist/web');
 const scratch = join(output, 'scratch');
 const editor = join(output, 'editor');
 const csp = '<meta http-equiv="Content-Security-Policy" content="connect-src \'self\' blob: data:; script-src \'self\' \'unsafe-inline\' \'unsafe-eval\' blob:; img-src \'self\' blob: data:; media-src \'self\' blob: data:; font-src \'self\' data:; form-action \'none\'">';
+
+// Images shipped with the editor that its bundle never loads.
+const unusedEditorImages = [
+    'Genio_cara.png',
+    'Genio_pose_1.png',
+    'Genio_pose_2.png',
+    'Genio_pose_3.png',
+    'Genio_pose_4.png',
+    'classify-block.png',
+    'confidence-block.png',
+    'loading-76.gif',
+    'loading-92.gif',
+    'modern-times-2.gif',
+    'scratch_icon.png',
+    'training.gif'
+];
 
 function replaceOne(content, target, replacement) {
     const first = content.indexOf(target);
@@ -47,6 +63,46 @@ async function prepareScratch() {
         return replaceOne(bundle, manager,
             `${manager}\n    _this.runtime.echidnaRefreshBlocks = function () { return _this.extensionManager.refreshBlocks(); };`);
     });
+}
+
+// The Scratch tutorial and the help are different sites built from the same media.
+async function shareTutorialMedia() {
+    const tutorial = join(scratch, 'static/tuto_comp_blocks');
+    const help = join(output, 'help');
+    const shared = new Set();
+    for (const file of await filesIn(join(tutorial, 'content/resources'))) {
+        const path = relative(tutorial, file).split('\\').join('/');
+        const original = await readFile(join(help, path)).catch(error => {
+            if (error.code !== 'ENOENT') throw error;
+        });
+        if (!original?.equals(await readFile(file))) continue;
+        shared.add(path);
+        await rm(file);
+    }
+    for (const file of await filesIn(tutorial)) {
+        if (!/\.(html|css|js)$/.test(file)) continue;
+        const content = await readFile(file, 'utf8');
+        if (!content.includes('content/resources/')) continue;
+        const toTutorial = relative(dirname(file), tutorial).split('\\').join('/');
+        const toHelp = relative(dirname(file), help).split('\\').join('/');
+        const prefix = toTutorial ? `${toTutorial}/` : '';
+        await writeFile(file, content.replaceAll(/(["'])([^"']*?)(content\/resources\/[^"'?#]+)/g, (match, quote, base, path) => {
+            if (!shared.has(path)) return match;
+            if (base !== prefix) throw new Error(`Unexpected tutorial media reference in ${file}: ${match}`);
+            return `${quote}${toHelp}/${path}`;
+        }));
+    }
+}
+
+async function removeUnusedEditorImages() {
+    const images = join(editor, 'assets/images');
+    for (const name of unusedEditorImages) await rm(join(images, name), { recursive: true });
+    for (const file of await filesIn(editor)) {
+        if (!/\.(js|css|html|json)$/.test(file)) continue;
+        const content = await readFile(file, 'utf8');
+        const name = unusedEditorImages.find(image => content.includes(`images/${image}`));
+        if (name) throw new Error(`${name} is used by ${relative(output, file)}; remove it from unusedEditorImages`);
+    }
 }
 
 async function prepareEditor() {
@@ -120,6 +176,8 @@ const include = path => !/\.(map|bak|hex)$/.test(path) && !path.endsWith('config
 await cp(join(root, 'lml-services/scratch'), scratch, { recursive: true, filter: include });
 await cp(join(root, 'lml-services/editor'), editor, { recursive: true, filter: include });
 await prepareScratch();
+await shareTutorialMedia();
 await prepareEditor();
+await removeUnusedEditorImages();
 await preparePwa();
 console.log('EchidnaML Web: dist/web');

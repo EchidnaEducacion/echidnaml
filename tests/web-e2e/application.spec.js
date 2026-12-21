@@ -1,3 +1,4 @@
+const { readdir } = require('node:fs/promises');
 const path = require('node:path');
 const { test, expect } = require('@playwright/test');
 const { runNumericalFlow } = require('../e2e/numerical-flow');
@@ -75,6 +76,28 @@ test('loads a legacy Echidna SB3 and routes Scratch commands without reloading o
     expect(await scratch.evaluate(() => window.sb3Session)).toBe(true);
 });
 
+test('loads every image in the Scratch tutorial', async ({ page }) => {
+    const missing = [];
+    page.on('response', response => {
+        if (response.status() >= 400) missing.push(response.url());
+    });
+    const directory = 'dist/web/scratch/static/tuto_comp_blocks/html';
+    let images = 0;
+    for (const name of await readdir(directory)) {
+        await page.goto(`./scratch/static/tuto_comp_blocks/html/${name}`);
+        const loaded = await page.locator('img').evaluateAll(elements => Promise.all(
+            elements.map(image => {
+                image.loading = 'eager';
+                return image.decode().then(() => true, () => image.src);
+            })
+        ));
+        expect(loaded.filter(result => result !== true), name).toEqual([]);
+        images += loaded.length;
+    }
+    expect(images).toBeGreaterThan(0);
+    expect(missing).toEqual([]);
+});
+
 test('opens both editors offline after the service worker caches the distribution', async ({ page, context }) => {
     await page.goto('./?locale=es');
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
@@ -91,6 +114,8 @@ test('opens both editors offline after the service worker caches the distributio
     await waitForScratchReady(page);
     await page.goto('./?app=learningml&locale=es', { waitUntil: 'domcontentloaded' });
     await waitForEditorReady(page);
+    await page.goto('./scratch/static/tuto_comp_blocks/html/joystick-pintamos.html');
+    expect(await page.locator('img[src*="/help/"]').first().evaluate(image => image.decode().then(() => image.naturalWidth))).toBeGreaterThan(0);
 });
 
 test('loads the bundled MobileNet weights and classifies a local image', async ({ page }) => {
