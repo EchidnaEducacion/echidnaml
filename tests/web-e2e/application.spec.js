@@ -2,6 +2,7 @@ const { readdir } = require('node:fs/promises');
 const path = require('node:path');
 const { test, expect } = require('@playwright/test');
 const { runNumericalFlow } = require('../e2e/numerical-flow');
+const { startVersionedServer } = require('./versioned-server');
 const { waitForScratchReady, waitForEditorReady } = require('../e2e/test-utils');
 
 test('trains and tests a LearningML model locally when installed under a subdirectory', async ({ page, baseURL }) => {
@@ -132,7 +133,7 @@ test('loads every image in the Scratch tutorial', async ({ page }) => {
     expect(missing).toEqual([]);
 });
 
-test('opens both editors offline after the service worker caches the distribution', async ({ page, context }) => {
+test('is installable', async ({ page, context }) => {
     await page.goto('./?locale=es');
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
     const devtools = await context.newCDPSession(page);
@@ -143,13 +144,114 @@ test('opens both editors offline after the service worker caches the distributio
     expect(manifest.errors).toEqual([]);
     expect(JSON.parse(manifest.data)).toMatchObject({ start_url: './', scope: './', display: 'standalone' });
     await devtools.detach();
-    await context.setOffline(true);
-    await page.goto('./', { waitUntil: 'domcontentloaded' });
-    await waitForScratchReady(page);
-    await page.goto('./?app=learningml&locale=es', { waitUntil: 'domcontentloaded' });
-    await waitForEditorReady(page);
-    await page.goto('./scratch/static/tuto_comp_blocks/html/joystick-pintamos.html');
-    expect(await page.locator('img[src*="/help/"]').first().evaluate(image => image.decode().then(() => image.naturalWidth))).toBeGreaterThan(0);
+});
+
+test.describe('content on demand', () => {
+    let server;
+    test.beforeEach(async () => { server = await startVersionedServer(); });
+    test.afterEach(() => server.close());
+
+    const storedFiles = page => page.evaluate(async () => {
+        const files = {};
+        for (const name of (await caches.keys()).filter(name => name.startsWith('echidnaml:'))) {
+            for (const { url } of await (await caches.open(name)).keys()) {
+                const { pathname, searchParams } = new URL(url);
+                files[pathname.replace(/^\/web\//, '')] = searchParams.get('content');
+            }
+        }
+        return files;
+    });
+    const openControlled = async (page, address = '') => {
+        await page.goto(`${server.url}${address}`);
+        await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+        await page.waitForFunction(() => navigator.serviceWorker.controller);
+    };
+    const openSprites = async scratch => {
+        await scratch.getByRole('button', { name: 'Choose a Sprite', exact: true }).first().click({ timeout: 60000 });
+        const images = scratch.locator('[class*="library_library-scroll-grid"] img');
+        await expect.poll(() => images.count()).toBeGreaterThan(10);
+        return images;
+    };
+    const library = /^scratch\/static\/assets\//;
+
+    test('stores only the startup files on the first visit', async ({ page }) => {
+        await openControlled(page, '?locale=en');
+        await waitForScratchReady(page);
+        const stored = Object.keys(await storedFiles(page));
+        expect(stored).toEqual(expect.arrayContaining(server.startup));
+        const optional = /^(help|doc)\/|^editor\/(examples|assets\/models)\/|^scratch\/static\/(ejemplos|tuto_comp_blocks)\//;
+        expect([...stored, ...server.requests].filter(file => optional.test(file))).toEqual([]);
+        expect(stored.length).toBeLessThan(server.startup.length + 40);
+    });
+
+    test('stores library media when it is used', async ({ page }) => {
+        await openControlled(page, '?locale=en');
+        await page.goto(`${server.url}scratch/?locale=en`);
+        await openSprites(page);
+        await expect.poll(async () => Object.keys(await storedFiles(page)).filter(file => library.test(file) && !server.startup.includes(file)).length).toBeGreaterThan(10);
+        const used = Object.keys(await storedFiles(page)).filter(file => library.test(file));
+        server.requests.length = 0;
+        await page.reload();
+        await openSprites(page);
+        expect(server.requests.filter(file => used.includes(file))).toEqual([]);
+    });
+
+    test('opens both editors offline and explains which content is unavailable', async ({ page }) => {
+        await openControlled(page, '?locale=en');
+        await server.close();
+        await page.goto(`${server.url}?locale=en`, { waitUntil: 'domcontentloaded' });
+        const scratch = await waitForScratchReady(page);
+        const notice = page.locator('echidnaml-modal-message[name="contentUnavailable"] .modal');
+        await expect(notice).not.toHaveClass(/is-active/);
+        await scratch.getByRole('button', { name: 'Choose a Sprite', exact: true }).first().click();
+        await expect(notice).toHaveClass(/is-active/);
+        await expect(notice).toContainText('desktop version');
+        await notice.getByRole('button', { name: 'close' }).click();
+        await scratch.locator('[class*="library_library-scroll-grid"]').evaluate(grid => grid.scrollTo(0, grid.scrollHeight));
+        await page.waitForTimeout(1000);
+        await expect(notice).not.toHaveClass(/is-active/);
+
+        await page.goto(`${server.url}?app=learningml&locale=es`, { waitUntil: 'domcontentloaded' });
+        await waitForEditorReady(page);
+        await page.goto(`${server.url}help/index.html`);
+        await expect(page.locator('body')).toContainText('necesita conexión a internet');
+    });
+
+    test('downloads only the changed files of a new version', async ({ page }) => {
+        const helpFile = 'help/theme/content.css';
+        const changedFile = 'styles/icons.css';
+        expect(server.assets).toHaveProperty([helpFile]);
+        await openControlled(page, '?locale=en');
+        const previous = (await storedFiles(page))[changedFile];
+        expect(previous).toBe(server.assets[changedFile]);
+
+        // Files of the next version can arrive before its worker. They are served but not stored.
+        server.publish({ [helpFile]: '/* next version */' }, { updateWorker: false });
+        const body = await page.evaluate(file => fetch(file).then(response => response.text()), helpFile);
+        expect(body).toBe('/* next version */');
+        expect(await storedFiles(page)).not.toHaveProperty([helpFile]);
+
+        server.publish({ [helpFile]: '/* next version */', [changedFile]: '/* next version */' });
+        server.requests.length = 0;
+        await page.evaluate(async () => {
+            const registration = await navigator.serviceWorker.ready;
+            await registration.update();
+            while (!registration.waiting) await new Promise(resolve => setTimeout(resolve, 50));
+        });
+        expect([...new Set(server.requests)].sort()).toEqual([changedFile, 'sw.js'].sort());
+        // The open page keeps its own version until every window closes.
+        expect(await page.evaluate(file => fetch(file).then(response => response.text()), changedFile)).not.toBe('/* next version */');
+
+        await page.goto('about:blank');
+        await openControlled(page, '?locale=en');
+        await expect.poll(() => page.evaluate(file => fetch(file).then(response => response.text()), changedFile)).toBe('/* next version */');
+        await expect.poll(() => page.evaluate(async previous => {
+            for (const name of await caches.keys()) {
+                if ((await (await caches.open(name)).keys()).some(({ url }) => url.endsWith(previous))) return true;
+            }
+            return false;
+        }, previous)).toBe(false);
+    });
 });
 
 test('loads the bundled MobileNet weights and classifies a local image', async ({ page }) => {

@@ -187,6 +187,14 @@
   <target>Das Echidna-Board wurde erkannt und erfolgreich verbunden.</target>
 </trans-unit>
 
+<trans-unit id="s3f8967750035ba01">
+  <source>No internet connection</source>
+  <target>Keine Internetverbindung</target>
+</trans-unit>
+<trans-unit id="sf116015bbdf4dc5d">
+  <source>This content has not been downloaded yet and needs an internet connection. To work without internet, use the desktop version of EchidnaML.</source>
+  <target>Dieser Inhalt wurde noch nicht heruntergeladen und benötigt eine Internetverbindung. Um ohne Internet zu arbeiten, verwende die Desktop-Version von EchidnaML.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

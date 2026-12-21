@@ -66,7 +66,11 @@ yarn playwright install chromium
 yarn test:e2e:web
 ```
 
-Publica el contenido de `dist/web` como archivos estáticos sobre HTTPS. Si lo sirves en una ruta como `/aula/echidnaml/`, mantén la barra final y sirve `index.html` como índice del directorio. La instalación se realiza desde el menú de Chrome o Chromium. La PWA necesita una primera visita en línea para descargar la distribución completa, de unos 126 MiB en disco, incluidos los recursos de Scratch, los modelos y los ejemplos. Se puede comprobar la activación del service worker en las herramientas de desarrollo de Chrome. La caché se identifica por ruta y revisión de contenido.
+Publica el contenido de `dist/web` como archivos estáticos sobre HTTPS. Si lo sirves en una ruta como `/aula/echidnaml/`, mantén la barra final y sirve `index.html` como índice del directorio. La instalación se realiza desde el menú de Chrome o Chromium. La distribución ocupa unos 126 MiB en disco, pero la primera visita solo descarga lo necesario para abrir los dos editores, unos 11 MB. La biblioteca de Scratch, los modelos, los ejemplos y la ayuda se descargan al usarlos y quedan guardados.
+
+El service worker identifica cada archivo guardado por su ruta y la huella de su contenido, que calcula `scripts/web/build.mjs`. Una versión nueva reutiliza los archivos que no cambian y se activa al cerrar las ventanas abiertas. Si durante una publicación el servidor entrega un archivo de otra versión, se usa sin guardarlo. Los archivos de arranque se definen en `startupPatterns`.
+
+Sin conexión se abren los dos editores y funciona lo que ya se haya usado. Al pedir algo que no está guardado se muestra un aviso. Para trabajar sin internet con garantías hay que usar la edición de escritorio.
 
 El workflow `EchidnaML Web` verifica la compilación, ejecuta las pruebas del navegador y empaqueta el artefacto estático. El workflow `EchidnaML Desktop` verifica la GUI, IPC y los flujos de escritorio. El workflow de releases publica los instaladores y despliega la PWA del mismo tag en GitHub Pages. Consulta [la estrategia de distribución](CI-CD-STRATEGY.md).
 
@@ -74,7 +78,7 @@ Para escritorio instala las dependencias con sus scripts y usa `yarn build-gui`,
 
 ## Validación física pendiente
 
-1. En Chrome o Chromium, instalar desde un origen HTTPS con subdirectorio. Abrir ambos editores sin dispositivo y repetir en modo offline tras activar el service worker.
+1. En Chrome o Chromium, instalar desde un origen HTTPS con subdirectorio. Abrir ambos editores sin dispositivo y repetir en modo offline tras activar el service worker. Comprobar que aparece el aviso al abrir una biblioteca no usada antes.
 2. Conectar una Echidna Black I²C con StandardFirmata. Seleccionarla desde el control de puertos y confirmar el tipo. Cargar `sb3Tests/EchidnaTestIN.sb3` y comprobar joystick, botones, luz, temperatura, micrófono, entradas MKMK y aceleración X, Y y Z.
 3. Repetir con una Echidna Black analógica. Cubrir la LDR de A5 al conectar, verificar la reapertura automática y comprobar que la lectura de luz y el acelerómetro X/Y quedan operativos.
 4. Ejecutar `sb3Tests/EchidnaTestOUT.sb3`. Verificar LEDs, GPIO, PWM, piezo y servos de posición y giro con el mismo montaje en ambas ediciones. Contrastar el zumbador y el PWM RGB mientras se usa un servo.

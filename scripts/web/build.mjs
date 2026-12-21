@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { cp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -65,6 +65,10 @@ async function prepareScratch() {
     });
 }
 
+function bundleModules(bundle) {
+    return bundle.split(/^(?=\/\*\*\*\/ ")/m);
+}
+
 // The menu opens the Echidna tutorials, so the media of the official Scratch ones is never shown.
 async function removeScratchTutorials() {
     const media = /static\/assets\/([0-9a-f]{32}\.\w+)/g;
@@ -76,7 +80,7 @@ async function removeScratchTutorials() {
         if (!/\.(js|html|css|json)$/.test(file)) continue;
         const content = await readFile(file, 'utf8');
         if (file === bundlePath) {
-            for (const module of content.split(/^(?=\/\*\*\*\/ ")/m)) {
+            for (const module of bundleModules(content)) {
                 if (/^\/\*\*\*\/ "\.\/src\/lib\/libraries\/decks\/(steps|thumbnails)\//.test(module)) {
                     for (const [, name] of module.matchAll(media)) fromBundle.add(name);
                 } else {
@@ -179,6 +183,38 @@ async function filesIn(directory) {
     return files.flat();
 }
 
+// Files stored on the first visit. Everything else is stored when it is used.
+const startupPatterns = [
+    /^[^/]+$/,
+    /^(assets|images|js|styles)\//,
+    /^editor\/[^/]+\.(css|html|ico|js)$/,
+    /^editor\/assets\/(config|fonts|i18n)\//,
+    /^scratch\/(index\.html|lib\.min\.js|scratch-serial\.js|extension-worker\.js)$/,
+    /^scratch\/chunks\/gui\.js$/,
+    /^scratch\/static\/blocks-media\//
+];
+
+async function startupAssets(assets) {
+    const startup = new Set();
+    for (const pattern of startupPatterns) {
+        const matches = assets.filter(asset => pattern.test(asset));
+        if (!matches.length) throw new Error(`No startup files match ${pattern}`);
+        for (const asset of matches) startup.add(asset);
+    }
+    // Icons of the Scratch interface share a folder with its media libraries.
+    const icons = new Set();
+    for (const module of bundleModules(await readFile(join(scratch, 'lib.min.js'), 'utf8'))) {
+        if (!module.startsWith('/***/ "./src/components/')) continue;
+        for (const [path] of module.matchAll(/static\/assets\/[0-9a-f]{32}\.\w+/g)) icons.add(`scratch/${path}`);
+    }
+    if (!icons.size) throw new Error('Scratch interface icons not found in the bundled editor');
+    for (const icon of icons) {
+        // The logo of an optional theme takes 2 MB.
+        if ((await stat(join(output, icon))).size < 100_000) startup.add(icon);
+    }
+    return [...startup].sort();
+}
+
 async function preparePwa() {
     await cp(join(root, 'images/echidna_512_512.png'), join(output, 'echidna.png'));
     await cp(join(dirname(fileURLToPath(import.meta.url)), 'manifest.webmanifest'), join(output, 'manifest.webmanifest'));
@@ -197,16 +233,14 @@ async function preparePwa() {
         }
       </script>`);
     });
-    const hash = createHash('sha256');
     const worker = await readFile(new URL('./sw.js', import.meta.url), 'utf8');
-    hash.update(worker);
     const assets = (await filesIn(output)).map(file => relative(output, file).split('\\').join('/')).sort();
+    const hashes = {};
     for (const asset of assets) {
-        hash.update(asset);
-        hash.update(await readFile(join(output, asset)));
+        hashes[asset] = createHash('sha256').update(await readFile(join(output, asset))).digest('hex').slice(0, 20);
     }
-    const cacheVersion = hash.digest('hex').slice(0, 16);
-    await writeFile(join(output, 'sw.js'), `const VERSION = ${JSON.stringify(cacheVersion)};\nconst ASSETS = ${JSON.stringify(assets)};\n${worker}`);
+    const startup = await startupAssets(assets);
+    await writeFile(join(output, 'sw.js'), `const ASSETS = ${JSON.stringify(hashes)};\nconst STARTUP = ${JSON.stringify(startup)};\n${worker}`);
 }
 
 const include = path => !/\.(map|bak|hex)$/.test(path) && !path.endsWith('config.dev.json');
