@@ -38,6 +38,26 @@ function serialDevice({ identity = 0x33, firmata = true } = {}) {
     };
 }
 
+function notifyDisconnect(serial, port) {
+    const event = new Event('disconnect');
+    Object.defineProperty(event, 'target', { value: port });
+    serial.dispatchEvent(event);
+}
+
+function count(events, name) {
+    return events.mock.calls.filter(([event]) => event === name).length;
+}
+
+async function connectedAdapter(device) {
+    const events = vi.fn();
+    const adapter = new WebSerialBoardAdapter(device.serial, events);
+    const connection = adapter.selectPort();
+    await vi.advanceTimersByTimeAsync(3000);
+    await connection;
+    expect(count(events, 'board-connected')).toBe(1);
+    return { adapter, events };
+}
+
 afterEach(() => vi.useRealTimers());
 
 describe('WebSerialBoardAdapter', () => {
@@ -67,6 +87,82 @@ describe('WebSerialBoardAdapter', () => {
         expect(events).toHaveBeenCalledWith('board-disconnected');
         expect(device.port.close).toHaveBeenCalledOnce();
         expect(adapter.board).toBeNull();
+    });
+
+    it('reports a disconnect event for the active port once', async () => {
+        vi.useFakeTimers();
+        const device = serialDevice();
+        const { adapter, events } = await connectedAdapter(device);
+
+        notifyDisconnect(device.serial, {});
+        await vi.advanceTimersByTimeAsync(0);
+        expect(count(events, 'board-disconnected')).toBe(0);
+
+        notifyDisconnect(device.serial, device.port);
+        notifyDisconnect(device.serial, device.port);
+        await vi.advanceTimersByTimeAsync(0);
+        expect(count(events, 'board-disconnected')).toBe(1);
+        expect(adapter.board).toBeNull();
+        expect(device.port.close).toHaveBeenCalledOnce();
+    });
+
+    it('reports a single error when the port disconnects while opening', async () => {
+        vi.useFakeTimers();
+        const device = serialDevice();
+        const events = vi.fn();
+        const adapter = new WebSerialBoardAdapter(device.serial, events);
+        const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+        try {
+            const connection = adapter.selectPort();
+            await vi.advanceTimersByTimeAsync(1000);
+            notifyDisconnect(device.serial, device.port);
+            await vi.advanceTimersByTimeAsync(3000);
+            await connection;
+            expect(count(events, 'board-not-found')).toBe(1);
+            expect(count(events, 'board-disconnected')).toBe(0);
+            expect(count(events, 'board-connected')).toBe(0);
+            expect(device.port.close).toHaveBeenCalledOnce();
+        } finally {
+            error.mockRestore();
+        }
+    });
+
+    it('reports the disconnection and opens another port when closing hangs', async () => {
+        vi.useFakeTimers();
+        const device = serialDevice();
+        const replacement = serialDevice();
+        const { adapter, events } = await connectedAdapter(device);
+        device.port.close.mockImplementationOnce(() => new Promise(() => {}));
+
+        device.unplug();
+        await vi.advanceTimersByTimeAsync(0);
+        expect(count(events, 'board-disconnected')).toBe(1);
+
+        device.serial.requestPort.mockResolvedValueOnce(replacement.port);
+        const connection = adapter.selectPort();
+        await vi.advanceTimersByTimeAsync(5000);
+        await connection;
+        expect(replacement.port.open).toHaveBeenCalledOnce();
+        expect(count(events, 'board-connected')).toBe(2);
+        await adapter.close();
+    });
+
+    it.each([
+        ['output', 'digitalOutput', { id: 'd4', value: 1 }, 1],
+        ['input', 'digital-input', { pin: 'd4' }, 0]
+    ])('restores the digital %s mode after using the pin as a servo', async (_, event, data, mode) => {
+        vi.useFakeTimers();
+        const device = serialDevice();
+        const { adapter } = await connectedAdapter(device);
+
+        adapter.dispatch(event, data);
+        adapter.dispatch('servo', { pin: 'd4', angle: 90 });
+        await vi.advanceTimersByTimeAsync(0);
+        device.packets.length = 0;
+        adapter.dispatch(event, data);
+        await vi.advanceTimersByTimeAsync(0);
+        expect(device.packets).toContainEqual([0xF4, 4, mode]);
+        await adapter.close();
     });
 
     it('initializes additional digital subscribers from a received report', async () => {
