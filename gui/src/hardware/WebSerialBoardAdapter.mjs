@@ -3,6 +3,7 @@ import { FirmataClient } from './FirmataClient.mjs';
 
 const LIS3DH = 0x18;
 const PRODUCT_IDS = [0x0043, 0x7523];
+const CLOSE_TIMEOUT_MS = 2000;
 
 export class WebSerialBoardAdapter extends BoardCommands {
     constructor(serial, emit) {
@@ -14,6 +15,13 @@ export class WebSerialBoardAdapter extends BoardCommands {
         this.define_events({ on: (event, handler) => this.commands.set(event, handler) });
         this.serial?.addEventListener('connect', event => {
             if (event.target === this.lastPort) void this.open(this.lastPort);
+        });
+        this.serial?.addEventListener('disconnect', event => {
+            const client = this.client;
+            if (!client?.port || event.target !== client.port) return;
+            if (this.board) void this.handleDisconnect(client);
+            // While opening, closing makes openPort fail and report the error.
+            else void this.close().catch(console.error);
         });
     }
 
@@ -97,8 +105,10 @@ export class WebSerialBoardAdapter extends BoardCommands {
 
     async handleDisconnect(client) {
         if (client !== this.client) return;
-        await this.close().catch(console.error);
+        // Notify first: closing a lost port can take long or never finish.
+        const closing = this.close();
         this.emit('board-disconnected');
+        await closing.catch(console.error);
     }
 
     close() {
@@ -107,7 +117,12 @@ export class WebSerialBoardAdapter extends BoardCommands {
         const client = this.client;
         this.client = null;
         if (!client) return;
-        this.closing = client.disconnect().finally(() => { this.closing = null; });
+        let timer;
+        const timeout = new Promise(resolve => { timer = setTimeout(resolve, CLOSE_TIMEOUT_MS); });
+        this.closing = Promise.race([client.disconnect(), timeout]).finally(() => {
+            clearTimeout(timer);
+            this.closing = null;
+        });
         return this.closing;
     }
 

@@ -21,7 +21,7 @@ test('loads a legacy Echidna SB3 and routes Scratch commands without reloading o
         const serial = new EventTarget();
         let receive;
         window.serialWrites = [];
-        serial.requestPort = async () => ({
+        const port = {
             async open() {
                 this.readable = new ReadableStream({ start: controller => { receive = controller; } });
                 this.writable = new WritableStream({
@@ -34,7 +34,13 @@ test('loads a legacy Echidna SB3 and routes Scratch commands without reloading o
                 });
             },
             async close() {}
-        });
+        };
+        serial.requestPort = async () => port;
+        window.unplugBoard = () => {
+            const event = new Event('disconnect');
+            Object.defineProperty(event, 'target', { value: port });
+            serial.dispatchEvent(event);
+        };
         Object.defineProperty(navigator, 'serial', { value: serial });
     });
     await page.goto('./?locale=en');
@@ -55,6 +61,18 @@ test('loads a legacy Echidna SB3 and routes Scratch commands without reloading o
     // The sample's LED sprite is at (-157, 117) on the 480 × 360 Scratch stage.
     await stage.click({ position: { x: bounds.width * 83 / 480, y: bounds.height * 63 / 360 } });
     await expect.poll(() => page.evaluate(() => window.serialWrites)).toContainEqual([0x91, 32, 0]);
+
+    await page.evaluate(() => window.unplugBoard());
+    const status = page.locator('echidnaml-status #labelConexion');
+    await expect(status).toHaveClass(/is-danger/);
+    await expect(status).toHaveText('disconnected');
+    const warning = page.locator('echidnaml-modal-message[name="echidnaHasBeenDisconnected"] .modal');
+    await expect(warning).toHaveClass(/is-active/);
+    await warning.getByRole('button', { name: 'close' }).click();
+    await page.getByRole('button', { name: 'Select a port' }).click();
+    // Reconnecting waits for the bootloader before querying Firmata.
+    await expect(status).toHaveClass(/is-success/, { timeout: 15000 });
+    expect(await scratch.evaluate(() => window.sb3Session)).toBe(true);
 });
 
 test('opens both editors offline after the service worker caches the distribution', async ({ page, context }) => {
