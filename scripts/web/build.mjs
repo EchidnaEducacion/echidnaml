@@ -65,6 +65,43 @@ async function prepareScratch() {
     });
 }
 
+// The menu opens the Echidna tutorials, so the media of the official Scratch ones is never shown.
+async function removeScratchTutorials() {
+    const media = /static\/assets\/([0-9a-f]{32}\.\w+)/g;
+    const bundlePath = join(scratch, 'lib.min.js');
+    const fromBundle = new Set();
+    const fromChunks = new Set();
+    const otherSources = [];
+    for (const file of await filesIn(scratch)) {
+        if (!/\.(js|html|css|json)$/.test(file)) continue;
+        const content = await readFile(file, 'utf8');
+        if (file === bundlePath) {
+            for (const module of content.split(/^(?=\/\*\*\*\/ ")/m)) {
+                if (/^\/\*\*\*\/ "\.\/src\/lib\/libraries\/decks\/(steps|thumbnails)\//.test(module)) {
+                    for (const [, name] of module.matchAll(media)) fromBundle.add(name);
+                } else {
+                    otherSources.push(module);
+                }
+            }
+        } else if (/-steps\.js$/.test(file)) {
+            for (const [, name] of content.matchAll(media)) fromChunks.add(name);
+        } else {
+            otherSources.push(content);
+        }
+    }
+    if (!fromBundle.size || !fromChunks.size) throw new Error('Scratch tutorial media not found in the bundled editor');
+    const tutorialMedia = new Set([...fromBundle, ...fromChunks]);
+    for (const source of otherSources) {
+        for (const [name] of source.matchAll(/[0-9a-f]{32}\.\w+/g)) {
+            if (tutorialMedia.has(name)) throw new Error(`${name} is used outside the Scratch tutorials`);
+        }
+    }
+    for (const name of tutorialMedia) await rm(join(scratch, 'static/assets', name));
+    // Ignore ?tutorial= links, which would open tutorials without images.
+    await edit(bundlePath, bundle =>
+        replaceOne(bundle, "if (typeof tutorialID === 'undefined') return null;", 'return null;'));
+}
+
 // The Scratch tutorial and the help are different sites built from the same media.
 async function shareTutorialMedia() {
     const tutorial = join(scratch, 'static/tuto_comp_blocks');
@@ -176,6 +213,7 @@ const include = path => !/\.(map|bak|hex)$/.test(path) && !path.endsWith('config
 await cp(join(root, 'lml-services/scratch'), scratch, { recursive: true, filter: include });
 await cp(join(root, 'lml-services/editor'), editor, { recursive: true, filter: include });
 await prepareScratch();
+await removeScratchTutorials();
 await shareTutorialMedia();
 await prepareEditor();
 await removeUnusedEditorImages();

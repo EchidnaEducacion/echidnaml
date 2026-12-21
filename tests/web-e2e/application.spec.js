@@ -76,6 +76,40 @@ test('loads a legacy Echidna SB3 and routes Scratch commands without reloading o
     expect(await scratch.evaluate(() => window.sb3Session)).toBe(true);
 });
 
+test('keeps the Scratch libraries and opens only the Echidna tutorials', async ({ page }) => {
+    const missing = [];
+    page.on('response', response => {
+        if (response.status() >= 400) missing.push(response.url());
+    });
+    await page.goto('./scratch/?locale=en&tutorial=all');
+    const library = page.locator('[class*="library_library-scroll-grid"]');
+    const close = page.locator('[class*="modal_header-item-close"] [role="button"], [class*="modal_header-item-close"] button').first();
+    const openLibrary = async name => {
+        await page.getByRole('button', { name, exact: true }).first().click();
+        await expect(library).toBeVisible();
+        await expect.poll(() => library.locator('img').count()).toBeGreaterThan(10);
+        const broken = await library.locator('img').evaluateAll(images => Promise.all(
+            images.map(image => image.decode().then(() => null, () => image.src))
+        ));
+        expect(broken.filter(Boolean), name).toEqual([]);
+        await close.click();
+        await expect(library).toBeHidden();
+    };
+    await expect(page.getByRole('button', { name: 'Choose a Sprite', exact: true }).first()).toBeVisible({ timeout: 60000 });
+    await expect(library).toBeHidden();
+    await openLibrary('Choose a Sprite');
+    await openLibrary('Choose a Backdrop');
+    await page.getByRole('tab', { name: 'Costumes' }).click();
+    await openLibrary('Choose a Costume');
+    await page.getByRole('tab', { name: 'Sounds' }).click();
+    await openLibrary('Choose a Sound');
+
+    await page.locator('[class*="menu-bar_help-icon"]').first().click();
+    const tutorial = page.frameLocator('iframe[src="static/tuto_comp_blocks/index.html"]');
+    await expect(tutorial.locator('body')).toContainText('Echidna');
+    expect(missing).toEqual([]);
+});
+
 test('loads every image in the Scratch tutorial', async ({ page }) => {
     const missing = [];
     page.on('response', response => {
