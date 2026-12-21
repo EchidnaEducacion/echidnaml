@@ -55,7 +55,7 @@ flowchart LR
 
 El padre transfiere un puerto de MessageChannel al iframe de Scratch. El iframe comprueba ventana emisora y origen. El puerto mantiene el orden de los mensajes y aísla los comandos de hardware de los mensajes de cámara y del BroadcastChannel de LearningML. Los nombres de eventos y los valores son los de escritorio. Al detectar otro tipo de placa Scratch actualiza sus bloques y reinicia el estado de los sensores dentro del proyecto abierto.
 
-La compilación consume exactamente los editores versionados en `lml-services`. La adaptación de Scratch se aplica al artefacto web y falla si los puntos de integración dejan de coincidir. Al actualizar el editor o la VM hay que revisar `scripts/web/build.mjs` y ejecutar Playwright. LearningML utiliza rutas hash y MobileNet desde el mismo origen. La edición web elimina la analítica del editor y el kit de iconos remoto. La política de contenido restringe las conexiones de los editores a recursos locales.
+La compilación consume exactamente los editores versionados en `lml-services`. La adaptación de Scratch se aplica al artefacto web y falla si los puntos de integración dejan de coincidir. Para reducir la descarga, la compilación web omite las imágenes de LearningML que el editor no usa y hace que el tutorial de Scratch comparta con la ayuda los recursos idénticos. También omite las capturas de los tutoriales oficiales de Scratch, que el menú no abre, e ignora el parámetro `?tutorial=`. Falla si alguno de los archivos omitidos empieza a usarse. Al actualizar el editor o la VM hay que revisar `scripts/web/build.mjs` y ejecutar Playwright. LearningML utiliza rutas hash y MobileNet desde el mismo origen. La edición web elimina la analítica del editor y el kit de iconos remoto. La política de contenido restringe las conexiones de los editores a recursos locales.
 
 ## Compilación y distribución
 
@@ -66,7 +66,7 @@ yarn playwright install chromium
 yarn test:e2e:web
 ```
 
-Publica el contenido de `dist/web` como archivos estáticos sobre HTTPS. Si lo sirves en una ruta como `/aula/echidnaml/`, mantén la barra final y sirve `index.html` como índice del directorio. La instalación se realiza desde el menú de Chrome o Chromium. La PWA necesita una primera visita en línea para descargar la distribución completa, de unos 266 MiB en disco, incluidos los recursos de Scratch, los modelos y los ejemplos. Se puede comprobar la activación del service worker en las herramientas de desarrollo de Chrome. La caché se identifica por ruta y revisión de contenido.
+Publica el contenido de `dist/web` como archivos estáticos sobre HTTPS. Si lo sirves en una ruta como `/aula/echidnaml/`, mantén la barra final y sirve `index.html` como índice del directorio. La instalación se realiza desde el menú de Chrome o Chromium. La PWA necesita una primera visita en línea para descargar la distribución completa, de unos 126 MiB en disco, incluidos los recursos de Scratch, los modelos y los ejemplos. Se puede comprobar la activación del service worker en las herramientas de desarrollo de Chrome. La caché se identifica por ruta y revisión de contenido.
 
 El workflow `EchidnaML Web` verifica la compilación, ejecuta las pruebas del navegador y empaqueta el artefacto estático. El workflow `EchidnaML Desktop` verifica la GUI, IPC y los flujos de escritorio. El workflow de releases publica los instaladores y despliega la PWA del mismo tag en GitHub Pages. Consulta [la estrategia de distribución](CI-CD-STRATEGY.md).
 
