@@ -16,6 +16,6 @@ Para un error de Pages después de publicar los instaladores, usar **Re-run fail
 
 ## Completar la transición
 
-- Verificar los seis enlaces de descarga de la primera release nativa y la URL HTTPS indicada por el job de Pages. Comprobar EchidnaBlocks, LearningML, el manifiesto y la reapertura offline tras activar el service worker.
+- Verificar los seis enlaces de descarga de la primera release nativa y la URL HTTPS indicada por el job de Pages. Comprobar EchidnaBlocks, LearningML, el manifiesto y la reapertura offline de ambos editores tras activar el service worker. El resto del contenido se descarga al usarlo.
 - Actualizar el README con **Abrir EchidnaML Web** y **Descargar la última versión**. Conservar el enlace a [Versiones anteriores](https://github.com/EchidnaEducacion/echidnaml-releases/releases).
 - Añadir en el repositorio histórico un aviso con el nuevo destino. Archivarlo como repositorio público, comprobar que sus descargas siguen accesibles y retirar `PACKAGE_TOKEN` y `PRIVATE_REPO_TOKEN` tras confirmar que ningún workflow restante los usa.

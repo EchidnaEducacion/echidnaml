@@ -25,7 +25,8 @@ export class EchidnaMLGUI extends LitElement {
         pendingPort: { type: String },
         changeLocaleModalVisible: { type: Boolean },
         pendingLocale: { type: String },
-        showButtonFirmata: { type: Boolean }
+        showButtonFirmata: { type: Boolean },
+        contentUnavailableVisible: { type: Number }
     }
 
     constructor() {
@@ -41,6 +42,8 @@ export class EchidnaMLGUI extends LitElement {
         this.pendingPort = '';
         this.changeLocaleModalVisible = false;
         this.pendingLocale = '';
+        this.contentUnavailableVisible = 0;
+        this.contentUnavailableDismissed = false;
         this.uploadingFirmata = false;
         this.showButtonFirmata = (typeof window !== 'undefined' && window.electron && window.electron.env)
             ? window.electron.env.SHOW_BUTTON_FIRMATA
@@ -99,7 +102,22 @@ export class EchidnaMLGUI extends LitElement {
             if (event.detail == 'echidnaHasBeenDisconnected') {
                 this.echidnaHasBeenDisconnectedModalVisible = 0;
             }
+
+            if (event.detail == 'contentUnavailable') {
+                this.contentUnavailableVisible = 0;
+                this.contentUnavailableDismissed = true;
+            }
         });
+
+        if (isWeb) {
+            // The service worker could not download content that is not stored yet.
+            navigator.serviceWorker?.addEventListener('message', ({ data }) => {
+                if (data?.type !== 'echidnaml:content-unavailable') return;
+                // A library fails once per image: do not reopen a notice that was already closed.
+                if (!this.contentUnavailableDismissed) this.contentUnavailableVisible = 1;
+            });
+            window.addEventListener('online', () => { this.contentUnavailableDismissed = false; });
+        }
 
         this.addEventListener("locale-changed", event => {
             this.locale = event.detail;
@@ -359,6 +377,14 @@ export class EchidnaMLGUI extends LitElement {
         visible=${this.board.echidnaHasBeenDisconnectedModalVisible}
         summary="${msg('Board Disconnected')}",
         description="${msg('The Echidna board has been disconnected. You can continue using LearningML and EchidnaBlocks, but Echidna blocks will not work. To use the board again, reconnect it to a USB port and it will be detected automatically.')}"
+    >
+    </echidnaml-modal-message>
+
+    <echidnaml-modal-message
+        name="contentUnavailable"
+        visible=${this.contentUnavailableVisible}
+        summary="${msg('No internet connection')}"
+        description="${msg('This content has not been downloaded yet and needs an internet connection. To work without internet, use the desktop version of EchidnaML.')}"
     >
     </echidnaml-modal-message>
 

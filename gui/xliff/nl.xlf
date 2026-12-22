@@ -188,6 +188,14 @@
 </trans-unit>
 
 
+<trans-unit id="s3f8967750035ba01">
+  <source>No internet connection</source>
+  <target>Geen internetverbinding</target>
+</trans-unit>
+<trans-unit id="sf116015bbdf4dc5d">
+  <source>This content has not been downloaded yet and needs an internet connection. To work without internet, use the desktop version of EchidnaML.</source>
+  <target>Deze inhoud is nog niet gedownload en heeft een internetverbinding nodig. Gebruik de desktopversie van EchidnaML om zonder internet te werken.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>
