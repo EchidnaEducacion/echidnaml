@@ -42,10 +42,15 @@ function changePort(portPath) {
  * Cierra la conexión de la placa actual si existe.
  */
 function closeCurrentBoard() {
-    if (state.board && state.board.serialport && state.board.serialport.isOpen) {
-        state.board.serialport.close();
-        state.board = null;
-    }
+    if (!state.board || !state.board.serialport || !state.board.serialport.isOpen) return Promise.resolve();
+    const { serialport } = state.board;
+    state.board = null;
+    // Resolves even on error: callers only need the native close to be finished.
+    return new Promise(resolve => serialport.close(error => {
+        if (error) console.error('Error al cerrar el puerto serie:', error.message);
+        else console.log('Puerto serie cerrado');
+        resolve();
+    }));
 }
 
 /**

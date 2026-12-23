@@ -74,7 +74,7 @@ async function uploadFirmata() {
     try {
         // Cerrar la conexión actual con la placa
         console.log('Closing current board connection...');
-        closeCurrentBoard();
+        await closeCurrentBoard();
 
         // Esperar un momento para que el puerto se libere completamente
         console.log('Waiting for port to be released...');

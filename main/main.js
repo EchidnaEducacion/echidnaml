@@ -132,17 +132,26 @@ app.whenReady().then(() => {
   });
 });
 
-// Limpieza en salida
-app.on('will-quit', () => {
-  // Atajos
-  globalShortcut.unregisterAll();
+// Limpieza en salida. La salida espera a que terminen las operaciones nativas del puerto serie:
+// si una termina con Node ya apagándose, su callback lanza una excepción de C++ y la app aborta
+// (macOS muestra «Electron se ha cerrado inesperadamente»).
+// En will-quit, y no en before-quit, porque llega después de confirmar la salida: con Cmd+Q,
+// before-quit llega antes del diálogo y cancelarlo dejaría la placa desconectada.
+let cleanedUp = false;
+app.on('will-quit', (event) => {
+  if (cleanedUp) return;
+  event.preventDefault();
 
-  // Intervalos
+  globalShortcut.unregisterAll();
   if (state.portScanInterval) {
     clearInterval(state.portScanInterval);
     state.portScanInterval = null;
   }
 
-  // Board
-  closeCurrentBoard();
+  // Un puerto bloqueado no debe impedir salir.
+  const limit = new Promise(resolve => setTimeout(resolve, constants.QUIT_TIMEOUT_MS));
+  Promise.race([Promise.allSettled([state.portScan, closeCurrentBoard()]), limit]).finally(() => {
+    cleanedUp = true;
+    app.quit();
+  });
 });

@@ -15,6 +15,7 @@ const state = {
   helpWindow: /** @type {import('electron').BrowserWindow|null} */ (null),
   wsServer: /** @type {any|null} */ (null),
   portScanInterval: /** @type {NodeJS.Timeout|null} */ (null),
+  portScan: /** @type {Promise<any>|null} */ (null),
   zoomFactor: 1.0,
   currentLocale: 'es',
   splashMinTimeElapsed: false,
@@ -30,6 +31,7 @@ const constants = {
   PORT: 12653,
   OPEN_DEV_TOOLS: /^(1|true|yes)$/i.test(process.env.OPEN_DEV_TOOLS || ''),
   PORT_SCAN_MS: 3000,
+  QUIT_TIMEOUT_MS: 2000,
   IS_MAC: process.platform === 'darwin',
   SPLASH_TIME: parseInt(process.env.SPLASH_TIME, 10) || 4000,
 };
