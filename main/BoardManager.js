@@ -42,10 +42,15 @@ function changePort(portPath) {
  * Cierra la conexión de la placa actual si existe.
  */
 function closeCurrentBoard() {
-    if (state.board && state.board.serialport && state.board.serialport.isOpen) {
-        state.board.serialport.close();
-        state.board = null;
-    }
+    if (!state.board || !state.board.serialport || !state.board.serialport.isOpen) return Promise.resolve();
+    const { serialport } = state.board;
+    state.board = null;
+    // Resolves even on error: callers only need the native close to be finished.
+    return new Promise(resolve => serialport.close(error => {
+        if (error) console.error('Error al cerrar el puerto serie:', error.message);
+        else console.log('Puerto serie cerrado');
+        resolve();
+    }));
 }
 
 /**
@@ -80,6 +85,12 @@ function registerBoardEvents(board, deps = { sendToRenderer, Notification, echid
         if (_state.changingPort) {
             // Desconexión voluntaria por cambio de placa
             console.log('skip notify (intentional change)');
+            return;
+        }
+        if (_state.quitting) {
+            // The app closes the port when quitting. Searching ports now would leave a native call
+            // running while the app exits, which aborts it on macOS.
+            console.log('skip notify (quitting)');
             return;
         }
 

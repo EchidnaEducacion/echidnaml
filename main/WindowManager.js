@@ -75,7 +75,9 @@ function createSplashWindow() {
         if (!state.portScanInterval) {
             state.portScanInterval = setInterval(async () => {
                 try {
-                    const ports = await echidnalink.getPorts();
+                    // Kept so that quitting can wait for it: a native call finishing after exit aborts the app.
+                    state.portScan = echidnalink.getPorts();
+                    const ports = await state.portScan;
                     sendToRenderer('echidnalink-ports', ports);
                 } catch (_) { /* no-op */ }
             }, constants.PORT_SCAN_MS);

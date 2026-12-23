@@ -113,5 +113,29 @@ describe('EchidnaML Complete Integration (DI Only)', () => {
             // Notificaciones de Electron desactivadas - la información se muestra en ventanas modales
             // expect(mockNotification).toHaveBeenCalled();
         });
+
+        it('does not search ports when the board closes because the app is quitting', async () => {
+            const mockEmitter = new EventEmitter();
+            mockEchidnaLink.startBoard.mockResolvedValue({
+                portPath: '/dev/ttyDI_QUIT',
+                board: { init: vi.fn(), eventEmitter: mockEmitter, board: { transport: { settings: { path: '/dev/ttyDI_QUIT' } } } }
+            });
+            await startEchidnaLink('/dev/ttyDI_QUIT', {
+                echidnalink: mockEchidnaLink,
+                sendToRenderer: mockUtils.sendToRenderer,
+                state: state,
+                Notification: mockNotification
+            });
+
+            state.quitting = true;
+            try {
+                mockEmitter.emit('board-closed');
+            } finally {
+                state.quitting = false;
+            }
+
+            expect(mockEchidnaLink.getPorts).not.toHaveBeenCalled();
+            expect(mockUtils.sendToRenderer).not.toHaveBeenCalledWith('board-disconnected');
+        });
     });
 });
