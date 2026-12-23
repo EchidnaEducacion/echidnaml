@@ -137,10 +137,14 @@ app.whenReady().then(() => {
 // (macOS muestra «Electron se ha cerrado inesperadamente»).
 // En will-quit, y no en before-quit, porque llega después de confirmar la salida: con Cmd+Q,
 // before-quit llega antes del diálogo y cancelarlo dejaría la placa desconectada.
+let cleanup = null;
 let cleanedUp = false;
 app.on('will-quit', (event) => {
   if (cleanedUp) return;
   event.preventDefault();
+  // Otra petición de salida durante la limpieza no empieza otra: esa se resolvería al instante
+  // y saldría con el cierre del puerto aún pendiente. Al terminar, la primera llama a app.quit().
+  if (cleanup) return;
   // Cerrar el puerto emite board-closed: así no se trata como una desconexión que busca puertos.
   state.quitting = true;
 
@@ -152,7 +156,7 @@ app.on('will-quit', (event) => {
 
   // Un puerto bloqueado no debe impedir salir.
   const limit = new Promise(resolve => setTimeout(resolve, constants.QUIT_TIMEOUT_MS));
-  Promise.race([Promise.allSettled([state.portScan, closeCurrentBoard()]), limit]).finally(() => {
+  cleanup = Promise.race([Promise.allSettled([state.portScan, closeCurrentBoard()]), limit]).finally(() => {
     cleanedUp = true;
     // Sin placa no hay nada que esperar y esto se ejecuta mientras Electron aún procesa el will-quit
     // cancelado: un app.quit() en ese momento se ignora y la app queda abierta sin ventanas.
