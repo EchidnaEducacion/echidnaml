@@ -9,7 +9,6 @@ describe('EchidnaML Complete Integration (DI Only)', () => {
     let mockIpcMain;
     let mockEchidnaLink;
     let mockUtils;
-    let mockUploader;
     let mockNotification;
 
     beforeEach(() => {
@@ -24,9 +23,6 @@ describe('EchidnaML Complete Integration (DI Only)', () => {
             sendToRenderer: vi.fn(),
             confirmAndQuit: vi.fn().mockResolvedValue(),
         };
-        mockUploader = {
-            uploadFirmata: vi.fn().mockResolvedValue(),
-        };
         mockNotification = vi.fn().mockImplementation(() => ({ show: vi.fn() }));
 
         state.board = null;
@@ -38,7 +34,6 @@ describe('EchidnaML Complete Integration (DI Only)', () => {
         // 1. Wire IPC Handlers with DI
         wireIpcHandlers({
             ipcMain: mockIpcMain,
-            uploadFirmata: mockUploader.uploadFirmata,
             confirmAndQuit: mockUtils.confirmAndQuit,
             state: state
             // changePort and createHelpWindow will use real ones but they depend on state/bridge which we control
@@ -49,11 +44,6 @@ describe('EchidnaML Complete Integration (DI Only)', () => {
         it('should update locale when received from renderer', () => {
             mockIpcMain.emit('locale-changed', {}, 'es_MX');
             expect(state.currentLocale).toBe('es_MX');
-        });
-
-        it('should trigger upload sequence', async () => {
-            mockIpcMain.emit('upload-firmata');
-            expect(mockUploader.uploadFirmata).toHaveBeenCalled();
         });
     });
 

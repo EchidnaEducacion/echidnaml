@@ -12,7 +12,6 @@ graph TD
         MP[main.js]
         WM[WindowManager]
         BM[BoardManager]
-        FU[FirmataUploader]
         WS[Web Server :12653]
         WSS[WebSocket Server :12652]
     end
@@ -50,7 +49,6 @@ Se encarga de la gestión del sistema y el hardware. Recientemente refactorizado
 *   **`main.js`**: Punto de entrada y orquestador.
 *   **`WindowManager.js`**: Gestión de ventanas (Splash, Main, Help).
 *   **`BoardManager.js`**: Detección y control de la placa vía puerto serie.
-*   **`FirmataUploader.js`**: Flasheo automático de firmware mediante `avrdude`.
 *   **`IpcHandlers.js`**: Puentes de comunicación con la UI.
 *   **`state.js`**: Estado global compartido y constantes.
 

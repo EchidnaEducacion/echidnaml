@@ -35,7 +35,6 @@
 's89864acbbd7a793f': `De webversie wordt nog getest. Installeer de desktopversie van EchidnaML voor volledig gebruik.`,
 's93ff5e15095a6371': `Ga door, wijzig de taal`,
 's956c5a9fb7ee0b23': `Handleiding`,
-'s985255302816fdcc': `Firmata uploaden`,
 's9dd755789adee431': `Je staat op het punt van bord te wisselen`,
 's9fe95b657e581c95': `Niet-opgeslagen wijzigingen gaan verloren.`,
 'sa0bf2f0a97828bbf': `Je staat op het punt de taal te wijzigen`,

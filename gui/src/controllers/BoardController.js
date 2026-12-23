@@ -14,7 +14,6 @@ export class BoardController {
         this.searching = !isWeb;
         this.activePort = isWeb ? '' : window.localStorage.getItem('activePort') || '';
         this.connecting = false;
-        this.uploadingFirmata = false;
         this.firmataNotFoundVisible = 0;
         this.echidnaNotFoundVisible = 0;
         this.echidnaHasBeenDisconnectedModalVisible = 0;
@@ -31,8 +30,6 @@ export class BoardController {
         this._handleNotFound = this._handleNotFound.bind(this);
         this._handleNoFirmata = this._handleNoFirmata.bind(this);
         this._handleDisconnected = this._handleDisconnected.bind(this);
-        this._handleFirmataSuccess = this._handleFirmataSuccess.bind(this);
-        this._handleFirmataError = this._handleFirmataError.bind(this);
 
         if (isWeb) {
             const handlers = {
@@ -91,8 +88,6 @@ export class BoardController {
         window.electron.receive('board-not-found', this._handleNotFound);
         window.electron.receive('firmata-not-found', this._handleNoFirmata);
         window.electron.receive('board-disconnected', this._handleDisconnected);
-        window.electron.receive('firmata-upload-success', this._handleFirmataSuccess);
-        window.electron.receive('firmata-upload-error', this._handleFirmataError);
     }
 
     _handleSearching() {
@@ -169,23 +164,6 @@ export class BoardController {
         this.activePort = '';
         window.localStorage.setItem('activePort', '');
         this.host.requestUpdate();
-    }
-
-    _handleFirmataSuccess() {
-        this.uploadingFirmata = false;
-        this.firmataNotFoundVisible = 0;
-        this.host.requestUpdate();
-    }
-
-    _handleFirmataError(error) {
-        this.uploadingFirmata = false;
-        alert(`Error uploading Firmata: ${error}`);
-        this.host.requestUpdate();
-    }
-
-    uploadFirmata() {
-        this.uploadingFirmata = true;
-        window.electron.send('upload-firmata');
     }
 
     confirmPortChange(port) {

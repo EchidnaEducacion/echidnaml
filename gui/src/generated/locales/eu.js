@@ -35,7 +35,6 @@
 's89864acbbd7a793f': `Web edizioa probetan dago oraindik. Erabilera osoa izateko, instalatu EchidnaMLren mahaigaineko bertsioa.`,
 's93ff5e15095a6371': `Aurrera, aldatu hizkuntza`,
 's956c5a9fb7ee0b23': `Eskuliburua`,
-'s985255302816fdcc': `Kargatu Firmata`,
 's9dd755789adee431': `Plaka aldatzear zaude`,
 's9fe95b657e581c95': `Gorde gabeko aldaketak galduko dira.`,
 'sa0bf2f0a97828bbf': `Hizkuntza aldatzear zaude`,

@@ -69,11 +69,16 @@ describe('BoardController', () => {
         expect(controller.status).toBe('not-found');
     });
 
-    it('should handle Firmata success', () => {
-        controller.uploadingFirmata = true;
-        electronHandlers['firmata-upload-success']();
-        expect(controller.uploadingFirmata).toBe(false);
-        expect(controller.firmataNotFoundVisible).toBe(0);
+    it('should show the Firmata modal when firmata-not-found is received', () => {
+        electronHandlers['firmata-not-found']();
+        expect(controller.firmataNotFoundVisible).toBe(1);
+        expect(controller.status).toBe('no-firmata');
+        expect(controller.activePort).toBe('');
+    });
+
+    it('should not listen for Firmata uploads', () => {
+        expect(electronHandlers).not.toHaveProperty('firmata-upload-success');
+        expect(electronHandlers).not.toHaveProperty('firmata-upload-error');
     });
 
     it('should send change-port message', () => {

@@ -35,7 +35,6 @@
 's89864acbbd7a793f': `L'edició web encara està en proves. Per a un ús complet, instal·la la versió d'escriptori d'EchidnaML.`,
 's93ff5e15095a6371': `Endavant, canvia l'idioma`,
 's956c5a9fb7ee0b23': `Manual`,
-'s985255302816fdcc': `Carrega Firmata`,
 's9dd755789adee431': `Estàs a punt de canviar de placa`,
 's9fe95b657e581c95': `Es perdran els canvis no desats.`,
 'sa0bf2f0a97828bbf': `Estàs a punt de canviar l'idioma`,

@@ -35,7 +35,6 @@
 's89864acbbd7a793f': `La edición web todavía está en pruebas. Para un uso completo, instala la versión de escritorio de EchidnaML.`,
 's93ff5e15095a6371': `Adelante, cambia el idioma`,
 's956c5a9fb7ee0b23': `Manual`,
-'s985255302816fdcc': `Subir Firmata`,
 's9dd755789adee431': `Vas a cambiar de placa`,
 's9fe95b657e581c95': `Se perderán los cambios no guardados.`,
 'sa0bf2f0a97828bbf': `Vas a cambiar de idioma`,

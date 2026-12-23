@@ -168,23 +168,19 @@ El indicador de estado puede mostrar los siguientes valores:
 - 3.2.3. Aparece la notificación y modal de Firmata no instalado
 - 3.2.4. NO aparece notificación de desconexión
 
-### Test 3.3: Instalar Firmata con el botón de carga
+### Test 3.3: Instalar Firmata con el IDE de Arduino
 
 **Condiciones iniciales:**
 - Placa sin Firmata conectada
 - Indicador muestra "no Firmata" (🔴)
 
 **Pasos:**
-1. Hacer clic en el botón "Upload Firmata" (en home o app screen)
-2. Esperar a que termine el proceso de carga
-3. Observar las notificaciones
-4. Seleccionar manualmente el puerto de la placa
+1. Cargar StandardFirmata en la placa con el IDE de Arduino (Archivo → Ejemplos → Firmata → StandardFirmata), como explica la ayuda
+2. Seleccionar manualmente el puerto de la placa en EchidnaML
 
 **Resultado esperado:**
-- 3.3.1. Durante la carga, aparece un indicador de progreso o loading
-- 3.3.2. Al finalizar, aparece notificación: "Firmata uploaded successfully"
-- 3.3.3. Tras seleccionar el puerto, el indicador cambia a "connected" (🟢)
-- 3.3.4. La placa funciona correctamente
+- 3.3.1. El indicador cambia a "connected" (🟢)
+- 3.3.2. La placa funciona correctamente
 
 ## Test 4: Cambio de placa en uso
 
@@ -464,7 +460,7 @@ El indicador de estado puede mostrar los siguientes valores:
 
 [disconnected] ----(seleccionar puerto)----> [searching] ----> [connected]
 
-[no-firmata] ----(upload Firmata)----> [searching] ----> [connected]
+[no-firmata] ----(cargar Firmata con el IDE de Arduino y seleccionar puerto)----> [searching] ----> [connected]
 ```
 
 ## Checklist rápido

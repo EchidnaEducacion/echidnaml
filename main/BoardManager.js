@@ -141,14 +141,6 @@ function registerBoardEvents(board, deps = { sendToRenderer, Notification, echid
     board.eventEmitter.on('firmata-not-detected', () => {
         console.log('Firmata not detected on connected board');
 
-        // Guardar el puerto aunque Firmata no esté instalado
-        // para poder usarlo en la función uploadFirmata
-        const portPath = board.board?.transport?.settings?.path ?? board.portPath ?? '';
-        if (portPath) {
-            _state.activePort = portPath;
-            console.log(`Port saved for Firmata upload: ${portPath}`);
-        }
-
         // Caso 2: Placa conectada pero sin Firmata instalado
         _sendToRenderer('firmata-not-found');
 
