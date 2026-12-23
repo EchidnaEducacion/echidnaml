@@ -150,10 +150,6 @@
   <source>no Firmata</source>
   <target>geen Firmata</target>
 </trans-unit>
-<trans-unit id="s985255302816fdcc">
-  <source>Upload Firmata</source>
-  <target>Firmata uploaden</target>
-</trans-unit>
 <trans-unit id="sfdd4ec03f6ee3e0e">
   <source>Board Not Found</source>
   <target>Board niet gevonden</target>

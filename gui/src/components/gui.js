@@ -25,7 +25,6 @@ export class EchidnaMLGUI extends LitElement {
         pendingPort: { type: String },
         changeLocaleModalVisible: { type: Boolean },
         pendingLocale: { type: String },
-        showButtonFirmata: { type: Boolean },
         contentUnavailableVisible: { type: Number }
     }
 
@@ -44,10 +43,6 @@ export class EchidnaMLGUI extends LitElement {
         this.pendingLocale = '';
         this.contentUnavailableVisible = 0;
         this.contentUnavailableDismissed = false;
-        this.uploadingFirmata = false;
-        this.showButtonFirmata = (typeof window !== 'undefined' && window.electron && window.electron.env)
-            ? window.electron.env.SHOW_BUTTON_FIRMATA
-            : false;
         this.successModalTime = (typeof window !== 'undefined' && window.electron && window.electron.env)
             ? window.electron.env.SUCCESS_CONECTION_MODAL_TIME
             : 2000;
@@ -154,10 +149,6 @@ export class EchidnaMLGUI extends LitElement {
             this.changeLocaleModalVisible = true;
         });
 
-    }
-
-    uploadFirmata() {
-        this.board.uploadFirmata();
     }
 
     cancelPortChange() {
@@ -321,16 +312,6 @@ export class EchidnaMLGUI extends LitElement {
                             echidnaBoardType=${this.board.boardType}>
                         </echidnaml-status>
                     </p>
-                    ${this.board.status === 'no-firmata' && this.showButtonFirmata ? html`
-                    <p class="control">
-                        <button
-                            class="${classMap({ "button": true, "is-warning": true, "is-rounded": true, "is-loading": this.board.uploadingFirmata })}"
-                            @click=${this.uploadFirmata}
-                            ?disabled=${this.board.uploadingFirmata}>
-                            ${msg('Upload Firmata')}
-                        </button>
-                    </p>
-                    ` : ''}
                     <p class="control">
                         ${this.renderPortSelector()}
                     </p>
