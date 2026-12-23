@@ -16,6 +16,7 @@ const state = {
   wsServer: /** @type {any|null} */ (null),
   portScanInterval: /** @type {NodeJS.Timeout|null} */ (null),
   portScan: /** @type {Promise<any>|null} */ (null),
+  quitting: false,
   zoomFactor: 1.0,
   currentLocale: 'es',
   splashMinTimeElapsed: false,

@@ -141,6 +141,8 @@ let cleanedUp = false;
 app.on('will-quit', (event) => {
   if (cleanedUp) return;
   event.preventDefault();
+  // Cerrar el puerto emite board-closed: así no se trata como una desconexión que busca puertos.
+  state.quitting = true;
 
   globalShortcut.unregisterAll();
   if (state.portScanInterval) {

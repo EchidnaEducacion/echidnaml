@@ -87,6 +87,12 @@ function registerBoardEvents(board, deps = { sendToRenderer, Notification, echid
             console.log('skip notify (intentional change)');
             return;
         }
+        if (_state.quitting) {
+            // The app closes the port when quitting. Searching ports now would leave a native call
+            // running while the app exits, which aborts it on macOS.
+            console.log('skip notify (quitting)');
+            return;
+        }
 
         try {
             const portPath = board.board?.transport?.settings?.path;
