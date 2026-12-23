@@ -32,6 +32,7 @@
 's799e2b5f63065007': `A placa Echidna foi detectada e conectada com sucesso.`,
 's7a162e975a54c47d': `Confirmar saída`,
 's885eddd61bef532c': `Nenhuma placa Echidna foi detectada em nenhuma porta USB. Conecte uma placa Echidna e ela será detectada automaticamente. Você pode continuar usando o LearningML e o EchidnaBlocks, mas os blocos Echidna não funcionarão até que uma placa seja conectada.`,
+'s89864acbbd7a793f': `A edição web ainda está em testes. Para o uso completo, instale a versão para desktop do EchidnaML.`,
 's93ff5e15095a6371': `Vá em frente, mude o idioma`,
 's956c5a9fb7ee0b23': `Manual`,
 's985255302816fdcc': `Enviar Firmata`,

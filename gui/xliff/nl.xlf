@@ -188,6 +188,10 @@
 </trans-unit>
 
 
+<trans-unit id="s89864acbbd7a793f">
+  <source>The web edition is still being tested. For full use, install the desktop version of EchidnaML.</source>
+  <target>De webversie wordt nog getest. Installeer de desktopversie van EchidnaML voor volledig gebruik.</target>
+</trans-unit>
 <trans-unit id="s3f8967750035ba01">
   <source>No internet connection</source>
   <target>Geen internetverbinding</target>

@@ -186,6 +186,10 @@
   <source>The Echidna board has been detected and connected successfully.</source>
   <target>La placa Echidna s'ha detectat i connectat correctament.</target>
 </trans-unit>
+<trans-unit id="s89864acbbd7a793f">
+  <source>The web edition is still being tested. For full use, install the desktop version of EchidnaML.</source>
+  <target>L'edició web encara està en proves. Per a un ús complet, instal·la la versió d'escriptori d'EchidnaML.</target>
+</trans-unit>
 <trans-unit id="s3f8967750035ba01">
   <source>No internet connection</source>
   <target>Sense connexió a internet</target>

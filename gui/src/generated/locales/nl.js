@@ -32,6 +32,7 @@
 's799e2b5f63065007': `Het Echidna-board is gedetecteerd en succesvol verbonden.`,
 's7a162e975a54c47d': `Afsluiten bevestigen`,
 's885eddd61bef532c': `Er is geen Echidna-board gedetecteerd op een van de USB-poorten. Sluit een Echidna-board aan en het wordt automatisch gedetecteerd. Je kunt LearningML en EchidnaBlocks blijven gebruiken, maar de Echidna-blokken werken pas als er een board is verbonden.`,
+'s89864acbbd7a793f': `De webversie wordt nog getest. Installeer de desktopversie van EchidnaML voor volledig gebruik.`,
 's93ff5e15095a6371': `Ga door, wijzig de taal`,
 's956c5a9fb7ee0b23': `Handleiding`,
 's985255302816fdcc': `Firmata uploaden`,
