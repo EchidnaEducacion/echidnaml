@@ -190,21 +190,6 @@ function createMainWindow() {
 }
 
 /**
- * Crea una ventana de error simple.
- * @returns {import('electron').BrowserWindow}
- */
-function ensureErrorWindow() {
-    if (state.errorWindow && !state.errorWindow.isDestroyed()) return state.errorWindow;
-
-    state.errorWindow = new BrowserWindow({
-        width: 1100,
-        height: 200,
-        show: false,
-    });
-    return state.errorWindow;
-}
-
-/**
  * Crea o muestra la ventana de ayuda.
  * @param {string} mode - 'help' para ayuda local o 'manual' para la URL del manual
  * @returns {import('electron').BrowserWindow}
@@ -270,7 +255,6 @@ function createHelpWindow(mode = 'help') {
 module.exports = {
     createSplashWindow,
     createMainWindow,
-    ensureErrorWindow,
     createHelpWindow,
     tryShowMainWindow
 };

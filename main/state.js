@@ -11,7 +11,6 @@ const state = {
   changingPort: false,
   mainWindow: /** @type {import('electron').BrowserWindow|null} */ (null),
   splashWindow: /** @type {import('electron').BrowserWindow|null} */ (null),
-  errorWindow: /** @type {import('electron').BrowserWindow|null} */ (null),
   helpWindow: /** @type {import('electron').BrowserWindow|null} */ (null),
   wsServer: /** @type {any|null} */ (null),
   portScanInterval: /** @type {NodeJS.Timeout|null} */ (null),

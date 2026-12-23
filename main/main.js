@@ -11,11 +11,11 @@ const {
   dialog
 } = require('electron');
 
-const path = require('path');
 const { state, constants } = require('./state');
 const { closeCurrentBoard } = require('./BoardManager');
 const { startWebServer } = require('./startWebServer');
-const { ensureErrorWindow, createSplashWindow, createMainWindow } = require('./WindowManager');
+const { createSplashWindow, createMainWindow } = require('./WindowManager');
+const { showWebServerErrorAndQuit } = require('./utils');
 const { wireIpcHandlers } = require('./IpcHandlers');
 const { registerShortcuts } = require('./Shortcuts');
 
@@ -70,10 +70,7 @@ function bootWebServerAndLoadUI() {
     .startWebServer(constants.PORT)
     .on('error', (err) => {
       console.error('Web server error:', err);
-      const ew = ensureErrorWindow();
-      ew.loadFile(path.join(__dirname, '../renderer/error_init.html'));
-      ew.show();
-      setTimeout(() => { app.quit(); }, 5000);
+      showWebServerErrorAndQuit(err, constants.PORT);
     })
     .on('listening', () => {
       state.webServerRunning = true;
