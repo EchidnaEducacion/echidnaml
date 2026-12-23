@@ -187,6 +187,10 @@
   <target>La placa Echidna ha sido detectada y conectada correctamente.</target>
 </trans-unit>
 
+<trans-unit id="s89864acbbd7a793f">
+  <source>The web edition is still being tested. For full use, install the desktop version of EchidnaML.</source>
+  <target>La edición web todavía está en pruebas. Para un uso completo, instala la versión de escritorio de EchidnaML.</target>
+</trans-unit>
 <trans-unit id="s3f8967750035ba01">
   <source>No internet connection</source>
   <target>Sin conexión a internet</target>

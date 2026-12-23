@@ -218,6 +218,7 @@ async function startupAssets(assets) {
 async function preparePwa() {
     await cp(join(root, 'images/echidna_512_512.png'), join(output, 'echidna.png'));
     await cp(join(dirname(fileURLToPath(import.meta.url)), 'manifest.webmanifest'), join(output, 'manifest.webmanifest'));
+    await cp(new URL('./favicon.png', import.meta.url), join(output, 'favicon.png'));
     await cp(new URL('./icons.css', import.meta.url), join(output, 'styles/icons.css'));
     await edit(join(output, 'styles/lmlstyles.css'), css =>
         replaceOne(css, '@import url(https://kit.fontawesome.com/bdd65911f1.js);', ''));
@@ -227,6 +228,7 @@ async function preparePwa() {
         return replaceOne(html, '<head>', `<head>
       <meta name="theme-color" content="#354650">
       <link rel="manifest" href="./manifest.webmanifest">
+      <link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
       <script>
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error));

@@ -32,6 +32,7 @@
 's799e2b5f63065007': `Echidna plaka detektatu eta ondo konektatu da.`,
 's7a162e975a54c47d': `Irteera berretsi`,
 's885eddd61bef532c': `Ezin izan da Echidna plakarik detektatu USB ataka batean ere. Mesedez, konektatu Echidna plaka bat eta automatikoki detektatuko da. LearningML eta EchidnaBlocks erabiltzen jarrai dezakezu, baina Echidna blokeek ez dute funtzionatuko plaka konektatu arte.`,
+'s89864acbbd7a793f': `Web edizioa probetan dago oraindik. Erabilera osoa izateko, instalatu EchidnaMLren mahaigaineko bertsioa.`,
 's93ff5e15095a6371': `Aurrera, aldatu hizkuntza`,
 's956c5a9fb7ee0b23': `Eskuliburua`,
 's985255302816fdcc': `Kargatu Firmata`,

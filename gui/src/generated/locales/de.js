@@ -32,6 +32,7 @@
 's799e2b5f63065007': `Das Echidna-Board wurde erkannt und erfolgreich verbunden.`,
 's7a162e975a54c47d': `Beenden bestätigen`,
 's885eddd61bef532c': `Kein Echidna-Board an einem USB-Port erkannt. Bitte ein Echidna-Board anschließen, es wird automatisch erkannt. Du kannst LearningML und EchidnaBlocks weiter nutzen, aber die Echidna-Blöcke funktionieren erst, wenn ein Board verbunden ist.`,
+'s89864acbbd7a793f': `Die Webversion wird noch getestet. Für den vollen Funktionsumfang installiere die Desktop-Version von EchidnaML.`,
 's93ff5e15095a6371': `Mach weiter, ändere die Sprache`,
 's956c5a9fb7ee0b23': `Handbuch`,
 's985255302816fdcc': `Firmata hochladen`,

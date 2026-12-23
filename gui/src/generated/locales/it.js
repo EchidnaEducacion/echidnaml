@@ -32,6 +32,7 @@
 's799e2b5f63065007': `La scheda Echidna è stata rilevata e connessa con successo.`,
 's7a162e975a54c47d': `Conferma uscita`,
 's885eddd61bef532c': `Nessuna scheda Echidna rilevata su nessuna porta USB. Collega una scheda Echidna e verrà rilevata automaticamente. Puoi continuare a usare LearningML ed EchidnaBlocks, ma i blocchi Echidna non funzioneranno finché non colleghi una scheda.`,
+'s89864acbbd7a793f': `L'edizione web è ancora in fase di test. Per un uso completo, installa la versione desktop di EchidnaML.`,
 's93ff5e15095a6371': `Vai avanti, cambia lingua`,
 's956c5a9fb7ee0b23': `Manuale`,
 's985255302816fdcc': `Carica Firmata`,

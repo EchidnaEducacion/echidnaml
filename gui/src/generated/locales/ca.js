@@ -32,6 +32,7 @@
 's799e2b5f63065007': `La placa Echidna s'ha detectat i connectat correctament.`,
 's7a162e975a54c47d': `Confirma la sortida`,
 's885eddd61bef532c': `No s'ha detectat cap placa Echidna en cap port USB. Connecta una placa Echidna i es detectarà automàticament. Pots continuar utilitzant LearningML i EchidnaBlocks, però els blocs d'Echidna no funcionaran fins que no es connecti una placa.`,
+'s89864acbbd7a793f': `L'edició web encara està en proves. Per a un ús complet, instal·la la versió d'escriptori d'EchidnaML.`,
 's93ff5e15095a6371': `Endavant, canvia l'idioma`,
 's956c5a9fb7ee0b23': `Manual`,
 's985255302816fdcc': `Carrega Firmata`,

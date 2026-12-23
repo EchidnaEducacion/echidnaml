@@ -187,6 +187,10 @@
   <target>Η πλακέτα Echidna εντοπίστηκε και συνδέθηκε επιτυχώς.</target>
 </trans-unit>
 
+<trans-unit id="s89864acbbd7a793f">
+  <source>The web edition is still being tested. For full use, install the desktop version of EchidnaML.</source>
+  <target>Η έκδοση web βρίσκεται ακόμα σε δοκιμή. Για πλήρη χρήση, εγκατάστησε την έκδοση του EchidnaML για υπολογιστή.</target>
+</trans-unit>
 <trans-unit id="s3f8967750035ba01">
   <source>No internet connection</source>
   <target>Δεν υπάρχει σύνδεση στο διαδίκτυο</target>

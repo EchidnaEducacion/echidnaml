@@ -307,6 +307,14 @@ export class EchidnaMLGUI extends LitElement {
         <div class="columns">
             <div class="column">
                 <div class="field is-grouped is-align-items-center">
+                    ${isWeb ? html`
+                    <p class="control">
+                        <span class="tag is-warning is-medium is-rounded has-text-weight-bold" style="cursor: help;"
+                            title=${msg('The web edition is still being tested. For full use, install the desktop version of EchidnaML.')}>
+                            Beta
+                        </span>
+                    </p>
+                    ` : ''}
                     <p class="control">
                         <echidnaml-status
                             echidnaStatus=${this.board.status}
