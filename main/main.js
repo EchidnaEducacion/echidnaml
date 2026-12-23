@@ -154,6 +154,8 @@ app.on('will-quit', (event) => {
   const limit = new Promise(resolve => setTimeout(resolve, constants.QUIT_TIMEOUT_MS));
   Promise.race([Promise.allSettled([state.portScan, closeCurrentBoard()]), limit]).finally(() => {
     cleanedUp = true;
-    app.quit();
+    // Sin placa no hay nada que esperar y esto se ejecuta mientras Electron aún procesa el will-quit
+    // cancelado: un app.quit() en ese momento se ignora y la app queda abierta sin ventanas.
+    setImmediate(() => app.quit());
   });
 });
