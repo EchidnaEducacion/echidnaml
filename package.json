@@ -24,6 +24,14 @@
     "appId": "org.echidnaml",
     "productName": "EchidnaML",
     "icon": "images/cabeza_genio.png",
+    "files": [
+      "main/**",
+      "gui/dist/**",
+      "gui/src/hardware/BoardCommands.cjs",
+      "lml-services/editor/**",
+      "lml-services/scratch/**",
+      "images/splash-echidna.gif"
+    ],
     "mac": {
       "category": "org.echidnaml",
       "icon": "images/echidna.icns",
