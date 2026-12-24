@@ -4,6 +4,26 @@ Todas las modificaciones importantes de este proyecto se documentarán en este a
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [v1.6.4] - 2026-12-24
+
+### Escritorio
+- Corregido el mensaje «Electron se ha cerrado inesperadamente» que aparecía en macOS al salir. La aplicación espera ahora a que se cierre el puerto serie (#127).
+- Si el puerto 12653 está ocupado, la aplicación explica el problema en un aviso. Antes abría una ventana vacía y se cerraba a los 5 segundos (#133).
+- Eliminada la carga de Firmata, que estaba oculta y no se usaba. Para instalar Firmata se sigue usando el IDE de Arduino (#129).
+- Los instaladores incluyen solo los archivos que necesita la aplicación (#132).
+
+### Scratch
+- Añadidos 221 sonidos que faltaban en la biblioteca. En escritorio, los 350 suenan también sin conexión (#123).
+
+### EchidnaML Web
+- La primera visita descarga unos 11 MB en lugar de unos 200 MB. El resto se descarga al usarlo y queda guardado (#120, #122).
+- **Cambio de comportamiento:** sin conexión se abren los dos editores, pero solo funciona el contenido que ya se haya usado. Para trabajar siempre sin conexión, se recomienda la versión de escritorio (#122).
+- Mejorada la detección de la desconexión de la placa (#119).
+- Añadidos el favicon y la etiqueta «Beta» (#125).
+
+### Distribución
+- Separadas las cachés de los instaladores por imagen de runner (#116).
+
 ## [v1.6.3] - 2026-12-19
 
 ### EchidnaML Web
