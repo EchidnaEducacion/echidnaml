@@ -1,6 +1,6 @@
 # EchidnaML
 
-[Descargar la última versión estable (v1.6.2-1)](https://github.com/EchidnaEducacion/echidnaml-releases/releases/tag/v1.6.2-1) · [Versiones anteriores](https://github.com/EchidnaEducacion/echidnaml-releases/releases)
+[Abrir EchidnaML Web](https://echidna.es/echidnaml/) · [Descargar la última versión](https://github.com/EchidnaEducacion/echidnaml/releases/latest) · [Versiones anteriores](https://github.com/EchidnaEducacion/echidnaml-releases/releases)
 
 ## Edición web
 
