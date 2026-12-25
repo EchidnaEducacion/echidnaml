@@ -1,0 +1,43 @@
+name: Problema en una prueba
+description: Para contar algo que no funciona en la web de pruebas o en EchidnaML
+labels: ['beta tester']
+body:
+  - type: markdown
+    attributes:
+      value: ¡Gracias por probar EchidnaML! No hace falta que sepas de programación. Si dudas en algo, déjalo en blanco.
+  - type: input
+    id: version
+    attributes:
+      label: Versión que estabas probando
+      description: Si has llegado desde la web de pruebas, ya está rellena.
+      placeholder: PR 138 · abc1234
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Qué estabas haciendo
+      description: Los pasos, en orden, para que podamos repetirlo.
+      placeholder: |
+        1. He abierto EchidnaBlocks
+        2. He conectado la placa
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: resultado
+    attributes:
+      label: Qué ha pasado y qué esperabas
+      description: Puedes arrastrar aquí capturas de pantalla o el proyecto comprimido en un .zip.
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Dónde lo has probado
+      options: [Chromebook, Windows, macOS, Linux]
+  - type: dropdown
+    id: placa
+    attributes:
+      label: Placa conectada
+      options: [Ninguna, EchidnaBlack2, EchidnaBlack, EchidnaShield con Arduino UNO, Otra o no lo sé]

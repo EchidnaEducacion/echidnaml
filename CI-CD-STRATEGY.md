@@ -14,6 +14,16 @@ La etiqueta debe coincidir con la versión de `package.json`, incluido el sufijo
 
 Para un error de Pages después de publicar los instaladores, usar **Re-run failed jobs** mientras esté disponible el artefacto de Pages. Si el artefacto ha caducado, volver a empaquetar el mismo commit y desplegar ese artefacto sin crear otra release.
 
+## Probar una rama antes de fusionarla
+
+Los probadores abren las ramas de la edición web en <https://echidna.es/echidnaml-pruebas/>, sin instalar nada.
+
+1. Escribir en la descripción de la PR el apartado `## Qué probar`, con pasos para alguien que no programa.
+2. Poner a la PR la etiqueta `probar`. Aparece en la portada en unos minutos y se actualiza con cada cambio.
+3. Quitar la etiqueta, cerrar la PR o fusionarla la retira.
+
+El workflow **Web de pruebas** avisa al repositorio [echidnaml-pruebas](https://github.com/EchidnaEducacion/echidnaml-pruebas), que compila y publica. Allí se explica cómo funciona y qué hacer si falla. La web oficial sigue publicándose solo con las etiquetas `v*`. Las ramas de forks no se publican y las de escritorio se prueban con instaladores.
+
 ## Completar la transición
 
 - Verificar los seis enlaces de descarga de la primera release nativa y la URL HTTPS indicada por el job de Pages. Comprobar EchidnaBlocks, LearningML, el manifiesto y la reapertura offline de ambos editores tras activar el service worker. El resto del contenido se descarga al usarlo.

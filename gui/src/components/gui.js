@@ -15,6 +15,11 @@ import "./help-screen";
 import { BoardController } from '../controllers/BoardController';
 import { CameraController } from '../controllers/CameraController';
 
+// Set only in the previews for testers, which are published by the echidnaml-pruebas repository.
+const testVersion = import.meta.env.VITE_TEST_VERSION;
+const testReportUrl = 'https://github.com/EchidnaEducacion/echidnaml/issues/new?'
+    + new URLSearchParams({ template: 'prueba.yml', version: testVersion ?? '' });
+
 export class EchidnaMLGUI extends LitElement {
 
     static properties = {
@@ -342,6 +347,12 @@ export class EchidnaMLGUI extends LitElement {
                             title=${msg('The web edition is still being tested. For full use, install the desktop version of EchidnaML.')}>
                             Beta
                         </span>
+                    </p>
+                    ` : ''}
+                    ${isWeb && testVersion ? html`
+                    <p class="control" id="testVersion">
+                        <span class="tag is-info is-medium is-rounded has-text-weight-bold">Pruebas · ${testVersion}</span>
+                        <a class="ml-2" href=${testReportUrl} target="_blank" rel="noopener">Contar un problema</a>
                     </p>
                     ` : ''}
                     <p class="control">
