@@ -195,6 +195,30 @@
   <source>This content has not been downloaded yet and needs an internet connection. To work without internet, use the desktop version of EchidnaML.</source>
   <target>Dieser Inhalt wurde noch nicht heruntergeladen und benötigt eine Internetverbindung. Um ohne Internet zu arbeiten, verwende die Desktop-Version von EchidnaML.</target>
 </trans-unit>
+<trans-unit id="s2e278ccb7ee0468f">
+  <source>The board does not have Firmata, the program it needs to communicate with EchidnaML, or it is not responding. You can install it now. The program currently on the board will be erased.</source>
+  <target>Auf dem Board fehlt Firmata, das Programm für die Kommunikation mit EchidnaML, oder das Board antwortet nicht. Sie können es jetzt installieren. Das Programm auf dem Board wird dabei gelöscht.</target>
+</trans-unit>
+<trans-unit id="s1aecaed626fc98c8">
+  <source>Install Firmata</source>
+  <target>Firmata installieren</target>
+</trans-unit>
+<trans-unit id="s4409c8a24772489f">
+  <source>Installing Firmata. Do not disconnect the board or close this page.</source>
+  <target>Firmata wird installiert. Trennen Sie das Board nicht und schließen Sie diese Seite nicht.</target>
+</trans-unit>
+<trans-unit id="scddae550ce0db484">
+  <source>Firmata could not be installed. Check the cable, that it is an Echidna board and that no other program is using it. If it fails again, disconnect the board, connect it again and select its port.</source>
+  <target>Firmata konnte nicht installiert werden. Prüfen Sie das Kabel, ob es ein Echidna-Board ist und ob kein anderes Programm es verwendet. Schlägt es erneut fehl, trennen Sie das Board, schließen Sie es wieder an und wählen Sie seinen Port aus.</target>
+</trans-unit>
+<trans-unit id="scd1dd6ff53d0d01a">
+  <source>Try again</source>
+  <target>Erneut versuchen</target>
+</trans-unit>
+<trans-unit id="sded5c1c621e38e5c">
+  <source>Install it with the Arduino IDE</source>
+  <target>Mit der Arduino IDE installieren</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

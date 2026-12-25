@@ -1,4 +1,4 @@
-const { readdir } = require('node:fs/promises');
+const { readFile, readdir } = require('node:fs/promises');
 const path = require('node:path');
 const { test, expect } = require('@playwright/test');
 const { runNumericalFlow } = require('../e2e/numerical-flow');
@@ -75,6 +75,37 @@ test('loads a legacy Echidna SB3 and routes Scratch commands without reloading o
     // Reconnecting waits for the bootloader before querying Firmata.
     await expect(status).toHaveClass(/is-success/, { timeout: 15000 });
     expect(await scratch.evaluate(() => window.sb3Session)).toBe(true);
+});
+
+test('installs Firmata on a board without it and connects to the board', async ({ page }) => {
+    const source = await readFile(path.resolve('tests/web/fake-bootloader.js'), 'utf8');
+    await page.addInitScript(`if (window === window.top) {
+        ${source.replace('export function', 'function')}
+        window.board = boardWithBootloader({ dieAtPage: 20 });
+        const serial = new EventTarget();
+        serial.requestPort = async () => window.board.port;
+        Object.defineProperty(navigator, 'serial', { value: serial });
+    }`);
+    await page.goto('./?locale=en');
+    await waitForScratchReady(page);
+    await page.getByRole('button', { name: 'Select a port' }).click();
+
+    const dialog = page.locator('#firmataUpload');
+    const status = page.locator('echidnaml-status #labelConexion');
+    await expect(dialog).toContainText('will be erased', { timeout: 20000 });
+    await expect(status).toHaveText('no Firmata');
+    expect(await page.evaluate(() => window.board.writtenPages.length)).toBe(0);
+
+    await dialog.getByRole('button', { name: 'Install Firmata' }).click();
+    await expect(dialog.getByRole('progressbar')).toBeVisible();
+    await expect(dialog.getByRole('button')).toHaveCount(0);
+    await expect(dialog).toContainText('could not be installed');
+
+    await page.evaluate(() => { window.board.dieAtPage = undefined; });
+    await dialog.getByRole('button', { name: 'Try again' }).click();
+    await expect(status).toHaveClass(/is-success/, { timeout: 20000 });
+    await expect(status).toHaveText('black-i2c connected');
+    await expect(dialog).not.toHaveClass(/is-active/);
 });
 
 test('keeps the Scratch libraries and opens only the Echidna tutorials', async ({ page }) => {

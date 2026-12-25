@@ -195,6 +195,30 @@
   <source>This content has not been downloaded yet and needs an internet connection. To work without internet, use the desktop version of EchidnaML.</source>
   <target>Αυτό το περιεχόμενο δεν έχει ληφθεί ακόμα και χρειάζεται σύνδεση στο διαδίκτυο. Για να εργαστείς χωρίς διαδίκτυο, χρησιμοποίησε την έκδοση του EchidnaML για υπολογιστή.</target>
 </trans-unit>
+<trans-unit id="s2e278ccb7ee0468f">
+  <source>The board does not have Firmata, the program it needs to communicate with EchidnaML, or it is not responding. You can install it now. The program currently on the board will be erased.</source>
+  <target>Η πλακέτα δεν έχει το Firmata, το πρόγραμμα που χρειάζεται για να επικοινωνεί με το EchidnaML, ή δεν αποκρίνεται. Μπορείτε να το εγκαταστήσετε τώρα. Το πρόγραμμα που υπάρχει στην πλακέτα θα διαγραφεί.</target>
+</trans-unit>
+<trans-unit id="s1aecaed626fc98c8">
+  <source>Install Firmata</source>
+  <target>Εγκατάσταση του Firmata</target>
+</trans-unit>
+<trans-unit id="s4409c8a24772489f">
+  <source>Installing Firmata. Do not disconnect the board or close this page.</source>
+  <target>Γίνεται εγκατάσταση του Firmata. Μην αποσυνδέσετε την πλακέτα και μην κλείσετε αυτή τη σελίδα.</target>
+</trans-unit>
+<trans-unit id="scddae550ce0db484">
+  <source>Firmata could not be installed. Check the cable, that it is an Echidna board and that no other program is using it. If it fails again, disconnect the board, connect it again and select its port.</source>
+  <target>Δεν ήταν δυνατή η εγκατάσταση του Firmata. Ελέγξτε το καλώδιο, ότι είναι πλακέτα Echidna και ότι δεν τη χρησιμοποιεί άλλο πρόγραμμα. Αν αποτύχει ξανά, αποσυνδέστε την πλακέτα, συνδέστε την πάλι και επιλέξτε τη θύρα της.</target>
+</trans-unit>
+<trans-unit id="scd1dd6ff53d0d01a">
+  <source>Try again</source>
+  <target>Δοκιμή ξανά</target>
+</trans-unit>
+<trans-unit id="sded5c1c621e38e5c">
+  <source>Install it with the Arduino IDE</source>
+  <target>Εγκατάσταση με το Arduino IDE</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

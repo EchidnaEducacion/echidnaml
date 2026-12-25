@@ -195,6 +195,30 @@
   <source>This content has not been downloaded yet and needs an internet connection. To work without internet, use the desktop version of EchidnaML.</source>
   <target>Este contenido todavía no se ha descargado y necesita conexión a internet. Para trabajar sin internet, usa la versión de escritorio de EchidnaML.</target>
 </trans-unit>
+<trans-unit id="s2e278ccb7ee0468f">
+  <source>The board does not have Firmata, the program it needs to communicate with EchidnaML, or it is not responding. You can install it now. The program currently on the board will be erased.</source>
+  <target>La placa no tiene Firmata, el programa que necesita para comunicarse con EchidnaML, o no responde. Puedes instalarlo ahora. Se borrará el programa que tenga la placa.</target>
+</trans-unit>
+<trans-unit id="s1aecaed626fc98c8">
+  <source>Install Firmata</source>
+  <target>Instalar Firmata</target>
+</trans-unit>
+<trans-unit id="s4409c8a24772489f">
+  <source>Installing Firmata. Do not disconnect the board or close this page.</source>
+  <target>Instalando Firmata. No desconectes la placa ni cierres esta página.</target>
+</trans-unit>
+<trans-unit id="scddae550ce0db484">
+  <source>Firmata could not be installed. Check the cable, that it is an Echidna board and that no other program is using it. If it fails again, disconnect the board, connect it again and select its port.</source>
+  <target>No se ha podido instalar Firmata. Comprueba el cable, que sea una placa Echidna y que ningún otro programa la esté usando. Si vuelve a fallar, desconecta la placa, conéctala de nuevo y selecciona su puerto.</target>
+</trans-unit>
+<trans-unit id="scd1dd6ff53d0d01a">
+  <source>Try again</source>
+  <target>Reintentar</target>
+</trans-unit>
+<trans-unit id="sded5c1c621e38e5c">
+  <source>Install it with the Arduino IDE</source>
+  <target>Instalarlo con el IDE de Arduino</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

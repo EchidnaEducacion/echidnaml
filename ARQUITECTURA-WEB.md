@@ -51,7 +51,15 @@ flowchart LR
     Client --> Board
 ```
 
-`BoardCommands` comparte el despacho de eventos Scratch, el mapa de pines y las conversiones de valores. Los adaptadores proporcionan la interfaz de placa que consumen esos manejadores. Electron conserva su detección y su flujo IPC de carga de firmware. El cliente web incorpora la consulta de versión de Firmata, el servo con pin extendido y la reapertura del mismo puerto cuando falla la sonda I²C. Configura el LIS3DH a 100 Hz y recoge muestras con consultas secuenciales separadas por 20 ms, además de la latencia serie. Las entradas analógicas y digitales se reportan a la cadencia del firmware. La pérdida de la placa se detecta por el evento `disconnect` de Web Serial o por un error del flujo serie, y se notifica antes de cerrar el puerto, cuyo cierre se espera como máximo 2 s.
+`BoardCommands` comparte el despacho de eventos Scratch, el mapa de pines y las conversiones de valores. Los adaptadores proporcionan la interfaz de placa que consumen esos manejadores. Electron conserva su detección. El cliente web incorpora la consulta de versión de Firmata, el servo con pin extendido y la reapertura del mismo puerto cuando falla la sonda I²C. Configura el LIS3DH a 100 Hz y recoge muestras con consultas secuenciales separadas por 20 ms, además de la latencia serie. Las entradas analógicas y digitales se reportan a la cadencia del firmware. La pérdida de la placa se detecta por el evento `disconnect` de Web Serial o por un error del flujo serie, y se notifica antes de cerrar el puerto, cuyo cierre se espera como máximo 2 s.
+
+### Instalación de Firmata
+
+Si la placa no contesta a Firmata, la interfaz ofrece instalarlo. `FirmwareUploader` abre el mismo puerto, reinicia la placa con DTR y RTS y habla con su cargador de arranque (STK500v1), primero a 115200 baudios y luego a 57600. Comprueba que el chip sea un ATmega328P, escribe el programa en páginas de 128 bytes y lo relee para verificarlo. Después `WebSerialBoardAdapter` se conecta con normalidad. El programa nunca llega a la zona del cargador, así que una instalación interrumpida se puede repetir. El firmware está en `gui/src/hardware/firmware`, forma parte de la primera descarga y funciona sin conexión.
+
+La EchidnaWhite no está incluida porque usa otro cargador (AVR109). La aplicación de escritorio no instala Firmata.
+
+### Comunicación con los editores
 
 El padre transfiere un puerto de MessageChannel al iframe de Scratch. El iframe comprueba ventana emisora y origen. El puerto mantiene el orden de los mensajes y aísla los comandos de hardware de los mensajes de cámara y del BroadcastChannel de LearningML. Los nombres de eventos y los valores son los de escritorio. Al detectar otro tipo de placa Scratch actualiza sus bloques y reinicia el estado de los sensores dentro del proyecto abierto.
 
@@ -74,7 +82,7 @@ Sin conexión se abren los dos editores y funciona lo que ya se haya usado. Al p
 
 El workflow `EchidnaML Web` verifica la compilación, ejecuta las pruebas del navegador y empaqueta el artefacto estático. El workflow `EchidnaML Desktop` verifica la GUI, IPC y los flujos de escritorio. El workflow de releases publica los instaladores y despliega la PWA del mismo tag en GitHub Pages. Consulta [la estrategia de distribución](CI-CD-STRATEGY.md).
 
-Para escritorio instala las dependencias con sus scripts y usa `yarn build-gui`, `yarn test`, `yarn test:e2e` y `yarn dist`. La carga de firmware desde el navegador queda para una fase posterior.
+Para escritorio instala las dependencias con sus scripts y usa `yarn build-gui`, `yarn test`, `yarn test:e2e` y `yarn dist`.
 
 ## Validación física pendiente
 
@@ -82,8 +90,8 @@ Para escritorio instala las dependencias con sus scripts y usa `yarn build-gui`,
 2. Conectar una Echidna Black I²C con StandardFirmata. Seleccionarla desde el control de puertos y confirmar el tipo. Cargar `sb3Tests/EchidnaTestIN.sb3` y comprobar joystick, botones, luz, temperatura, micrófono, entradas MKMK y aceleración X, Y y Z.
 3. Repetir con una Echidna Black analógica. Cubrir la LDR de A5 al conectar, verificar la reapertura automática y comprobar que la lectura de luz y el acelerómetro X/Y quedan operativos.
 4. Ejecutar `sb3Tests/EchidnaTestOUT.sb3`. Verificar LEDs, GPIO, PWM, piezo y servos de posición y giro con el mismo montaje en ambas ediciones. Contrastar el zumbador y el PWM RGB mientras se usa un servo.
-5. Con un proyecto abierto, desconectar el USB, volver a conectarlo y cambiar de tipo de placa. Verificar el estado, la recuperación de lecturas y que el proyecto sigue abierto. Probar también el permiso cancelado y un Arduino sin Firmata.
-6. En escritorio repetir detección, cambio de puerto, proyectos y carga de firmware. En Chromebook verificar que el administrador permite acceso a puertos serie USB.
+5. Con un proyecto abierto, desconectar el USB, volver a conectarlo y cambiar de tipo de placa. Verificar el estado, la recuperación de lecturas y que el proyecto sigue abierto. Probar también el permiso cancelado y la instalación de Firmata en una placa que no lo tenga (Test 11 de `TESTS-CONEXION.md`).
+6. En escritorio repetir detección, cambio de puerto y proyectos. En Chromebook verificar que el administrador permite acceso a puertos serie USB.
 
 ## Resultado de la validación local
 

@@ -15,6 +15,8 @@ export class BoardController {
         this.activePort = isWeb ? '' : window.localStorage.getItem('activePort') || '';
         this.connecting = false;
         this.firmataNotFoundVisible = 0;
+        // Web only. null or { state: 'offer' | 'uploading' | 'error', progress }
+        this.firmataUpload = null;
         this.echidnaNotFoundVisible = 0;
         this.echidnaHasBeenDisconnectedModalVisible = 0;
         this.notificationEchidnaConnectingVisible = 1;
@@ -36,12 +38,25 @@ export class BoardController {
                 'board-searching': () => {
                     this.status = 'searching';
                     this.connecting = true;
+                    this.firmataUpload = null;
                     this.host.requestUpdate();
                 },
                 'board-connected': this._handleConnected,
                 'echidna-board-type': this._handleBoardType,
                 'board-not-found': this._handleNotFound,
-                'firmata-not-found': this._handleNoFirmata,
+                'firmata-not-found': () => {
+                    this.firmataUpload = { state: 'offer' };
+                    this._handleNoFirmata();
+                },
+                'firmata-upload-progress': progress => {
+                    this.connecting = true;
+                    this.firmataUpload = { state: 'uploading', progress };
+                    this.host.requestUpdate();
+                },
+                'firmata-upload-error': () => {
+                    this.firmataUpload = { state: 'error' };
+                    this._handleNoFirmata();
+                },
                 'board-disconnected': this._handleDisconnected,
                 'new-board-connected': () => this.sendBoardType()
             };
@@ -55,6 +70,15 @@ export class BoardController {
 
     connect() {
         return this.adapter.selectPort();
+    }
+
+    uploadFirmata() {
+        return this.adapter.uploadFirmata();
+    }
+
+    closeFirmataUpload() {
+        this.firmataUpload = null;
+        this.host.requestUpdate();
     }
 
     attachScratch(frame) {
