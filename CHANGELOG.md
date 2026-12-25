@@ -4,6 +4,11 @@ Todas las modificaciones importantes de este proyecto se documentarán en este a
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### LearningML
+- El modelo que reconoce imágenes (MobileNet) ocupa 6,4 MB en lugar de 16,9 MB, sin pérdida apreciable de aciertos. En la edición web se descarga la primera vez que se usan imágenes.
+
 ## [v1.6.4] - 2026-12-24
 
 ### Escritorio
