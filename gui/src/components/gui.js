@@ -340,19 +340,21 @@ export class EchidnaMLGUI extends LitElement {
     <div class="mb-2" style="flex-shrink: 0;">
         <div class="columns">
             <div class="column">
-                <div class="field is-grouped is-align-items-center">
-                    ${isWeb ? html`
+                <div class=${classMap({ field: true, 'is-grouped': true, 'is-align-items-center': true, 'is-grouped-multiline': Boolean(testVersion) })}>
+                    ${isWeb && testVersion ? html`
+                    <p class="control" id="testVersion">
+                        <span class="tag is-info is-medium is-rounded has-text-weight-bold" title=${testVersion}>
+                            Pruebas · ${testVersion.split(' · ')[0]}
+                        </span>
+                        <a class="ml-2" href=${testReportUrl} target="_blank" rel="noopener">Contar un problema</a>
+                    </p>
+                    ` : ''}
+                    ${isWeb && !testVersion ? html`
                     <p class="control">
                         <span class="tag is-warning is-medium is-rounded has-text-weight-bold" style="cursor: help;"
                             title=${msg('The web edition is still being tested. For full use, install the desktop version of EchidnaML.')}>
                             Beta
                         </span>
-                    </p>
-                    ` : ''}
-                    ${isWeb && testVersion ? html`
-                    <p class="control" id="testVersion">
-                        <span class="tag is-info is-medium is-rounded has-text-weight-bold">Pruebas · ${testVersion}</span>
-                        <a class="ml-2" href=${testReportUrl} target="_blank" rel="noopener">Contar un problema</a>
                     </p>
                     ` : ''}
                     <p class="control">
