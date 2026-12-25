@@ -63,7 +63,30 @@ export class WebSerialBoardAdapter extends BoardCommands {
         this.emit(error.name === 'TimeoutError' ? 'firmata-not-found' : 'board-not-found');
     }
 
+    /** Installs Firmata on the last board that did not respond to it, and connects to it. */
+    async uploadFirmata() {
+        const port = this.portWithoutFirmata;
+        if (!port || this.connecting) return;
+        this.connecting = true;
+        try {
+            this.emit('firmata-upload-progress', 0);
+            const [{ uploadFirmware }, { default: firmware }] = await Promise.all([
+                import('./FirmwareUploader.mjs'),
+                import('./firmware/StandardFirmata.hex?raw')
+            ]);
+            await uploadFirmware(port, firmware, progress => this.emit('firmata-upload-progress', progress));
+            await this.openPort(port);
+        } catch (error) {
+            console.error(error);
+            this.portWithoutFirmata = port;
+            this.emit('firmata-upload-error');
+        } finally {
+            this.connecting = false;
+        }
+    }
+
     async openPort(port) {
+        this.portWithoutFirmata = null;
         this.emit('board-searching');
         await this.close();
         let client = new FirmataClient();
@@ -99,6 +122,7 @@ export class WebSerialBoardAdapter extends BoardCommands {
             this.emit('board-connected');
         } catch (error) {
             await this.close().catch(console.error);
+            if (error.name === 'TimeoutError') this.portWithoutFirmata = port;
             throw error;
         }
     }

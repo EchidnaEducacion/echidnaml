@@ -9,6 +9,9 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 ### LearningML
 - El modelo que reconoce imágenes (MobileNet) ocupa 6,4 MB en lugar de 16,9 MB, sin pérdida apreciable de aciertos. En la edición web se descarga la primera vez que se usan imágenes.
 
+### EchidnaML Web
+- Si la placa no tiene Firmata, se puede instalar desde el propio aviso, sin el IDE de Arduino. Sirve para EchidnaBlack2, EchidnaBlack y EchidnaShield con Arduino UNO (#137).
+
 ## [v1.6.4] - 2026-12-24
 
 ### Escritorio

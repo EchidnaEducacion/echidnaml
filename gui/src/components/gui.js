@@ -278,6 +278,44 @@ export class EchidnaMLGUI extends LitElement {
         `
     }
 
+    renderFirmataUploadModal() {
+        const { state, progress } = this.board.firmataUpload ?? {};
+        const uploading = state === 'uploading';
+        const close = () => this.board.closeFirmataUpload();
+        return html`
+<div id="firmataUpload" class="${classMap({ "modal": true, "is-active": Boolean(state) })}">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">${uploading ? msg('Install Firmata') : msg('Firmata Not Installed')}</p>
+            ${uploading ? '' : html`<button class="delete" aria-label="close" @click=${close}></button>`}
+        </header>
+        <section class="modal-card-body">
+            ${uploading ? html`
+            <p class="mb-4">${msg('Installing Firmata. Do not disconnect the board or close this page.')}</p>
+            <progress class="progress is-success" max="1" .value=${progress}></progress>
+            ` : ''}
+            ${state === 'offer' ? msg('The board does not have Firmata, the program it needs to communicate with EchidnaML, or it is not responding. You can install it now. The program currently on the board will be erased.') : ''}
+            ${state === 'error' ? html`
+            <p class="mb-4">${msg('Firmata could not be installed. Check the cable, that it is an Echidna board and that no other program is using it. If it fails again, disconnect the board, connect it again and select its port.')}</p>
+            <a href="./help/html/como-instalar-standardfirmata.html" target="_blank" rel="noopener">${msg('Install it with the Arduino IDE')}</a>
+            ` : ''}
+        </section>
+        ${uploading ? '' : html`
+        <footer class="modal-card-foot is-justify-content-flex-end">
+            <button class="button is-success" @click=${() => this.board.uploadFirmata()}>
+                ${state === 'error' ? msg('Try again') : msg('Install Firmata')}
+            </button>
+            <button class="button" @click=${close}>
+                ${msg('cancel')}
+            </button>
+        </footer>
+        `}
+    </div>
+</div>
+        `;
+    }
+
     renderPortSelector() {
         if (isWeb) {
             return html`<button class="button is-rounded" @click=${() => this.board.connect()}
@@ -377,6 +415,7 @@ export class EchidnaMLGUI extends LitElement {
     >
     </echidnaml-modal-message>
 
+    ${isWeb ? this.renderFirmataUploadModal() : html`
     <echidnaml-modal-message
         name="firmataNotFound"
         visible=${this.board.firmataNotFoundVisible}
@@ -384,6 +423,7 @@ export class EchidnaMLGUI extends LitElement {
         description="${msg('The connected board does not have Firmata firmware installed. Firmata is required for the board to communicate with EchidnaML. Please upload Firmata Arduino IDE.')}"
     >
     </echidnaml-modal-message>
+    `}
 
     <echidnaml-modal-success
         name="boardConnectedSuccess"

@@ -447,6 +447,36 @@ El indicador de estado puede mostrar los siguientes valores:
 - 10.3.2. Después del timeout, cambia a "no Firmata" (🔴) o "not found" (🔴)
 - 10.3.3. NO se bloquea la aplicación
 
+## Test 11: Instalar Firmata desde EchidnaML Web
+
+Solo en la edición web, con Chrome o Chromium. Repetir en Chromebook, Windows, macOS y Linux, y con una EchidnaBlack antigua.
+
+**Condiciones iniciales:**
+- Placa conectada con otro programa. Por ejemplo, el ejemplo Blink cargado con el IDE de Arduino
+- IDE de Arduino cerrado
+
+**Pasos:**
+1. Abrir EchidnaML Web, pulsar "Select a port" y elegir la placa
+2. Esperar unos 10 segundos al aviso "Firmata Not Installed"
+3. Pulsar "Install Firmata"
+
+**Resultado esperado:**
+- 11.1. Antes de pulsar el botón, la placa conserva su programa
+- 11.2. Se ve una barra de progreso y la ventana no se puede cerrar
+- 11.3. Al terminar, el indicador cambia a "connected" (🟢) sin volver a elegir el puerto
+- 11.4. Los bloques de Echidna funcionan (`sb3Tests/EchidnaTestIN.sb3` y `sb3Tests/EchidnaTestOUT.sb3`)
+
+### Test 11.2: Desconectar la placa durante la instalación
+
+**Pasos:**
+1. Repetir el Test 11 y desconectar el cable a mitad de la barra
+2. Volver a conectar la placa, cerrar el aviso y elegir su puerto
+3. Instalar Firmata de nuevo
+
+**Resultado esperado:**
+- 11.2.1. Aparece el aviso de que no se ha podido instalar
+- 11.2.2. La segunda instalación termina bien y la placa se conecta (🟢)
+
 ## Resumen de estados y transiciones
 
 ```
@@ -459,6 +489,8 @@ El indicador de estado puede mostrar los siguientes valores:
 [connected] ----(desconectar placa)----> [disconnected]
 
 [disconnected] ----(seleccionar puerto)----> [searching] ----> [connected]
+
+[no-firmata] ----(web: instalar Firmata desde el aviso)----> [searching] ----> [connected]
 
 [no-firmata] ----(cargar Firmata con el IDE de Arduino y seleccionar puerto)----> [searching] ----> [connected]
 ```
