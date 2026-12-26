@@ -16,9 +16,8 @@ import { BoardController } from '../controllers/BoardController';
 import { CameraController } from '../controllers/CameraController';
 
 // Set only in the previews for testers, which are published by the echidnaml-pruebas repository.
-const testVersion = import.meta.env.VITE_TEST_VERSION;
-const testReportUrl = 'https://github.com/EchidnaEducacion/echidnaml/issues/new?'
-    + new URLSearchParams({ template: 'prueba.yml', version: testVersion ?? '' });
+const testVersion = isWeb ? import.meta.env.VITE_TEST_VERSION : undefined;
+const testBarHeight = testVersion ? '2.25rem' : '0px';
 
 export class EchidnaMLGUI extends LitElement {
 
@@ -333,23 +332,28 @@ export class EchidnaMLGUI extends LitElement {
         </button>`;
     }
 
+    // Sits above the app, so that testers see the same layout as in the published version.
+    renderTestBar() {
+        const report = 'https://github.com/EchidnaEducacion/echidnaml/issues/new?'
+            + new URLSearchParams({ template: 'prueba.yml', version: testVersion });
+        return html`
+<div id="testBar" style="height: ${testBarHeight}; display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 0 1rem; background: #1d4f91; color: #fff; white-space: nowrap; overflow: hidden;">
+    <strong style="color: inherit;">Pruebas · ${testVersion}</strong>
+    <a class="button is-small is-rounded" href=${report} target="_blank" rel="noopener">Contar un problema</a>
+</div>
+        `;
+    }
+
     appTemplate() {
         return html`
-<div class="container is-fluid" style="height: 100vh; display: flex; flex-direction: column; padding-top: 0.5rem; padding-bottom: 0.5rem;">
+${testVersion ? this.renderTestBar() : ''}
+<div class="container is-fluid" style="height: calc(100vh - ${testBarHeight}); display: flex; flex-direction: column; padding-top: 0.5rem; padding-bottom: 0.5rem;">
 
     <div class="mb-2" style="flex-shrink: 0;">
         <div class="columns">
             <div class="column">
-                <div class=${classMap({ field: true, 'is-grouped': true, 'is-align-items-center': true, 'is-grouped-multiline': Boolean(testVersion) })}>
-                    ${isWeb && testVersion ? html`
-                    <p class="control" id="testVersion">
-                        <span class="tag is-info is-medium is-rounded has-text-weight-bold" title=${testVersion}>
-                            Pruebas · ${testVersion.split(' · ')[0]}
-                        </span>
-                        <a class="ml-2" href=${testReportUrl} target="_blank" rel="noopener">Contar un problema</a>
-                    </p>
-                    ` : ''}
-                    ${isWeb && !testVersion ? html`
+                <div class="field is-grouped is-align-items-center">
+                    ${isWeb ? html`
                     <p class="control">
                         <span class="tag is-warning is-medium is-rounded has-text-weight-bold" style="cursor: help;"
                             title=${msg('The web edition is still being tested. For full use, install the desktop version of EchidnaML.')}>
