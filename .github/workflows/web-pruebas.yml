@@ -1,0 +1,45 @@
+# Avisa a echidnaml-pruebas de que ha cambiado una PR con la etiqueta «probar».
+# Allí se compila y se publica en https://echidna.es/echidnaml-pruebas/.
+name: Web de pruebas
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, closed, labeled, unlabeled]
+
+permissions: {}
+
+jobs:
+  avisar:
+    # Las PR de forks no tienen acceso a la clave ni se publican.
+    # En labeled y unlabeled, event.label es la etiqueta que se ha puesto o quitado.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.label.name == 'probar' ||
+      (!github.event.label && contains(github.event.pull_request.labels.*.name, 'probar')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Avisar con un commit vacío
+        env:
+          DEPLOY_KEY: ${{ secrets.PRUEBAS_DEPLOY_KEY }}
+          MENSAJE: "PR ${{ github.event.pull_request.number }}: ${{ github.event.action }}"
+          # Clave pública de GitHub: https://api.github.com/meta
+          HOST_KEY: github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+        run: |
+          umask 077
+          printf '%s\n' "$DEPLOY_KEY" > "$RUNNER_TEMP/clave"
+          printf '%s\n' "$HOST_KEY" > "$RUNNER_TEMP/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/clave -o IdentitiesOnly=yes -o UserKnownHostsFile=$RUNNER_TEMP/known_hosts"
+          git clone --quiet --depth 1 git@github.com:EchidnaEducacion/echidnaml-pruebas.git pruebas
+          cd pruebas
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Otra PR puede avisar a la vez.
+          for intento in 1 2 3 4 5; do
+            git commit --quiet --allow-empty -m "$MENSAJE"
+            if git push --quiet origin HEAD:main; then exit 0; fi
+            sleep "$intento"
+            git fetch --quiet --depth 1 origin main
+            git reset --quiet --hard FETCH_HEAD
+          done
+          exit 1
