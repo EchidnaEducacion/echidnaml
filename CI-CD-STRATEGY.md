@@ -16,13 +16,39 @@ Para un error de Pages después de publicar los instaladores, usar **Re-run fail
 
 ## Probar una rama antes de fusionarla
 
-Los probadores abren las ramas de la edición web en <https://echidna.es/echidnaml-pruebas/>, sin instalar nada.
+Los probadores abren las ramas de la edición web en <https://echidna.es/echidnaml-pruebas/>, sin instalar nada ni saber programar.
 
-1. Escribir en la descripción de la PR el apartado `## Qué probar`, con pasos para alguien que no programa.
-2. Poner a la PR la etiqueta `probar`. Aparece en la portada en unos minutos y se actualiza con cada cambio.
-3. Quitar la etiqueta, cerrar la PR o fusionarla la retira.
+### Pedir una prueba
 
-El workflow **Web de pruebas** avisa al repositorio [echidnaml-pruebas](https://github.com/EchidnaEducacion/echidnaml-pruebas), que compila y publica. Allí se explica cómo funciona y qué hacer si falla. La web oficial sigue publicándose solo con las etiquetas `v*`. Las ramas de forks no se publican y las de escritorio se prueban con instaladores.
+1. Abrir la PR desde una rama de este repositorio y escribir en su descripción el apartado `## Qué probar`. Es lo que leen los probadores: pasos concretos y qué debería pasar.
+
+   ```markdown
+   ## Qué probar
+   1. Conecta la placa y pulsa «Selecciona un puerto».
+   2. Enciende el LED rojo desde EchidnaBlocks. Tiene que encenderse a la primera.
+   ```
+
+2. Poner a la PR la etiqueta `probar`. No es `resuelta-por-probar`, que no publica nada.
+3. Esperar 2 o 3 minutos y comprobar que la versión aparece en la portada.
+4. Avisar a los probadores: la web no envía mensajes. La dirección es siempre la misma.
+
+### Durante la prueba
+
+- Cada commit y cada cambio en la descripción actualizan la portada. Los probadores tienen que volver a entrar **desde la portada**, porque una pestaña abierta sigue en la versión anterior.
+- **Contar un problema** abre un formulario con la versión ya escrita. Llega como issue con la etiqueta `beta tester`. Para enviarlo hace falta una cuenta de GitHub.
+- Al quitar la etiqueta, cerrar la PR o fusionarla, la versión se retira.
+
+### Si la versión no aparece
+
+- **La PR tiene conflictos con `main`:** resolverlos. Mientras los haya, GitHub no avisa de los cambios.
+- **La portada dice que no se ha podido preparar:** la rama no compila. El error está en [Actions de echidnaml-pruebas](https://github.com/EchidnaEducacion/echidnaml-pruebas/actions).
+- **En otro caso:** abrir allí **Publicar la web de pruebas** y pulsar **Run workflow**.
+
+### Límites
+
+Solo sirve para la edición web; las ramas de escritorio se prueban con instaladores. Caben 6 versiones a la vez y las ramas de forks no se publican. La web oficial sigue publicándose solo con las etiquetas `v*`.
+
+El workflow **Web de pruebas** avisa al repositorio [echidnaml-pruebas](https://github.com/EchidnaEducacion/echidnaml-pruebas), que compila y publica. Allí se explica cómo funciona por dentro.
 
 ## Completar la transición
 
