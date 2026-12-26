@@ -1,8 +1,13 @@
-# Avisa a echidnaml-pruebas de que ha cambiado una PR con la etiqueta «probar».
+# Avisa a echidnaml-pruebas de que ha cambiado algo que se publica allí: una PR con la
+# etiqueta «probar» o la próxima versión, que es lo que hay en main sin publicar.
 # Allí se compila y se publica en https://echidna.es/echidnaml-pruebas/.
 name: Web de pruebas
 
 on:
+  push:
+    branches: [main]
+    # Al publicar una versión, la lista de lo que hay que probar empieza de cero.
+    tags: ['v*']
   pull_request:
     types: [opened, reopened, synchronize, edited, closed, labeled, unlabeled]
 
@@ -12,17 +17,20 @@ jobs:
   avisar:
     # Las PR de forks no tienen acceso a la clave ni se publican.
     # En labeled y unlabeled, event.label es la etiqueta que se ha puesto o quitado.
+    # Las PR ya fusionadas cuentan al editarlas: sus instrucciones salen en la próxima versión.
     if: >-
-      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event_name == 'push' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
       (github.event.label.name == 'probar' ||
-      (!github.event.label && contains(github.event.pull_request.labels.*.name, 'probar')))
+      (github.event.action == 'edited' && github.event.pull_request.merged) ||
+      (!github.event.label && contains(github.event.pull_request.labels.*.name, 'probar'))))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Avisar con un commit vacío
         env:
           DEPLOY_KEY: ${{ secrets.PRUEBAS_DEPLOY_KEY }}
-          MENSAJE: "PR ${{ github.event.pull_request.number }}: ${{ github.event.action }}"
+          MENSAJE: "${{ github.event_name == 'push' && github.ref_name || format('PR {0}: {1}', github.event.pull_request.number, github.event.action) }}"
           # Clave pública de GitHub: https://api.github.com/meta
           HOST_KEY: github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
         run: |

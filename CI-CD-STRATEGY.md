@@ -16,7 +16,7 @@ Para un error de Pages después de publicar los instaladores, usar **Re-run fail
 
 ## Probar una rama antes de fusionarla
 
-Los probadores abren las ramas de la edición web en <https://echidna.es/echidnaml-pruebas/>, sin instalar nada ni saber programar.
+Los probadores abren las versiones de la edición web que hay que probar en <https://echidna.es/echidnaml-pruebas/>, sin instalar nada ni saber programar.
 
 ### Pedir una prueba
 
@@ -32,11 +32,19 @@ Los probadores abren las ramas de la edición web en <https://echidna.es/echidna
 3. Esperar 2 o 3 minutos y comprobar que la versión aparece en la portada.
 4. Avisar a los probadores: la web no envía mensajes. La dirección es siempre la misma.
 
+### Probar lo que ya está en `main`
+
+No hay que hacer nada más: la portada muestra **Próxima versión**, con lo que hay en `main` sin publicar. Sus instrucciones son los apartados `## Qué probar` de las PR fusionadas desde la última etiqueta `v*`. Los pasos se escriben una vez, en la PR, y sirven antes y después de fusionarla.
+
+- Para añadir o corregir pasos después de fusionar, editar la descripción de la PR.
+- Para que una PR deje de salir, borrar ese apartado o cambiarle el título.
+- Si ninguna PR tiene pasos, **Próxima versión** no aparece.
+
 ### Durante la prueba
 
 - Cada commit y cada cambio en la descripción actualizan la portada. Los probadores tienen que volver a entrar **desde la portada**, porque una pestaña abierta sigue en la versión anterior.
 - **Contar un problema** abre un formulario con la versión ya escrita. Llega como issue con la etiqueta `beta tester`. Para enviarlo hace falta una cuenta de GitHub.
-- Al quitar la etiqueta, cerrar la PR o fusionarla, la versión se retira.
+- Al quitar la etiqueta, cerrar la PR o fusionarla, la versión se retira. Si se ha fusionado, sus pasos pasan a **Próxima versión**.
 
 ### Si la versión no aparece
 
@@ -46,7 +54,7 @@ Los probadores abren las ramas de la edición web en <https://echidna.es/echidna
 
 ### Límites
 
-Solo sirve para la edición web; las ramas de escritorio se prueban con instaladores. Caben 6 versiones a la vez y las ramas de forks no se publican. La web oficial sigue publicándose solo con las etiquetas `v*`.
+Solo sirve para la edición web; las ramas de escritorio se prueban con instaladores. Caben 6 versiones a la vez, contando la próxima, y las ramas de forks no se publican. La web oficial sigue publicándose solo con las etiquetas `v*`.
 
 El workflow **Web de pruebas** avisa al repositorio [echidnaml-pruebas](https://github.com/EchidnaEducacion/echidnaml-pruebas), que compila y publica. Allí se explica cómo funciona por dentro.
 
